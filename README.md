@@ -12,7 +12,8 @@ This repository currently contains the internal product baseline and design asse
 
 - `Documents/TRD-1.md` is the technical requirements document and engineering knowledge base.
 - `Documents/Fontend Concepts/` contains UI concept images for the intended product experience.
-- There is currently no committed backend service, frontend app, package manifest, test suite, CI pipeline, or deployment configuration.
+- `apps/web/` contains the first functional React/Vite frontend shell, starting with login, mock authentication, an executive dashboard, and placeholder module routes.
+- There is currently no committed backend service, API integration, test suite, CI pipeline, or deployment configuration.
 - Any implementation should treat this README and the TRD as the authoritative baseline unless they are explicitly superseded by later design documents.
 
 ## Product Vision
@@ -387,6 +388,32 @@ The frontend concepts in `Documents/Fontend Concepts/` indicate intended product
 These images should be treated as visual direction only. They are not currently connected to an implemented frontend application.
 
 The intended product experience should make the internal workflow clear: onboard an agent, select attack coverage, launch an assessment, inspect judge results, review action-space evidence, and track remediation across Paramount teams.
+
+## Running The Frontend Locally
+
+The web frontend currently lives in `apps/web`.
+
+```powershell
+cd apps/web
+npm install
+npm run dev
+```
+
+Then open the local Vite URL, usually:
+
+```text
+http://localhost:5173
+```
+
+Demo login credentials for the current MVP:
+
+```text
+Organization: Paramount Computer Systems
+Email: security.lead@paramountcs.com
+Password: SecMate@123
+```
+
+The SSO button is intentionally a placeholder. Real SSO and company identity integration should be added later through the chosen internal identity provider.
 
 ## Implementation Roadmap
 
