@@ -13,8 +13,8 @@ This repository currently contains the internal product baseline and design asse
 - `Documents/TRD-1.md` is the original technical requirements baseline and engineering knowledge base.
 - `Documents/TRD-2.md` is the authoritative reviewed continuation and upgrade of TRD-1.
 - `Documents/Fontend Concepts/` contains UI concept images for the intended product experience.
-- `apps/web/` contains the first functional React/Vite frontend shell, starting with login, mock authentication, an executive dashboard, and placeholder module routes.
-- There is currently no committed backend service, API integration, test suite, CI pipeline, or deployment configuration.
+- `apps/web/` contains the frontend review prototype with login, mock authentication, an executive dashboard, Target onboarding, Assessment planning, Findings triage, Reports, and locally persisted deterministic demo workflows.
+- There is currently no committed backend service, live model or Target integration, test harness, API integration, test suite, CI pipeline, or deployment configuration. Azure OpenAI profiles shown in the frontend are demo fixtures only.
 - Any implementation must read TRD-1 and then TRD-2. Where TRD-2 explicitly changes TRD-1, TRD-2 is authoritative; unchanged TRD-1 requirements remain active.
 
 ## Product Vision
@@ -465,6 +465,7 @@ Initial non-functional requirements from the TRD:
 
 - `Documents/TRD-1.md`: Original Technical Requirements Document and Engineering Knowledge Base.
 - `Documents/TRD-2.md`: Reviewed continuation, upgraded requirements, decision log, and readiness gates.
+- `Documents/IMPLEMENTATION-ROADMAP.md`: Sequenced implementation placement for frontend modules, the test harness, model roles, and customization boundaries.
 - `Documents/Fontend Concepts/`: Product UI concept images.
 
 ## Source Of Truth
