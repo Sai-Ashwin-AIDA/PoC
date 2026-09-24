@@ -1,10 +1,9 @@
 import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { COMPANY_ID } from "./auth";
 import type { Session } from "./auth";
 
 type LoginPageProps = {
-  onLogin: (email: string, password: string, organization: string) => Session | null;
+  onLogin: (email: string, password: string) => Session | null;
 };
 
 type IconProps = {
@@ -39,7 +38,6 @@ function ShieldLogo() {
 }
 
 export function LoginPage({ onLogin }: LoginPageProps) {
-  const [organization, setOrganization] = useState(COMPANY_ID);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -61,7 +59,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
       return;
     }
 
-    if (!onLogin(normalizedEmail, password, organization)) {
+    if (!onLogin(normalizedEmail, password)) {
       setError("The email or password you entered is incorrect.");
     }
   };
@@ -113,18 +111,6 @@ export function LoginPage({ onLogin }: LoginPageProps) {
         </header>
 
         <form onSubmit={submit} className="login-form" noValidate>
-          <label>
-            <span>Organization</span>
-            <div className="input-shell select-shell">
-              <Icon className="field-icon">
-                <path d="M4 21h16M6 21V7l6-4 6 4v14M9 10h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
-              </Icon>
-              <select value={organization} onChange={(event) => setOrganization(event.target.value)}>
-                <option value={COMPANY_ID}>{COMPANY_ID}</option>
-              </select>
-            </div>
-          </label>
-
           <label>
             <span>Work email</span>
             <div className="input-shell">
@@ -186,7 +172,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
             </Icon>
             <span className="sso-copy">
               <strong>Sign in with SSO</strong>
-              <small>Recommended for enterprise organizations</small>
+              <small>Use your Paramount SSO account</small>
             </span>
           </button>
         </form>

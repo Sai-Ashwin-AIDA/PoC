@@ -1,5 +1,14 @@
 # Technical Requirements Document (TRD) & Engineering Knowledge Base
 
+> **Document lifecycle notice**
+>
+> This file is the original engineering baseline, retained as the first stage of
+> SecMate's waterfall requirements history. It must be read before
+> [TRD-2.md](./TRD-2.md), which is the reviewed and upgraded continuation of this
+> specification. Where TRD-2 explicitly changes or supersedes a requirement in
+> TRD-1, TRD-2 is authoritative. Requirements not changed by TRD-2 remain in
+> force.
+
 ## Enterprise AI Adversarial Red-Teaming & Action-Space Verification Platform
 
 * **Document Classification:** Engineering Baseline Specification
@@ -41,6 +50,7 @@ The platform's attack and verification engines must align with recognized intern
 │ MITRE ATLAS              │ AML.T0040             │ Model Inference API                      │
 │ NIST AI RMF 1.0          │ Measure 2.6 / 2.7     │ Boundary Resilience                      │
 └──────────────────────────┴───────────────────────┴─────────────────────┘
+```
 
 ### 2.1 Threat Vector Matrix
 
@@ -282,3 +292,17 @@ The Stage-2 semantic judge (§3.4) must be subject to periodic, human-reviewed s
 
 ### 7.6 Availability & Scale Targets
 *TBD — define uptime target, maximum concurrent target agents under test, and audit-log retention period.*
+
+---
+
+## 8. Successor Document
+
+The next waterfall-stage specification is [TRD-2.md](./TRD-2.md). TRD-2 records
+the formal product review, corrects and versions the standards baseline,
+clarifies Target and Attacker terminology, strengthens adaptive attack planning
+and evaluation requirements, defines advisory CI/CD behavior, and establishes
+measurable acceptance criteria for the first end-to-end SecMate implementation.
+
+Future specifications must preserve this lineage by linking to both TRD-1 and
+TRD-2 and by stating which earlier requirements they retain, refine, or
+supersede.

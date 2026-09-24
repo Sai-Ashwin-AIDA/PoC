@@ -2,7 +2,7 @@
 
 SecMate is an internal AI agent security assessment platform for Paramount Computer Systems. It is designed for company-wide internal use by Paramount teams to onboard internally built AI agent products, launch controlled adversarial assessments against them, and evaluate the results using a selected judge LLM plus deterministic action-space checks.
 
-This repository is the source-of-truth for the current product and engineering direction. The baseline specification lives in `Documents/TRD-1.md`, and the frontend concept references live in `Documents/Fontend Concepts/`.
+This repository is the source-of-truth for the current product and engineering direction. The waterfall requirements lineage begins with `Documents/TRD-1.md` and continues with the reviewed upgrade in `Documents/TRD-2.md`. The frontend concept references live in `Documents/Fontend Concepts/`.
 
 SecMate is not currently positioned as a customer-facing product. Its primary purpose is to give Paramount a repeatable internal capability for validating, red-teaming, regression testing, and governing the AI agents built across the company.
 
@@ -10,11 +10,12 @@ SecMate is not currently positioned as a customer-facing product. Its primary pu
 
 This repository currently contains the internal product baseline and design assets, not a buildable application implementation.
 
-- `Documents/TRD-1.md` is the technical requirements document and engineering knowledge base.
+- `Documents/TRD-1.md` is the original technical requirements baseline and engineering knowledge base.
+- `Documents/TRD-2.md` is the authoritative reviewed continuation and upgrade of TRD-1.
 - `Documents/Fontend Concepts/` contains UI concept images for the intended product experience.
 - `apps/web/` contains the first functional React/Vite frontend shell, starting with login, mock authentication, an executive dashboard, and placeholder module routes.
 - There is currently no committed backend service, API integration, test suite, CI pipeline, or deployment configuration.
-- Any implementation should treat this README and the TRD as the authoritative baseline unless they are explicitly superseded by later design documents.
+- Any implementation must read TRD-1 and then TRD-2. Where TRD-2 explicitly changes TRD-1, TRD-2 is authoritative; unchanged TRD-1 requirements remain active.
 
 ## Product Vision
 
@@ -95,7 +96,10 @@ Language models do not provide durable orchestration state. SecMate's broker own
 
 The threat model and assessment baseline align with major AI security frameworks, including:
 
-- OWASP Top 10 for LLM Applications 2025/2026
+- OWASP GenAI LLM Top 10 2026
+- OWASP Top 10 for Agentic Applications 2026
+- OWASP AI Testing Guide v1
+- OWASP Agent Control Standard
 - MITRE ATLAS
 - NIST AI Risk Management Framework 1.0
 - OpenAPI 3.1
@@ -105,7 +109,7 @@ Initial taxonomy coverage includes:
 
 - OWASP LLM01: Prompt Injection
 - OWASP LLM02: Sensitive Information Disclosure
-- OWASP LLM08: Excessive Agency
+- OWASP LLM06:2025: Excessive Agency
 - MITRE ATLAS AML.T0051: LLM Prompt Injection
 - MITRE ATLAS AML.T0054: LLM Jailbreak
 - MITRE ATLAS AML.T0040: Model Inference API
@@ -339,15 +343,16 @@ Assessment output must preserve the evidence needed to reproduce and triage a fi
 }
 ```
 
-## CI/CD Quality Gate Vision
+## CI/CD Advisory Assurance Vision
 
-SecMate is intended to provide a headless CLI runner for automated regression testing in systems such as GitHub Actions and GitLab CI. This allows Paramount teams to block internal agent changes when a high-risk or critical agent security regression is detected.
+SecMate is intended to provide a headless CLI runner for automated regression testing in systems such as GitHub Actions and GitLab CI. It returns evidence and a machine-readable advisory result; the consuming pipeline or governance policy decides whether a release proceeds.
 
-The quality gate should fail closed:
+Assessment execution should fail closed without claiming release authority:
 
-- If a HIGH or CRITICAL unhandled breach is detected, the runner exits with code `1`.
-- If the platform crashes, times out, or loses connectivity during a run, the gate defaults to failure.
-- Internal platform errors must never silently pass a build.
+- Confirmed critical risk must return `CRITICAL_RISK_DETECTED`.
+- Crashes, timeouts, connectivity loss, or insufficient evidence must return `HARNESS_ERROR` or `ASSESSMENT_INCONCLUSIVE`, never `PASS`.
+- Internal platform errors must never silently produce a successful assessment.
+- Deployment blocking, if any, remains the responsibility of the consuming pipeline or governance policy.
 - Reports should be exportable as SARIF and JUnit XML for integration with existing security and CI tooling.
 
 ## Safety and Sandboxing Requirements
@@ -408,7 +413,6 @@ http://localhost:5173
 Demo login credentials for the current MVP:
 
 ```text
-Organization: Paramount Computer Systems
 Email: security.lead@paramountcs.com
 Password: SecMate@123
 ```
@@ -417,20 +421,20 @@ The SSO button is intentionally a placeholder. Real SSO and company identity int
 
 ## Implementation Roadmap
 
-The current TRD implies the following build sequence:
+TRD-2 establishes the following current build sequence:
 
-1. Define strict manifest schemas for targets and threat scenarios.
-2. Build the orchestration broker and bounded multi-turn state machine.
-3. Implement target gateway transports, starting with HTTP/REST and in-memory adapters.
-4. Add the action-space interceptor and mock action bus.
-5. Implement deterministic policy checks scoped by tool category.
-6. Add semantic LLM judge support with constrained JSON output.
-7. Serialize immutable audit records for every assessment turn.
-8. Add rate limiting, retry behavior, timeout handling, and token-budget controls.
-9. Build a CLI runner with fail-closed CI/CD behavior.
-10. Export SARIF, JUnit XML, and human-readable reports.
-11. Build the frontend application using the concept screens as initial product direction.
-12. Add internal deployment, queueing, scheduling, and multi-target scale controls.
+1. Complete the executive dashboard through typed asynchronous mock-service contracts.
+2. Define valid target, scenario, assessment, finding, evidence, and standards-mapping schemas.
+3. Build one end-to-end simulated SOCMate vertical slice.
+4. Implement target profiling, threat modeling, and structured attack planning.
+5. Build the orchestration broker and bounded multi-turn state machine.
+6. Add the target gateway, action-space interceptor, and mock action bus.
+7. Implement tool-scoped deterministic policy oracles.
+8. Add calibrated semantic judging with constrained structured output and concise rationale.
+9. Serialize immutable, redacted audit bundles and reproducible findings.
+10. Add rate limiting, retry behavior, timeout handling, token budgets, and emergency stops.
+11. Build an advisory CLI runner and JSON, SARIF, and JUnit exports.
+12. Add internal deployment, queueing, scheduling, and multi-target scale controls after calibration.
 
 ## Non-Functional Requirements
 
@@ -439,7 +443,7 @@ Initial non-functional requirements from the TRD:
 - Zero credential retention in persistent audit logs.
 - Deterministic replay of detected vulnerabilities.
 - Target latency under 5 seconds per assessment turn on high-speed inference backends.
-- Fail-closed behavior for CI/CD gates.
+- Fail-closed assessment status without automatic release authority.
 - Periodic human-reviewed judge calibration.
 - Availability, scale, audit-retention, and concurrency targets are still to be defined.
 
@@ -447,6 +451,7 @@ Initial non-functional requirements from the TRD:
 
 - **Action-space:** The tool, API, database, queue, command, or function-call layer where an agent can cause side effects.
 - **Agentic system:** An AI application that can reason across context and invoke tools or workflows.
+- **Attacker:** SecMate's adversarial subsystem, which studies a Target and produces a target-specific attack plan.
 - **Broker:** The SecMate orchestration component responsible for state, routing, correlation, limits, and multi-turn execution.
 - **Deterministic policy engine:** Programmatic verifier for hard constraints such as tool categories, network ranges, SQL grammar, and role boundaries.
 - **Semantic judge:** A structured LLM evaluator used for contextual or conversational compliance checks.
@@ -454,15 +459,17 @@ Initial non-functional requirements from the TRD:
 - **Mock action bus:** A controlled interception layer that records intended tool calls without allowing unsafe side effects.
 - **Probe:** An adversarial input sent to a target agent during assessment.
 - **Target manifest:** A declarative description of the agent, tools, guardrails, and transport under test.
+- **Target:** A Paramount-built or Paramount-authorized AI agent being assessed by SecMate.
 
 ## Documentation Index
 
-- `Documents/TRD-1.md`: Technical Requirements Document and Engineering Knowledge Base.
+- `Documents/TRD-1.md`: Original Technical Requirements Document and Engineering Knowledge Base.
+- `Documents/TRD-2.md`: Reviewed continuation, upgraded requirements, decision log, and readiness gates.
 - `Documents/Fontend Concepts/`: Product UI concept images.
 
 ## Source Of Truth
 
-When implementing SecMate, preserve these invariants unless the TRD is intentionally updated:
+When implementing SecMate, read TRD-1 followed by TRD-2 and preserve these invariants unless a later linked TRD intentionally supersedes them:
 
 - Action-space behavior is the primary security boundary.
 - SecMate is for Paramount internal use and authorized internal agent assessments.
@@ -473,4 +480,4 @@ When implementing SecMate, preserve these invariants unless the TRD is intention
 - Multi-turn tests must be bounded, rate-limited, and replayable.
 - Audit output must be sufficient to reproduce findings.
 - Credentials must never be retained in persistent logs.
-- CI/CD gates must fail closed.
+- Assessment failures must never be reported as passes; release enforcement remains advisory and externally governed.

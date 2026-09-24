@@ -7,8 +7,6 @@ export type DemoUser = {
 
 export type Session = Pick<DemoUser, "email" | "displayName" | "role">;
 
-export const COMPANY_ID = "Paramount Computer Systems";
-
 export const DEMO_USERS: DemoUser[] = [
   {
     email: "security.lead@paramountcs.com",
