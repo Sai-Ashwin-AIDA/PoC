@@ -38,7 +38,7 @@ function ShieldLogo() {
 }
 
 export function LoginPage({ onLogin }: LoginPageProps) {
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
@@ -47,20 +47,15 @@ export function LoginPage({ onLogin }: LoginPageProps) {
     event.preventDefault();
     setError("");
 
-    const normalizedEmail = email.trim();
+    const normalizedUsername = username.trim();
 
-    if (!normalizedEmail || !password) {
-      setError("Enter your work email and password to continue.");
+    if (!normalizedUsername || !password) {
+      setError("Enter any username and password to continue.");
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
-      setError("Enter a valid work email address.");
-      return;
-    }
-
-    if (!onLogin(normalizedEmail, password)) {
-      setError("The email or password you entered is incorrect.");
+    if (!onLogin(normalizedUsername, password)) {
+      setError("Enter any username and password to continue.");
     }
   };
 
@@ -80,8 +75,8 @@ export function LoginPage({ onLogin }: LoginPageProps) {
         </div>
 
         <div className="environment-pills" aria-label="Environment status">
-          <span className="status-pill"><span className="status-dot" />Production</span>
-          <span className="gateway-pill">Enterprise Gateway</span>
+          <span className="status-pill"><span className="status-dot" />Local preview</span>
+          <span className="gateway-pill">Mock authentication</span>
         </div>
 
         <div className="hero-copy">
@@ -112,7 +107,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
 
         <form onSubmit={submit} className="login-form" noValidate>
           <label>
-            <span>Work email</span>
+            <span>Username</span>
             <div className="input-shell">
               <Icon className="field-icon">
                 <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.7" />
@@ -120,11 +115,11 @@ export function LoginPage({ onLogin }: LoginPageProps) {
               </Icon>
               <input
                 aria-invalid={Boolean(error)}
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="you@company.com"
-                autoComplete="email"
+                type="text"
+                value={username}
+                onChange={(event) => setUsername(event.target.value)}
+                placeholder="Enter anything"
+                autoComplete="username"
               />
             </div>
           </label>

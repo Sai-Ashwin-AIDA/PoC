@@ -411,11 +411,11 @@ Then open the local Vite URL, usually:
 http://localhost:5173
 ```
 
-Demo login credentials for the current MVP:
+The local preview accepts any non-empty username and password. For example:
 
 ```text
-Email: security.lead@paramountcs.com
-Password: SecMate@123
+Username: anything
+Password: anything
 ```
 
 The SSO button is intentionally a placeholder. Real SSO and company identity integration should be added later through the chosen internal identity provider.

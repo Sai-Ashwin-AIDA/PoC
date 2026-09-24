@@ -1,73 +1,44 @@
-export type DemoUser = {
+export type Session = {
   email: string;
-  password: string;
   role: string;
   displayName: string;
 };
 
-export type Session = Pick<DemoUser, "email" | "displayName" | "role">;
-
-export const DEMO_USERS: DemoUser[] = [
-  {
-    email: "security.lead@paramountcs.com",
-    password: "SecMate@123",
-    role: "Security Lead",
-    displayName: "Security Lead",
-  },
-  {
-    email: "ai.owner@paramountcs.com",
-    password: "SecMate@123",
-    role: "AI Product Owner",
-    displayName: "AI Product Owner",
-  },
-  {
-    email: "exec@paramountcs.com",
-    password: "SecMate@123",
-    role: "Executive Viewer",
-    displayName: "Executive Viewer",
-  },
-];
-
 export const SESSION_KEY = "secmate.demo.session";
 
-export function findDemoUser(email: string, password: string) {
-  return DEMO_USERS.find(
-    (user) =>
-      user.email.toLowerCase() === email.trim().toLowerCase() &&
-      user.password === password,
-  );
-}
-
-export function createSession(email: string, password: string): Session | null {
-  const user = findDemoUser(email, password);
-  if (!user) return null;
+export function createSession(username: string, password: string): Session | null {
+  const normalizedUsername = username.trim();
+  if (!normalizedUsername || !password) return null;
 
   return {
-    email: user.email,
-    displayName: user.displayName,
-    role: user.role,
+    email: normalizedUsername,
+    displayName: normalizedUsername,
+    role: "Local Preview",
   };
 }
 
 export function readSession(): Session | null {
-  const email = window.localStorage.getItem(SESSION_KEY);
-  if (!email) return null;
+  const storedSession = window.localStorage.getItem(SESSION_KEY);
+  if (!storedSession) return null;
 
-  const user = DEMO_USERS.find((candidate) => candidate.email === email);
-  if (!user) {
-    window.localStorage.removeItem(SESSION_KEY);
-    return null;
+  try {
+    const session = JSON.parse(storedSession) as Session;
+    if (session.email && session.displayName && session.role) return session;
+  } catch {
+    // Preserve sessions created by the previous email-only local preview.
+    return {
+      email: storedSession,
+      displayName: storedSession,
+      role: "Local Preview",
+    };
   }
 
-  return {
-    email: user.email,
-    displayName: user.displayName,
-    role: user.role,
-  };
+  window.localStorage.removeItem(SESSION_KEY);
+  return null;
 }
 
 export function saveSession(session: Session) {
-  window.localStorage.setItem(SESSION_KEY, session.email);
+  window.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
 }
 
 export function clearSession() {
