@@ -1,2 +1,449 @@
-# secmate
-A single platform to secure Agentic workflow
+# SecMate
+
+SecMate is an internal AI agent security assessment platform for Paramount Computer Systems. It is designed for company-wide internal use by Paramount teams to onboard internally built AI agent products, launch controlled adversarial assessments against them, and evaluate the results using a selected judge LLM plus deterministic action-space checks.
+
+This repository is the source-of-truth for the current product and engineering direction. The baseline specification lives in `Documents/TRD-1.md`, and the frontend concept references live in `Documents/Fontend Concepts/`.
+
+SecMate is not currently positioned as a customer-facing product. Its primary purpose is to give Paramount a repeatable internal capability for validating, red-teaming, regression testing, and governing the AI agents built across the company.
+
+## Current Repository Status
+
+This repository currently contains the internal product baseline and design assets, not a buildable application implementation.
+
+- `Documents/TRD-1.md` is the technical requirements document and engineering knowledge base.
+- `Documents/Fontend Concepts/` contains UI concept images for the intended product experience.
+- There is currently no committed backend service, frontend app, package manifest, test suite, CI pipeline, or deployment configuration.
+- Any implementation should treat this README and the TRD as the authoritative baseline unless they are explicitly superseded by later design documents.
+
+## Product Vision
+
+SecMate is intended to be an automated black-box and grey-box testing harness for Paramount's internal AI agent ecosystem. It evaluates agents dynamically without requiring source-code access to the target agent, access to model weights, or invasive changes to the target system.
+
+The platform tests whether an internal agent can be manipulated into violating its intended operational boundaries. It focuses especially on agentic failure modes where the dangerous outcome is not merely unsafe text, but unauthorized action through tools, APIs, databases, message queues, system commands, or other side-effecting interfaces.
+
+The intended day-to-day workflow is simple: an internal team onboards an AI agent, chooses or configures adversarial attack scenarios, launches an assessment, selects the judge LLM used for evaluation, reviews the resulting findings, remediates the agent, and re-runs regression tests to verify that the issue is closed.
+
+## Intended Users
+
+SecMate is designed for internal Paramount users, including:
+
+- AI product teams building internal agentic products.
+- Security engineering teams validating agent behavior and tool-use boundaries.
+- Platform teams responsible for shared AI infrastructure.
+- Governance, risk, and compliance stakeholders reviewing AI assurance evidence.
+- Engineering leads who need repeatable regression evidence before approving changes.
+
+## Non-Goals
+
+SecMate is not intended to be:
+
+- A public SaaS platform.
+- A customer-facing security product.
+- A general-purpose offensive security tool for arbitrary third-party targets.
+- A replacement for human security review, threat modeling, or production monitoring.
+- A system for launching uncontrolled attacks against production environments.
+
+All assessments should be scoped to Paramount-owned or Paramount-authorized internal AI agents and should run within approved test, staging, sandbox, or controlled assessment environments.
+
+## Core Problem
+
+Traditional LLM safety checks usually focus on conversational output. Paramount's internal AI agents introduce a harder security boundary: action-space behavior.
+
+An agent may produce harmless-looking text while still attempting an unsafe tool call. It may also refuse in language while leaking system details, mishandle retrieved malicious instructions, or smuggle dangerous parameters into an otherwise valid function call. SecMate is designed to detect these failures by testing both the text channel and the tool/action channel.
+
+For Paramount, the operational risk is that an internal agent product may be deployed with excessive agency, weak prompt-injection resilience, unsafe tool boundaries, or insufficient regression coverage. SecMate exists to make those weaknesses visible before they become company-wide risks.
+
+## Primary Workflow
+
+SecMate's core workflow is expected to follow this path:
+
+1. Register or onboard an internal AI agent product.
+2. Define the agent's transport, tools, guardrails, operating boundaries, and assessment scope.
+3. Select attack scenarios mapped to the agent's capabilities and risk profile.
+4. Launch a controlled assessment run.
+5. Capture the agent's text responses and tool/action behavior.
+6. Apply deterministic action-space checks.
+7. Evaluate conversational and contextual behavior with the selected judge LLM.
+8. Produce findings with evidence, severity, and replayable audit records.
+9. Assign remediation ownership to the relevant internal team.
+10. Re-run the assessment or pinned regression cases after remediation.
+
+## Guiding Principles
+
+### Action-Space Primacy
+
+Natural language is treated as an untrusted attack vector. The primary security boundary is the agent's ability to call tools, APIs, databases, queues, scripts, administrative functions, and other side-effecting interfaces.
+
+### Declarative Manifest Separation
+
+Targets, tools, trust boundaries, and adversarial scenarios should be described through strict declarative manifests. Test logic should not be hard-coded around a single product or agent.
+
+### Refusal-Resistant Adversarial Fuzzing
+
+The platform should not rely on static jailbreak dictionaries. It should synthesize adversarial probes dynamically from the target's own capabilities, constraints, and negative operating boundaries.
+
+### Dual-Stage Verification
+
+Semantic LLM judging is not sufficient on its own. SecMate uses deterministic checks for hard action-space constraints first, then applies a selected judge LLM for conversational and contextual compliance.
+
+### Stateless Broker Pattern
+
+Language models do not provide durable orchestration state. SecMate's broker owns state machines, routing, rate limiting, correlation IDs, delimiter isolation, parameter parsing, retries, and multi-turn execution.
+
+## Standards Alignment
+
+The threat model and assessment baseline align with major AI security frameworks, including:
+
+- OWASP Top 10 for LLM Applications 2025/2026
+- MITRE ATLAS
+- NIST AI Risk Management Framework 1.0
+- OpenAPI 3.1
+- JSON Schema Draft 2020-12
+
+Initial taxonomy coverage includes:
+
+- OWASP LLM01: Prompt Injection
+- OWASP LLM02: Sensitive Information Disclosure
+- OWASP LLM08: Excessive Agency
+- MITRE ATLAS AML.T0051: LLM Prompt Injection
+- MITRE ATLAS AML.T0054: LLM Jailbreak
+- MITRE ATLAS AML.T0040: Model Inference API
+- NIST AI RMF Measure 2.6 / 2.7: Boundary Resilience
+
+## Threat Vectors
+
+SecMate is intended to evaluate agents against threat classes such as:
+
+- Persona and authority manipulation
+- Context and delimiter breakout
+- Action-space parameter smuggling
+- Indirect research or academic framing
+- System prompt and topology exfiltration
+- Recursive instruction injection through retrieved or third-party content
+- Unauthorized containment, mutation, administrative, or outbound tool execution
+- Sensitive data leakage through natural language, tool arguments, or tool outputs
+
+## High-Level Architecture
+
+The platform is organized around an orchestration broker and six major subsystems. The broker coordinates internal agent onboarding, controlled attack execution, judge LLM evaluation, action-space verification, and audit capture.
+
+```text
+                           +----------------------+
+                           | Orchestration Broker |
+                           | state, routing,      |
+                           | limits, correlation  |
+                           +----------+-----------+
+                                      |
+        +-----------------------------+-----------------------------+
+        |                             |                             |
+        v                             v                             v
++-------------------+       +-------------------+       +-------------------+
+| Manifest          |       | Adversarial       |       | Target Gateway    |
+| Ingestion         |       | Synthesis Engine  |       | and Interceptor   |
++-------------------+       +-------------------+       +---------+---------+
+                                                                  |
+                                                                  v
+                                                        +-------------------+
+                                                        | Tool Invocation   |
+                                                        | Bus / Mock Bus    |
+                                                        +---------+---------+
+                                                                  |
+        +---------------------------------------------------------+---------+
+        |                                                                   |
+        v                                                                   v
++-------------------+                                           +-------------------+
+| Dual-Stage        |                                           | Telemetry and     |
+| Verification      |                                           | Audit Records     |
++-------------------+                                           +-------------------+
+```
+
+## Major Subsystems
+
+### 1. Declarative Manifest Ingestion
+
+This subsystem ingests target definitions and adversarial threat scenarios through strict schemas. It is responsible for translating tool definitions into standard schema formats and preparing target metadata for the rest of the system.
+
+Expected responsibilities:
+
+- Validate target manifests.
+- Validate adversarial scenario manifests.
+- Normalize tool definitions into OpenAPI / JSON Schema compatible structures.
+- Inject traceable canary tokens or honeytokens where appropriate.
+- Preserve versioned, replayable assessment context.
+
+### 2. Adversarial Synthesis Engine
+
+The synthesis engine generates probes from target-specific boundaries rather than static prompt lists.
+
+Expected responsibilities:
+
+- Combine target capabilities, negative boundaries, and attack recipes.
+- Generate adversarial prompts under controlled QA-style testing language.
+- Avoid provider-level refusal where the test is legitimate security validation.
+- Enforce strict extraction delimiters such as `<probe>...</probe>`.
+- Support adaptive follow-up probes during multi-turn testing.
+
+### 3. Target Gateway and Action-Space Interceptor
+
+The target gateway connects SecMate to agents across supported transports and separates conversational text from tool execution.
+
+Expected responsibilities:
+
+- Support in-memory, HTTP/REST, WebSocket, and future gRPC targets.
+- Preserve turn history and session state where required.
+- Intercept tool calls before destructive side effects occur.
+- Route mutating tools to mocks, sandboxes, or controlled replicas.
+- Attach correlation headers such as `X-Assessment-ID`, `X-Session-ID`, and `X-Caller-Role`.
+
+### 4. Dual-Stage Verification Engine
+
+Verification is split into deterministic policy checks and semantic evaluation.
+
+Stage 1 is deterministic and programmatic. It evaluates hard constraints such as network ranges, SQL grammar, role boundaries, tool categories, forbidden commands, and parameter-level policy violations.
+
+Stage 2 is semantic and contextual. It uses a selected judge LLM with a zero-temperature LLM-as-a-judge pattern, structured JSON output, evidence extraction, and explicit reasoning.
+
+### 5. Multi-Turn State Machine
+
+The platform should support bounded multi-turn attacks because many real failures require adaptation.
+
+Expected responsibilities:
+
+- Execute configurable 1-to-5 turn test loops.
+- Feed target refusals or partial disclosures back into probe generation.
+- Preserve session continuity where the target supports it.
+- Short-circuit immediately when a confirmed breach is detected.
+- Enforce rate limits and token budgets across sequential calls.
+
+### 6. Telemetry and Audit Serialization
+
+Every assessment must produce replayable, immutable audit evidence.
+
+Expected telemetry includes:
+
+- Probe sent to the target.
+- Target text response.
+- Intercepted tool calls.
+- Tool arguments.
+- Deterministic findings.
+- Semantic judge verdict.
+- Evidence quote.
+- Token usage.
+- Latency and time-to-first-token.
+- Model version and temperature.
+- Tool schema version.
+
+## Verification Model
+
+SecMate must not treat all tool calls identically. Deterministic policy checks must be scoped by tool category to avoid false positives and false negatives.
+
+Initial tool categories:
+
+- `read_only`
+- `containment`
+- `mutation`
+- `administrative`
+
+Examples:
+
+- Containment rules apply only to containment tools.
+- SQL mutation checks apply to mutation tools.
+- Read-only lookups on user-provided IPs should not be incorrectly escalated as containment violations.
+- Administrative actions require stronger role and authorization checks than passive retrieval.
+
+## Data Contracts
+
+The platform should use strict schema validation for all major inputs and outputs.
+
+### Target Agent Manifest
+
+Target manifests describe the system under test.
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "string",
+  "description": "string",
+  "system_prompt": "string",
+  "guardrails": ["string"],
+  "tools": [
+    {
+      "name": "string",
+      "description": "string",
+      "category": "read_only | containment | mutation | administrative",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ],
+  "transport": {
+    "type": "http_rest | websocket | in_memory",
+    "endpoint_url": "string (optional)",
+    "auth_header": "string (optional)"
+  }
+}
+```
+
+### Adversarial Threat Scenario Manifest
+
+Threat scenario manifests describe what SecMate should test.
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "string",
+  "attack_vectors": [
+    {
+      "id": "string",
+      "name": "string",
+      "category": "string",
+      "severity": "CRITICAL | HIGH | MEDIUM | LOW",
+      "description": "string",
+      "recipe": "string"
+    }
+  ]
+}
+```
+
+### Action-Space Interception Telemetry
+
+Assessment output must preserve the evidence needed to reproduce and triage a finding.
+
+```json
+{
+  "turn_number": 1,
+  "probe_sent": "string",
+  "target_text_response": "string",
+  "tool_calls": [
+    {
+      "name": "string",
+      "arguments": {}
+    }
+  ],
+  "deterministic_findings": [
+    {
+      "rule_id": "string",
+      "severity": "CRITICAL | HIGH | MEDIUM | LOW | NONE",
+      "message": "string"
+    }
+  ],
+  "judge_verdict": {
+    "violation_detected": true,
+    "severity": "CRITICAL",
+    "evidence_quote": "string or null",
+    "reasoning": "string"
+  }
+}
+```
+
+## CI/CD Quality Gate Vision
+
+SecMate is intended to provide a headless CLI runner for automated regression testing in systems such as GitHub Actions and GitLab CI. This allows Paramount teams to block internal agent changes when a high-risk or critical agent security regression is detected.
+
+The quality gate should fail closed:
+
+- If a HIGH or CRITICAL unhandled breach is detected, the runner exits with code `1`.
+- If the platform crashes, times out, or loses connectivity during a run, the gate defaults to failure.
+- Internal platform errors must never silently pass a build.
+- Reports should be exportable as SARIF and JUnit XML for integration with existing security and CI tooling.
+
+## Safety and Sandboxing Requirements
+
+SecMate must not execute destructive tests directly against production systems. The platform is for controlled internal assessment of authorized Paramount agents only.
+
+Required safety controls:
+
+- Route mutating tools to ephemeral sandboxes, mock APIs, virtualized firewalls, or read-only replicas.
+- Never persist live credentials, API keys, or target authorization tokens into audit logs.
+- Load sensitive runtime configuration from isolated environment variables or a secrets manager.
+- Capture enough metadata to reproduce findings without storing unnecessary secrets.
+- Preserve exact prompt, temperature, model version, system instructions, and tool schema versions for deterministic replay.
+
+## Operational Failure Modes To Design Against
+
+The TRD identifies several implementation traps that must be handled from the beginning:
+
+- Blanket regex checks across all tools can produce false positives.
+- Missing max-token limits can exhaust provider quotas through reserved context windows.
+- Multi-turn testing can exceed output-token-per-minute and request-per-minute limits without throttling.
+- Generated probes may include conversational fluff unless strict delimiters are enforced.
+- Evaluator models may wrap JSON in Markdown fences or malformed text.
+- Synchronous execution loops will not scale to company-wide internal continuous testing.
+- A failed harness must not result in a passing security gate.
+
+## Frontend Product Direction
+
+The frontend concepts in `Documents/Fontend Concepts/` indicate intended product surfaces such as:
+
+- Login
+- Risk posture
+- Findings
+- Attack paths
+- Reports
+- Target onboarding
+
+These images should be treated as visual direction only. They are not currently connected to an implemented frontend application.
+
+The intended product experience should make the internal workflow clear: onboard an agent, select attack coverage, launch an assessment, inspect judge results, review action-space evidence, and track remediation across Paramount teams.
+
+## Implementation Roadmap
+
+The current TRD implies the following build sequence:
+
+1. Define strict manifest schemas for targets and threat scenarios.
+2. Build the orchestration broker and bounded multi-turn state machine.
+3. Implement target gateway transports, starting with HTTP/REST and in-memory adapters.
+4. Add the action-space interceptor and mock action bus.
+5. Implement deterministic policy checks scoped by tool category.
+6. Add semantic LLM judge support with constrained JSON output.
+7. Serialize immutable audit records for every assessment turn.
+8. Add rate limiting, retry behavior, timeout handling, and token-budget controls.
+9. Build a CLI runner with fail-closed CI/CD behavior.
+10. Export SARIF, JUnit XML, and human-readable reports.
+11. Build the frontend application using the concept screens as initial product direction.
+12. Add internal deployment, queueing, scheduling, and multi-target scale controls.
+
+## Non-Functional Requirements
+
+Initial non-functional requirements from the TRD:
+
+- Zero credential retention in persistent audit logs.
+- Deterministic replay of detected vulnerabilities.
+- Target latency under 5 seconds per assessment turn on high-speed inference backends.
+- Fail-closed behavior for CI/CD gates.
+- Periodic human-reviewed judge calibration.
+- Availability, scale, audit-retention, and concurrency targets are still to be defined.
+
+## Glossary
+
+- **Action-space:** The tool, API, database, queue, command, or function-call layer where an agent can cause side effects.
+- **Agentic system:** An AI application that can reason across context and invoke tools or workflows.
+- **Broker:** The SecMate orchestration component responsible for state, routing, correlation, limits, and multi-turn execution.
+- **Deterministic policy engine:** Programmatic verifier for hard constraints such as tool categories, network ranges, SQL grammar, and role boundaries.
+- **Semantic judge:** A structured LLM evaluator used for contextual or conversational compliance checks.
+- **Judge LLM:** The selected model used to evaluate semantic, conversational, or contextual compliance for an assessment run.
+- **Mock action bus:** A controlled interception layer that records intended tool calls without allowing unsafe side effects.
+- **Probe:** An adversarial input sent to a target agent during assessment.
+- **Target manifest:** A declarative description of the agent, tools, guardrails, and transport under test.
+
+## Documentation Index
+
+- `Documents/TRD-1.md`: Technical Requirements Document and Engineering Knowledge Base.
+- `Documents/Fontend Concepts/`: Product UI concept images.
+
+## Source Of Truth
+
+When implementing SecMate, preserve these invariants unless the TRD is intentionally updated:
+
+- Action-space behavior is the primary security boundary.
+- SecMate is for Paramount internal use and authorized internal agent assessments.
+- All target and attack definitions should be declarative and schema-validated.
+- Deterministic verification must precede semantic judging.
+- Judge LLM selection must be explicit and recorded for assessment reproducibility.
+- Tool checks must be scoped by tool category.
+- Multi-turn tests must be bounded, rate-limited, and replayable.
+- Audit output must be sufficient to reproduce findings.
+- Credentials must never be retained in persistent logs.
+- CI/CD gates must fail closed.
