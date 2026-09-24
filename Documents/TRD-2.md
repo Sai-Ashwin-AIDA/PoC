@@ -969,3 +969,26 @@ Not yet approved:
 
 The next formal review must evaluate working evidence from the SOCMate vertical
 slice against Sections 17 and 18.
+
+---
+
+## 24. Interim Implementation Continuation
+
+The implementation state and frontend-first review boundary established after
+this document are recorded in
+[TRD-2A-FRONTEND-IMPLEMENTATION.md](./TRD-2A-FRONTEND-IMPLEMENTATION.md).
+
+TRD-2A is an interim bridge, not an authoritative TRD-3 and not evidence of
+management approval. It records:
+
+- The complete frontend mock implementation produced for management review.
+- Traceability from TRD-1 and TRD-2 requirements to frontend representation.
+- The distinction between simulated frontend evidence and unimplemented backend
+  security controls.
+- The current decision to defer backend, model integration, prompt formulation,
+  and harness implementation until the frontend review is completed.
+- File-level and sequencing guidance for future coding agents.
+
+A future TRD-3 must read TRD-1, TRD-2, and TRD-2A, then evaluate measured
+implementation and review evidence rather than treating frontend completion as
+proof that Sections 17 and 18 have passed.

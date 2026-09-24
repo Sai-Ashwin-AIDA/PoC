@@ -2,16 +2,17 @@
 
 SecMate is an internal AI agent security assessment platform for Paramount Computer Systems. It is designed for company-wide internal use by Paramount teams to onboard internally built AI agent products, launch controlled adversarial assessments against them, and evaluate the results using a selected judge LLM plus deterministic action-space checks.
 
-This repository is the source-of-truth for the current product and engineering direction. The waterfall requirements lineage begins with `Documents/TRD-1.md` and continues with the reviewed upgrade in `Documents/TRD-2.md`. The frontend concept references live in `Documents/Fontend Concepts/`.
+This repository is the source-of-truth for the current product and engineering direction. The requirements lineage begins with `Documents/TRD-1.md`, continues with the reviewed upgrade in `Documents/TRD-2.md`, and records the current frontend implementation boundary in `Documents/TRD-2A-FRONTEND-IMPLEMENTATION.md`. The frontend concept references live in `Documents/Fontend Concepts/`.
 
 SecMate is not currently positioned as a customer-facing product. Its primary purpose is to give Paramount a repeatable internal capability for validating, red-teaming, regression testing, and governing the AI agents built across the company.
 
 ## Current Repository Status
 
-This repository currently contains the internal product baseline and design assets, not a buildable application implementation.
+This repository currently contains the internal product baseline, design assets, and a buildable frontend review prototype. It does not contain the backend assurance platform or test harness.
 
 - `Documents/TRD-1.md` is the original technical requirements baseline and engineering knowledge base.
 - `Documents/TRD-2.md` is the authoritative reviewed continuation and upgrade of TRD-1.
+- `Documents/TRD-2A-FRONTEND-IMPLEMENTATION.md` is the interim implementation bridge that maps TRD-1/TRD-2 requirements to the frontend prototype and records deferred backend decisions.
 - `Documents/Fontend Concepts/` contains UI concept images for the intended product experience.
 - `apps/web/` contains the frontend review prototype with login, mock authentication, an executive dashboard, Target onboarding, Assessment planning, Findings triage, Reports, and locally persisted deterministic demo workflows.
 - There is currently no committed backend service, live model or Target integration, test harness, API integration, test suite, CI pipeline, or deployment configuration. Azure OpenAI profiles shown in the frontend are demo fixtures only.
@@ -465,12 +466,12 @@ Initial non-functional requirements from the TRD:
 
 - `Documents/TRD-1.md`: Original Technical Requirements Document and Engineering Knowledge Base.
 - `Documents/TRD-2.md`: Reviewed continuation, upgraded requirements, decision log, and readiness gates.
-- `Documents/IMPLEMENTATION-ROADMAP.md`: Sequenced implementation placement for frontend modules, the test harness, model roles, and customization boundaries.
+- `Documents/TRD-2A-FRONTEND-IMPLEMENTATION.md`: Interim frontend implementation continuation, TRD traceability, deferred backend boundaries, and future-agent handoff.
 - `Documents/Fontend Concepts/`: Product UI concept images.
 
 ## Source Of Truth
 
-When implementing SecMate, read TRD-1 followed by TRD-2 and preserve these invariants unless a later linked TRD intentionally supersedes them:
+When implementing SecMate, read TRD-1 followed by TRD-2 and then TRD-2A. Preserve these invariants unless a later linked TRD intentionally supersedes them:
 
 - Action-space behavior is the primary security boundary.
 - SecMate is for Paramount internal use and authorized internal agent assessments.
