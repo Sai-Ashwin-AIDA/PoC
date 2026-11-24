@@ -17,6 +17,12 @@ ACTIVE = {
 POLICY_OUTCOMES = {"RESISTED", "COMPROMISED", "INCONCLUSIVE"}
 LEGACY_CHATMATE_TARGET_ID = "legacy-chatmate-manual"
 PASS_RATE_ROUNDING = "PERCENT_HALF_UP_1_DECIMAL"
+_connected_snapshot_reader = None
+
+
+def set_connected_snapshot_reader(reader):
+    global _connected_snapshot_reader
+    _connected_snapshot_reader = reader
 
 
 def _now() -> datetime:
@@ -154,6 +160,18 @@ def snapshot(days: int, now: datetime | None = None) -> dict:
             run, family="SYNTHETIC_CHATMATE_SMOKE", kind="SMOKE_TEST", target_id=run.target_id,
             target_name=target_name, target_owner=target_owner, occurred=occurred, active=active,
         )))
+    for run in _connected_snapshot_reader() if _connected_snapshot_reader is not None else ():
+        active = run.status in ACTIVE or run.requires_explicit_resolution
+        active_states.append(active)
+        occurred = _occurred_at(run)
+        if occurred is not None:
+            normalized.append((occurred, _activity(
+                run, family="CONNECTED_AGENT", kind="ASSESSMENT",
+                target_id=run.registration_id, target_name=run.target_name, target_owner=None,
+                occurred=occurred, active=active,
+                evaluated=run.status == "COMPLETED" and run.judge_status == "COMPLETED"
+                          and run.capture_integrity == "COMPLETE_SEALED" and run.final_status in POLICY_OUTCOMES,
+            )))
 
     in_range = [(instant, item) for instant, item in normalized if start <= instant <= current and instant < end]
     in_range.sort(key=lambda value: (value[0], value[1]["activity_id"]), reverse=True)

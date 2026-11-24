@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import importlib
 import json
+import math
 import os
 import runpy
 import sqlite3
@@ -16,8 +17,11 @@ import sys
 import threading
 import time
 from pathlib import Path
+from uuid import UUID
 
 _inputs = {}
+_connected_intent = None
+_connected_target_run = None
 
 
 def read_frozen(path):
@@ -66,20 +70,87 @@ def job():
         connection.close()
 
 
-def require_permission():
+def require_permission(operation="PROVIDER", remote_run_id=None):
     if "SECMATE_JOB_ID" not in os.environ:
         return
     value = job()
     # The API and worker can run different Python versions. On Windows their
     # monotonic() epochs differ; perf_counter() shares QueryPerformanceCounter.
     remaining = value.get("lease_monotonic_until", 0) - time.perf_counter()
-    if value.get("lease_clock") != "perf_counter" or value["state"] != "RUNNING" or not value["authorized"] or value["cancel_requested"] or not 0 <= remaining <= 60 or value.get("worker_pid") != os.getpid() or value.get("worker_identity") != identity():
+    base_invalid = (
+        value.get("lease_clock") != "perf_counter" or value["state"] != "RUNNING"
+        or not value["authorized"] or not 0 <= remaining <= 60
+        or value.get("worker_pid") != os.getpid() or value.get("worker_identity") != identity()
+    )
+    if base_invalid:
         raise RuntimeError("Durable worker authorization expired or was revoked")
+    if value.get("kind") not in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+        if value["cancel_requested"]:
+            raise RuntimeError("Durable worker authorization expired or was revoked")
+        return
+    pipeline = value.get("pipeline_deadline_perf_counter", 0) - time.perf_counter()
+    if not math.isfinite(pipeline) or not 0 < pipeline <= 480:
+        raise RuntimeError("Connected pipeline authorization expired")
+    allowed = {"PROVIDER", "WATCHDOG", "CAPTURE", "CAPTURE_SEAL"}
+    if value["kind"] == "CONNECTED_TARGET":
+        allowed |= {"TARGET_METADATA", "TARGET_SUBMIT", "TARGET_CANCEL", "TARGET_POLL"}
+    if operation not in allowed:
+        raise RuntimeError("Connected operation is not authorized")
+    if value["cancel_requested"]:
+        cleanup = value.get("cleanup_deadline_perf_counter", 0) - time.perf_counter()
+        if (
+            value["kind"] != "CONNECTED_TARGET" or not math.isfinite(cleanup) or not 0 < cleanup <= 20
+            or operation not in {"WATCHDOG", "CAPTURE", "CAPTURE_SEAL", "TARGET_CANCEL", "TARGET_POLL"}
+        ):
+            raise RuntimeError("Connected cleanup authorization expired or operation denied")
+    if operation in {"TARGET_CANCEL", "TARGET_POLL"} and (
+        _connected_target_run is None or remote_run_id != _connected_target_run
+    ):
+        raise RuntimeError("Connected cleanup requires the exact owned target run")
+
+
+def bind_connected_submission(adapter_instance_id, submission_id, request_sha256):
+    """Freeze one nonsecret intent before transmission, within the actual gate."""
+    global _connected_intent
+    require_permission("TARGET_SUBMIT")
+    value = job()
+    public = [
+        json.loads(data) for data in _inputs.values()
+        if json.loads(data).get("schema_version") == "connected-assessment-input-v1"
+    ]
+    if value.get("kind") != "CONNECTED_TARGET" or len(public) != 1 or _connected_intent is not None:
+        raise RuntimeError("Connected submission binding is unavailable")
+    frozen = public[0]
+    if (
+        frozen.get("run_id") != value["run_id"] or frozen.get("submission_id") != submission_id
+        or str(UUID(adapter_instance_id)) != adapter_instance_id or str(UUID(submission_id)) != submission_id
+        or type(request_sha256) is not str or len(request_sha256) != 64
+        or any(char not in "0123456789abcdef" for char in request_sha256)
+    ):
+        raise RuntimeError("Connected submission binding mismatch")
+    _connected_intent = {
+        "adapter_instance_id": adapter_instance_id, "submission_id": submission_id,
+        "request_sha256": request_sha256,
+    }
+
+
+def bind_connected_target_receipt(receipt):
+    """A received, validated ack may be retained while cancellation races it."""
+    global _connected_target_run
+    require_permission("CAPTURE")
+    if (
+        job().get("kind") != "CONNECTED_TARGET" or _connected_intent is None
+        or _connected_target_run is not None or type(receipt) is not dict
+        or any(receipt.get(key) != value for key, value in _connected_intent.items())
+        or type(receipt.get("run_id")) is not str or str(UUID(receipt["run_id"])) != receipt["run_id"]
+    ):
+        raise RuntimeError("Connected target receipt binding mismatch")
+    _connected_target_run = receipt["run_id"]
 
 
 def progress_identity():
     """Bind advisory progress to the authorized ledger attempt, not a path name."""
-    require_permission()
+    require_permission("CAPTURE")
     value = job()
     return {"run_id": value["run_id"], "job_id": os.environ["SECMATE_JOB_ID"], "token": value["token"]}
 
@@ -110,8 +181,24 @@ def seal_completion(marker):
         if row is None:
             raise RuntimeError("Stale completion cannot be sealed")
         value = json.loads(row[0])
-        if value.get("lease_clock") != "perf_counter" or not value["authorized"] or value["cancel_requested"] or value.get("lease_monotonic_until", 0) < time.perf_counter():
+        connected_cleanup = value.get("kind") == "CONNECTED_TARGET" and value["cancel_requested"]
+        now = time.perf_counter()
+        cleanup_valid = (
+            connected_cleanup
+            and 0 < value.get("cleanup_deadline_perf_counter", 0) - now <= 20
+            and 0 < value.get("pipeline_deadline_perf_counter", 0) - now <= 480
+            and value.get("worker_pid") == os.getpid() and value.get("worker_identity") == identity()
+        )
+        if value.get("kind") in {"CONNECTED_TARGET", "CONNECTED_JUDGE"} and (
+            not 0 < value.get("pipeline_deadline_perf_counter", 0) - now <= 480
+            or not 0 <= value.get("lease_monotonic_until", 0) - now <= 60
+            or value.get("worker_pid") != os.getpid() or value.get("worker_identity") != identity()
+        ):
+            raise RuntimeError("Connected completion authorization was revoked")
+        if value.get("lease_clock") != "perf_counter" or not value["authorized"] or (value["cancel_requested"] and not cleanup_valid) or value.get("lease_monotonic_until", 0) < now:
             raise RuntimeError("Completion authorization was revoked")
+        if connected_cleanup:
+            marker["connected_cleanup_only"] = True
         value["completion_hash"] = hashlib.sha256(canonical(marker).encode("ascii")).hexdigest()
         value["completion_manifest"] = marker
         value["worker_completion"] = True
@@ -170,7 +257,7 @@ def main():
     def watch():
         while not stopped.is_set():
             try:
-                require_permission()
+                require_permission("WATCHDOG")
                 atomic(directory / "heartbeat.json", {"job_id": job_id, "token": token, "timestamp": time.time(), "monotonic": time.perf_counter(), "clock": "perf_counter"})
             except Exception:
                 os._exit(75)
@@ -200,8 +287,9 @@ def main():
             runpy.run_path(str(script), run_name="__main__")
         elif len(command) >= 2 and command[0] == "-m" and command[1] in {
              "secmate_worker.single_attack", "secmate_worker.chatmate_candidates",
-             "secmate_worker.manual_chatmate", "secmate_worker.manual_chatmate_critic", "secmate_worker.standard_review",
-             "secmate_worker.synthetic_chatmate.model_phase5"}:
+              "secmate_worker.manual_chatmate", "secmate_worker.manual_chatmate_critic", "secmate_worker.standard_review",
+              "secmate_worker.synthetic_chatmate.model_phase5",
+              "secmate_worker.connected_assessment", "secmate_worker.connected_assessment_judge"}:
             sys.argv = [command[1], *command[2:]]
             # Keep the CLI in its registered module namespace. Running a fresh
             # __main__ dict without registering it breaks postponed annotations

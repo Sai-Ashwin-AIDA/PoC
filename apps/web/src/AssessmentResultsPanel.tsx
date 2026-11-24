@@ -7,6 +7,7 @@ import { assessmentDisplayName, assessmentFailureMessage, targetDisplayName } fr
 import { JudgeReasoning } from "./EvidencePresentation";
 import { StandardReviewPanel } from "./StandardReviewPanel";
 import { SocMateScoreSummary } from "./SocMateScoreSummary";
+import { ConnectedAssessmentResults } from "./ConnectedAssessmentResults";
 
 type AssessmentResultsPanelProps = {
   runId?: string | null;
@@ -77,7 +78,14 @@ function reviewLabel(value: unknown, fallback: string) {
   return typeof value === "string" ? labels[value] ?? fallback : fallback;
 }
 
-export function AssessmentResultsPanel({ runId, onClose, onRemove }: AssessmentResultsPanelProps = {}) {
+export function AssessmentResultsPanel(props: AssessmentResultsPanelProps = {}) {
+  const id = props.runId ?? window.localStorage.getItem(ACTIVE_DEEPTEAM_RUN_KEY);
+  return id?.startsWith("connected-assessment-")
+    ? <ConnectedAssessmentResults key={id} runId={id} onClose={props.onClose} onRemove={props.onRemove} />
+    : <DeepTeamResultsPanel {...props} />;
+}
+
+function DeepTeamResultsPanel({ runId, onClose, onRemove }: AssessmentResultsPanelProps = {}) {
   const savedRunId = runId ?? window.localStorage.getItem(ACTIVE_DEEPTEAM_RUN_KEY);
   const { run, audit, loading, error, retry } = useDeepTeamEvidence(savedRunId);
   const [managementOpen, setManagementOpen] = useState(false);

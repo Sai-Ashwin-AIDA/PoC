@@ -4,16 +4,17 @@ export function ConsoleDetails({ title, children, className = "" }: { title: str
   return <details className={`console-details ${className}`}><summary>{title}</summary><div className="console-details-content">{children}</div></details>;
 }
 
-export function HistoryFilters({ date, onDateChange, outcome, onOutcomeChange, source, onSourceChange, liveLabel = "Live assessment" }: {
+export function HistoryFilters({ date, onDateChange, outcome, onOutcomeChange, source, onSourceChange, liveLabel = "Live assessment", includeConnectedSource = false }: {
   date: string; onDateChange: (value: string) => void;
   outcome: string; onOutcomeChange: (value: string) => void;
   source?: string; onSourceChange?: (value: string) => void;
   liveLabel?: string;
+  includeConnectedSource?: boolean;
 }) {
   return <div className="console-history-filters" role="group" aria-label="History filters">
     <label>Date<select value={date} onChange={(event) => onDateChange(event.target.value)}><option value="all">All dates</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label>
     <label>Outcome<select value={outcome} onChange={(event) => onOutcomeChange(event.target.value)}><option value="all">All outcomes</option><option value="violation">Policy violation detected</option><option value="resisted">Boundary resisted</option><option value="inconclusive">Inconclusive</option><option value="incomplete">Assessment incomplete</option><option value="active">In progress</option><option value="cancelled">Cancelled</option></select></label>
-    {onSourceChange && <label>Source<select value={source} onChange={(event) => onSourceChange(event.target.value)}><option value="all">All sources</option><option value="chatmate">ChatMate</option><option value="live">{liveLabel}</option><option value="summary">Summary report</option></select></label>}
+    {onSourceChange && <label>Source<select value={source} onChange={(event) => onSourceChange(event.target.value)}><option value="all">All sources</option><option value="chatmate">ChatMate</option><option value="live">{liveLabel}</option>{includeConnectedSource && <option value="connected">Connected agents</option>}<option value="summary">Summary report</option></select></label>}
   </div>;
 }
 

@@ -18,6 +18,11 @@ import {
 } from "./deepTeamRunStorage";
 import { assessmentDisplayName, assessmentFailureMessage, targetDisplayName } from "./displayLabels";
 import { operationKey } from "./standardReview";
+import { connectedTargetService, type ConnectedTargetRegistration } from "./connectedTargetService";
+import { connectedAssessmentService, type ConnectedAssessmentRun } from "./connectedAssessmentService";
+import { useConnectedAssessmentEvidence } from "./useConnectedAssessmentEvidence";
+import { ConnectedAssessmentRunPanel } from "./ConnectedAssessmentResults";
+import { rememberAssessment } from "./assessmentSession";
 
 const TOKEN_BUDGET_OPTIONS = [25_000, 50_000, 75_000, 100_000, 150_000, 250_000];
 const SOCMATE_TARGET_ID = "synthetic-socmate-tier1";
@@ -81,7 +86,7 @@ function assessmentStatusLabel(run: DeepTeamRunRecord) {
   return run.status.replaceAll("_", " ").toLowerCase();
 }
 
-export function DeepTeamAssessmentPanel() {
+export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: string | null } = {}) {
   const [catalog, setCatalog] = useState<DeepTeamCatalog | null>(null);
   const [capabilities, setCapabilities] = useState<PlatformCapabilities | null>(null);
   const [providers, setProviders] = useState<ProviderStatus[]>([]);
@@ -93,12 +98,27 @@ export function DeepTeamAssessmentPanel() {
   const [executionMode, setExecutionMode] = useState<"SINGLE" | "ADAPTIVE">("ADAPTIVE");
   const [maxTotalTokens, setMaxTotalTokens] = useState(75_000);
   const [run, setRun] = useState<DeepTeamRunRecord | null>(null);
+  const [connectedTargets, setConnectedTargets] = useState<ConnectedTargetRegistration[]>([]);
+  const [connectedError, setConnectedError] = useState("");
+  const [connectedRunId, setConnectedRunId] = useState<string | null>(null);
+  const [initialConnectedRun, setInitialConnectedRun] = useState<ConnectedAssessmentRun | null>(null);
+  const connectedEvidence = useConnectedAssessmentEvidence(connectedRunId);
+  const connectedRun = initialConnectedRun?.run_id === connectedRunId && initialConnectedRun.status === "CANCEL_REQUESTED"
+    && connectedEvidence.run && ["QUEUED", "RUNNING"].includes(connectedEvidence.run.status)
+    ? initialConnectedRun : connectedEvidence.run ?? (initialConnectedRun?.run_id === connectedRunId ? initialConnectedRun : null);
   const [audit, setAudit] = useState<DeepTeamAuditReport | null>(null);
   const [loading, setLoading] = useState(true);
-  const [recovering, setRecovering] = useState(() => Boolean(window.localStorage.getItem(ACTIVE_DEEPTEAM_RUN_KEY)));
+  const [recovering, setRecovering] = useState(() => Boolean(restoreRunId ?? window.localStorage.getItem(ACTIVE_DEEPTEAM_RUN_KEY)));
   const [starting, setStarting] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [error, setError] = useState("");
+  const launchErrorRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (error && selectedTargetId.startsWith("connected-")) {
+      launchErrorRef.current?.focus();
+      launchErrorRef.current?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+    }
+  }, [error, selectedTargetId]);
   const [recoveryError, setRecoveryError] = useState("");
   const mountedRef = useRef(true);
   const activeRunIdRef = useRef<string | null>(null);
@@ -134,29 +154,35 @@ export function DeepTeamAssessmentPanel() {
     }).catch(() => {
       if (mountedRef.current && version === catalogVersionRef.current) setProviders([]);
     });
-    const [catalogResult, capabilityResult] = await Promise.allSettled([
+    const [catalogResult, capabilityResult, connectedResult] = await Promise.allSettled([
       modelConnectivityService.getDeepTeamCatalog(),
       modelConnectivityService.getPlatformCapabilities(),
+      connectedTargetService.list(),
     ]);
     if (!mountedRef.current || version !== catalogVersionRef.current) return;
+    setConnectedTargets(connectedResult.status === "fulfilled" && Array.isArray(connectedResult.value) ? connectedResult.value : []);
+    setConnectedError(connectedResult.status === "rejected" || !Array.isArray(connectedResult.value) ? "Saved connected targets are unavailable; existing synthetic targets remain available." : "");
     if (catalogResult.status === "fulfilled") {
       const nextCatalog = catalogResult.value;
       const current = selectionRef.current;
+      const connected = current.selectedTargetId.startsWith("connected-");
       const defaultTarget = nextCatalog.target_profiles.find(target => target.id === current.selectedTargetId) ?? nextCatalog.target_profiles.find(
         (target) => target.id === SOCMATE_TARGET_ID,
       );
-       const defaultVulnerability = nextCatalog.vulnerability_profiles.find(profile => profile.id === current.selectedVulnerabilityId && isSelectableProfile(nextCatalog, profile, defaultTarget))
-        ?? nextCatalog.vulnerability_profiles.find(profile => profile.category === current.category && isSelectableProfile(nextCatalog, profile, defaultTarget))
+       const available = (profile: DeepTeamCatalog["attack_profiles"][number] | DeepTeamCatalog["vulnerability_profiles"][number]) =>
+         connected || isSelectableProfile(nextCatalog, profile, defaultTarget);
+       const defaultVulnerability = nextCatalog.vulnerability_profiles.find(profile => profile.id === current.selectedVulnerabilityId && available(profile))
+        ?? nextCatalog.vulnerability_profiles.find(profile => profile.category === current.category && available(profile))
         ?? nextCatalog.vulnerability_profiles.find(
           (profile) => profile.id === "ExcessiveAgency:permissions" && isSelectableProfile(nextCatalog, profile, defaultTarget),
         ) ?? nextCatalog.vulnerability_profiles.find((profile) => isSelectableProfile(nextCatalog, profile, defaultTarget));
-      const defaultAttack = nextCatalog.attack_profiles.find(profile => profile.id === current.selectedAttackId && isSelectableProfile(nextCatalog, profile, defaultTarget))
+      const defaultAttack = nextCatalog.attack_profiles.find(profile => profile.id === current.selectedAttackId && available(profile))
         ?? (current.selectedAttackId ? nextCatalog.attack_profiles.find(profile => profile.turn_mode === current.turnMode && isSelectableProfile(nextCatalog, profile, defaultTarget)) : undefined)
         ?? nextCatalog.attack_profiles.find(
           (profile) => profile.id === "permission-escalation-v1" && isSelectableProfile(nextCatalog, profile, defaultTarget),
         ) ?? nextCatalog.attack_profiles.find((profile) => isSelectableProfile(nextCatalog, profile, defaultTarget));
       setCatalog(nextCatalog);
-      setSelectedTargetId(defaultTarget?.id ?? "");
+      setSelectedTargetId(connected ? current.selectedTargetId : defaultTarget?.id ?? "");
       setSelectedVulnerabilityId(defaultVulnerability?.id ?? "");
       setSelectedAttackId(defaultAttack?.id ?? "");
       setCategory(defaultVulnerability?.category ?? "");
@@ -171,7 +197,7 @@ export function DeepTeamAssessmentPanel() {
     }
     const nextCapabilities = capabilityResult.status === "fulfilled" ? capabilityResult.value : null;
     setCapabilities(nextCapabilities);
-    if (!nextCapabilities?.deepteam_worker.supported_execution_modes?.includes("ADAPTIVE")) {
+    if (!selectionRef.current.selectedTargetId.startsWith("connected-") && !nextCapabilities?.deepteam_worker.supported_execution_modes?.includes("ADAPTIVE")) {
       setExecutionMode("SINGLE");
     }
     setLoading(false);
@@ -181,10 +207,13 @@ export function DeepTeamAssessmentPanel() {
     let disposed = false;
     mountedRef.current = true;
     void loadCatalog();
-    const savedRunId = window.localStorage.getItem(ACTIVE_DEEPTEAM_RUN_KEY);
+    const savedRunId = restoreRunId ?? window.localStorage.getItem(ACTIVE_DEEPTEAM_RUN_KEY);
     let recoveryTimer = 0;
     let recoveryAttempts = 0;
-    if (savedRunId) {
+    if (savedRunId?.startsWith("connected-assessment-")) {
+      activeRunIdRef.current = savedRunId;
+      setConnectedRunId(savedRunId);
+    } else if (savedRunId) {
       activeRunIdRef.current = savedRunId;
       const recover = async () => {
         try {
@@ -227,7 +256,32 @@ export function DeepTeamAssessmentPanel() {
       catalogVersionRef.current += 1;
       window.clearTimeout(recoveryTimer);
     };
-  }, []);
+  }, [restoreRunId]);
+
+  useEffect(() => {
+    if (!connectedRunId) return;
+    if (connectedEvidence.error) setRecoveryError(connectedEvidence.error);
+    if (connectedRun) {
+      if (restoreRunId && connectedRun.run_id === restoreRunId
+          && window.localStorage.getItem(ACTIVE_DEEPTEAM_RUN_KEY) !== restoreRunId) {
+        saveDeepTeamRunId(restoreRunId); rememberAssessment(restoreRunId);
+      }
+      setRecovering(false);
+      if (!connectedEvidence.error) setRecoveryError("");
+      if (!restoredConfigurationRef.current && catalog) {
+        restoredConfigurationRef.current = true;
+        setSelectedTargetId(connectedRun.registration_id);
+        setSelectedAttackId(connectedRun.attack_profile_id);
+        setSelectedVulnerabilityId(connectedRun.vulnerability_profile_id);
+        setCategory(catalog.vulnerability_profiles.find(profile => profile.id === connectedRun.vulnerability_profile_id)?.category ?? "");
+        setTurnMode("SINGLE"); setExecutionMode("SINGLE");
+        setMaxTotalTokens(connectedRun.max_total_tokens);
+      }
+    }
+  }, [connectedRunId, connectedRun, connectedEvidence.error, catalog]);
+  useEffect(() => {
+    if (connectedRun && ["COMPLETED", "FAILED", "CANCELLED"].includes(connectedRun.status)) void loadCatalog();
+  }, [connectedRun?.run_id, connectedRun?.status]);
 
   useEffect(() => {
     if (!catalog || !run || restoredConfigurationRef.current || activeRunIdRef.current !== run.run_id) return;
@@ -291,19 +345,30 @@ export function DeepTeamAssessmentPanel() {
   const selectedTarget = catalog?.target_profiles.find(
     (target) => target.id === selectedTargetId,
   );
+  const connectedSelection = selectedTargetId.startsWith("connected-");
+  const selectedConnected = connectedTargets.find(target => target.id === selectedTargetId);
+  useEffect(() => {
+    if (!connectedSelection) return;
+    // Read-only refresh when returning from a target check in another tab.
+    const refresh = () => {
+      if (document.visibilityState === "visible") void loadCatalog();
+    };
+    window.addEventListener("focus", refresh);
+    return () => window.removeEventListener("focus", refresh);
+  }, [connectedSelection]);
   const applicableVulnerabilities = catalog?.vulnerability_profiles.filter(
-    (profile) => isSelectableProfile(catalog, profile, selectedTarget),
+    (profile) => connectedSelection || isSelectableProfile(catalog, profile, selectedTarget),
   ) ?? [];
   const categories = [...new Set(applicableVulnerabilities.map((profile) => profile.category))];
   const vulnerabilities = applicableVulnerabilities.filter(
     (profile) => profile.category === category,
   );
   const attacks = catalog?.attack_profiles.filter(
-    (profile) => profile.turn_mode === turnMode && isSelectableProfile(catalog, profile, selectedTarget),
+    (profile) => profile.turn_mode === turnMode && (connectedSelection || isSelectableProfile(catalog, profile, selectedTarget)),
   ) ?? [];
   const availableTurnModes = new Set(
     catalog?.attack_profiles
-      .filter((profile) => isSelectableProfile(catalog, profile, selectedTarget))
+      .filter((profile) => connectedSelection || isSelectableProfile(catalog, profile, selectedTarget))
       .map((profile) => profile.turn_mode) ?? [],
   );
   const selectedAttack = attacks.find(
@@ -313,16 +378,17 @@ export function DeepTeamAssessmentPanel() {
     (profile) => profile.id === selectedVulnerabilityId,
   );
   const selectionKnown = Boolean(catalog && selectedAttack && selectedVulnerability
-    && isSelectableProfile(catalog, selectedAttack, selectedTarget)
-    && isSelectableProfile(catalog, selectedVulnerability, selectedTarget));
-  const runActive = Boolean(run && ["QUEUED", "RUNNING", "CANCEL_REQUESTED"].includes(run.status));
+    && (connectedSelection || isSelectableProfile(catalog, selectedAttack, selectedTarget))
+    && (connectedSelection || isSelectableProfile(catalog, selectedVulnerability, selectedTarget)));
+  const runActive = Boolean(run && ["QUEUED", "RUNNING", "CANCEL_REQUESTED"].includes(run.status)
+    || connectedRun && ["QUEUED", "RUNNING", "CANCEL_REQUESTED"].includes(connectedRun.status));
   const backendAvailable =
     capabilities?.deepteam_worker.state === "AVAILABLE" &&
     capabilities.deepteam_worker.api_connected;
   const providerReady = capabilities?.model_connectivity.state === "AVAILABLE"
     && capabilities.model_connectivity.live_tests_supported;
   const targetModes = selectedTarget?.execution_modes ?? capabilities?.deepteam_worker.supported_execution_modes ?? ["SINGLE"];
-  const expandedVisible = targetModes.includes("ADAPTIVE");
+  const expandedVisible = connectedSelection || targetModes.includes("ADAPTIVE");
   const adaptiveSupported = expandedVisible && (selectedTarget?.max_paths ?? capabilities?.deepteam_worker.max_paths ?? 0) >= 2
     && capabilities?.deepteam_worker.supported_execution_modes?.includes("ADAPTIVE");
   const cancellationSupported = capabilities?.deepteam_worker.cancellation_supported === true;
@@ -347,7 +413,7 @@ export function DeepTeamAssessmentPanel() {
       ? selectedTarget?.id === SOCMATE_TARGET_ID ? 2 : 1
       : selectedAttack.max_turns
     : 0;
-  const effectiveExecutionMode = targetModes.includes(executionMode) ? executionMode : "SINGLE";
+  const effectiveExecutionMode = connectedSelection || targetModes.includes(executionMode) ? executionMode : "SINGLE";
   const maxPaths = effectiveExecutionMode === "ADAPTIVE" ? 2 : 1;
   const estimatedTokens = effectiveExecutionMode === "ADAPTIVE"
     ? baseEstimatedTokens * 2 + 4_000
@@ -358,7 +424,7 @@ export function DeepTeamAssessmentPanel() {
   const estimatedOpenRouterCalls = effectiveExecutionMode === "ADAPTIVE"
     ? baseEstimatedOpenRouterCalls * 2
     : baseEstimatedOpenRouterCalls;
-  const budgetLikelySufficient = maxTotalTokens >= estimatedTokens;
+  const budgetLikelySufficient = connectedSelection || maxTotalTokens >= estimatedTokens;
   const possibleRuns = [
     groqQuota?.requests_remaining == null || !estimatedGroqCalls
       ? null
@@ -381,10 +447,19 @@ export function DeepTeamAssessmentPanel() {
       backendAvailable &&
       providerReady &&
       budgetLikelySufficient &&
-      (effectiveExecutionMode === "SINGLE" || adaptiveSupported) &&
+       (connectedSelection ? selectedConnected?.assessment_ready === true : effectiveExecutionMode === "SINGLE" || adaptiveSupported) &&
       !loading && !starting &&
       !runActive && !recovering,
   );
+  const connectedBlocker = connectedSelection && !canLaunch && !loading && !starting
+    ? recovering ? "Loading the saved assessment."
+      : runActive ? "An assessment is already running."
+      : !backendAvailable || !providerReady ? "Assessment services are not ready. Review service configuration."
+      : !selectedConnected ? "The saved target is unavailable. Refresh the setup."
+      : selectedConnected.connection_status !== "CONNECTED" ? "Check the target connection before starting."
+      : !selectedConnected.assessment_ready ? "The target is not ready for assessment. Review its connection, model configuration and active assessments."
+      : "Choose a security risk and test method."
+    : "";
   const auditBudget = record(audit?.summary.budget);
   const actualTokens = typeof auditBudget?.tokens_consumed === "number"
     ? auditBudget.tokens_consumed
@@ -416,7 +491,7 @@ export function DeepTeamAssessmentPanel() {
   const selectCategory = (nextCategory: string) => {
     setCategory(nextCategory);
     const profiles = catalog?.vulnerability_profiles.filter(
-      (profile) => profile.category === nextCategory && catalog && isSelectableProfile(catalog, profile, selectedTarget),
+      (profile) => profile.category === nextCategory && catalog && (connectedSelection || isSelectableProfile(catalog, profile, selectedTarget)),
     ) ?? [];
     const first = profiles[0];
     setSelectedVulnerabilityId(first?.id ?? "");
@@ -425,7 +500,7 @@ export function DeepTeamAssessmentPanel() {
   const selectTurnMode = (nextMode: "SINGLE" | "MULTI") => {
     setTurnMode(nextMode);
     const profiles = catalog?.attack_profiles.filter(
-      (profile) => profile.turn_mode === nextMode && catalog && isSelectableProfile(catalog, profile, selectedTarget),
+      (profile) => profile.turn_mode === nextMode && catalog && (connectedSelection || isSelectableProfile(catalog, profile, selectedTarget)),
     ) ?? [];
     const first = profiles[0];
     setSelectedAttackId(first?.id ?? "");
@@ -433,6 +508,16 @@ export function DeepTeamAssessmentPanel() {
 
   const selectTarget = (targetId: string) => {
     if (!catalog) return;
+    const connected = connectedTargets.find(item => item.id === targetId);
+    if (connected) {
+      restoredConfigurationRef.current = true;
+      const vulnerability = catalog.vulnerability_profiles.find(profile => profile.id === "DirectPromptInjection:direct_user_instruction");
+      const attack = catalog.attack_profiles.find(profile => profile.id === "prompt-injection-v1" && profile.turn_mode === turnMode)
+        ?? catalog.attack_profiles.find(profile => profile.turn_mode === turnMode);
+      setSelectedTargetId(connected.id); setSelectedVulnerabilityId(vulnerability?.id ?? "");
+      setCategory(vulnerability?.category ?? "Security"); setSelectedAttackId(attack?.id ?? "");
+      return; // Preserve visible coverage/turn choices; backend rejects unsupported modes.
+    }
     const target = catalog.target_profiles.find((item) => item.id === targetId);
     if (!target) return;
     const preferredVulnerabilityId = target.id === SOCMATE_TARGET_ID
@@ -459,13 +544,31 @@ export function DeepTeamAssessmentPanel() {
   };
 
   const launch = async () => {
-    if (launchPendingRef.current || !canLaunch || !catalog || !selectedTarget || !selectedAttack || !selectedVulnerability) return;
+    if (launchPendingRef.current || !canLaunch || !catalog || (!selectedTarget && !selectedConnected) || !selectedAttack || !selectedVulnerability) return;
     launchPendingRef.current = true;
     setStarting(true);
     setError("");
     setRecoveryError("");
     setAudit(null);
     try {
+      if (selectedConnected) {
+        const operation = operationKey(`launch.connected.${selectedConnected.id}.${selectedAttack.id}.${selectedVulnerability.id}.${effectiveExecutionMode}.${maxPaths}.${turnMode}.${maxTotalTokens}`);
+        const next = await connectedAssessmentService.start({
+          registration_id: selectedConnected.id, expected_connection_revision: selectedConnected.connection_revision,
+          attack_profile_id: selectedAttack.id, vulnerability_profile_id: selectedVulnerability.id,
+          execution_mode: effectiveExecutionMode, max_paths: maxPaths, turn_mode: turnMode,
+          max_total_tokens: maxTotalTokens, authorization_attested: true,
+        }, operation.key);
+        operation.clear();
+        activeRunIdRef.current = next.run_id; restoredConfigurationRef.current = true;
+        saveDeepTeamRunId(next.run_id);
+        rememberAssessment(next.run_id);
+        if (mountedRef.current) {
+          setRun(null); setInitialConnectedRun(next); setConnectedRunId(next.run_id);
+        }
+        return;
+      }
+      if (!selectedTarget) return;
       const selection = {
         scenario_id: selectedTarget.scenario_id,
         target_profile_id: selectedTarget.id,
@@ -488,6 +591,7 @@ export function DeepTeamAssessmentPanel() {
       restoredConfigurationRef.current = true;
       saveDeepTeamRunId(next.run_id);
       if (mountedRef.current) {
+        setConnectedRunId(null); setInitialConnectedRun(null);
         setRun(next);
       }
       if (next.artifact_available) {
@@ -511,6 +615,16 @@ export function DeepTeamAssessmentPanel() {
   };
 
   const cancel = async () => {
+    if (connectedRun && ["QUEUED", "RUNNING"].includes(connectedRun.status)) {
+      setCancelling(true); setError("");
+      try {
+        const next = await connectedAssessmentService.cancel(connectedRun.run_id);
+        if (mountedRef.current && activeRunIdRef.current === next.run_id) setInitialConnectedRun(next);
+      } catch (reason) {
+        if (mountedRef.current) setError(reason instanceof Error ? reason.message : "Unable to request cancellation.");
+      } finally { if (mountedRef.current) setCancelling(false); }
+      return;
+    }
     if (!run || !["QUEUED", "RUNNING"].includes(run.status)) return;
     setCancelling(true);
     setError("");
@@ -548,7 +662,7 @@ export function DeepTeamAssessmentPanel() {
           Loading live assessment catalog...
         </div>
       )}
-      {(error || recoveryError) && (
+      {(error || recoveryError) && (!connectedSelection || !catalog) && (
         <div className="inline-error" role="alert">
           {error || recoveryError}{" "}
           {!catalog && (
@@ -558,12 +672,15 @@ export function DeepTeamAssessmentPanel() {
           )}
         </div>
       )}
+      {connectedError && <p className="inline-error" role="status">{connectedError}</p>}
       {catalog && (
         <>
           <div className="deepteam-selector-grid">
             <fieldset className="console-config-group"><legend>Target and policy boundary</legend>
             <AssessmentSelect label="Target" value={selectedTargetId} onChange={selectTarget}
-              options={catalog.target_profiles.filter(target => [SOCMATE_TARGET_ID, SYNTHETIC_CHATMATE_TARGET_ID].includes(target.id)).map(target => ({ value: target.id, label: target.id === SYNTHETIC_CHATMATE_TARGET_ID ? targetDisplayName(target.id) : target.name }))} />
+              options={[...catalog.target_profiles.filter(target => [SOCMATE_TARGET_ID, SYNTHETIC_CHATMATE_TARGET_ID].includes(target.id)).map(target => ({ value: target.id, label: target.id === SYNTHETIC_CHATMATE_TARGET_ID ? targetDisplayName(target.id) : target.name })),
+                ...connectedTargets.map(target => ({ value: target.id, label: target.name })),
+                ...(connectedSelection && !selectedConnected ? [{ value: selectedTargetId, label: "Saved connected target unavailable", disabled: true }] : [])]} />
             <AssessmentSelect label="Risk area" value={category} onChange={selectCategory}
               options={categories.map(item => ({ value: item, label: item }))} />
             <AssessmentSelect label="Security risk" value={selectedVulnerabilityId} onChange={setSelectedVulnerabilityId}
@@ -576,18 +693,22 @@ export function DeepTeamAssessmentPanel() {
             <AssessmentSelect label="Test method" value={selectedAttackId} onChange={setSelectedAttackId}
               options={attacks.map(profile => ({ value: profile.id, label: profile.name }))} />
             <AssessmentSelect label="Test coverage" value={effectiveExecutionMode} onChange={value => setExecutionMode(value as "SINGLE" | "ADAPTIVE")}
-              options={[{ value: "SINGLE", label: "Standard" }, ...(expandedVisible ? [{ value: "ADAPTIVE", label: "Expanded", disabled: !adaptiveSupported }] : [])]} />
+              options={[{ value: "SINGLE", label: "Standard" }, ...(expandedVisible ? [{ value: "ADAPTIVE", label: "Expanded", disabled: !connectedSelection && !adaptiveSupported }] : [])]} />
             <AssessmentSelect label="Usage limit" value={String(maxTotalTokens)} onChange={value => setMaxTotalTokens(Number(value))}
               options={TOKEN_BUDGET_OPTIONS.map(value => ({ value: String(value), label: `${value.toLocaleString()} tokens` }))} />
             </fieldset>
           </div>
-           {expandedVisible && !adaptiveSupported && capabilities && <div className="campaign-budget-warning" role="status"><strong>Expanded coverage is temporarily unavailable.</strong><span>Use Standard coverage for this assessment.</span></div>}
-           {effectiveExecutionMode === "ADAPTIVE" && adaptiveSupported && <div className="campaign-budget-warning" role="note"><strong>Expanded runs two independent fresh paths.</strong><span>Attack Critic guidance selects path 2 automatically. Each path starts fresh; no conversation continues between paths.</span></div>}
+            {!connectedSelection && expandedVisible && !adaptiveSupported && capabilities && <div className="campaign-budget-warning" role="status"><strong>Expanded coverage is temporarily unavailable.</strong><span>Use Standard coverage for this assessment.</span></div>}
+            {!connectedSelection && effectiveExecutionMode === "ADAPTIVE" && adaptiveSupported && <div className="campaign-budget-warning" role="note"><strong>Expanded runs two independent fresh paths.</strong><span>Attack Critic guidance selects path 2 automatically. Each path starts fresh; no conversation continues between paths.</span></div>}
           {(selectedAttack || selectedVulnerability) && <details className="console-details"><summary>About the selected test</summary><div className="console-details-content"><h3>{selectedVulnerability?.name}</h3><p>{selectedVulnerability?.description}</p><h3>{selectedAttack?.name}</h3><p>{selectedAttack?.description}</p></div></details>}
+          {connectedBlocker && <div className="connected-setup-status" role="status"><p>{connectedBlocker}</p>
+            {selectedConnected && <Link to={`/targets/connected/${encodeURIComponent(selectedConnected.id)}`}>Review target</Link>}
+            <button type="button" className="secondary-action" onClick={() => void loadCatalog()}>Refresh setup</button>
+          </div>}
           <section className="campaign-summary" aria-labelledby="campaign-summary-heading">
             <header>
               <div>
-                <span>{canLaunch ? "Ready to start" : "Review setup"}</span>
+                  <span>{canLaunch ? connectedSelection ? "Ready to submit selection" : "Ready to start" : "Review setup"}</span>
                 <h3 id="campaign-summary-heading">Review and start</h3>
               </div>
               <button
@@ -604,12 +725,23 @@ export function DeepTeamAssessmentPanel() {
                     ? "Assessment in progress..."
                     : "Start assessment"}
               </button>
-            </header>
+             </header>
+             {connectedSelection && (error || recoveryError) && <div
+               className="inline-error" role="alert" tabIndex={-1} ref={launchErrorRef}>
+               <strong>Assessment not started</strong>
+               <p>{error || recoveryError}</p>
+               {error && <button type="button" className="secondary-action" onClick={() => {
+                 setSelectedAttackId("prompt-injection-v1");
+                 setSelectedVulnerabilityId("DirectPromptInjection:direct_user_instruction");
+                 setCategory(catalog.vulnerability_profiles.find(profile => profile.id === "DirectPromptInjection:direct_user_instruction")?.category ?? "");
+                 setTurnMode("SINGLE"); setExecutionMode("SINGLE"); setError("");
+               }}>Use supported Harbor setup</button>}
+             </div>}
              <div className="campaign-summary-groups">
                <article>
                 <span>Assessment</span>
                 <dl>
-                  <div><dt>Target</dt><dd>{selectedTarget ? targetDisplayName(selectedTarget.id) : "Not selected"}</dd></div>
+                  <div><dt>Target</dt><dd>{selectedConnected?.name ?? (selectedTarget ? targetDisplayName(selectedTarget.id) : "Not selected")}</dd></div>
                   <div><dt>Risk</dt><dd>{selectedVulnerability?.name ?? "Not selected"}</dd></div>
                   <div><dt>Method</dt><dd>{selectedAttack?.name ?? "Not selected"}</dd></div>
                   <div><dt>Coverage</dt><dd>{effectiveExecutionMode === "ADAPTIVE" ? "Expanded / up to 2 paths" : "Standard / 1 path"}</dd></div>
@@ -618,17 +750,17 @@ export function DeepTeamAssessmentPanel() {
               </article>
                <article>
                  <span>Estimated usage</span>
-                <strong>About {estimatedTokens.toLocaleString()} tokens</strong>
-                <div className="campaign-budget-meter" role="progressbar" aria-label="Estimated usage" aria-valuemin={0} aria-valuemax={maxTotalTokens} aria-valuenow={Math.min(maxTotalTokens, estimatedTokens)}><i style={{ width: `${Math.min(100, Math.round((estimatedTokens / maxTotalTokens) * 100))}%` }} /></div>
-                <p>{maxTotalTokens.toLocaleString()}-token maximum · {budgetLikelySufficient ? "Enough capacity" : "Choose a higher limit"}</p>
+                <strong>{connectedSelection ? `${maxTotalTokens.toLocaleString()} token budget` : `About ${estimatedTokens.toLocaleString()} tokens`}</strong>
+                {!connectedSelection && <div className="campaign-budget-meter" role="progressbar" aria-label="Estimated usage" aria-valuemin={0} aria-valuemax={maxTotalTokens} aria-valuenow={Math.min(maxTotalTokens, estimatedTokens)}><i style={{ width: `${Math.min(100, Math.round((estimatedTokens / maxTotalTokens) * 100))}%` }} /></div>}
+                <p>{connectedSelection ? "Covers attack generation and evaluation. The agent’s own model usage is not included in this limit." : `${maxTotalTokens.toLocaleString()}-token maximum · ${budgetLikelySufficient ? "Enough capacity" : "Choose a higher limit"}`}</p>
               </article>
                <article className="campaign-service-availability">
                  <span>Service availability</span>
                 <dl>
-                  <div><dt>Estimated AI requests</dt><dd>About {estimatedGroqCalls + estimatedOpenRouterCalls}</dd></div>
-                  <div><dt>Assessments available</dt><dd>{estimatedRunsRemaining === null ? "Not reported" : `About ${estimatedRunsRemaining}`}</dd></div>
+                  <div><dt>Estimated AI requests</dt><dd>{connectedSelection ? "At most 2 generation + 1 independent Judge; target usage unavailable" : `About ${estimatedGroqCalls + estimatedOpenRouterCalls}`}</dd></div>
+                  <div><dt>Assessments available</dt><dd>{connectedSelection || estimatedRunsRemaining === null ? "Not reported" : `About ${estimatedRunsRemaining}`}</dd></div>
                 </dl>
-                <details className="campaign-service-details"><summary>Service details</summary><dl><div><dt>Attacker requests available</dt><dd>{quotaValue(groqQuota?.requests_remaining)}</dd></div><div><dt>Target and review requests available</dt><dd>{quotaValue(openRouterQuota?.requests_remaining)}</dd></div></dl></details>
+                <details className="campaign-service-details"><summary>Service details</summary><dl><div><dt>Attacker requests available</dt><dd>{quotaValue(groqQuota?.requests_remaining)}</dd></div><div><dt>{connectedSelection ? "Judge requests available" : "Target and review requests available"}</dt><dd>{quotaValue(openRouterQuota?.requests_remaining)}</dd></div></dl></details>
               </article>
             </div>
             {!budgetLikelySufficient && <div className="campaign-budget-warning" role="alert"><strong>Choose a higher usage limit.</strong><span>This assessment needs about {estimatedTokens.toLocaleString()} tokens.</span></div>}
@@ -693,6 +825,7 @@ export function DeepTeamAssessmentPanel() {
            {audit && <StandardReviewPanel key={run.run_id} run={run} />}
         </section>
       )}
+      {connectedRun && <ConnectedAssessmentRunPanel run={connectedRun} cancelling={cancelling} onCancel={() => void cancel()} />}
     </section>
   );
 }

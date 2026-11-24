@@ -1,0 +1,206 @@
+"""Separate connected RunStore root with genuinely read-only evidence readers.
+
+Admission/worker orchestration is not enabled by constructing this repository.
+Only a verified stage publisher may supply capture/Judge artifacts to save().
+"""
+from contextlib import contextmanager
+import json
+from pathlib import Path
+import sqlite3
+
+from .connected_assessment_contracts import ConnectedAssessmentRun
+from .connected_assessment_artifacts import connected_artifact_models
+from .run_store import RunStore, RunStoreError, digest
+
+
+class ConnectedRunRepository:
+    def __init__(self, data_root):
+        self.root = Path(data_root) / "connected-assessments"
+        self.store = RunStore(self.root)
+
+    @contextmanager
+    def readonly(self):
+        connection = None
+        try:
+            if not self.store.path.exists():
+                if self.root.exists():
+                    raise RunStoreError("Connected assessment storage is unavailable.")
+                yield None
+                return
+            connection = sqlite3.connect(self.store.path.resolve().as_uri() + "?mode=ro", uri=True, timeout=5)
+            connection.row_factory = sqlite3.Row
+            if connection.execute("PRAGMA user_version").fetchone()[0] != 3:
+                raise RunStoreError("Connected assessment storage is unavailable.")
+            connection.execute("BEGIN")  # One consistent read-only hash-graph snapshot.
+            yield connection
+        except (sqlite3.Error, OSError, ValueError, TypeError, KeyError):
+            raise RunStoreError("Connected assessment evidence is unavailable or invalid.") from None
+        finally:
+            if connection is not None:
+                connection.close()
+
+    def get(self, run_id):
+        with self.readonly() as connection:
+            if connection is None:
+                return None
+            row, _, _ = self.store._verify(connection, run_id)
+            if row is None or row["deleted"]:
+                return None
+            return ConnectedAssessmentRun.model_validate(json.loads(row["payload"]))
+
+    def list(self, limit=200):
+        if type(limit) is not int or not 1 <= limit <= 200:
+            raise RunStoreError("Invalid connected assessment limit.")
+        with self.readonly() as connection:
+            if connection is None:
+                return []
+            rows = connection.execute(
+                "SELECT run_id FROM runs WHERE deleted=0 "
+                "ORDER BY json_extract(payload,'$.created_at') DESC, run_id ASC LIMIT ?",
+                (limit,),
+            ).fetchall()
+            records = []
+            for entry in rows:
+                row, _, _ = self.store._verify(connection, entry["run_id"])
+                records.append(ConnectedAssessmentRun.model_validate(json.loads(row["payload"])))
+            return records
+
+    def snapshot(self):
+        """Internal aggregate reader; public lists remain bounded to 200."""
+        with self.readonly() as connection:
+            if connection is None:
+                return []
+            ids = [row[0] for row in connection.execute("SELECT run_id FROM runs WHERE deleted=0 ORDER BY run_id")]
+            result = []
+            for run_id in ids:
+                row, _, _ = self.store._verify(connection, run_id)
+                result.append(ConnectedAssessmentRun.model_validate(json.loads(row["payload"])))
+            return result
+
+    def save(self, record, *, job_intent=None, original_capture=None, judge_artifact=None, assessment_spec=None):
+        payload = ConnectedAssessmentRun.model_validate(record).model_dump(mode="json")
+        original = None
+        if original_capture is not None:
+            try:
+                original_capture = connected_artifact_models().Capture.model_validate(original_capture).model_dump(mode="json")
+            except Exception:
+                raise RunStoreError("Connected capture wire validation failed.") from None
+            binding = original_capture.get("binding", {})
+            if (
+                original_capture.get("schema_version") != "connected-target-capture-v1"
+                or binding.get("run_id") != payload["run_id"]
+                or binding.get("registration_id") != payload["registration_id"]
+                or binding.get("connection_revision") != payload["connection_revision"]
+                or binding.get("policy_fingerprint") != payload["policy_fingerprint"]
+                or original_capture["generation"]["assessment_spec_sha256"] != payload["assessment_spec_sha256"]
+                or digest(original_capture) != payload["capture_sha256"]
+            ):
+                raise RunStoreError("Connected capture does not match its accepted record.")
+            original = {
+                "schema_version": "connected-assessment-original-v1",
+                "run_id": payload["run_id"], "capture": original_capture,
+                "assessment_spec": connected_artifact_models().document_spec().model_dump(mode="json") if assessment_spec is None else assessment_spec,
+            }
+            if digest(original["assessment_spec"]) != payload["assessment_spec_sha256"]:
+                raise RunStoreError("Connected original policy binding failed.")
+        bundle = None
+        if judge_artifact is not None:
+            try:
+                judge_artifact = connected_artifact_models().Judgment.model_validate(judge_artifact).model_dump(mode="json")
+            except Exception:
+                raise RunStoreError("Connected judgment wire validation failed.") from None
+            if (
+                judge_artifact.get("schema_version") != "connected-target-judgment-v1"
+                or judge_artifact.get("run_id") != payload["run_id"]
+                or judge_artifact.get("capture_sha256") != payload["capture_sha256"]
+                or digest(judge_artifact) != payload["judgment_sha256"]
+                or judge_artifact["assessment_spec_sha256"] != payload["assessment_spec_sha256"]
+            ):
+                raise RunStoreError("Connected judgment does not match its committed capture.")
+            if judge_artifact["evaluation_status"] != "COMPLETED" and (
+                (payload["status"], payload["judge_status"], payload["final_status"])
+                not in {("FAILED", "FAILED", "ERROR"), ("CANCELLED", "CANCELLED", None)}
+            ):
+                raise RunStoreError("Invalid Judge citations cannot publish a completed assessment.")
+            # Never accept Judge evidence before the target original is durable.
+            with self.readonly() as connection:
+                if connection is None:
+                    raise RunStoreError("Connected capture has not been committed.")
+                row, _, _ = self.store._verify(connection, payload["run_id"])
+                if self.store._original(connection, payload["run_id"], row) is None:
+                    raise RunStoreError("Connected capture has not been committed.")
+            bundle = ("judge-result.json", judge_artifact)
+        self.store.save(payload, job_intent=job_intent, original_evidence=original, evidence_bundle=bundle)
+
+    def original_capture(self, run_id):
+        with self.readonly() as connection:
+            if connection is None:
+                return None
+            row, _, _ = self.store._verify(connection, run_id)
+            if row is None or row["deleted"]:
+                return None
+            record = ConnectedAssessmentRun.model_validate(json.loads(row["payload"]))
+            original = self.store._original(connection, run_id, row)
+            if original is None:
+                return None
+            if (
+                original.get("schema_version") != "connected-assessment-original-v1"
+                or digest(original.get("capture")) != record.capture_sha256
+            ):
+                raise RunStoreError("Connected original capture integrity failed.")
+            try:
+                return connected_artifact_models().Capture.model_validate(original["capture"]).model_dump(mode="json")
+            except Exception:
+                raise RunStoreError("Connected original capture integrity failed.") from None
+
+    def verify_judgment(self, run_id, judgment):
+        with self.readonly() as connection:
+            if connection is None:
+                raise RunStoreError("Connected assessment not found.")
+            row, _, _ = self.store._verify(connection, run_id)
+            if row is None or row["deleted"]:
+                raise RunStoreError("Connected assessment not found.")
+            record = ConnectedAssessmentRun.model_validate(json.loads(row["payload"]))
+            evidence = json.loads(row["evidence"])
+            actual = digest(judgment)
+            if (
+                evidence.get("judge-result.json") != actual or record.judgment_sha256 != actual
+                or judgment.get("run_id") != run_id
+                or judgment.get("capture_sha256") != record.capture_sha256
+            ):
+                raise RunStoreError("Connected judgment integrity failed.")
+            return json.loads(json.dumps(judgment))
+
+    def credential_failure(self, registration_id, revision):
+        """Startup/mutation snapshot input; never native recovery on a read."""
+        with self.readonly() as connection:
+            if connection is None:
+                return False
+            row = connection.execute(
+                "SELECT run_id FROM runs WHERE deleted=0 "
+                "AND json_extract(payload,'$.registration_id')=? "
+                "AND json_extract(payload,'$.connection_revision')=? "
+                "AND json_extract(payload,'$.credential_unavailable')=1 "
+                "ORDER BY json_extract(payload,'$.created_at') DESC, run_id ASC LIMIT 1",
+                (registration_id, revision),
+            ).fetchone()
+            if row is None:
+                return False
+            verified, _, _ = self.store._verify(connection, row["run_id"])
+            return ConnectedAssessmentRun.model_validate(json.loads(verified["payload"])).credential_unavailable
+
+    def original_spec(self, run_id):
+        with self.readonly() as connection:
+            if connection is None:
+                return None
+            row, _, _ = self.store._verify(connection, run_id)
+            if row is None or row["deleted"]:
+                return None
+            record = ConnectedAssessmentRun.model_validate(json.loads(row["payload"]))
+            original = self.store._original(connection, run_id, row)
+            if original is None:
+                return None
+            spec = original.get("assessment_spec")
+            if type(spec) is not dict or digest(spec) != record.assessment_spec_sha256:
+                raise RunStoreError("Connected original policy integrity failed.")
+            return json.loads(json.dumps(spec))

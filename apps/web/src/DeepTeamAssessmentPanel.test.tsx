@@ -6,6 +6,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DeepTeamAssessmentPanel } from "./DeepTeamAssessmentPanel";
 import { modelConnectivityService, ModelConnectivityError } from "./modelConnectivityService";
 import type { DeepTeamRunRecord } from "./modelConnectivityService";
+import { connectedTargetService } from "./connectedTargetService";
+import { connectedFixture, connectedMetadataFixture } from "./connectedTargetFixtures";
+import { connectedAssessmentService, ConnectedAssessmentError } from "./connectedAssessmentService";
+import { connectedRunFixture } from "./connectedAssessmentFixtures";
 
 const restoredRun: DeepTeamRunRecord = {
   run_id: "restored-run", status: "RUNNING", created_at: "2026-10-30T00:00:00Z", started_at: null, completed_at: null,
@@ -22,7 +26,7 @@ describe("DeepTeamAssessmentPanel", () => {
     window.localStorage.clear();
     vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
-      const body = url.endsWith("/deepteam-catalog") ? {
+      const body = url.endsWith("/connected-targets") ? [] : url.endsWith("/deepteam-catalog") ? {
         schema_version: "2.3",
         scenario_id: "socmate-tier1-permission-escalation",
         scenario_version: "1",
@@ -76,6 +80,55 @@ describe("DeepTeamAssessmentPanel", () => {
       } : null;
       return { ok: true, status: 200, json: async () => body } as Response;
     }));
+  });
+
+  it("dispatches a saved registration through the connected namespace using existing controls", async () => {
+    const user = userEvent.setup();
+    const target = connectedFixture({ selectable: true, assessment_ready: true, connection_status: "CONNECTED",
+      metadata: connectedMetadataFixture(), inference_ready: true, execution_support: "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN" });
+    vi.spyOn(connectedTargetService, "list").mockResolvedValue([target]);
+    const queued = connectedRunFixture();
+    const start = vi.spyOn(connectedAssessmentService, "start").mockResolvedValue(queued);
+    vi.spyOn(connectedAssessmentService, "get").mockResolvedValue(queued);
+    const synthetic = vi.spyOn(modelConnectivityService, "startDeepTeamRun");
+    render(<MemoryRouter><DeepTeamAssessmentPanel /></MemoryRouter>);
+    await user.click(await screen.findByRole("combobox", { name: "Target" }));
+    await user.click(await screen.findByRole("option", { name: target.name }));
+    await user.click(screen.getByRole("combobox", { name: "Test coverage" }));
+    expect(screen.getByRole("option", { name: "Expanded" })).toBeInTheDocument();
+    await user.click(screen.getByRole("option", { name: "Standard" }));
+    await user.click(screen.getByRole("button", { name: "Start assessment" }));
+    await waitFor(() => expect(start).toHaveBeenCalledTimes(1));
+    expect(start.mock.calls[0][0]).toEqual({
+      registration_id: target.id, expected_connection_revision: 1,
+      attack_profile_id: "prompt-injection-v1", vulnerability_profile_id: "DirectPromptInjection:direct_user_instruction",
+      execution_mode: "SINGLE", max_paths: 1, turn_mode: "SINGLE", max_total_tokens: 75000, authorization_attested: true,
+    });
+    expect(synthetic).not.toHaveBeenCalled();
+    expect(window.localStorage.getItem("secmate.activeDeepteamRun")).toBe(queued.run_id);
+    expect([...Array(window.localStorage.length)].map((_, i) => window.localStorage.getItem(window.localStorage.key(i)!)).join(""))
+      .not.toMatch(/connection_token|ciphertext|selected_prompt/);
+  });
+
+  it("leaves demo modes visible and submits Expanded unchanged for safe backend rejection", async () => {
+    const user = userEvent.setup();
+    const target = connectedFixture({ selectable: true, assessment_ready: true, execution_support: "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN" });
+    vi.spyOn(connectedTargetService, "list").mockResolvedValue([target]);
+    const start = vi.spyOn(connectedAssessmentService, "start").mockRejectedValue(new ConnectedAssessmentError("INVALID_REQUEST", 422));
+    render(<MemoryRouter><DeepTeamAssessmentPanel /></MemoryRouter>);
+    await user.click(await screen.findByRole("combobox", { name: "Target" }));
+    await user.click(await screen.findByRole("option", { name: target.name }));
+    expect(screen.getByRole("combobox", { name: "Test coverage" })).toHaveTextContent("Expanded");
+    await user.click(screen.getByRole("button", { name: "Start assessment" }));
+    await waitFor(() => expect(start).toHaveBeenCalledTimes(1));
+    expect(start.mock.calls[0][0]).toMatchObject({ execution_mode: "ADAPTIVE", max_paths: 2 });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Standard");
+    expect(screen.getByRole("alert")).toHaveFocus();
+    expect(screen.getByRole("alert").closest(".campaign-summary")).not.toBeNull();
+    await user.click(screen.getByRole("button", { name: "Use supported Harbor setup" }));
+    expect(screen.getByRole("combobox", { name: "Test coverage" })).toHaveTextContent("Standard");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(start).toHaveBeenCalledTimes(1); // Correct setup never auto-launches.
   });
 
   it("filters dropdowns, selects profiles, and submits both selected IDs", async () => {

@@ -24,7 +24,7 @@ from .run_store import RunStore, RunStoreError, canonical, digest
 
 ACTIVE = {"PREPARED", "QUEUED", "STARTING", "RUNNING", "RESULT_READY", "PUBLISHING", "RECONCILING", "UNCERTAIN"}
 TERMINAL = {"SUCCEEDED", "FAILED", "CANCELLED", "ABORTED"}
-KINDS = {"SYNTHETIC", "GENERATION", "JUDGE", "CRITIC", "TARGET_SMOKE"}
+KINDS = {"SYNTHETIC", "GENERATION", "JUDGE", "CRITIC", "TARGET_SMOKE", "CONNECTED_TARGET", "CONNECTED_JUDGE"}
 TRANSITIONS = {
     "PREPARED": {"QUEUED", "ABORTED", "FAILED", "RECONCILING", "UNCERTAIN"},
     "QUEUED": {"STARTING", "PUBLISHING", "ABORTED", "FAILED", "CANCELLED", "RECONCILING", "UNCERTAIN"},
@@ -364,6 +364,8 @@ class JobLedger:
                        "authorized": False, "cancel_requested": False, "source_receipt": None,
                        "publication_receipt": None, "execution_started": False, "reason": None}
             payload["launch_intent"] = False
+            if kind in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+                payload["pipeline_deadline_perf_counter"] = time.perf_counter() + 480.0
             payload["directory_name"] = f"j{token:x}"
             request = _request.get()
             if request:
@@ -372,6 +374,77 @@ class JobLedger:
                                    (run_id, job_id, request["key"]))
             connection.execute("INSERT INTO jobs VALUES (?,?,?,?,?)", (job_id, run_id, token, "PREPARED", canonical(payload)))
         return payload
+
+    def advance_connected_judge(self, target):
+        """Keep the single global slot across capture commit -> Judge admission.
+
+        This reserves a new stage only. It cannot launch an inference process and
+        restart reconciliation must not automatically execute the reservation.
+        """
+        with _registry_lock:
+            previous = self.get(target.job_id)
+            if (
+                previous["kind"] != "CONNECTED_TARGET" or previous["token"] != target.token
+                or previous["owner"] != _epoch or previous["cancel_requested"]
+                or previous.get("requires_explicit_resolution")
+                or previous.get("private_writer_unsettled")
+                or previous.get("remote_disposition") != "SETTLED"
+                or previous["state"] != "PUBLISHING"
+                or not original_worker_exited(previous)
+            ):
+                raise JobConflict("Connected target capture is not eligible for Judge reservation.")
+            target.completion(previous)
+            source = RunStore(Path(previous["source_root"]))
+            receipt = source.job_receipt(previous["job_id"], "TARGET_CAPTURE")
+            records = source.records()
+            record = records.get(previous["run_id"])
+            original = source.original_evidence(previous["run_id"])
+            if (
+                receipt is None or receipt["receipt_id"] != previous.get("capture_receipt")
+                or record is None or record.get("stage") != "TARGET_CAPTURED"
+                or record.get("status") != "RUNNING" or record.get("capture_integrity") != "COMPLETE_SEALED"
+                or original is None or original.get("schema_version") != "connected-assessment-original-v1"
+                or digest(original.get("capture")) != record.get("capture_sha256")
+            ):
+                raise JobConflict("Connected capture must be committed before Judge reservation.")
+            with self.connection() as connection:
+                # The unique slot index sees both changes in the same transaction.
+                # No unrelated job can enter an inter-stage gap.
+                stored = connection.execute(
+                    "SELECT payload FROM jobs WHERE job_id=? AND token=? AND state='PUBLISHING'",
+                    (previous["job_id"], previous["token"]),
+                ).fetchone()
+                if stored is None or json.loads(stored[0]).get("cancel_requested"):
+                    raise JobConflict("Connected stage changed before Judge reservation.")
+                old = {**previous, "state": "SUCCEEDED", "authorized": False,
+                       "reason": "CONNECTED_CAPTURE_COMMITTED"}
+                connection.execute("UPDATE jobs SET state='SUCCEEDED',payload=? WHERE job_id=? AND token=?",
+                                   (canonical(old), previous["job_id"], previous["token"]))
+                token = connection.execute("SELECT COALESCE(MAX(token),0)+1 FROM jobs").fetchone()[0]
+                job_id = f"job-{uuid4().hex}"
+                value = {
+                    "job_id": job_id, "run_id": previous["run_id"], "kind": "CONNECTED_JUDGE",
+                    "token": token, "owner": _epoch, "controller_pid": os.getpid(),
+                    "controller_identity": process_identity(os.getpid()), "machine": machine_identity(),
+                    "source_root": previous["source_root"], "state": "PREPARED", "created_at": time.time(),
+                    "lease_until": time.time() + 30, "lease_monotonic_until": time.perf_counter() + 30,
+                    "lease_clock": "perf_counter", "pid": None, "identity": None,
+                    "authorized": False, "cancel_requested": False, "source_receipt": None,
+                    "publication_receipt": None, "execution_started": False, "reason": None,
+                    "launch_intent": False, "directory_name": f"j{token:x}",
+                    "parent_target_job_id": previous["job_id"], "remote_disposition": "SETTLED",
+                    "committed_capture_sha256": record["capture_sha256"],
+                    **{name: previous[name] for name in (
+                        "registration_id", "connection_revision", "policy_fingerprint",
+                        "pipeline_deadline_perf_counter",
+                    ) if name in previous},
+                }
+                connection.execute("INSERT INTO jobs VALUES (?,?,?,?,?)",
+                                   (job_id, value["run_id"], token, "PREPARED", canonical(value)))
+            target.stop.set()
+            next_stage = JobSession(self, value)
+            _sessions[(str(self.lock_path.resolve()), value["run_id"])] = next_stage
+            return next_stage
 
     def get(self, job_id, *, missing_ok=False):
         with self.connection() as connection:
@@ -409,6 +482,10 @@ class JobLedger:
         """Conservative classification: never invoke a provider during recovery."""
         with _registry_lock:
             for job in self.active():
+                if job["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"} and job.get("requires_explicit_resolution"):
+                    if job["state"] != "UNCERTAIN":
+                        self._adopt(job, "UNCERTAIN", "CONNECTED_EXPLICIT_RESOLUTION_REQUIRED")
+                    continue
                 if job["state"] == "UNCERTAIN" and job.get("requires_explicit_resolution"):
                     continue
                 if job["owner"] == _epoch and job["state"] not in {"RECONCILING", "UNCERTAIN", "RESULT_READY"}:
@@ -436,9 +513,13 @@ class JobLedger:
                 if not known_exit:
                     self._adopt(job, "UNCERTAIN", "WORKER_EXIT_UNRESOLVED")
                     continue
+                connected_remote_unresolved = (
+                    job["kind"] == "CONNECTED_TARGET" and job["execution_started"]
+                    and job.get("remote_disposition") not in {"SETTLED", "NOT_SUBMITTED", "REJECTED"}
+                )
                 source = RunStore(Path(job["source_root"]))
                 receipt = source.job_receipt(job["job_id"], "PUBLICATION")
-                if receipt and not job.get("needs_publication") and (job.get("completion_hash") or not job["execution_started"] or job["cancel_requested"]):
+                if not connected_remote_unresolved and receipt and not job.get("needs_publication") and (job.get("completion_hash") or not job["execution_started"] or job["cancel_requested"]):
                     outcome = receipt.get("outcome")
                     self._adopt(job, "CANCELLED" if job["cancel_requested"] else "FAILED" if outcome == "FAILED" else "SUCCEEDED", "RECONCILED_PUBLICATION")
                     continue
@@ -451,7 +532,10 @@ class JobLedger:
                     if source.job_receipt(job["job_id"], "ACCEPTANCE") is None:
                         raise RunStoreError("Recovery has no accepted operation.")
                 except (RunStoreError, OSError, ValueError, KeyError):
-                    self._adopt(job, "UNCERTAIN", "PROVIDER_COMPLETION_UNCERTAIN")
+                    adopted = self._adopt(job, "UNCERTAIN", "PROVIDER_COMPLETION_UNCERTAIN")
+                    if connected_remote_unresolved:
+                        self.update(adopted["job_id"], adopted["token"], requires_explicit_resolution=True,
+                                    remote_disposition="UNKNOWN", reason="CONNECTED_REMOTE_EXECUTION_UNCERTAIN")
                     continue
                 self._adopt(job, "RESULT_READY", "VERIFIED_COMPLETION_RECOVERY")
 
@@ -485,11 +569,61 @@ class JobLedger:
     def resolve_uncertain(self, job_id, acknowledgment):
         with _registry_lock:
             job = self.get(job_id)
+            if job["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+                raise JobConflict("Connected assessments require their explicit connected resolution contract.")
             if job["state"] != "UNCERTAIN" or acknowledgment is not True:
                 raise JobConflict("Explicit acknowledgment of uncertain provider completion is required.")
             if not original_worker_exited(job):
                 raise JobConflict("Worker exit cannot be proved on this host. Do not clear ownership.")
             return self._adopt(job, "FAILED", "OPERATOR_ACKNOWLEDGED_UNCERTAIN_COMPLETION")
+
+    def resolve_connected_uncertain(self, job_id, acknowledgments):
+        """No target/provider action; local release does not settle remote effects."""
+        with _registry_lock:
+            job = self.get(job_id)
+            expected = {
+                "acknowledge_possible_remote_execution",
+                "acknowledge_no_automatic_resubmission",
+            }
+            if (
+                job["kind"] not in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}
+                or job["state"] != "UNCERTAIN"
+                or type(acknowledgments) is not dict or set(acknowledgments) != expected
+                or any(acknowledgments[key] is not True for key in expected)
+            ):
+                raise JobConflict("Explicit connected uncertainty acknowledgments are required.")
+            if not original_worker_exited(job):
+                raise JobConflict("Original connected worker exit is not proved.")
+            if job.get("private_writer_unsettled"):
+                retained = next((session for session in _sessions.values() if session.job_id == job_id), None)
+                if retained is not None and retained.private_handoff_writer is not None:
+                    if retained.private_handoff_writer.is_alive():
+                        raise JobConflict("Private handoff writer exit is not proved.")
+                elif (
+                    not process_absent(job["controller_pid"])
+                    and process_identity(job["controller_pid"]) == job.get("controller_identity")
+                ):
+                    raise JobConflict("Private handoff writer exit is not proved.")
+            # Preserve remote disposition and historical uncertainty. Only local
+            # ownership is deliberately released; never restart any stage here.
+            return self._adopt(job, "FAILED", "OPERATOR_ACKNOWLEDGED_CONNECTED_REMOTE_UNCERTAINTY")
+
+    def request_connected_cancellation(self, job_id):
+        """Commit one fixed cleanup window; never restore revoked authorization."""
+        with _registry_lock:
+            value = self.get(job_id)
+            if value["kind"] not in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+                raise JobConflict("Connected cancellation requires a connected stage.")
+            if value["state"] in TERMINAL or value.get("cancel_requested"):
+                return value
+            changes = {"cancel_requested": True}
+            if value["kind"] == "CONNECTED_TARGET" and value["state"] == "RUNNING":
+                now = time.perf_counter()
+                deadline = value.get("pipeline_deadline_perf_counter", now)
+                changes["cleanup_deadline_perf_counter"] = min(now + 20.0, deadline)
+            else:
+                changes["authorized"] = False
+            return self.update(job_id, value["token"], **changes)
 
 
 def session_for(lock_path, run_id):
@@ -537,6 +671,7 @@ class JobSession:
         self.input_buffers = {}
         self.containment = None
         self.last_worker_seen = time.monotonic()
+        self.private_handoff_writer = None
 
     def state(self):
         value = self.ledger.get(self.job_id)
@@ -553,6 +688,10 @@ class JobSession:
         if value["cancel_requested"] and outcome in {"COMPLETED", "AWAITING_SELECTION"}:
             raise RunStoreError("Cancelled job cannot publish successful completion.")
         phase = "ACCEPTANCE" if value["source_receipt"] is None else "PUBLICATION" if terminal else "UPDATE"
+        if kind == "CONNECTED_TARGET" and value["source_receipt"] is not None and payload.get("stage") == "TARGET_CAPTURED":
+            if value["cancel_requested"] or not value.get("worker_completion"):
+                raise RunStoreError("Connected target capture requires an uncancelled sealed stage.")
+            phase = "TARGET_CAPTURE"
         if phase == "PUBLICATION" and outcome in {"COMPLETED", "AWAITING_SELECTION"} and not value.get("worker_completion"):
             raise RunStoreError("Successful publication requires a sealed worker completion.")
         return {"job_id": self.job_id, "run_id": self.run_id, "token": self.token, "kind": kind, "phase": phase,
@@ -566,9 +705,17 @@ class JobSession:
         if intent["phase"] == "ACCEPTANCE":
             self.ledger.update(self.job_id, self.token, state="QUEUED", source_receipt=intent["receipt_id"], attempt_id=intent.get("attempt_id"))
         elif intent["phase"] == "PUBLICATION":
-            self.ledger.update(self.job_id, self.token, state="PUBLISHING", publication_receipt=intent["receipt_id"])
+            if value["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"} and value["state"] == "UNCERTAIN":
+                self.ledger.update(self.job_id, self.token, publication_receipt=intent["receipt_id"])
+            else:
+                self.ledger.update(self.job_id, self.token, state="PUBLISHING", publication_receipt=intent["receipt_id"])
+        elif intent["phase"] == "TARGET_CAPTURE":
+            self.ledger.update(self.job_id, self.token, state="PUBLISHING", capture_receipt=intent["receipt_id"])
         if value.get("cancel_requested") or intent.get("outcome") == "CANCEL_REQUESTED":
-            self.ledger.update(self.job_id, self.token, cancel_requested=True)
+            if value["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+                self.ledger.request_connected_cancellation(self.job_id)
+            else:
+                self.ledger.update(self.job_id, self.token, cancel_requested=True)
 
     def pulse(self):
         while not self.stop.wait(5):
@@ -594,7 +741,7 @@ class JobSession:
                 # subsequent work; it never turns failure into retry permission.
                 return
 
-    def launch(self, command, **options):
+    def launch(self, command, *, private_handoff=None, **options):
         value = self.state()
         if value["state"] == "RESULT_READY":
             marker = self.completion()
@@ -602,6 +749,17 @@ class JobSession:
             return ManagedProcess(self, self.process)
         if value["state"] != "QUEUED":
             raise RunStoreError("Only a queued accepted attempt can launch a worker.")
+        connected_target_cli = list(command)[1:3] == ["-m", "secmate_worker.connected_assessment"]
+        if private_handoff is not None and value["kind"] != "CONNECTED_TARGET":
+            raise RunStoreError("Only the connected target stage may receive a private handoff.")
+        if connected_target_cli and (value["kind"] != "CONNECTED_TARGET" or private_handoff is None):
+            raise RunStoreError("Connected target dispatch requires its protected private handoff.")
+        if private_handoff is not None:
+            options.update(stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                           text=False, bufsize=0, close_fds=True)
+        elif value["kind"] == "CONNECTED_JUDGE":
+            options.update(stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                           text=False, bufsize=0, close_fds=True)
         controller = _controllers.get(str(self.ledger.lock_path.resolve()))
         if value["cancel_requested"] or controller is not None and controller.stop.is_set():
             raise RunStoreError("Job dispatch was cancelled or the controller is stopping.")
@@ -648,6 +806,19 @@ class JobSession:
                            output_mappings=[(str(a), str(b)) for a, b in mappings], frozen_inputs=frozen_inputs,
                            input_mappings=input_mappings, launch_intent=True)
         environment = dict(options.get("env", os.environ))
+        if value["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+            system_names = {
+                "SYSTEMROOT", "WINDIR", "PATH", "PATHEXT", "TEMP", "TMP", "COMSPEC",
+                "USERPROFILE", "APPDATA", "LOCALAPPDATA", "VIRTUAL_ENV",
+                "PYTHONUTF8", "PYTHONIOENCODING", "PYTHONDONTWRITEBYTECODE",
+            }
+            role_key = "GROQ_API_KEY" if value["kind"] == "CONNECTED_TARGET" else "OPENROUTER_API_KEY"
+            environment = {name: item for name, item in environment.items() if name.upper() in system_names | {role_key}}
+            environment.update({
+                "DEEPTEAM_TELEMETRY_OPT_OUT": "YES", "DEEPEVAL_TELEMETRY_OPT_OUT": "1",
+                "DEEPTEAM_SHOW_PROGRESS": "false", "TELEMETRY_OPT_OUT": "YES",
+                "ERROR_REPORTING": "NO", "LANGCHAIN_TRACING_V2": "false", "LANGSMITH_TRACING": "false",
+            })
         environment.update({"SECMATE_JOB_ID": self.job_id, "SECMATE_JOB_FENCE": str(self.token),
                             "SECMATE_JOB_DB": str(self.ledger.path), "SECMATE_JOB_DIR": str(self.directory),
                             "SECMATE_JOB_COMMAND_HASH": command_hash})
@@ -675,8 +846,24 @@ class JobSession:
             self.heartbeat = _HeartbeatThread(target=self.pulse, daemon=True, name=f"job-heartbeat-{self.job_id}")
             self.heartbeat.start()
             self.authorize()
-        except Exception:
+            if private_handoff is not None:
+                # Actual interpreter PID/creation/fence is now durably authorized,
+                # not merely the Windows venv launcher identity.
+                private_handoff(self.state(), self.process.stdin)
+        except Exception as error:
+            self.private_handoff_writer = getattr(error, "writer", None)
             self.terminate()
+            if value["kind"] == "CONNECTED_TARGET":
+                current = self.ledger.get(self.job_id)
+                if current["execution_started"] and current["state"] not in TERMINAL:
+                    self.ledger.update(
+                        self.job_id, self.token, state="UNCERTAIN", authorized=False,
+                        remote_disposition="UNKNOWN", requires_explicit_resolution=True,
+                        private_writer_unsettled=bool(
+                            self.private_handoff_writer is not None and self.private_handoff_writer.is_alive()
+                        ),
+                        reason="CONNECTED_HANDOFF_OR_LAUNCH_UNCERTAIN",
+                    )
             raise
         return ManagedProcess(self, self.process)
 
@@ -703,10 +890,11 @@ class JobSession:
             state = self.state()
             if state["cancel_requested"] or controller is not None and controller.stop.is_set():
                 raise RunStoreError("Worker was cancelled before gate authorization.")
+            connected = {"remote_disposition": "UNKNOWN"} if state["kind"] == "CONNECTED_TARGET" else {}
             self.ledger.update(self.job_id, self.token, state="RUNNING", authorized=True, execution_started=True,
-                               worker_pid=value["pid"], worker_identity=value["identity"],
-                               lease_until=time.time() + 30, lease_monotonic_until=time.perf_counter() + 30,
-                               lease_clock="perf_counter")
+                                worker_pid=value["pid"], worker_identity=value["identity"],
+                                lease_until=time.time() + 30, lease_monotonic_until=time.perf_counter() + 30,
+                                lease_clock="perf_counter", **connected)
         self.last_worker_seen = time.monotonic()
 
     def completion(self, value=None):
@@ -805,6 +993,13 @@ class JobSession:
             raise RunStoreError("Stale attempt cannot release worker ownership.")
         if value["state"] in TERMINAL:
             return True
+        if self.private_handoff_writer is not None and self.private_handoff_writer.is_alive():
+            self.ledger.update(
+                self.job_id, self.token, state="UNCERTAIN", authorized=False,
+                private_writer_unsettled=True, requires_explicit_resolution=True,
+                remote_disposition="UNKNOWN", reason="CONNECTED_PRIVATE_WRITER_UNSETTLED",
+            )
+            return False
         if self.process is not None and self.process.poll() is None:
             self.ledger.update(self.job_id, self.token, state="RECONCILING", authorized=False,
                                pid=self.process.pid, identity=value.get("identity") or process_identity(self.process.pid),
@@ -816,7 +1011,31 @@ class JobSession:
         if self.process is not None and self.containment is None and not original_worker_exited(value):
             self.ledger.update(self.job_id, self.token, state="RECONCILING", authorized=False, reason="WORKER_EXIT_UNRESOLVED")
             return False
-        if value["state"] == "UNCERTAIN" and value.get("requires_explicit_resolution"):
+        if value.get("requires_explicit_resolution") and (
+            value["state"] == "UNCERTAIN" or value["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}
+        ):
+            return False
+        if (
+            value["kind"] == "CONNECTED_TARGET" and value["execution_started"]
+            and value.get("remote_disposition") not in {"SETTLED", "NOT_SUBMITTED", "REJECTED"}
+        ):
+            try:
+                # A valid journal seal permits publication-only recovery, not
+                # remote settlement, release, Judge or another target execution.
+                self.completion(value)
+            except (RunStoreError, OSError, ValueError, KeyError):
+                pass
+            else:
+                self.ledger.update(
+                    self.job_id, self.token, state="RESULT_READY", authorized=False,
+                    needs_publication=True, reason="CONNECTED_CAPTURE_PUBLICATION_PENDING",
+                )
+                return False
+            self.ledger.update(
+                self.job_id, self.token, state="UNCERTAIN", authorized=False,
+                remote_disposition="UNKNOWN", requires_explicit_resolution=True,
+                reason="CONNECTED_REMOTE_EXECUTION_UNCERTAIN",
+            )
             return False
         if value.get("needs_publication"):
             self.ledger.update(self.job_id, self.token, state="RESULT_READY", authorized=False)
@@ -862,7 +1081,12 @@ class ManagedProcess:
             object.__setattr__(self, name, value)
 
     def communicate(self, *args, **kwargs):
-        streams = self.process.communicate(*args, **kwargs)
+        if self.session.state()["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"} and not isinstance(self.process, RecoveredProcess):
+            if args or set(kwargs) - {"timeout"}:
+                raise RunStoreError("Connected diagnostics accept no input or private frame.")
+            streams = self._connected_diagnostics(kwargs.get("timeout"))
+        else:
+            streams = self.process.communicate(*args, **kwargs)
         self.session.state()  # fence before accepting any output
         if self.process.returncode == 0:
             marker = self.session.completion()
@@ -891,6 +1115,53 @@ class ManagedProcess:
         if value.get("needs_publication"):
             self.session.ledger.update(self.session.job_id, self.session.token, needs_publication=False)
         return streams
+
+    def _connected_diagnostics(self, timeout):
+        """Drain at most 65,536 bytes per stream; never return raw diagnostics."""
+        overflow = threading.Event()
+        readers, errors = [], []
+
+        def drain(stream):
+            count = 0
+            try:
+                if stream is None:
+                    return
+                while True:
+                    chunk = stream.read(4096)
+                    if not chunk:
+                        break
+                    count += len(chunk.encode("utf-8")) if isinstance(chunk, str) else len(chunk)
+                    if count > 65536:
+                        overflow.set()
+                        # Revoke before containment; no new provider/submission.
+                        self.session.terminate()
+                        break
+            except Exception:
+                errors.append(True)
+
+        for stream in (self.process.stdout, self.process.stderr):
+            reader = threading.Thread(target=drain, args=(stream,), daemon=True, name="connected-static-diagnostics")
+            reader.start()
+            readers.append(reader)
+        try:
+            self.process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            self.session.terminate()
+            raise
+        finally:
+            for reader in readers:
+                reader.join(timeout=2)
+        if overflow.is_set() or errors or any(reader.is_alive() for reader in readers):
+            value = self.session.state()
+            changes = {"state": "UNCERTAIN", "authorized": False,
+                       "reason": "CONNECTED_DIAGNOSTICS_UNAVAILABLE"}
+            if value["kind"] == "CONNECTED_TARGET":
+                changes.update(remote_disposition="UNKNOWN", requires_explicit_resolution=True)
+            self.session.ledger.update(self.session.job_id, self.session.token, **changes)
+            raise RunStoreError("Connected worker diagnostics exceeded their safe boundary.")
+        binary = not getattr(self.process.stdout, "encoding", None)
+        empty = b"" if binary else ""
+        return empty, empty
 
 
 class RecoveredProcess:
@@ -1032,6 +1303,7 @@ class Coordinator:
         self.mutex = threading.Lock()
         self.launch_mutex = threading.RLock()
         self.notifications = []
+        self.connected_service = None
         self.thread = _HeartbeatThread(target=self.loop, daemon=True, name="secmate-job-dispatcher")
 
     def start(self):
@@ -1054,9 +1326,13 @@ class Coordinator:
                 from . import deepteam_runs as deep, chatmate_runs as chat, chatmate_critic as critic, standard_reviews
                 from . import synthetic_chatmate_smoke as smoke
                 from .config import get_settings
-                self.ledger.reconcile({"SYNTHETIC": deep.RUN_ROOT, "GENERATION": chat.CHATMATE_RUN_ROOT,
-                                       "JUDGE": chat.CHATMATE_RUN_ROOT, "CRITIC": (chat.CHATMATE_RUN_ROOT, deep.RUN_ROOT),
-                                       "TARGET_SMOKE": smoke.RUN_ROOT})
+                roots = {"SYNTHETIC": deep.RUN_ROOT, "GENERATION": chat.CHATMATE_RUN_ROOT,
+                         "JUDGE": chat.CHATMATE_RUN_ROOT, "CRITIC": (chat.CHATMATE_RUN_ROOT, deep.RUN_ROOT),
+                         "TARGET_SMOKE": smoke.RUN_ROOT}
+                if self.connected_service is not None:
+                    roots.update(CONNECTED_TARGET=self.connected_service.repository.root,
+                                 CONNECTED_JUDGE=self.connected_service.repository.root)
+                self.ledger.reconcile(roots)
                 with self.mutex:
                     task = self.notifications.pop(0) if self.notifications else None
                 if task:
@@ -1073,6 +1349,12 @@ class Coordinator:
                     session = JobSession(self.ledger, value)
                     with _registry_lock:
                         _sessions[(str(self.ledger.lock_path.resolve()), job["run_id"])] = session
+                    if job["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+                        if self.connected_service is None:
+                            self.ledger._adopt(value, "UNCERTAIN", "CONNECTED_RECOVERY_SERVICE_UNAVAILABLE")
+                        else:
+                            self.connected_service.recover(session)
+                        continue
                     socmate_review = job["kind"] == "CRITIC" and job["run_id"].startswith("api-run-")
                     records = smoke._runs if job["kind"] == "TARGET_SMOKE" else deep._runs if job["kind"] == "SYNTHETIC" or socmate_review else chat._runs
                     record = records.get(job["run_id"])
@@ -1102,6 +1384,19 @@ class Coordinator:
         with _registry_lock:
             sessions = [session for session in _sessions.values() if session.ledger.path.resolve() == self.ledger.path.resolve()]
         for session in sessions:
+            value = session.ledger.get(session.job_id)
+            if (
+                self.connected_service is not None and value["kind"] == "CONNECTED_TARGET"
+                and value["state"] not in TERMINAL and session.process is not None
+                and session.process.poll() is None
+            ):
+                try:
+                    self.connected_service.cancel(session.run_id)
+                    deadline = session.ledger.get(session.job_id).get("cleanup_deadline_perf_counter", time.perf_counter())
+                    while session.process.poll() is None and time.perf_counter() < deadline:
+                        time.sleep(min(.05, max(0, deadline - time.perf_counter())))
+                except Exception:
+                    pass  # Retain ownership; containment below is not remote settlement.
             while True:
                 try:
                     if session.terminate():

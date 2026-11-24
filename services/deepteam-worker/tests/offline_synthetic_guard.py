@@ -34,3 +34,8 @@ def forbid_network(monkeypatch):
     monkeypatch.setattr(socket, "create_connection", denied)
     monkeypatch.setattr(socket, "getaddrinfo", denied)
     monkeypatch.setattr(socket, "socketpair", socketpair)
+    # Explicitly called by existing -c conformance children after their network
+    # guard is installed. This module is test-only and product code never reads
+    # the snapshot setting or changes its import paths.
+    from phase3_fixture_snapshot import activate_legacy_snapshot
+    activate_legacy_snapshot()

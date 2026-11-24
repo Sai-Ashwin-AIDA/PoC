@@ -364,7 +364,8 @@ def test_unsealed_managed_critic_cannot_be_promoted(isolated, monkeypatch):
         assert jobs.JobLedger(isolated).get(session.job_id)["state"] == "UNCERTAIN"
 
 
-@pytest.mark.parametrize("kind", sorted(jobs.KINDS))
+# Do not route new connected schemas through this fixture's synthetic fallback.
+@pytest.mark.parametrize("kind", ["CRITIC", "GENERATION", "JUDGE", "SYNTHETIC", "TARGET_SMOKE"])
 def test_lifespan_recovers_sealed_output_through_real_workflow_without_spawn(isolated, monkeypatch, kind):
     """Crash boundary: worker sealed/exited, API publication has not happened."""
     from test_chatmate_runs import _record, _worker_payload, _awaiting_evaluation

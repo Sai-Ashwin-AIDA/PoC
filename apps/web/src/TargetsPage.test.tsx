@@ -6,6 +6,7 @@ import { MemoryRouter, useLocation } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TargetsPage } from "./ModulePages";
 import type { TargetDetail, TargetSummary, TargetTool } from "./targetProjectionService";
+import { connectedFixture } from "./connectedTargetFixtures";
 
 const productionStyles = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
 
@@ -63,7 +64,7 @@ function LocationProbe() {
 function mockTargetsApi() {
   return vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
-    const body = url.endsWith("/targets") ? summaries : details.get(decodeURIComponent(url.split("/targets/")[1]));
+    const body = url.endsWith("/connected-targets") ? [] : url.endsWith("/targets") ? summaries : details.get(decodeURIComponent(url.split("/targets/")[1]));
     return { ok: Boolean(body), status: body ? 200 : 404, json: async () => body ?? { detail: "Target not found." }, requestMethod: init?.method } as unknown as Response;
   });
 }
@@ -203,19 +204,20 @@ describe("TargetsPage projection", () => {
     expect(screen.getByLabelText("location")).toHaveTextContent("?tab=all");
   });
 
-  it("makes only GET projection requests and renders no smoke or onboarding controls", async () => {
+  it("makes only GET inventory requests, offers onboarding and renders no smoke controls", async () => {
     const user = userEvent.setup();
     const fetchMock = vi.mocked(fetch);
     render(<MemoryRouter><TargetsPage /></MemoryRouter>);
     await user.click(await screen.findByRole("button", { name: /Synthetic ChatMate/ }));
     await screen.findByRole("dialog", { name: "Synthetic ChatMate" });
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
     for (const [input, init] of fetchMock.mock.calls) {
-      expect(String(input)).toMatch(/^\/api\/v1\/targets(?:\/|$)/);
+      expect(String(input)).toMatch(/^\/api\/v1\/(?:targets|connected-targets)(?:\/|$)/);
       expect(init?.method).toBe("GET");
     }
     expect(screen.queryByText(/MOCKED ONLY|UNFINISHED|MOCK VERIFIED/)).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Onboard|Run bounded|Cancel bounded|Select Synthetic/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Onboard target" })).toHaveAttribute("href", "/targets/onboard");
+    expect(screen.queryByRole("button", { name: /Run bounded|Cancel bounded|Select Synthetic/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
   });
 
@@ -230,5 +232,37 @@ describe("TargetsPage projection", () => {
     expect(container.querySelectorAll(".target-card")).toHaveLength(2);
     expect([...dialog.querySelectorAll<HTMLElement>("*")].some((element) => /width\s*:\s*\d+px/.test(element.getAttribute("style") ?? ""))).toBe(false);
     expect(within(dialog).queryByText("Technical details")).not.toBeInTheDocument();
+  });
+
+  it("combines connected cards with both synthetics, one search/count and separate routing", async () => {
+    const original = mockTargetsApi();
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) =>
+      String(input).endsWith("/connected-targets")
+        ? { ok: true, json: async () => [connectedFixture()] } as Response
+        : original(input, init)));
+    const user = userEvent.setup();
+    render(<MemoryRouter><TargetsPage /></MemoryRouter>);
+    expect(await screen.findByText("3 of 3 Targets")).toBeInTheDocument();
+    const card = screen.getByRole("link", { name: /Harbor independent agent/ });
+    expect(card).toHaveAttribute("href", `/targets/connected/${connectedFixture().id}`);
+    expect(screen.getByRole("button", { name: /SocMate/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Synthetic ChatMate/ })).toBeInTheDocument();
+    await user.type(screen.getByRole("searchbox"), "connected agent");
+    expect(screen.getByText("1 of 3 Targets")).toBeInTheDocument();
+  });
+
+  it("keeps synthetic cards and onboarding reachable during registry failure", async () => {
+    const original = mockTargetsApi();
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) =>
+      String(input).endsWith("/connected-targets")
+        ? { ok: false, json: async () => ({ code: "REGISTRY_UNAVAILABLE", detail: "hostile-private-marker" }) } as Response
+        : original(input, init)));
+    render(<MemoryRouter><TargetsPage /></MemoryRouter>);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Partial inventory");
+    expect(screen.getByRole("alert")).not.toHaveTextContent("hostile-private-marker");
+    expect(screen.getByRole("button", { name: /SocMate/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Synthetic ChatMate/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Onboard target" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retry connected targets" })).toBeInTheDocument();
   });
 });

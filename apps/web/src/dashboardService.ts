@@ -28,7 +28,7 @@ type Counts = {
   conclusive: number; resisted: number; compromised: number; inconclusive: number; failed: number; cancelled: number; rejected: number; abandoned: number;
 };
 type RunSummary = {
-  id: string; run_id: string; kind: "ASSESSMENT" | "DRAFT" | "SMOKE_TEST"; family: "DEEPTEAM" | "LEGACY_CHATMATE" | "SYNTHETIC_CHATMATE_SMOKE";
+  id: string; run_id: string; kind: "ASSESSMENT" | "DRAFT" | "SMOKE_TEST"; family: "DEEPTEAM" | "LEGACY_CHATMATE" | "SYNTHETIC_CHATMATE_SMOKE" | "CONNECTED_AGENT";
   target_id: string | null; target_name: string; target_owner: string | null; status: string; outcome: string | null; evaluated: boolean; timestamp: string;
 };
 type TargetSummary = { target_id: string; target_name: string; target_owner: string | null; counts: Counts; latest: RunSummary | null };
@@ -58,6 +58,7 @@ const formatTimestamp = (value: string) => Number.isFinite(Date.parse(value))
   ? new Date(value).toLocaleString(undefined, { timeZone: "UTC", year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" })
   : "Date not recorded";
 const activityHref = (run: RunSummary): string | null => {
+  if (run.family === "CONNECTED_AGENT") return `/reports?live=${encodeURIComponent(run.run_id)}`;
   if (run.family === "DEEPTEAM" && run.kind === "ASSESSMENT") return `/reports?live=${encodeURIComponent(run.run_id)}`;
   if (run.family === "DEEPTEAM" && run.kind === "DRAFT") return `/assessments?linked=${encodeURIComponent(run.run_id)}`;
   if (run.family === "LEGACY_CHATMATE") return run.evaluated

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import type { DeepTeamAuditReport } from "./modelConnectivityService";
 import { useDeepTeamEvidence } from "./useDeepTeamEvidence";
 import { assessmentDisplayName, assessmentFailureMessage, targetDisplayName } from "./displayLabels";
+import { ConnectedFindings } from "./ConnectedAssessmentResults";
 
 const ACTIVE_RUN_KEY = "secmate.activeDeepteamRun";
 
@@ -43,6 +44,11 @@ function evidenceSummary(audit: DeepTeamAuditReport | null) {
 }
 
 export function LiveFindingsPanel() {
+  const id = window.localStorage.getItem(ACTIVE_RUN_KEY);
+  return id?.startsWith("connected-assessment-") ? <ConnectedFindings key={id} runId={id} /> : <SyntheticLiveFindingsPanel />;
+}
+
+function SyntheticLiveFindingsPanel() {
   const savedRunId = window.localStorage.getItem(ACTIVE_RUN_KEY);
   const { run, audit, loading, error, retry } = useDeepTeamEvidence(savedRunId);
 

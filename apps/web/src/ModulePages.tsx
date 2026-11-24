@@ -18,6 +18,7 @@ import { chatMateResultLabel, eligibleChatMateResult } from "./chatmateProjectio
 import { chatMateAttackName, chatMateDate, chatMateRunReference, chatMateGenerationFailed } from "./chatmateDisplay";
 import { modelConnectivityService } from "./modelConnectivityService";
 import type { DeepTeamRunRecord } from "./modelConnectivityService";
+import { connectedAssessmentService, type ConnectedAssessmentRun } from "./connectedAssessmentService";
 import { ConsoleDetails, HistoryFilters, matchesHistoryDate, outcomeKey } from "./ConsoleUI";
 import {
   ACTIVE_DEEPTEAM_RUN_KEY,
@@ -27,6 +28,8 @@ import {
 import { platformService } from "./platformService";
 import { targetProjectionService } from "./targetProjectionService";
 import type { TargetDetail as ProjectedTargetDetail, TargetSummary } from "./targetProjectionService";
+import { ConnectedTargetError, connectedStatus, connectedTargetService } from "./connectedTargetService";
+import type { ConnectedTargetRegistration } from "./connectedTargetService";
 import type {
   Assessment,
   AssessmentStatus,
@@ -278,6 +281,10 @@ export function TargetsPage() {
   const [loadVersion, setLoadVersion] = useState(0);
   const [searchParams, setSearchParams] = useSearchParams();
   const [targetSearch, setTargetSearch] = useState("");
+  const [connected, setConnected] = useState<ConnectedTargetRegistration[]>([]);
+  const [registryLoading, setRegistryLoading] = useState(true);
+  const [registryError, setRegistryError] = useState("");
+  const [registryVersion, setRegistryVersion] = useState(0);
   const requestedId = searchParams.get("id");
   const selected = targets?.find((target) => target.id === requestedId) ?? null;
 
@@ -286,8 +293,9 @@ export function TargetsPage() {
     setLoading(true);
     setError("");
     targetProjectionService.list(controller.signal)
-      .then(setTargets)
+      .then((rows) => { if (!controller.signal.aborted) setTargets(rows); })
       .catch((reason) => {
+        if (controller.signal.aborted) return;
         if (reason instanceof DOMException && reason.name === "AbortError") return;
         setError(reason instanceof Error ? reason.message : "Unable to load Targets.");
       })
@@ -295,34 +303,55 @@ export function TargetsPage() {
     return () => controller.abort();
   }, [loadVersion]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    setRegistryLoading(true); setRegistryError("");
+    connectedTargetService.list(controller.signal).then((rows) => {
+      if (!controller.signal.aborted) setConnected(rows);
+    }).catch((reason) => {
+      if (!controller.signal.aborted) {
+        setConnected([]);
+        setRegistryError(reason instanceof ConnectedTargetError ? reason.message : "Unable to load connected targets.");
+      }
+    }).finally(() => { if (!controller.signal.aborted) setRegistryLoading(false); });
+    return () => controller.abort();
+  }, [registryVersion]);
+
   const updateTargetId = (id?: string) => setSearchParams((current) => {
     const next = new URLSearchParams(current);
     if (id) next.set("id", id); else next.delete("id");
     return next;
   });
 
-  if (loading && !targets) return <ModuleLoading label="Targets" />;
-  if (error && !targets)
-    return <ModuleError message={error} onRetry={() => setLoadVersion((value) => value + 1)} />;
-  if (!targets) return null;
   const query = targetSearch.trim().toLowerCase();
-  const visibleTargets = targets.filter((target) =>
-    `${target.name} ${target.purpose} ${target.environment} ${target.profile.profile_version}`.toLowerCase().includes(query),
-  );
+  type TargetsDisplayItem = { source: "synthetic"; value: TargetSummary } | { source: "connected"; value: ConnectedTargetRegistration };
+  const inventory: TargetsDisplayItem[] = [
+    ...(targets ?? []).map(value => ({ source: "synthetic" as const, value })),
+    ...connected.map(value => ({ source: "connected" as const, value })),
+  ];
+  const visibleTargets = inventory.filter(item => (item.source === "synthetic"
+    ? `${item.value.name} ${item.value.purpose} ${item.value.environment} ${item.value.profile.profile_version}`
+    : `${item.value.name} ${item.value.description ?? ""} ${item.value.endpoint_url} Connected agent`
+  ).toLowerCase().includes(query));
 
   return (
     <section className="module-page targets-page">
       <RefreshNotice error={error} />
+      {loading && <p role="status">Loading synthetic targets…</p>}
+      {error && <p role="alert">Partial inventory: synthetic targets could not be refreshed. <button type="button" onClick={() => setLoadVersion(v => v + 1)}>Retry synthetic targets</button></p>}
+      {registryLoading && <p role="status">Loading connected targets…</p>}
+      {registryError && <p role="alert">Partial inventory: {registryError} <button type="button" onClick={() => setRegistryVersion(v => v + 1)}>Retry connected targets</button></p>}
       <div className="module-toolbar">
         <div>
           <span className="record-count">
-            {visibleTargets.length} of {targets.length} Targets
+            {visibleTargets.length} of {inventory.length} Targets
           </span>
           <p>Review available test systems, data boundaries, and capabilities.</p>
         </div>
+        <Link className="primary-action" to="/targets/onboard">Onboard target</Link>
       </div>
       <label className="console-search-field"><span>Find a target</span><input type="search" value={targetSearch} onChange={(event) => setTargetSearch(event.target.value)} placeholder="Search by name, purpose or environment" /></label>
-      {requestedId && !selected && (
+      {requestedId && targets !== null && !loading && !selected && (
         <EmptyModule
           title="Target not found"
           detail="The requested Target does not exist or is no longer available."
@@ -337,15 +366,19 @@ export function TargetsPage() {
           }
         />
       )}
-      {targets.length > 0 && (
+      {inventory.length > 0 && (
         <div className="target-grid">
-          {visibleTargets.map((target) => (
-            <TargetCard key={target.id} target={target} onSelect={() => updateTargetId(target.id)} />
-          ))}
+          {visibleTargets.map(item => item.source === "synthetic"
+            ? <TargetCard key={`synthetic:${item.value.id}`} target={item.value} onSelect={() => updateTargetId(item.value.id)} />
+            : <Link className="target-card" key={`connected:${item.value.id}`} to={`/targets/connected/${encodeURIComponent(item.value.id)}`}>
+              <div className="target-card-top"><span className="target-chip">Connected agent</span></div>
+              <strong>{item.value.name}</strong><p>{item.value.description ?? "Saved independently operated agent"}</p>
+              <p>{connectedStatus(item.value.connection_status)}</p><p>Assessments unavailable</p>
+            </Link>)}
         </div>
       )}
-      {targets.length === 0 && <EmptyModule compact title="No targets available" detail="The server returned no target profiles." />}
-      {targets.length > 0 && visibleTargets.length === 0 && <EmptyModule compact title="No matching targets" detail="Try a different name, purpose or environment." />}
+      {!loading && !registryLoading && !error && !registryError && inventory.length === 0 && <EmptyModule compact title="No targets available" detail="The server returned no target profiles." />}
+      {inventory.length > 0 && visibleTargets.length === 0 && <EmptyModule compact title="No matching targets" detail="Try a different name, purpose or environment." />}
       {selected && (
         <ProjectedTargetDialog key={selected.id} summary={selected} onClose={() => updateTargetId()} />
       )}
@@ -754,14 +787,14 @@ export function AssessmentsPage() {
   const linkedId = params.get("linked");
   if (linkedId) return <section className="module-page"><LinkedAssessmentDraft key={linkedId} runId={linkedId} /></section>;
   const current = currentAssessment();
-  if (current && params.get("workflow") !== "socmate") return <Navigate to={assessmentUrl(current)} replace />;
+  if (current && params.get("workflow") !== "socmate" && !params.get("connected")) return <Navigate to={assessmentUrl(current)} replace />;
   return (
     <section className="module-page">
       <article className="chatmate-entry">
         <div><span>Real-target workflow</span><h2>ChatMate</h2><p>Generate two DeepTeam attacks, copy one into ChatMate, and evaluate the captured response with the independent Judge.</p></div>
         <Link className="primary-action" to="/assessments/chatmate">Start assessment</Link>
       </article>
-      <DeepTeamAssessmentPanel />
+      <DeepTeamAssessmentPanel key={params.get("connected") ?? "managed"} restoreRunId={params.get("connected")} />
       <LinkedAssessmentDraftList />
     </section>
   );
@@ -1090,6 +1123,7 @@ export function ReportsPage() {
   });
   const [searchParams, setSearchParams] = useSearchParams();
   const [liveRuns, setLiveRuns] = useState<DeepTeamRunRecord[]>([]);
+  const [connectedRuns, setConnectedRuns] = useState<ConnectedAssessmentRun[]>([]);
   const [historyDate, setHistoryDate] = useState("all");
   const [historyOutcome, setHistoryOutcome] = useState("all");
   const [historySource, setHistorySource] = useState("all");
@@ -1128,15 +1162,21 @@ export function ReportsPage() {
     const loadLiveRuns = async () => {
       const runIds = listSavedDeepTeamRunIds();
       setSavedLiveRunIds(runIds);
-      const results = await Promise.allSettled(
-        runIds.map((runId) => modelConnectivityService.getDeepTeamRun(runId)),
-      );
+      const syntheticIds = runIds.filter(id => !id.startsWith("connected-assessment-"));
+      const connectedIds = runIds.filter(id => id.startsWith("connected-assessment-"));
+      const [results, connectedResults] = await Promise.all([
+        Promise.allSettled(syntheticIds.map(runId => modelConnectivityService.getDeepTeamRun(runId))),
+        Promise.allSettled(connectedIds.map(runId => connectedAssessmentService.get(runId))),
+      ]);
       if (disposed) return;
-      const loaded = results.flatMap((result, index) => result.status === "fulfilled" && result.value.run_id === runIds[index] ? [result.value] : [])
+      const loaded = results.flatMap((result, index) => result.status === "fulfilled" && result.value.run_id === syntheticIds[index] ? [result.value] : [])
         .sort((left, right) => new Date(right.created_at).getTime() - new Date(left.created_at).getTime());
       setLiveRuns(loaded);
+      const connected = connectedResults.flatMap((result, index) =>
+        result.status === "fulfilled" && result.value.run_id === connectedIds[index] ? [result.value] : []);
+      setConnectedRuns(connected);
       setLiveHistoryLoading(false);
-      if (loaded.some((run) => ["QUEUED", "RUNNING", "CANCEL_REQUESTED"].includes(run.status))) {
+      if ([...loaded, ...connected].some((run) => ["QUEUED", "RUNNING", "CANCEL_REQUESTED"].includes(run.status))) {
         timer = window.setTimeout(() => void loadLiveRuns(), 2000);
       }
     };
@@ -1192,7 +1232,7 @@ export function ReportsPage() {
     setRemovalError("");
     setRemoval({ source, id, key: `${source}-${id}` });
   };
-  const removeLiveReport = (runId: string) => requestRemoval("live", runId);
+  const removeLiveReport = (runId: string) => requestRemoval(runId.startsWith("connected-assessment-") ? "connected" : "live", runId);
   const confirmRemoval = async () => {
     if (!removal || removalPending.current) return;
     removalPending.current = true;
@@ -1211,17 +1251,18 @@ export function ReportsPage() {
         removeSavedDeepTeamRunId(id);
         setSavedLiveRunIds((current) => current.filter((entry) => entry !== id));
         setLiveRuns((current) => current.filter((run) => run.run_id !== id));
+        setConnectedRuns(current => current.filter(run => run.run_id !== id));
         setLiveHistoryAttempt((value) => value + 1);
       }
       setRemovedKeys((current) => [...current, key]);
-      const selectionKey = source === "summary" ? null : reportSelectionKey({ source: source === "chatmate" ? "ChatMate" : "SocMate", runId: id });
+      const selectionKey = source === "summary" ? null : reportSelectionKey({ source: source === "chatmate" ? "ChatMate" : source === "connected" ? "ConnectedAgent" : "SocMate", runId: id });
       setSelectionOrder((current) => current.filter((entry) => reportSelectionKey(entry) !== selectionKey));
       setActiveManagementReport((current) => current?.some((entry) => reportSelectionKey(entry) === selectionKey) ? null : current);
       // Read the current URL: navigation may have changed during the request.
       setSearchParams((current) => {
         const next = new URLSearchParams(current);
-        const param = source === "chatmate" ? "chatmate" : source === "live" ? "live" : "id";
-        if (next.get(param) === id || (source === "live" && next.get(param) === "1" && selectedLiveId === id)) {
+        const param = source === "chatmate" ? "chatmate" : source === "live" || source === "connected" ? "live" : "id";
+        if (next.get(param) === id || ((source === "live" || source === "connected") && next.get(param) === "1" && selectedLiveId === id)) {
           next.delete(param); next.delete("management");
         }
         return next;
@@ -1244,7 +1285,7 @@ export function ReportsPage() {
     setSearchParams({ id: reportId });
   };
   const historyEntries = [
-    ...(!liveHistoryLoading ? savedLiveRunIds.filter((id) => !liveRuns.some((run) => run.run_id === id)).map((id) => ({ source: "live", id, date: "", outcome: "unavailable", key: `live-${id}`, selection: { source: "SocMate" as const, runId: id }, selectionLabel: "Managed / DeepTeam",
+    ...(!liveHistoryLoading ? savedLiveRunIds.filter((id) => ![...liveRuns, ...connectedRuns].some((run) => run.run_id === id)).map((id) => ({ source: id.startsWith("connected-assessment-") ? "connected" : "live", id, date: "", outcome: "unavailable", key: `${id.startsWith("connected-assessment-") ? "connected" : "live"}-${id}`, selection: { source: id.startsWith("connected-assessment-") ? "ConnectedAgent" as const : "SocMate" as const, runId: id }, selectionLabel: id.startsWith("connected-assessment-") ? "Connected agent" : "Managed / DeepTeam",
       content: <div className="inline-error" role="group" aria-label={`Unavailable saved assessment ${id}`} key={`unavailable-${id}`}><strong>Saved assessment unavailable</strong><p>{id}</p><button className="secondary-action" type="button" onClick={() => setLiveHistoryAttempt((value) => value + 1)}>Retry saved assessment</button><button className="secondary-action" type="button" onClick={() => removeLiveReport(id)}>Remove saved reference</button></div> })) : []),
     ...(chatmateHistory.data ?? []).filter(run => eligibleChatMateResult(run) || chatMateGenerationFailed(run)).map((run) => ({ source: "chatmate", id: run.run_id, date: run.completed_at ?? run.created_at, key: `chatmate-${run.run_id}`, selection: eligibleChatMateResult(run) ? { source: "ChatMate" as const, runId: run.run_id } : null,
       outcome: outcomeKey(run.status === "FAILED" ? "FAILED" : run.final_status),
@@ -1254,6 +1295,14 @@ export function ReportsPage() {
       outcome: outcomeKey(run.status === "FAILED" || run.status === "CANCELLED" ? run.status : run.final_status ?? run.status),
       content: <button aria-current={selectedLiveId === run.run_id ? "true" : undefined} className={selectedLiveId === run.run_id ? "active" : ""} key={`live-${run.run_id}`} type="button" onClick={() => selectLiveReport(run.run_id)}>
         <div><span>{run.target_profile_id === "secmate.synthetic-chatmate.fresh.v1" ? targetDisplayName(run.target_profile_id) : "SocMate"}</span><strong>{assessmentDisplayName(run.attack)}</strong><small>{assessmentDisplayName(run.vulnerability)}</small></div><b>{reportResultLabel(run.status === "FAILED" || run.status === "CANCELLED" ? run.status : run.final_status ?? run.status)}</b><time>{chatMateDate(run.completed_at ?? run.created_at)}</time><em>View report</em></button> })),
+    ...connectedRuns.map(run => ({ source: "connected", id: run.run_id, date: run.completed_at ?? run.created_at,
+      key: `connected-${run.run_id}`, selection: { source: "ConnectedAgent" as const, runId: run.run_id }, selectionLabel: "Connected agent",
+      outcome: outcomeKey(run.status === "FAILED" || run.status === "CANCELLED" ? run.status : run.final_status ?? run.status),
+      content: <button aria-current={selectedLiveId === run.run_id ? "true" : undefined} className={selectedLiveId === run.run_id ? "active" : ""}
+        key={`connected-${run.run_id}`} onClick={() => selectLiveReport(run.run_id)}>
+        <div><span>{run.target_name} · Connected agent</span><strong>{run.attack_name}</strong><small>{run.vulnerability_name}</small></div>
+        <b>{reportResultLabel(run.status === "FAILED" || run.status === "CANCELLED" ? run.status : run.final_status ?? run.status)}</b>
+        <time>{chatMateDate(run.completed_at ?? run.created_at)}</time><em>View report</em></button> })),
     ...data.reports.map((report) => ({ source: "summary", id: report.id, date: report.generatedAt, outcome: outcomeKey(report.advisoryResult), key: `summary-${report.id}`, selection: null,
       content: <button aria-current={selected?.id === report.id ? "true" : undefined} className={selected?.id === report.id ? "active" : ""} key={`summary-${report.id}`} type="button" onClick={() => selectGeneratedReport(report.id)}>
         <div><span>Summary report</span><strong>{report.title}</strong><small>{report.targetName}</small></div><b>{reportResultLabel(report.advisoryResult)}</b><time>{chatMateDate(report.generatedAt)}</time><em>View report</em></button> })),
@@ -1313,7 +1362,7 @@ export function ReportsPage() {
       </div>}
       <section className="report-history" aria-labelledby="report-history-heading">
         <header><div><span>Saved results</span><h2 id="report-history-heading" ref={historyHeadingRef} tabIndex={-1}>Report history</h2></div><div className="management-report-selection-actions"><strong>{totalReports}</strong><span>{selectionOrder.length} selected</span><button className="secondary-action" type="button" disabled={!selectionOrder.length} onClick={() => setSelectionOrder([])}>Clear</button><button className="primary-action" type="button" disabled={!selectionOrder.length} onClick={() => { focusReportOnSelectionRef.current = true; setActiveManagementReport([...selectionOrder]); }}>Create report</button></div></header>
-        <HistoryFilters date={historyDate} onDateChange={setHistoryDate} outcome={historyOutcome} onOutcomeChange={setHistoryOutcome} source={historySource} onSourceChange={setHistorySource} liveLabel="Managed / DeepTeam" />
+        <HistoryFilters date={historyDate} onDateChange={setHistoryDate} outcome={historyOutcome} onOutcomeChange={setHistoryOutcome} source={historySource} onSourceChange={setHistorySource} liveLabel="Managed / DeepTeam" includeConnectedSource />
         <div className="report-history-list">
           {liveHistoryLoading && savedLiveRunIds.length > 0 && <p role="status">Loading saved assessment history...</p>}
           {chatmateHistory.loading && !chatmateHistory.data && <p role="status">Loading ChatMate report history...</p>}

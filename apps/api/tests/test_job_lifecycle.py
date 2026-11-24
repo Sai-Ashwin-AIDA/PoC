@@ -142,7 +142,9 @@ def test_worker_reads_sealed_input_even_if_file_changes_during_execution(tmp_pat
     assert json.loads(output.read_text()) == {"original": True}
 
 
-@pytest.mark.parametrize("kind", sorted(jobs.KINDS))
+# These fixtures exercise the original synthetic/manual publication contracts.
+# Connected stages have distinct capture/uncertainty recovery fixtures.
+@pytest.mark.parametrize("kind", ["CRITIC", "GENERATION", "JUDGE", "SYNTHETIC", "TARGET_SMOKE"])
 def test_verified_completion_recovery_never_calls_popen(tmp_path, monkeypatch, kind):
     session = accepted(tmp_path, kind)
     process = session.launch([sys.executable, "-c", "print('completed once')"], stdout=jobs.subprocess.PIPE, stderr=jobs.subprocess.PIPE, text=True)

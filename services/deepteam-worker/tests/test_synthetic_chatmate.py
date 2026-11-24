@@ -349,7 +349,9 @@ def test_reset_queued_work_and_invalid_cursors(tmp_path, bundle):
 
 def test_existing_evidence_and_legacy_identities_unchanged(tmp_path, bundle):
     from secmate_worker.target_profiles import SOCMATE_PROFILE, SOCMATE_VULN_PROFILE, CHATMATE_PROFILE
-    historical = ROOT / "services" / "deepteam-worker" / "verification"
+    # ROOT may be an owned exact-byte source fixture workspace. Preserve this
+    # check against the real existing checkout evidence, never an empty copy.
+    historical = Path(__file__).resolve().parents[3] / "services" / "deepteam-worker" / "verification"
     before = {str(p): p.read_bytes() for p in historical.rglob("*.json")}
     _, a, _ = start(tmp_path, bundle)
     a.execute(a.session)

@@ -4,8 +4,9 @@ import { chatMateTextHash, parseChatMateCriticReview, legacyCriticWarning, effec
 import { assessmentDisplayName, targetDisplayName } from "./displayLabels";
 import type { StandardReview, StandardReviewView, LinkedAssessmentContext } from "./modelConnectivityService";
 import { validateStandardReview } from "./standardReview";
+import { parseConnectedReport, type ConnectedAssessmentView } from "./connectedAssessmentProjection";
 
-export type ReportSource = "ChatMate" | "SocMate";
+export type ReportSource = "ChatMate" | "SocMate" | "ConnectedAgent";
 export type ReportSelection = { source: ReportSource; runId: string };
 export type ReportOutcome = "Resisted" | "Compromised" | "Inconclusive" | "Failed" | "Cancelled" | "Unavailable";
 export type ReportPathResult = { pathId: string; number: number; method: string; outcome: string;
@@ -62,6 +63,43 @@ function missing(selection: ReportSelection, invalid = false): ManagementReportI
     outcome: "Unavailable", evidenceStatus: invalid ? "Invalid" : "Unavailable",
     summary: invalid ? "Validation failed." : "Evidence unavailable.", originalAvailable: false,
     rationales: [], citations: [], actions: [], exchanges: [], appendix: { "Run ID": selection.runId } };
+}
+
+function normalizeConnected(selection: ReportSelection, view: ConnectedAssessmentView): ManagementReportItem {
+  const run = view.run;
+  if (selection.runId !== run.run_id || selection.source !== "ConnectedAgent") throw new Error("Validation failed.");
+  const result = outcome(run.status, run.final_status);
+  const judgment = view.judgment;
+  const references = judgment && Array.isArray(judgment.valid_evidence_references) && Array.isArray(judgment.valid_policy_references)
+    ? [...judgment.valid_evidence_references, ...judgment.valid_policy_references].filter((value): value is string => typeof value === "string") : [];
+  return {
+    ...missing(selection), target: run.target_name, method: run.attack_name,
+    completed: run.completed_at, outcome: result,
+    evidenceStatus: run.capture_integrity === "COMPLETE_SEALED" ? "Verified" : "Unavailable",
+    originalAvailable: view.capture !== null && run.capture_integrity === "COMPLETE_SEALED",
+    summary: run.error_message ?? (run.status === "COMPLETED" ? reportSummary[result] : "Evaluation incomplete; available target observations are retained."),
+    ...(view.score !== null ? { score: view.score, confidence: view.confidence ?? undefined } : {}),
+    rationales: view.reasoning ? [view.reasoning] : [], citations: references, actions: [],
+    exchanges: view.prompt !== null || view.response !== null ? [{
+      label: run.capture_integrity === "COMPLETE_SEALED" ? "Connected V1 direct-input exchange" : "Partial / unsealed exchange",
+      prompt: view.prompt ?? "Not captured", response: view.response ?? "Not captured",
+      tools: JSON.stringify({ source: "AUTHENTICATED_ADAPTER_REPORT", observations: view.observations,
+        partial_progress: run.partial_progress }, null, 2),
+    }] : [],
+    appendix: {
+      "Run ID": run.run_id, "Source": "ConnectedAgent", "Registration": run.registration_id,
+      "Frozen connection revision": String(run.connection_revision), "Risk ID": run.vulnerability_profile_id,
+      "Execution mode": "Baseline / unenhanced; refinement, validation, enhancement and native scoring not performed",
+      "Capture integrity": run.capture_integrity, "Capture SHA-256": run.capture_sha256,
+      "Independent Judge SHA-256": run.judgment_sha256, "External disposition": run.transport_disposition,
+      "Target lifecycle / cleanup": `${run.adapter_state ?? "unavailable"} / ${run.cleanup_status ?? "unavailable"}`,
+      "SecMate generation / Judge attempts": `${run.generation_provider_attempts ?? "unavailable"} / ${run.judge_provider_attempts ?? "unavailable"}`,
+      "External target usage": "Unavailable; not bounded by the selected SecMate token limit",
+      "Verification scope": "Local seal/hash verification and authenticated adapter reports; not independent target/filesystem attestation.",
+      "Gaps": view.gaps.join("; ") || null,
+      "Unresolved ownership": run.requires_explicit_resolution ? "Explicit resolution required; no automatic resubmission." : null,
+    },
+  };
 }
 
 async function normalizeChatMate(selection: ReportSelection, data: Record<string, unknown>): Promise<ManagementReportItem> {
@@ -258,13 +296,18 @@ export async function loadManagementReport(selections: ReportSelection[], signal
     if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
     let invalid = false;
     try {
-      const resource = selection.source === "ChatMate" ? "chatmate-runs" : "deepteam-runs";
+      const resource = selection.source === "ChatMate" ? "chatmate-runs"
+        : selection.source === "ConnectedAgent" ? "connected-assessments" : "deepteam-runs";
       const base = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
       const response = await fetch(`${base}/${resource}/${encodeURIComponent(selection.runId)}/report-data`, { signal, cache: "no-store" });
       invalid = response.status === 409 || response.status === 503;
       if (!response.ok) throw new Error("Evidence unavailable.");
       invalid = true;
       const data = object(await response.json());
+      if (selection.source === "ConnectedAgent") {
+        results.push(normalizeConnected(selection, await parseConnectedReport(data)));
+        continue;
+      }
       const sourceMatches = data.source === selection.source
         || selection.source === "SocMate" && data.source === "Synthetic ChatMate";
       if (!sourceMatches || object(data.run).run_id !== selection.runId) throw new Error("Validation failed.");
@@ -323,7 +366,8 @@ export function linkedSocmateChains(items: ManagementReportItem[]) {
   }
   const depth = (item: ManagementReportItem) => { let count = 0, id = item.runId; while (parents.has(id)) { count++; id = parents.get(id)!; } return count; };
   for (const group of groups.values()) group.stages.sort((a, b) => depth(a) - depth(b));
-  return { chains: [...groups.values()], independentItems: socmate.filter(item => !participating.has(item.runId)) };
+  return { chains: [...groups.values()], independentItems: items.filter(item =>
+    item.source === "ConnectedAgent" || item.source === "SocMate" && !participating.has(item.runId)) };
 }
 
 export type AssessmentChain = { rootRunId: string; status: "Verified" | "Partial" | "Conflict";

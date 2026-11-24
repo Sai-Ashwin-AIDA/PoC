@@ -3,6 +3,14 @@ from . import chatmate_runs as chat, chatmate_critic as critic, deepteam_runs as
 from .run_store import RunStore, RunStoreError, digest
 
 
+def connected_report_data(run_id, service):
+    """Distinct connected source, never a synthetic/manual report alias."""
+    result = service.report_data(run_id)
+    if result.get("source") != "ConnectedAgent" or result.get("run_id") != run_id:
+        raise RunStoreError("Connected report source binding failed.")
+    return result
+
+
 def chatmate_report_data(run_id):
     run = chat.get_chatmate_run(run_id)
     if run is None:

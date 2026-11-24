@@ -27,6 +27,8 @@ const AssessmentsPage = lazy(() => import("./ModulePages").then((module) => ({ d
 const FindingsPage = lazy(() => import("./ModulePages").then((module) => ({ default: module.FindingsPage })));
 const ReportsPage = lazy(() => import("./ModulePages").then((module) => ({ default: module.ReportsPage })));
 const TargetsPage = lazy(() => import("./ModulePages").then((module) => ({ default: module.TargetsPage })));
+const TargetOnboardingPage = lazy(() => import("./TargetOnboardingPage").then((module) => ({ default: module.TargetOnboardingPage })));
+const ConnectedTargetPage = lazy(() => import("./ConnectedTargetPage").then((module) => ({ default: module.ConnectedTargetPage })));
 const SettingsPage = lazy(() => import("./SettingsPage").then((module) => ({ default: module.SettingsPage })));
 
 type PageKey = "dashboard" | "targets" | "assessments" | "findings" | "reports" | "settings";
@@ -85,6 +87,8 @@ function AppRoutes() {
         path="/assessments/chatmate"
         element={session ? <AuthenticatedShell activePage="assessments" content={<ChatMatePage />} session={session} onLogout={logout} /> : <RequireLogin />}
       />
+      <Route path="/targets/onboard" element={session ? <AuthenticatedShell activePage="targets" content={<TargetOnboardingPage />} session={session} onLogout={logout} /> : <RequireLogin />} />
+      <Route path="/targets/connected/:targetId" element={session ? <AuthenticatedShell activePage="targets" content={<ConnectedTargetPage />} session={session} onLogout={logout} /> : <RequireLogin />} />
       {(Object.keys(pageLabels) as PageKey[]).map((page) => (
         <Route
           key={page}

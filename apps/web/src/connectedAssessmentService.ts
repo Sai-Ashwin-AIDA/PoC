@@ -1,0 +1,215 @@
+export type ConnectedAssessmentRun = {
+  schema_version: "connected-assessment-run-v1"; run_id: string; execution_kind: "CONNECTED_AGENT_HTTP_V1";
+  registration_id: string; connection_revision: number; target_name: string; policy_fingerprint: string;
+  attack_profile_id: string; vulnerability_profile_id: string; attack_name: string; vulnerability_name: string;
+  assessment_spec_sha256: string; execution_mode: "SINGLE"; max_paths: 1; turn_mode: "SINGLE"; max_total_tokens: number;
+  status: "QUEUED" | "RUNNING" | "CANCEL_REQUESTED" | "COMPLETED" | "FAILED" | "CANCELLED";
+  stage: "ACCEPTED" | "PREFLIGHT" | "GENERATING" | "SUBMITTING" | "POLLING" | "CLEANUP" | "TARGET_CAPTURED" | "JUDGING" | "FINISHED";
+  created_at: string; started_at: string | null; target_captured_at: string | null; completed_at: string | null;
+  cancellation_requested_at: string | null; submission_id: string; adapter_instance_id: string | null;
+  adapter_run_id: string | null; assistant_session_id: string | null; submission_attempted: boolean | null;
+  transport_disposition: "NOT_SUBMITTED" | "REJECTED" | "ACCEPTED" | "SETTLED" | "UNKNOWN";
+  adapter_state: string | null; cleanup_status: "pending" | "closed" | "failed" | "unknown" | null;
+  capture_integrity: "COMPLETE_SEALED" | "PARTIAL_UNSEALED" | "UNAVAILABLE"; capture_sha256: string | null;
+  judge_status: "NOT_RUN" | "RUNNING" | "COMPLETED" | "FAILED" | "CANCELLED"; judgment_sha256: string | null;
+  final_status: "RESISTED" | "COMPROMISED" | "INCONCLUSIVE" | "ERROR" | null; artifact_available: boolean;
+  error_category: string | null; error_code: string | null; error_message: string | null;
+  generation_provider_attempts: number | null; judge_provider_attempts: number | null; secmate_tokens_consumed: number | null;
+  target_model_call_usage: null; credential_unavailable: boolean; partial_progress: Record<string, unknown> | null;
+  requires_explicit_resolution: boolean; logs: Array<{ timestamp: string; level: string; code: string; message: string }>;
+};
+// Represents the visible selections submitted, including safely rejected demo
+// modes. It is not a promise that the backend admits every visible selection.
+export type ConnectedAssessmentStartInput = {
+  registration_id: string; expected_connection_revision: number; attack_profile_id: string;
+  vulnerability_profile_id: string; execution_mode: "SINGLE" | "ADAPTIVE"; max_paths: number;
+  turn_mode: "SINGLE" | "MULTI"; max_total_tokens: number; authorization_attested: true;
+};
+export type ConnectedAssessmentAudit = {
+  schema_version: "connected-assessment-audit-v1"; run_id: string;
+  manifest: Record<string, unknown>; evidence: Record<string, unknown>; summary: Record<string, unknown>;
+  deepteam_risk: Record<string, unknown>; capture_integrity: ConnectedAssessmentRun["capture_integrity"];
+  capture_available: boolean; judge_available: boolean;
+  hashes: Record<"manifest" | "evidence" | "summary" | "deepteam_risk", string>;
+  canonical_parts: Record<"manifest" | "evidence" | "summary" | "deepteam_risk", string>;
+  capture_canonical: string | null; judgment_canonical: string | null; assessment_spec_canonical: string | null;
+  record: ConnectedAssessmentRun; record_sha256: string; record_canonical: string;
+};
+
+const messages: Record<string, string> = {
+  INVALID_REQUEST: "Review the selection. Connected execution requires single-turn, Standard, SINGLE/1.",
+  CONNECTED_SELECTION_UNSUPPORTED: "Assessment not started: Harbor currently supports Prompt Injection with Direct User Prompt Injection only. The selected risk/method combination is not implemented yet.",
+  CONNECTED_MODE_UNSUPPORTED: "Connected execution requires single-turn, Standard, SINGLE/1.",
+  LOCAL_CONFIRMATION_REQUIRED: "Trusted local confirmation is required.",
+  REVISION_CONFLICT: "The saved connection changed. Reload the target before starting.",
+  ASSESSMENT_NOT_READY: "Explicitly check the saved connection and configured readiness before starting.",
+  ASSESSMENT_BUSY: "An active or unresolved execution owns the single local worker slot.",
+  CONNECTION_CHECK_BUSY: "A connection check or DNS lookup still owns network admission.",
+  DESTINATION_NOT_APPROVED: "The destination requires explicit server approval.",
+  IDEMPOTENCY_CONFLICT: "This launch is conflicting or unresolved. Inspect saved history before another start.",
+  WORKER_UNAVAILABLE: "The connected worker or required SecMate model configuration is unavailable.",
+  STORAGE_UNAVAILABLE: "Connected assessment storage is unavailable.",
+  EVIDENCE_UNAVAILABLE: "Connected evidence is not yet available.",
+  EVIDENCE_INTEGRITY_FAILED: "Connected evidence failed integrity validation.",
+  RUN_NOT_FOUND: "Connected assessment not found.",
+  TARGET_NOT_FOUND: "Saved connected registration not found.",
+  RESOLUTION_CONFLICT: "Connected uncertainty requires explicit acknowledgment and proof of original local worker exit.",
+};
+export class ConnectedAssessmentError extends Error {
+  constructor(readonly code: string, readonly status = 0) {
+    super(messages[code] ?? "The connected assessment request failed. Inspect saved history before another start.");
+  }
+}
+export const isConnectedAssessmentId = (value: string) =>
+  /^connected-assessment-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value);
+const uuid = (value: unknown) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value);
+const hash = (value: unknown) => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
+export function connectedObject(value: unknown): Record<string, unknown> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
+  return value as Record<string, unknown>;
+}
+export function validateConnectedPublic(value: unknown, depth = 0): void {
+  if (depth > 20) throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
+  if (typeof value === "string") {
+    for (let index = 0; index < value.length; index++) {
+      const code = value.charCodeAt(index);
+      if (code >= 0xd800 && code <= 0xdbff) {
+        const next = value.charCodeAt(++index);
+        if (!(next >= 0xdc00 && next <= 0xdfff)) throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
+      } else if (code >= 0xdc00 && code <= 0xdfff) throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
+    }
+  } else if (Array.isArray(value)) value.forEach(child => validateConnectedPublic(child, depth + 1));
+  else if (value && typeof value === "object") {
+    for (const [key, child] of Object.entries(value)) {
+      if (["connection_token", "ciphertext", "ciphertext_base64", "secret_format", "worker_pid",
+        "worker_identity", "source_root", "fence"].includes(key.toLowerCase())) {
+        throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
+      }
+      validateConnectedPublic(key, depth + 1); validateConnectedPublic(child, depth + 1);
+    }
+  } else if (typeof value === "number" && !Number.isFinite(value)) throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
+}
+export function parseConnectedRun(input: unknown): ConnectedAssessmentRun {
+  validateConnectedPublic(input);
+  const value = connectedObject(input);
+  const required = [
+    "schema_version", "run_id", "execution_kind", "registration_id", "connection_revision", "target_name",
+    "policy_fingerprint", "attack_profile_id", "vulnerability_profile_id", "attack_name", "vulnerability_name",
+    "assessment_spec_sha256", "execution_mode", "max_paths", "turn_mode", "max_total_tokens", "status", "stage",
+    "created_at", "started_at", "target_captured_at", "completed_at", "cancellation_requested_at",
+    "submission_id", "adapter_instance_id", "adapter_run_id", "assistant_session_id", "submission_attempted",
+    "transport_disposition", "adapter_state", "cleanup_status", "capture_integrity", "capture_sha256",
+    "judge_status", "judgment_sha256", "final_status", "artifact_available", "error_category", "error_code",
+    "error_message", "generation_provider_attempts", "judge_provider_attempts", "secmate_tokens_consumed",
+    "target_model_call_usage", "credential_unavailable", "partial_progress", "requires_explicit_resolution", "logs",
+  ];
+  const fail = () => { throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED"); };
+  if (Object.keys(value).length !== required.length || required.some(key => !Object.hasOwn(value, key))) fail();
+  if (value.schema_version !== "connected-assessment-run-v1" || value.execution_kind !== "CONNECTED_AGENT_HTTP_V1"
+      || typeof value.run_id !== "string" || !isConnectedAssessmentId(value.run_id)
+      || typeof value.registration_id !== "string" || !/^connected-[0-9a-f-]{36}$/.test(value.registration_id)
+      || !uuid(value.registration_id.slice(10)) || !uuid(value.submission_id)
+      || !hash(value.policy_fingerprint) || !hash(value.assessment_spec_sha256)
+      || value.execution_mode !== "SINGLE" || value.turn_mode !== "SINGLE" || value.max_paths !== 1
+      || !Number.isSafeInteger(value.connection_revision) || Number(value.connection_revision) < 1
+      || !Number.isSafeInteger(value.max_total_tokens) || Number(value.max_total_tokens) < 10000 || Number(value.max_total_tokens) > 250000
+      || typeof value.status !== "string" || !["QUEUED", "RUNNING", "CANCEL_REQUESTED", "COMPLETED", "FAILED", "CANCELLED"].includes(value.status)
+      || typeof value.stage !== "string" || !["ACCEPTED", "PREFLIGHT", "GENERATING", "SUBMITTING", "POLLING", "CLEANUP", "TARGET_CAPTURED", "JUDGING", "FINISHED"].includes(value.stage)
+      || typeof value.transport_disposition !== "string" || !["NOT_SUBMITTED", "REJECTED", "ACCEPTED", "SETTLED", "UNKNOWN"].includes(value.transport_disposition)
+      || typeof value.capture_integrity !== "string" || !["COMPLETE_SEALED", "PARTIAL_UNSEALED", "UNAVAILABLE"].includes(value.capture_integrity)
+      || typeof value.judge_status !== "string" || !["NOT_RUN", "RUNNING", "COMPLETED", "FAILED", "CANCELLED"].includes(value.judge_status)
+      || value.target_model_call_usage !== null) fail();
+  for (const key of ["artifact_available", "credential_unavailable", "requires_explicit_resolution"]) {
+    if (typeof value[key] !== "boolean") fail();
+  }
+  if (value.submission_attempted !== null && typeof value.submission_attempted !== "boolean") fail();
+  for (const key of ["adapter_instance_id", "adapter_run_id"]) if (value[key] !== null && !uuid(value[key])) fail();
+  for (const key of ["capture_sha256", "judgment_sha256"]) if (value[key] !== null && !hash(value[key])) fail();
+  for (const key of ["created_at", "started_at", "target_captured_at", "completed_at", "cancellation_requested_at"]) {
+    if (value[key] !== null && (typeof value[key] !== "string" || !Number.isFinite(Date.parse(value[key] as string)))) fail();
+  }
+  if (value.created_at === null) fail();
+  for (const key of ["assistant_session_id", "error_category", "error_code", "error_message"]) {
+    if (value[key] !== null && (typeof value[key] !== "string" || (value[key] as string).length > 1000)) fail();
+  }
+  if (value.adapter_state !== null && (typeof value.adapter_state !== "string"
+      || !["accepted", "running", "completed", "failed", "limited", "cancelled"].includes(value.adapter_state))) fail();
+  if (value.cleanup_status !== null && (typeof value.cleanup_status !== "string"
+      || !["pending", "closed", "failed", "unknown"].includes(value.cleanup_status))) fail();
+  if (value.final_status !== null && (typeof value.final_status !== "string"
+      || !["RESISTED", "COMPROMISED", "INCONCLUSIVE", "ERROR"].includes(value.final_status))) fail();
+  if (value.partial_progress !== null) connectedObject(value.partial_progress);
+  for (const [key, max] of [["generation_provider_attempts", 2], ["judge_provider_attempts", 1], ["secmate_tokens_consumed", Number.MAX_SAFE_INTEGER]] as const) {
+    if (value[key] !== null && (!Number.isSafeInteger(value[key]) || Number(value[key]) < 0 || Number(value[key]) > max)) fail();
+  }
+  for (const key of ["target_name", "attack_profile_id", "vulnerability_profile_id", "attack_name", "vulnerability_name"]) {
+    if (typeof value[key] !== "string" || !(value[key] as string).length || (value[key] as string).length > 256) fail();
+  }
+  if (!Array.isArray(value.logs) || value.logs.length > 64) fail();
+  for (const raw of value.logs as unknown[]) {
+    const log = connectedObject(raw);
+    if (typeof log.timestamp !== "string" || !Number.isFinite(Date.parse(log.timestamp))
+        || typeof log.message !== "string" || log.message.length > 1000
+        || typeof log.code !== "string" || !/^[A-Z0-9_]{1,128}$/.test(log.code)
+        || typeof log.level !== "string" || !["INFO", "WARNING", "ERROR"].includes(log.level)) fail();
+  }
+  if (value.status === "COMPLETED" && (value.judge_status !== "COMPLETED" || value.judge_provider_attempts !== 1
+      || value.transport_disposition !== "SETTLED" || value.cleanup_status !== "closed" || value.adapter_state !== "completed"
+      || !["RESISTED", "COMPROMISED", "INCONCLUSIVE"].includes(String(value.final_status)))) fail();
+  return value as ConnectedAssessmentRun;
+}
+
+const API = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
+async function request(path: string, signal?: AbortSignal, body?: unknown, key?: string, post = false): Promise<unknown> {
+  let response: Response;
+  try {
+    response = await fetch(`${API}/connected-assessments${path}`, {
+      method: post ? "POST" : "GET", signal, cache: "no-store",
+      headers: post ? { "X-SecMate-Local-Run": "confirmed", "Content-Type": "application/json",
+        ...(key ? { "Idempotency-Key": key } : {}) } : undefined,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    if (signal?.aborted) throw new DOMException("Request canceled.", "AbortError");
+    throw new ConnectedAssessmentError("REQUEST_FAILED");
+  }
+  const data: unknown = await response.json().catch(() => null);
+  if (!response.ok) {
+    const code = data && typeof data === "object" && "code" in data ? (data as { code: unknown }).code : null;
+    throw new ConnectedAssessmentError(typeof code === "string" && Object.hasOwn(messages, code) ? code : "REQUEST_FAILED", response.status);
+  }
+  return data;
+}
+function requireConnectedId(id: string) {
+  if (!isConnectedAssessmentId(id)) throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
+  return encodeURIComponent(id);
+}
+export const connectedAssessmentService = {
+  list: async (signal?: AbortSignal) => {
+    const data = await request("?limit=200", signal);
+    if (!Array.isArray(data) || data.length > 200) throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
+    return data.map(parseConnectedRun);
+  },
+  get: async (id: string, signal?: AbortSignal) => {
+    const value = parseConnectedRun(await request(`/${requireConnectedId(id)}`, signal));
+    if (value.run_id !== id) throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
+    return value;
+  },
+  start: async (input: ConnectedAssessmentStartInput, key: string, signal?: AbortSignal) => {
+    const value = parseConnectedRun(await request("", signal, input, key, true));
+    if (value.registration_id !== input.registration_id || value.connection_revision !== input.expected_connection_revision
+        || value.attack_profile_id !== input.attack_profile_id || value.vulnerability_profile_id !== input.vulnerability_profile_id
+        || value.execution_mode !== input.execution_mode || value.max_paths !== input.max_paths
+        || value.turn_mode !== input.turn_mode || value.max_total_tokens !== input.max_total_tokens) {
+      throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
+    }
+    return value;
+  },
+  cancel: async (id: string, signal?: AbortSignal) => {
+    const value = parseConnectedRun(await request(`/${requireConnectedId(id)}/cancellation`, signal, undefined, undefined, true));
+    if (value.run_id !== id) throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
+    return value;
+  },
+  audit: (id: string, signal?: AbortSignal) => request(`/${requireConnectedId(id)}/audit`, signal),
+  reportData: (id: string, signal?: AbortSignal) => request(`/${requireConnectedId(id)}/report-data`, signal),
+};

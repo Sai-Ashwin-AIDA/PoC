@@ -12,7 +12,11 @@ export function rememberAssessment(id: string) {
 export function forgetAssessment(id?: string) {
   try { if (!id || currentAssessment() === id) window.localStorage.removeItem(KEY); } catch { /* Storage may be disabled. */ }
 }
-export function assessmentUrl(id: string) { return `/assessments/chatmate?run=${encodeURIComponent(id)}`; }
+export function assessmentUrl(id: string) {
+  return id.startsWith("connected-assessment-")
+    ? `/assessments?workflow=socmate&connected=${encodeURIComponent(id)}`
+    : `/assessments/chatmate?run=${encodeURIComponent(id)}`;
+}
 
 export async function syncHistoryEpoch() {
   const response = await fetch(`${import.meta.env.VITE_API_BASE_URL ?? "/api/v1"}/history-epoch`, { cache: "no-store", signal: AbortSignal.timeout(5000) });

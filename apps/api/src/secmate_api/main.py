@@ -73,11 +73,19 @@ async def lifespan(application):
         ledger = jobs.JobLedger(deepteam_runs.RUN_LOCK)
         ledger.reconcile({"SYNTHETIC": deepteam_runs.RUN_ROOT, "GENERATION": chatmate_runs.CHATMATE_RUN_ROOT,
                           "JUDGE": chatmate_runs.CHATMATE_RUN_ROOT, "CRITIC": (chatmate_runs.CHATMATE_RUN_ROOT, deepteam_runs.RUN_ROOT),
-                          "TARGET_SMOKE": synthetic_chatmate_smoke.RUN_ROOT})
+                          "TARGET_SMOKE": synthetic_chatmate_smoke.RUN_ROOT,
+                          "CONNECTED_TARGET": connected_assessment_service.repository.root,
+                          "CONNECTED_JUDGE": connected_assessment_service.repository.root})
         deepteam_runs._load_records()
         chatmate_runs._load_records()
         synthetic_chatmate_smoke.load_records()
+        try:
+            connected_assessment_service.initialize()
+        except (RunStoreError, RegistryError):
+            # A connected storage fault must not reset it or disable old targets.
+            connected_assessment_service.initialized = False
         coordinator = jobs.Coordinator(deepteam_runs.RUN_LOCK)
+        coordinator.connected_service = connected_assessment_service
         coordinator.start()
         try:
             yield
@@ -174,8 +182,16 @@ def read_jobs():
     ledger = jobs.JobLedger(deepteam_runs.RUN_LOCK)
     with ledger.connection() as connection:
         ids = [row[0] for row in connection.execute("SELECT job_id FROM jobs ORDER BY token DESC LIMIT 200")]
-    return [{key: value for key, value in ledger.get(job_id).items() if key in
-             {"job_id", "run_id", "kind", "state", "token", "created_at", "lease_until", "cancel_requested", "reason"}} for job_id in ids]
+    result = []
+    for job_id in ids:
+        job = ledger.get(job_id)
+        fields = {"job_id", "run_id", "kind", "state", "created_at", "cancel_requested", "reason"}
+        if job["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+            fields.add("requires_explicit_resolution")
+        else:
+            fields |= {"token", "lease_until"}
+        result.append({key: value for key, value in job.items() if key in fields})
+    return result
 
 
 @app.get("/api/v1/chatmate-runs/{run_id}/report-data")
@@ -200,6 +216,11 @@ def socmate_report_data(run_id: str):
 @app.post("/api/v1/jobs/{job_id}/resolve")
 async def resolve_job(job_id: str, request: Request):
     _require_local_confirmed_request(request)
+    connected_job = jobs.JobLedger(deepteam_runs.RUN_LOCK).get(job_id, missing_ok=True)
+    if connected_job is not None and connected_job["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+        return JSONResponse(status_code=409, content={
+            "code": "RESOLUTION_CONFLICT", "detail": "Use the connected assessment's explicit resolution endpoint.",
+        }, headers={"Cache-Control": "no-store"})
     try:
         body = await request.json()
     except ValueError as error:
@@ -219,6 +240,15 @@ async def resolve_job(job_id: str, request: Request):
 async def cancel_job(job_id: str, request: Request):
     _require_local_confirmed_request(request)
     ledger = jobs.JobLedger(deepteam_runs.RUN_LOCK)
+    connected_job = ledger.get(job_id, missing_ok=True)
+    if connected_job is not None and connected_job["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+        try:
+            await read_connected_assessment_body(request)
+            record = connected_assessment_service.cancel(connected_job["run_id"])
+            return JSONResponse(status_code=202, content=jsonable_encoder(record), headers={"Cache-Control": "no-store"})
+        except ConnectedAssessmentError as error:
+            return JSONResponse(status_code=error.status, content={"code": error.code, "detail": str(error)},
+                                headers={"Cache-Control": "no-store"})
     with jobs._registry_lock:
         job = ledger.get(job_id, missing_ok=True)
         if job is None:
@@ -357,6 +387,28 @@ def _require_local_confirmed_request(request: Request) -> None:
         "http://127.0.0.1:5173",
     }:
         raise HTTPException(status_code=403, detail="Untrusted browser origin.")
+
+
+# Independent registry: construction opens no database and launches no checker.
+from .config import DATA_ROOT
+from .connected_targets import ConnectedTargets, make_router
+
+connected_target_service = ConnectedTargets(DATA_ROOT)
+app.include_router(make_router(connected_target_service, _require_local_confirmed_request))
+
+from .connected_target_contracts import RegistryError
+from .connected_assessments import (
+    ConnectedAssessments, ConnectedAssessmentError,
+    make_router as make_connected_assessment_router,
+    read_body as read_connected_assessment_body,
+)
+
+connected_assessment_service = ConnectedAssessments(
+    DATA_ROOT, connected_target_service, lambda: deepteam_runs.RUN_LOCK, get_settings,
+)
+app.include_router(make_connected_assessment_router(connected_assessment_service, _require_local_confirmed_request))
+from .console import set_connected_snapshot_reader
+set_connected_snapshot_reader(connected_assessment_service.repository.snapshot)
 
 
 @app.get("/api/v1/health")
