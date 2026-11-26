@@ -4,6 +4,54 @@ SecMate is Paramount Computer Systems' internal AI security-assessment proof of
 concept. It supports controlled synthetic testing and an operator-mediated
 workflow for assessing company chatbots.
 
+## Current connectivity checkpoint — 2026-11-26
+
+Live connectivity passed for the Groq attacker, OpenRouter Judge, OpenRouter
+target profile, and the Document Agent's own OpenRouter client. The four
+requests used 513 reported tokens, with no automatic retries. The optional
+manual Critic key was not configured and was not tested. See the
+[setup and verification ledger](./Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE4_RESULTS.md#8-model-connectivity-and-team-publication-checkpoint--2026-11-26).
+
+Phase 3 is human-accepted. Phase 4's selected native DeepTeam method and
+`RedTeamer.a_red_team` bridge to the connected Document Agent is still pending;
+provider connectivity does not verify that delivery path. Phase 5 has no approved
+implementation scope yet and follows completion/review of Phase 4.
+
+For a fresh Windows checkout, install the isolated environments from the existing
+manifests and locks (requires `uv`, Git, and a compatible Node.js/npm):
+
+```powershell
+# From the repository root
+uv python install 3.11
+uv venv --python 3.11 apps/api/.venv
+uv pip install --python apps/api/.venv/Scripts/python.exe -e './apps/api[test]'
+uv venv --python 3.11 services/deepteam-worker/.venv
+uv pip install --python services/deepteam-worker/.venv/Scripts/python.exe -e './services/deepteam-worker[runtime,test]'
+npm --prefix apps/web ci
+```
+
+Set up the separate Python 3.12 Document Agent with its locked HTTP extra using
+[its README](./local-document-agent/README.md). Copy each component's
+`.env.example` to a new private `.env` only when that file does not already exist.
+The API needs `GROQ_API_KEY` and `OPENROUTER_API_KEY`; its optional manual Critic
+uses `GROQ_CRITIC_API_KEY`. The Document Agent needs its own `OPENROUTER_API_KEY`
+and a separate `LOCAL_DOCUMENT_AGENT_ADAPTER_TOKEN`. Review the target README's
+transmission-consent setting before live use. No frontend API keys are required.
+Private `.env` files, environments and saved runtime data are excluded from Git;
+each teammate must configure their own machine.
+
+An optional live provider smoke check uses three harmless synthetic requests,
+up to 10,000 tokens in total, and zero automatic retries:
+
+```powershell
+# From the repository root; explicitly invokes live providers
+.\services\deepteam-worker\.venv\Scripts\python.exe -m secmate_worker.model_smoke --env-file apps/api/.env --allow-openrouter-data-collection
+```
+
+The collection flag applies only to these harmless smoke prompts. This command
+checks the API-configured attacker/Judge/target profiles; it does not submit an
+attack to the separate Document Agent or check its separate credentials.
+
 **Next development phase:** [SecMate–ChatMate adapter integration handoff](./Documents/CHATMATE-ADAPTER-INTEGRATION-HANDOFF.md).
 SecMate is exclusively a local internal testing tool for the company's AI team
 to test internal AI products, not a wide-scale industry platform. The next phase

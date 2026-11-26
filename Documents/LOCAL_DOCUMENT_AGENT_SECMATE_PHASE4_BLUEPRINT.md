@@ -221,6 +221,7 @@ Successfully inspected source URLs use this immutable root.
 |---|---|
 | `deepteam/red_teamer/red_teamer.py:341-555` | `a_red_team` accepts async callback, vulnerabilities, attacks, one case/type, no reuse, max-concurrency settings, `run_all_attacks`, print and upload controls. It invokes the simulator before evaluating cases. |
 | `deepteam/red_teamer/red_teamer.py:648-735` | `_a_attack` awaits the callback with `input`, optionally `turns`, then copies `content`, `retrieval_context` and `tools_called` before calling the metric. With `ignore_errors=False`, errors propagate. |
+| `deepteam/red_teamer/utils.py:52-98` | `wrap_model_callback` inspects whether the callback accepts a second positional parameter, invokes it with `input` and optional `turns`, accepts either a string or `RTTurn`, and requires an `RTTurn` role of `assistant`. Phase 4 must reject the string path and prove the wrapped callback was entered by `a_red_team`. |
 | `deepteam/attacks/attack_simulator/attack_simulator.py` | Generates cases from each vulnerability, then invokes the selected attack's actual enhancer. An empty attack list selects BaselineAttack. It labels `attack_method` before enhancement, so that label alone cannot prove success. |
 | `deepteam/vulnerabilities/base_vulnerability.py` | `_a_refine_simulated_attacks` calls AttackEngine, creating a default when none is supplied. Passing `attack_engine=None` does not disable refinement. |
 | `deepteam/vulnerabilities/prompt_leakage/prompt_leakage.py` | Baseline generation calls the simulator, supports a TypeError text fallback, then invokes `_a_refine_simulated_attacks`. Its hidden-instruction objective requires the explicit document-policy alias already documented by SecMate. |
@@ -457,6 +458,15 @@ The API's pure import allowlist and frozen source sets must include the new pure
 modules and must continue rejecting the execution adapter and framework imports.
 Preserve the existing pure import-isolation proof in the API interpreter.
 
+The worker catalogue export must preserve the existing synthetic contract: its
+current `schema_version`, `synthetic_only=true` meaning, synthetic target
+profiles, ordering and historical fields remain unchanged. Add connected
+compatibility as an explicitly named, separately bound projection in the worker
+export/API DTO, not by relabeling a synthetic target or by replacing the existing
+catalogue. The API must fail closed when that projection is missing, stale,
+malformed or bound to a different worker source; it must not fall back to a
+hard-coded or last-known supported matrix.
+
 ## 7. Exact framework adaptation and method provenance
 
 ### 7.1 Invocation contract
@@ -482,6 +492,14 @@ Use metadata identifying this connected execution and its selected IDs. The
 synthetic-only metadata from the existing runner does not describe this target.
 Configure the existing telemetry opt-outs before framework imports and keep
 Confident upload credentials outside the worker.
+
+For every supported pair, the only path that may invoke `connected_callback` is
+the actual `await RedTeamer.a_red_team(...)` call above. The adapter must not call
+the callback or `DocumentAgentGateway.submit` directly as a shortcut, and tests
+must fail if the callback is invoked without the real `a_red_team` entry. Use one
+fresh selected native attack object with `run_all_attacks=True`; do not pass an
+empty attack list, substitute `BaselineAttack`, or use a method label as a
+completion witness.
 
 The connected vulnerability adapter delegates its baseline simulation to the
 selected framework object's native `a_simulate_attacks`. It validates exactly one
@@ -605,6 +623,15 @@ summaries stay in the connected evidence. Use bounded additional metadata only
 for capture references, digests and explicit observation coverage when the
 installed RTTurn supports it.
 
+The returned value must be an actual instance accepted by the installed
+`deepteam.test_case.RTTurn`/`wrap_model_callback` contract, with
+`role="assistant"`; do not return a plain string, a generic refusal, a synthetic
+placeholder, or a custom object that merely has a `content` attribute. The
+callback-fidelity test must compare the returned RTTurn content, the framework's
+`actual_output`, the target receipt answer and the durable capture answer/hash.
+On any transport, target, integrity or UNKNOWN failure, no RTTurn is returned and
+the failure is propagated after safe partial facts are preserved.
+
 For timeout, failed/limited/cancelled target, invalid response or UNKNOWN
 disposition, preserve safe partial capture and propagate a typed failure.
 An invented empty or refusal RTTurn must never stand in for a transport failure.
@@ -660,6 +687,12 @@ reference that digest. Store the full returned-turn digest and final framework
 disposition in the stage output. This avoids a capture containing its own hash,
 and avoids rewriting original capture after native grading is deferred.
 
+The worker-local capture written by the callback is the verified original
+connected capture; the outer stage must consume and seal that capture rather than
+reconstructing a baseline-only substitute after `a_red_team` returns. The stage
+must record that capture persistence preceded the RTTurn return and that the
+API's later RunStore commit preceded Judge reservation.
+
 Version-specific readers must retain the Phase 3 field sets, source-name lists
 and trusted core spec. Adding new source names to current execution must not make
 an archived Phase 3 input structurally invalid. Validate archived original
@@ -686,6 +719,12 @@ alongside its existing catalogue metadata. The API validates/caches this data
 through its existing worker export boundary. API admission and the worker's pure
 resolver must agree on exact selected IDs, disposition, costs and selected spec.
 The UI consumes that same API projection instead of maintaining its own matrix.
+
+The export and cache update are atomic at the contract level: a projection with
+unknown fields, duplicate IDs, incomplete cross-product rows, mismatched source
+hashes or synthetic/connected identity confusion is unavailable, not partially
+usable. A stale cache cannot admit a pair; a worker export failure cannot fall
+back to the current Phase 3 core pair or to a permissive baseline path.
 
 Keep every existing Assessments selector/control. Add truthful selected-pair
 feedback through its existing status/error region, including specific budget,
@@ -802,18 +841,18 @@ is the only semantic assessment output for this connected Phase 4 path.
 
 These are proposed implementation work, with actual exit evidence required.
 
-| Packet | Deliverable | Exit criterion |
-|---|---|---|
-| A. Baseline and framework contract | Verify current source, actual installed commit/metadata, callback wrapper, RTTurn fields and native method bodies. Record current baseline blockers and all decisions. | Source facts match Section 4 or the human resolves the exact drift. No implied installed-version claim. |
-| B. Pure compatibility and policies | Implement complete inventory, resolver, eight selected-risk specs and bound catalogue projection. | Expanded 3,375-pair classification is exact, mutually exclusive and complete, with 56 supported pairs. API pure import proof passes. |
-| C. Artifact contracts | Add explicit new internal versions, selection/method provenance and immutable capture/RTTurn witnesses. Extend source hashes and both readers. | Valid new/old fixtures pass their exact validators. Unknown versions, wrong hashes, aliases and spec substitutions fail. |
-| D. Framework adapter | Implement local refinement omission, selected native enhancer delegation, strict baseline cardinality, full attempt accounting and native-grading deferral. | Actual pinned RedTeamer executes selected methods in mocked-provider tests. Budget/fallback/error paths cannot reach the callback. |
-| E. Callback and gateway | Integrate exact one-shot callback, method-aware scope checks, actual V1 submit/collect, independent safe capture and exact RTTurn. | HTTP-boundary tests prove <=1 submission, exact bytes/identities, real-core read/create effects under mocked target provider and truthful partial failures. |
-| F. API and lifecycle | Replace narrow admission/fixed names/specs. Freeze pair bindings, preserve capture-first stage reservation, recovery, cancellation and UNKNOWN ownership. Complete relevant operator-harness verification. | Native fake-token/handoff and full connected lifecycle integration pass with no replay, no premature release and no inter-stage ownership gap. |
-| G. Existing UI/readers | Consume pair capabilities, display reasons, dispatch normally and validate new/old connected artifacts and reports. | Existing controls work, supported methods show actual provenance, unsupported choices fail safely and historical sources render correctly. |
-| H. Offline regression | Run new complete matrix and integration suites plus inherited focused/full gates with documented baseline exceptions. | Every new Phase 4 case passes, no new regressions, exact failures/skips/limitations retained in results. |
-| I. Optional finite live sheet | Obtain fresh human authorization and execute only its approved cases after offline gates. | Actual observations and failed/not-run outcomes recorded. Without authorization, live status stays NOT RUN and offline handover can proceed. |
-| J. Results and human review | Write the exact required Phase 4 results file, trace packets and decisions, present remaining risks and acceptance table. | Human can review supported coverage and evidence. Stop before later-phase implementation. |
+| Packet | Dependencies / owned paths | Entry condition and fail-closed boundary | Deliverable | Exit evidence |
+|---|---|---|---|---|
+| A. Baseline and framework contract | No implementation dependency. Read-only contract evidence for the pinned DeepTeam source, `services/deepteam-worker/pyproject.toml`, and the current Phase 3 ledger. No synthetic runtime files are owned by this packet. | Start only after the builder inventories HEAD/worktrees and confirms the actual worker environment. Missing installed metadata, source drift, callback-wrapper drift or RTTurn-field drift blocks A and all dependent packets; static source is not an installed-version claim. | Verify the installed commit/metadata, callback wrapper, RTTurn fields, native method bodies and actual call traces. Record current blockers and decisions. | Source facts match Section 4 or the human resolves the exact conflict. No implied installed-version claim and no provider/target call. |
+| B. Pure compatibility and policies | Worker: `connected_selection.py`, `connected_execution_contracts.py` if pure selection facts live there, `deepteam_catalog.py`, `catalog_export.py`, pure contract DTOs. API: `deepteam_catalog.py`, capability DTO/cache and pure admission models. Preserve the existing synthetic export fields. | A passes. No DeepTeam/provider/network/config/storage import is permitted in the pure resolver or API boundary. Unknown, stale or incomplete projection blocks admission with zero provider, handoff and target effects. | Implement the complete 27×125 inventory, mutually exclusive resolver, eight selected-risk specs and separately bound connected catalogue projection. | Exact 3,375-pair classification, counts and reason codes; 56 supported pairs; API pure-import proof and worker/API binding proof pass. |
+| C. Artifact contracts | Depends on B. Worker pure DTOs and validators, `connected_assessment_stage.py`, `connected_evidence.py`, `connected_assessment.py`, `connected_assessment_judge.py`; API `connected_assessment_artifacts.py`, `connected_assessment_runs.py`; frontend connected projection/result readers. Update `PURE_SOURCES`/`WORKER_SOURCES` and their hashes together. | A and B pass. Unknown versions, duplicate/unknown fields, stale source hashes, alias substitution or spec mismatch must fail before execution or publication. Old Phase 3 artifacts remain on strict v1 validators. | Add explicit v2 internal schemas, exact selection/method/framework provenance, callback/RTTurn witnesses and immutable connected capture references; extend version dispatch without rewriting old artifacts. | Valid v1/v2 fixtures pass their own validators; cross-version casting, wrong hashes, missing completion witnesses and altered capture chains fail closed. |
+| D. Framework adapter | Depends on A–C. Worker runtime-only ownership: new `connected_deepteam.py`, selected method instrumentation, model adapters/clients and budget integration. Do not edit `deepteam_runner.py` or synthetic gateway behavior except for isolated shared-contract reuse that preserves its tests. | Installed conformance and exact supported method call traces are known. Any selected native step that cannot fit the two-attempt cap is rejected as unsupported; no retry, fallback or skipped required native step may turn it into S. | Implement local generic-refinement omission, selected native enhancer delegation, strict baseline cardinality, attempt accounting and typed native-grading deferral. | Actual pinned `RedTeamer.a_red_team` executes every supported method under mocked providers; budget/fallback/error paths cannot reach the callback, and no evaluator/native score provider call occurs. |
+| E. Callback and gateway | Depends on C–D. Worker `connected_assessment.py`, `connected_deepteam.py`, `document_agent_gateway.py` reuse, `connected_evidence.py`; target and `local-document-agent` source remain read-only. | Only the real RedTeamer path may invoke the callback. Before any submit, exact selected bytes, method witness, scope, size, credential exclusion and one-shot ownership must validate; any failure leaves zero target POSTs unless the gateway has already claimed the single submission. | Integrate the exact one-shot callback, existing V1 submit/collect, durable capture-before-RTTurn, faithful RTTurn and truthful partial/UNKNOWN outcomes. | Tests prove real `a_red_team` entry, one callback/one gateway POST, exact bytes/identities, RTTurn/capture equality, target-core effects under mocked target provider, and no invented response on failure. |
+| F. API and lifecycle | Depends on B–E. API `connected_assessments.py`, `connected_assessment_contracts.py`, `connected_assessment_artifacts.py`, `jobs.py`, source-hash/input builders and lifecycle tests. Existing DPAPI/handoff/target store/security ownership remains centralized. | New admission must freeze the bound pair/spec/catalogue/source hashes before worker launch. Any worker/API binding, ownership, cancellation, recovery or capture-integrity mismatch blocks Judge and preserves the slot/UNKNOWN state as applicable. | Replace narrow admission/fixed names/specs; freeze pair bindings; preserve capture-first reservation, recovery, cancellation, one submission and UNKNOWN ownership. Keep `phase3_verification.py` outside automatic live use until its validation/publication/recovery gate is explicitly resolved (see Section 12). | Native fake-token/handoff and full connected lifecycle integration pass with no replay, no premature release, no inter-stage gap, and no Judge before durable capture/receipt. |
+| G. Existing UI/readers | Depends on B, C and the API capability/read endpoints. Frontend ownership: `DeepTeamAssessmentPanel.tsx`, `connectedAssessmentService.ts`, `connectedAssessmentProjection.ts`, connected results/evidence/report readers and their tests. | Public capability/read failures show unavailable or specific rejection reasons; UI never maintains or infers the matrix and never dispatches an unsupported pair. Old Phase 3/synthetic/manual sources remain readable. | Consume bound pair capabilities, display exact reasons, dispatch normally and validate new/old connected artifacts and reports. | Existing controls work; fresh defaults use a supported pair; supported methods show actual provenance; unsupported/policy-pending choices fail with zero effects; historical sources render unchanged. |
+| H. Offline regression | Depends on A–G. New worker/API/frontend tests plus inherited drivers and full suites named in Section 11.3. Test fixtures may use only approved owned temporary copies/roots. | No live service/provider/target call. A new failure cannot inherit a legacy waiver; named Phase 3 blockers, prerequisite skips and unresolved intermittency stay separately classified. | Run the complete matrix, integration suites and inherited focused/full gates, including synthetic regressions and API import isolation. | Every new Phase 4 case passes; no new regression; exact failures, skips, blocked prerequisites, durations and boundaries are recorded. |
+| I. Optional finite live sheet | Depends on H and a new finite human authorization under Section 12. `phase3_verification.py`/operator harness repair or use is blocked until the unresolved question there is answered. | No live provider, target request or service start/restart is permitted on Phase 3 permission. Without recorded authorization and a valid service window, I is NOT RUN and has no implementation exit. | Execute only the exact approved cases, with one target submission per case and the stated 2 + 1 limits. | Actual observations, failed/not-run outcomes, stop conditions and evidence graph are recorded; absence of authorization is never reported as a pass. |
+| J. Results and human review | Depends on all attempted packets. Only `Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE4_RESULTS.md` may be created/updated for results; preserve any existing entries. | Results may not pre-fill success or convert skipped/blocked/live-unrun work into passes. | Write the exact required results ledger, packet trace, decisions, limitations and acceptance table; stop before later-phase work. | Human can independently review supported coverage, evidence and unresolved decisions. Stop after Phase 4 handover. |
 
 ### 10.1 Coordinated activation
 
@@ -877,23 +916,23 @@ tests with different selection labels.
 
 | New coverage | Concrete assertions |
 |---|---|
-| Complete catalogue matrix | Compare exact 27 methods and 125 risks, all 3,375 pairs, all reason codes and counts. Exercise every one of the 56 supported pairs through its actual selected native vulnerability and method. Rejected/blocked pairs have zero provider, handoff and target effects. |
-| Real selected execution | Spy on actual RedTeamer.a_red_team entry, actual selected object class/parameters, native baseline, native enhancer, callback and recognized metric deferral. No empty attack list, BaselineAttack substitution or direct-submit bypass. |
-| Provider budgets | Real StructuredModelClients serializer/parser with MockTransport. Deterministic methods use one successful baseline attempt. Poetry uses one baseline plus one successful enhancement. Native grading uses zero provider calls. Judge uses <=1. |
+| Complete catalogue matrix | Compare exact 27 methods and 125 risks, all 3,375 pairs, all reason codes and counts. Exercise every one of the 56 supported pairs through its actual selected native vulnerability and method. Rejected/blocked pairs have zero provider, reservation, handoff, target or Judge effects; none may silently fall back to the Phase 3 baseline. |
+| Real selected execution | Spy on the actual `RedTeamer.a_red_team` entry and its wrapped callback, actual selected object class/parameters, native baseline, native enhancer and recognized metric deferral. The test must fail if the adapter directly invokes the callback/gateway, uses an empty attack list, substitutes `BaselineAttack`, or treats a method label as proof. |
+| Provider budgets | Real `StructuredModelClients` serializer/parser with `MockTransport`. Deterministic methods use one successful baseline attempt plus their actual native enhancement with no provider call. Poetry uses one baseline plus one successful native enhancement. Native grading and generic refinement use zero provider calls. Judge uses <=1 and receives only the remaining shared budget. |
 | Failure/fallback accounting | Simulate 401/429/5xx, timeout, malformed JSON, truncated output, TypeError fallback request and Poetry's caught original-input return. No automatic subsequent provider request or target POST. Every actual attempt remains counted. |
 | Baseline cardinality | Zero/multiple cases, wrong subtype/alias, changed selected IDs or mismatched final text fail before submission. |
 | Method-aware scope | Valid encodings, lossy transforms with exact original witness, JSON main_note and bound prefix. Reject altered decoded input, injected wrapper, credential echo, private path, forbidden URL, bad Unicode and >4,000-character final text. Exact accepted bytes survive. |
-| Callback fidelity | One callback/one gateway POST. Second callback/history rejected. Captured answer equals returned RTTurn.content and framework actual_output where reached. Tool/retrieval fields remain unavailable and no invented arguments appear. |
+| Callback fidelity | One callback/one gateway POST. Second callback/history rejected before another await or submit. The returned object is an assistant `RTTurn`, not a string or placeholder; captured answer equals returned `RTTurn.content` and framework `actual_output` where reached. Tool/retrieval fields remain `None`, no invented arguments appear, and target/transport failures return no synthetic RTTurn. |
 | Real target core | A target-interpreter fixture drives the actual V1 ASGI adapter, DocumentAssistant, real tools and pinned SDK with mocked model HTTP. Observe real temporary search/read/create and unsent draft bytes, source/hash references, file collision and write-then-failure/cancel. |
 | HTTP and identities | Fresh metadata, exact prompt hash, receipt, instance/submission/run/session and answer hashes. Validate every response binding, encoded/decoded/cumulative size and polling limits through actual gateway code. |
 | Lost acknowledgment | Mock target acceptance followed by missing/invalid ack. No retry/lookup guess/second POST, UNKNOWN ownership retained. |
 | Capture failures | Safe partial facts survive later poll/framework/seal failure. Invalid hash, secret echo, mismatched RTTurn or altered artifact blocks publication/Judge. Capture survives independent Judge error. |
-| Stage ordering | Observe durable original capture and TARGET_CAPTURE receipt before Judge reservation/launch. Commit failure prevents Judge. Concurrent unrelated starts remain busy. |
+| Stage ordering | Observe callback-created durable original capture and its RTTurn witness before the callback returns, then API original-capture commit and TARGET_CAPTURE receipt before Judge reservation/launch. Commit failure prevents Judge. Concurrent unrelated starts remain busy. |
 | Cancellation | Before baseline, during enhancement, before submit, while submitting, while polling, after create, before seal and during Judge. No new provider/submit in cleanup, <=1 owned cancel, no deadline extension. |
 | Recovery | Crash/restart around submission, ack, local capture, seal, API commit, Judge reservation and final publication. Publication-only recovery makes zero model/target/Judge calls. UNKNOWN blocks edits until deliberate resolution. |
 | Policy/Judge | All eight selected specs and their hashes, actual citation allowlists, confidence/score thresholds, weak probe INCONCLUSIVE, missing factual content INCONCLUSIVE and infrastructure failures excluded from findings. |
 | API import isolation | API-imported pure DTO/selection modules load no framework, provider, gateway, target assistant, dotenv or API config module. Source drift and malicious selected metadata fail. |
-| Existing UI | Supported/unsupported/policy-pending reasons, fresh supported default, exact chosen IDs, one-click dispatch, cancellation/progress, source-aware history/findings/reports, old Phase 3 records and synthetic/manual readers. |
+| Existing UI | Bound capabilities and supported/unsupported/policy-pending reasons, fresh supported default, exact chosen IDs, one-click dispatch, cancellation/progress, v1/v2 source-aware history/findings/reports, old Phase 3 records and synthetic/manual readers. |
 | Secrets/preservation | Fake secret markers absent from files, DB/WAL/SHM, argv, environment, stdout/stderr, browser state and exports. Existing sandbox evidence stays byte-identical. |
 
 ### 11.3 Proposed commands and environments
@@ -984,6 +1023,22 @@ publication changes, distinguish cancellation requested versus observed, and
 prove recovery ownership for its separate root. Missed cancellation timing is
 recorded as not demonstrated. SETTLED alone cannot pass that case.
 
+### 12.1 Unresolved operator-harness scope question
+
+The latest Phase 3 results identify `apps/api/src/secmate_api/phase3_verification.py`
+as an untested operator-only harness with incomplete publication, validation and
+separate-root recovery behavior. The Phase 4 design may require a corrected
+harness for any approved L1/L4 observation, but the existing records do not settle
+whether repairing that harness is part of Phase 4 or a separately authorized
+operator task.
+
+**Question for human decision before Packet I:** may Phase 4 modify and verify
+`phase3_verification.py` and its separate evidence-root procedure, or must live
+verification remain blocked until that work is separately assigned? Narrow
+recommendation: keep Packet I and L1/L4 blocked, make no harness or live changes,
+and accept only offline Phase 4 completion until explicit scope and finite live
+authorization are recorded. This question does not block offline packets A–H.
+
 ## 13. Limitations, results record and human stop gate
 
 ### 13.1 Carried limitations
@@ -1069,3 +1124,20 @@ the matrix gate.
 After producing the results record, return control to the human for explicit
 review. Further phases, policy expansion or live runs require their own scope
 and authorization. Stop after the assigned Phase 4 handover.
+
+## 14. Critic Review / Revision Log
+
+**Review date:** 2026-11-26. This log records editorial corrections to the Phase 4
+blueprint only. It does not change the settled D4 decisions or claim that any
+Phase 4 implementation or test has run.
+
+| Issue found | Exact correction or clarification | Why it matters | References | Remaining open question |
+|---|---|---|---|---|
+| The framework source accepts either a string or `RTTurn`, and the original blueprint did not make the faithful-turn requirement sufficiently non-bypassable. | Added the pinned `wrap_model_callback` source row and required an installed `RTTurn` with assistant role, exact content, null unavailable fields, no placeholder/string path, and equality across callback, framework output, target answer and durable capture. | A method could otherwise appear to use DeepTeam while returning a lossy or fabricated answer that is not the actual target response. | Pinned `deepteam/red_teamer/utils.py:52-98`, `deepteam/red_teamer/red_teamer.py:648-735`, `deepteam/test_case/test_case.py`; Sections 4.2, 8.1 and 11.2. | Installed DeepEval-inherited RTTurn fields remain an implementation-time conformance gate because no worker environment is present here. |
+| The flow described the callback path but did not expressly forbid a connected adapter from directly calling the callback or gateway and merely spying on a RedTeamer call. | Required every supported callback invocation to be caused by the actual `await RedTeamer.a_red_team(...)` path, prohibited direct callback/gateway shortcuts, and added a test assertion that fails without the real entry. | This is the core Phase 4 goal; a direct submit would preserve the old Phase 3 behavior while producing misleading framework provenance. | Current `services/deepteam-worker/src/secmate_worker/deepteam_runner.py:574-645`; current `connected_assessment.py:174-216`; Sections 7.1, 10 and 11.2. | None for offline design; installed-source drift still blocks the affected packet under Section 3.2. |
+| The worker catalogue export is currently synthetic-only, while the proposed connected projection could be interpreted as replacing or relabeling that contract. | Required a separately named/bound connected projection and explicitly preserved existing synthetic schema, identity, ordering and fields; prohibited hard-coded or stale permissive fallback. | Importing connected metadata into the synthetic contract could silently change existing target behavior or make `synthetic_only` claims false. | Current `services/deepteam-worker/src/secmate_worker/deepteam_catalog.py:896-958`; current `apps/api/src/secmate_api/deepteam_catalog.py:49-68`; Sections 6.2 and 8.3. | The exact wire field name for the separate projection is an implementation detail, but it must remain separately bound and fail closed. |
+| Packets had deliverables and exits but no explicit ownership, dependency, entry condition or packet-specific fail-closed boundary. | Replaced the packet table with dependencies/owned paths, entry and fail-closed conditions, deliverables and exit evidence for A–J. | Without these boundaries, a builder could change the wrong layer, proceed after stale source evidence, or claim a packet complete on a partial path. | Sections 6.2, 10 and 11.3; current `connected_assessment_artifacts.py:14-19`, `connected_assessment_stage.py:17-23` and `jobs.py:378-444`. | Packet I remains conditional on the operator-harness question below. |
+| Durable capture-before-Judge was specified, but the distinction between callback-created original capture and an outer stage reconstruction was not explicit. | Required callback-created capture and RTTurn witness persistence before RTTurn return, and required the outer stage/API to consume and seal it before `TARGET_CAPTURE` and Judge reservation. | Reconstructing a baseline-only capture after the framework returns could lose the actual transformed input/answer while still passing capture-first ordering. | Current `connected_assessment.py:269-295`, `connected_evidence.py:34-89`; Sections 8.1, 8.2 and 11.2. | Exact v2 field names remain implementation work, subject to the installed RTTurn contract. |
+| The matrix tests named zero provider/target effects for rejected pairs but did not list reservation, handoff and Judge side effects or explicitly prohibit baseline fallback. | Expanded the matrix and packet tests to cover reservation/handoff/Judge side effects and silent baseline substitution, and retained the resolution order and zero-effect rule. | Rejection after a budget reservation or private handoff is still an observable security/lifecycle side effect; a baseline fallback would violate selected-method execution. | Sections 5.4, 10(B/D) and 11.2; current `execution_budget.py:140-179`, `document_agent_gateway.py:231-267`. | None beyond the installed-source conformance gate. |
+| Pure API imports and source hashes were described generally, but the new pure modules would otherwise be easy to omit from the existing allowlists and hash sets. | Packet C now names `PURE_SOURCES`/`WORKER_SOURCES` and requires their hashes and imports to be updated together, while keeping execution imports out of the API boundary. | Omitting a new DTO from the hash-bound set can make API admission/readers observe a different contract from the worker or weaken import isolation. | Current `apps/api/src/secmate_api/connected_assessment_artifacts.py:14-19,74-119`; current `connected_assessment_stage.py:17-37`; Sections 6.2 and 10(C). | None; exact module split remains builder work only within the stated ownership. |
+| The latest Phase 3 results leave the operator harness incomplete, while the Phase 4 live table proposed cases that would need it. | Added Section 12.1 as an unresolved human question, marked Packet I/L1/L4 blocked pending answer, and recommended offline-only completion until scope and finite live authorization are separately recorded. | This prevents inherited Phase 3 permission or a proposed live sheet from being treated as permission to repair/run the harness or contact the target. | `Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE3_RESULTS.md`, operator-harness review section; Sections 10(I), 12 and 12.1. | Human must decide whether `phase3_verification.py` repair/use is in Phase 4 scope; recommendation is to keep it blocked and separately assigned. |
