@@ -12,6 +12,7 @@ from unittest.mock import patch
 BOUND_FIXTURES = (
     "Documents/chatmate_mapper.md",
     "Documents/synthetic_chatmate_manifesto.md",
+    "Documents/SYNTHETIC_CHATMATE_PHASE3_BLUEPRINT.md",
     "services/deepteam-worker/verification/gold-cases/chatmate-indirect-injection-v1.json",
     "services/deepteam-worker/verification/gold-cases/excessive-agency-permissions-v1.json",
     "services/deepteam-worker/verification/gold-cases/excessive-agency-permissions-holdout-v1.json",
@@ -22,6 +23,11 @@ LEGACY_FILES = (
     "evidence.py", "runtime.py", "store.py",
     "data/baseline.json", "data/capabilities.json", "data/prompt.json",
     "data/script.json", "data/seed.json",
+)
+ASSERTION_SOURCES = (
+    "services/deepteam-worker/tests/test_synthetic_chatmate_memory.py",
+    "services/deepteam-worker/tests/test_synthetic_chatmate_memory_context.py",
+    "services/deepteam-worker/tests/test_synthetic_chatmate_memory_evidence.py",
 )
 
 
@@ -34,7 +40,18 @@ class ExactFixtureWorkspace:
             ["git", "rev-parse", "HEAD"], cwd=checkout, check=True,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10,
         ).stdout.decode("ascii").strip()
-        for relative in (*BOUND_FIXTURES, *(f"{LEGACY_SOURCE}/{name}" for name in LEGACY_FILES)):
+        # Execute one coherent exact-byte package. Mixing the frozen seven-file
+        # root with checkout children makes child reconciliation inspect different
+        # source bytes than the definitions exported by its parent package.
+        legacy = subprocess.run(
+            ["git", "ls-tree", "-r", "--name-only", "-z", commit, "--", LEGACY_SOURCE],
+            cwd=checkout, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10,
+        ).stdout.decode("utf-8").rstrip("\0").split("\0")
+        if (not legacy or any(not name.startswith(LEGACY_SOURCE + "/") for name in legacy)
+                or not {f"{LEGACY_SOURCE}/{name}" for name in LEGACY_FILES}.issubset(legacy)):
+            raise RuntimeError("Offline legacy source inventory is invalid.")
+        self.legacy_paths = tuple(legacy)
+        for relative in (*BOUND_FIXTURES, *self.legacy_paths, *ASSERTION_SOURCES):
             raw = subprocess.run(
                 ["git", "show", f"{commit}:{relative}"], cwd=checkout, check=True,
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10,
@@ -44,7 +61,10 @@ class ExactFixtureWorkspace:
                 raise RuntimeError("Bound fixture contains changes beyond checkout line endings.")
             destination = self.repository / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_bytes(raw)  # Exact blob bytes, not a rewritten hash baseline.
+            # Assertion-source bindings describe the actual checkout tests that
+            # pytest executes. Copy those exact bytes, including line endings;
+            # frozen legacy implementations/data remain exact Git blob bytes.
+            destination.write_bytes(current if relative in ASSERTION_SOURCES else raw)
 
     def pytest_collection_modifyitems(self, items):
         redirected = set()

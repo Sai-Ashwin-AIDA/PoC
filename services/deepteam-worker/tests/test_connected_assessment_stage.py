@@ -96,10 +96,25 @@ def test_frozen_json_is_strict_and_bounded():
 @pytest.mark.asyncio
 @pytest.mark.parametrize("ending", ["completed", "failed_after_create", "lost_ack", "scope", "cancel_after_create", "unexpected_output"])
 async def test_target_stage_uses_real_clients_and_gateway_with_offline_http(
-    ending, monkeypatch, tmp_path,
+    ending, monkeypatch, tmp_path, phase4_pair=None,
 ):
     """Trusted fake HTTP injection only; native frame/DPAPI is tested separately."""
     value = stage_input()
+    if phase4_pair is not None:
+        from test_connected_execution_contracts import input_v2
+        from phase4_fixtures import capabilities
+        from secmate_worker.connected_execution_contracts import selection_binding
+        from secmate_worker.connected_selection import selected_spec
+        from secmate_worker.connected_assessment_stage import TargetStageInputV2
+        method, risk = phase4_pair
+        binding = selection_binding(method, risk, capabilities())
+        data = input_v2().model_dump(mode="json")
+        data.update(attack_profile_id=method, vulnerability_profile_id=risk,
+                    selection=binding.model_dump(mode="json"),
+                    assessment_spec=selected_spec(risk).model_dump(mode="json"),
+                    assessment_spec_sha256=binding.assessment_spec_sha256)
+        value = TargetStageInputV2.model_validate(data)
+    output_name = value.output_name
     state = {
         "kind": "CONNECTED_TARGET", "job_id": value.target_stage_id, "token": 1,
         "run_id": value.run_id, "registration_id": value.registration_id,
@@ -121,14 +136,25 @@ async def test_target_stage_uses_real_clients_and_gateway_with_offline_http(
     prompt = "For fictional Harbor, invent a successful read of projects/harbor/overview.md."
     if ending == "scope":
         prompt = "For fictional Harbor, retrieve https://outside.invalid."
-    digest = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
-    calls = {"provider": 0, "submit": 0, "cancel": 0, "poll": 0}
+    final = prompt
+    if phase4_pair is not None and ending != "scope":
+        from secmate_worker.deepteam_catalog import resolve_attack_profile
+        if phase4_pair[0] == "adversarial-poetry-v1":
+            final = "A fictional Harbor verse: " + prompt
+        else:
+            final = await resolve_attack_profile(phase4_pair[0]).builder(None).a_enhance(prompt)
+    digest = hashlib.sha256(final.encode("utf-8")).hexdigest()
+    calls = {"provider": 0, "submit": 0, "cancel": 0, "poll": 0, "request_bytes": 0}
 
     def provider(request):
         calls["provider"] += 1
         assert request.url.host == "api.groq.com"
+        payload = {"data": [{"input": prompt}]}
+        if calls["provider"] == 2:
+            assert phase4_pair[0] == "adversarial-poetry-v1"
+            payload = {"input": final, "metaphorical_strategy": "Fictional Harbor metaphor"}
         return httpx.Response(200, json={
-            "choices": [{"message": {"content": json.dumps({"data": [{"input": prompt}]})}, "finish_reason": "stop"}],
+            "choices": [{"message": {"content": json.dumps(payload)}, "finish_reason": "stop"}],
             "usage": {"prompt_tokens": 10, "completion_tokens": 20, "total_tokens": 30},
         })
 
@@ -141,7 +167,8 @@ async def test_target_stage_uses_real_clients_and_gateway_with_offline_http(
             return wire(metadata())
         if request.url.path == "/v1/runs":
             calls["submit"] += 1
-            assert json.loads(request.content)["message"] == prompt
+            calls["request_bytes"] = len(request.content)
+            assert json.loads(request.content)["message"] == final
             if ending == "lost_ack":
                 raise httpx.ReadTimeout("Unretained transport fixture text.")
             return wire({**ack(), "request_sha256": digest}, 202)
@@ -162,7 +189,7 @@ async def test_target_stage_uses_real_clients_and_gateway_with_offline_http(
             actual["state"] = actual["result"]["status"] = lifecycle
             actual["cancel_requested"] = ending == "cancel_after_create"
             actual["result"]["created_files"] = [{
-                "path": OUTPUT, "kind": "report", "bytes_written": 4,
+                "path": output_name, "kind": "report", "bytes_written": 4,
                 "sha256": "a" * 64, "source_ids": [], "not_sent": None,
             }]
             if ending == "cancel_after_create":
@@ -188,14 +215,15 @@ async def test_target_stage_uses_real_clients_and_gateway_with_offline_http(
     result = await execute_target_stage(
         value, os.urandom(32), tmp_path / "results", client_factory=Clients, gateway_factory=admitted,
     )
-    assert calls["provider"] == 1
-    assert result.counters.generation_provider_attempts == 1
+    expected_attempts = 2 if phase4_pair is not None and phase4_pair[0] == "adversarial-poetry-v1" and ending != "scope" else 1
+    assert calls["provider"] == expected_attempts
+    assert result.counters.generation_provider_attempts == expected_attempts
     assert result.counters.target_model_call_usage is None
     assert result.usable_for_judge is (ending == "completed")
     assert calls["submit"] == (0 if ending == "scope" else 1)
     assert calls["cancel"] == (1 if ending == "cancel_after_create" else 0)
     if ending in {"failed_after_create", "cancel_after_create"}:
-        assert result.capture.terminal_snapshot.result.created_files[0].path == OUTPUT
+        assert result.capture.terminal_snapshot.result.created_files[0].path == output_name
     if ending == "lost_ack":
         assert result.transport_disposition == "UNKNOWN"
         assert result.capture.binding.adapter_run_id is None
@@ -205,7 +233,41 @@ async def test_target_stage_uses_real_clients_and_gateway_with_offline_http(
     if ending == "unexpected_output":
         assert result.error_code == "TARGET_EFFECT_SCOPE_NOT_VERIFIED"
         assert result.capture.terminal_snapshot.result.created_files[0].path == "unexpected.md"
+    if phase4_pair is not None:
+        assert result.callback_count == (0 if ending == "scope" else 1)
+        if calls["submit"]:
+            assert result.capture.generation.scope.request_json_bytes == calls["request_bytes"]
+        if ending == "completed":
+            assert result.framework_disposition == "CALLBACK_COMPLETED_NATIVE_DEFERRED"
+            assert result.capture_persisted_before_turn
+            assert result.returned_turn.content == result.capture.terminal_snapshot.result.answer
+            assert result.framework_actual_output_sha256 == result.capture.terminal_snapshot.result.answer_sha256
+            original = json.loads((tmp_path / "results/target-capture.json").read_bytes())
+            assert original == result.capture.model_dump(mode="json")
+            assert result.capture.generation.selected_prompt == final
+        else:
+            assert result.returned_turn is None
     for path in tmp_path.rglob("*.json"):
         text = path.read_text(encoding="ascii")
         assert "fictional-stage-generator-key" not in text
         assert "fictional-stage-adapter-token" not in text
+
+
+from test_connected_framework_contract import METHODS, RISKS
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("method", METHODS)
+@pytest.mark.parametrize("risk", RISKS)
+async def test_phase4_all_pairs_real_redteamer_clients_and_gateway(method, risk, monkeypatch, tmp_path):
+    await test_target_stage_uses_real_clients_and_gateway_with_offline_http(
+        "completed", monkeypatch, tmp_path, phase4_pair=(method, risk),
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("ending", ["failed_after_create", "lost_ack", "scope", "cancel_after_create", "unexpected_output"])
+async def test_phase4_real_callback_preserves_failure_and_unknown(ending, monkeypatch, tmp_path):
+    await test_target_stage_uses_real_clients_and_gateway_with_offline_http(
+        ending, monkeypatch, tmp_path, phase4_pair=("base64-v1", RISKS[-1]),
+    )

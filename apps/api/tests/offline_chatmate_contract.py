@@ -83,6 +83,10 @@ def export_fixture(output: Path):
         def start(self):
             pass
 
+    # Windows platform discovery may invoke its own subprocess lazily. Complete
+    # real identity discovery before installing the strict worker-only mock.
+    from secmate_api import jobs
+    jobs.machine_identity()
     with patch.object(runs, "WORKER_ROOT", worker_root), patch.object(runs, "WORKER_PYTHON", worker_python), \
          patch.object(runs, "threading", SimpleNamespace(Thread=IdleThread)), \
          patch.object(critic, "threading", SimpleNamespace(Thread=IdleThread)), \

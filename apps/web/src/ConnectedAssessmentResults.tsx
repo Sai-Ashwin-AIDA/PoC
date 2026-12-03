@@ -11,6 +11,8 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
 }) {
   const { run, view, loading, error, retry } = useConnectedAssessmentEvidence(runId);
   const [managementOpen, setManagementOpen] = useState(false);
+  const generation = view?.capture?.generation as Record<string, unknown> | undefined;
+  const phase4 = generation?.schema_version === "connected-assessment-generation-v2";
   if (!run) return <section className="assessment-results-panel assessment-results-state" aria-live="polite">
     <strong>{loading ? "Loading saved assessment results..." : "Connected assessment unavailable"}</strong>
     {error && <p role="alert">{error}</p>}
@@ -40,6 +42,10 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
       <div><dt>Target</dt><dd>{run.target_name}</dd></div>
       <div><dt>Security risk</dt><dd>{run.vulnerability_name}</dd></div>
       <div><dt>Test method</dt><dd>{run.attack_name}</dd></div>
+      <div><dt>Method execution</dt><dd>{generation ? phase4 && generation.method_enhancement_performed === true
+        ? "Native enhancement completed through DeepTeam" : "Historical baseline generation" : "Not captured"}</dd></div>
+      <div><dt>Native grading</dt><dd>{phase4 && ["RUNNING", "COMPLETED"].includes(run.judge_status)
+        ? "Deferred to independent Judge" : "Not performed"}</dd></div>
       <div><dt>Coverage</dt><dd>Standard / 1 path</dd></div>
       <div><dt>Target lifecycle</dt><dd>{run.adapter_state ?? "Not observed"} / cleanup {run.cleanup_status ?? "Not observed"}</dd></div>
       <div><dt>Delivery disposition</dt><dd>{run.transport_disposition}</dd></div>

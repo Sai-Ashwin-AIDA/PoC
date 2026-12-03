@@ -211,6 +211,7 @@ export type DeepTeamApplicability = "UNREVIEWED" | "APPLICABLE" | "NOT_APPLICABL
 export type DeepTeamCapabilityLevel = "REGISTERED" | "APPLICABLE" | "OFFLINE_VERIFIED" | "LIVE_VERIFIED" | "CALIBRATED";
 
 export type DeepTeamCatalog = {
+  connected_compatibility?: unknown;
   schema_version: string;
   scenario_id: string;
   scenario_version: string;

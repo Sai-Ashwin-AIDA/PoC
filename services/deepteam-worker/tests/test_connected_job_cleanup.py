@@ -74,10 +74,11 @@ def test_legacy_jobs_keep_immediate_cancel_revocation(gate, kind):
         runtime.require_permission("WATCHDOG")
 
 
-def test_bind_one_frozen_submission_and_racing_ack(gate, monkeypatch):
+@pytest.mark.parametrize("version", ["connected-assessment-input-v1", "connected-assessment-input-v2"])
+def test_bind_one_frozen_submission_and_racing_ack(gate, monkeypatch, version):
     monkeypatch.setattr(runtime, "_connected_target_run", None)
     monkeypatch.setattr(runtime, "_inputs", {"public": json.dumps({
-        "schema_version": "connected-assessment-input-v1",
+        "schema_version": version,
         "run_id": gate["run_id"], "submission_id": ID,
     }).encode("ascii")})
     digest = hashlib.sha256(b"exact prompt").hexdigest()

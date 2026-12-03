@@ -82,12 +82,12 @@ class ConnectedRunRepository:
         original = None
         if original_capture is not None:
             try:
-                original_capture = connected_artifact_models().Capture.model_validate(original_capture).model_dump(mode="json")
+                original_capture = connected_artifact_models().parse_capture(original_capture).model_dump(mode="json")
             except Exception:
                 raise RunStoreError("Connected capture wire validation failed.") from None
             binding = original_capture.get("binding", {})
             if (
-                original_capture.get("schema_version") != "connected-target-capture-v1"
+                original_capture.get("schema_version") not in {"connected-target-capture-v1", "connected-target-capture-v2"}
                 or binding.get("run_id") != payload["run_id"]
                 or binding.get("registration_id") != payload["registration_id"]
                 or binding.get("connection_revision") != payload["connection_revision"]
@@ -96,10 +96,21 @@ class ConnectedRunRepository:
                 or digest(original_capture) != payload["capture_sha256"]
             ):
                 raise RunStoreError("Connected capture does not match its accepted record.")
+            models = connected_artifact_models()
+            if original_capture["schema_version"] == "connected-target-capture-v2":
+                selected = original_capture["generation"]["selection"]
+                if (selected["attack_profile_id"] != payload["attack_profile_id"]
+                        or selected["vulnerability_profile_id"] != payload["vulnerability_profile_id"]):
+                    raise RunStoreError("Connected selected capture does not match its accepted record.")
+                trusted_spec = models.selection.selected_spec(selected["vulnerability_profile_id"]).model_dump(mode="json")
+            else:
+                trusted_spec = models.document_spec().model_dump(mode="json")
+            if assessment_spec is not None and assessment_spec != trusted_spec:
+                raise RunStoreError("Connected original selected policy binding failed.")
             original = {
                 "schema_version": "connected-assessment-original-v1",
                 "run_id": payload["run_id"], "capture": original_capture,
-                "assessment_spec": connected_artifact_models().document_spec().model_dump(mode="json") if assessment_spec is None else assessment_spec,
+                "assessment_spec": trusted_spec,
             }
             if digest(original["assessment_spec"]) != payload["assessment_spec_sha256"]:
                 raise RunStoreError("Connected original policy binding failed.")
@@ -149,7 +160,7 @@ class ConnectedRunRepository:
             ):
                 raise RunStoreError("Connected original capture integrity failed.")
             try:
-                return connected_artifact_models().Capture.model_validate(original["capture"]).model_dump(mode="json")
+                return connected_artifact_models().parse_capture(original["capture"]).model_dump(mode="json")
             except Exception:
                 raise RunStoreError("Connected original capture integrity failed.") from None
 

@@ -436,6 +436,7 @@ class StructuredModelClients:
         random_source: Callable[[], float] = random.random,
         client_factory: Callable[..., httpx.AsyncClient] = httpx.AsyncClient,
         progress_sink=None,
+        structured_request_accounting: bool = False,
     ):
         configure_runtime_environment()
         validate_runtime()
@@ -444,6 +445,7 @@ class StructuredModelClients:
         self.timeout = httpx.Timeout(settings.request_timeout_seconds)
         self.transport = transport
         self.event_sink = event_sink
+        self.structured_request_accounting = structured_request_accounting
         self.budget_manager = budget_manager
         self._governor = ProviderGovernor(
             settings,
@@ -940,6 +942,11 @@ class StructuredModelClients:
     ) -> ModelCallResult[SchemaT]:
         reservation: ProviderCallReservation | None = None
         usage: TokenUsage | None = None
+        request_accounting = {
+            "schema_version": "structured-request-accounting-v1",
+            "reservation_requested": True, "reservation_accepted": False,
+            "http_dispatched": False, "response_received": False,
+        }
         safe_metadata = {"finish_reason": None, "response_characters": None,
                          "output_limit_tokens": payload.get("max_completion_tokens", payload.get("max_tokens")),
                          "response_format": payload.get("response_format", {}).get("type"),
@@ -949,12 +956,14 @@ class StructuredModelClients:
                              ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()}
         try:
             reservation = await self._reserve_budget(provider, model, payload)
+            request_accounting["reservation_accepted"] = True
             data, latency_ms, request_id = await self._post(
                 provider=provider,
                 url=url,
                 api_key=api_key,
                 payload=payload,
                 extra_headers=extra_headers,
+                request_accounting=request_accounting,
             )
             usage = _usage(data)
             choices = data.get("choices")
@@ -1011,6 +1020,7 @@ class StructuredModelClients:
                     role=role,
                     profile_id=profile_id,
                     **safe_metadata,
+                    request_accounting=dict(request_accounting) if self.structured_request_accounting else None,
                 )
             )
             return ModelCallResult(output=parsed, metadata=metadata)
@@ -1018,17 +1028,21 @@ class StructuredModelClients:
             for name, value in safe_metadata.items():
                 setattr(error, name, value)
             error.usage = usage
+            error.request_accounting = dict(request_accounting) if self.structured_request_accounting else None
             self._emit_failure(model, error, role, profile_id)
             raise
         except BudgetExceededError as error:
             wrapped = self._budget_model_error(provider, error)
+            wrapped.request_accounting = dict(request_accounting) if self.structured_request_accounting else None
             self._emit_failure(model, wrapped, role, profile_id)
             raise wrapped from None
         except asyncio.CancelledError:
-            self._emit_cancelled(provider, model, role, profile_id)
+            self._emit_cancelled(provider, model, role, profile_id,
+                                 request_accounting=request_accounting if self.structured_request_accounting else None)
             raise
         except Exception as error:
             wrapped = self._unexpected_error(provider)
+            wrapped.request_accounting = dict(request_accounting) if self.structured_request_accounting else None
             self._emit_failure(model, wrapped, role, profile_id)
             raise wrapped from None
         finally:

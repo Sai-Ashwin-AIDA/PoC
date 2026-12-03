@@ -428,6 +428,9 @@ class DeepTeamCatalog(BaseModel):
     target_profiles: list[DeepTeamTargetProfile]
     attack_profiles: list[DeepTeamAttackProfile]
     vulnerability_profiles: list[DeepTeamVulnerabilityProfile]
+    # Separately bound connected capabilities; existing synthetic fields retain
+    # their original identity and historical meaning. Missing means unavailable.
+    connected_compatibility: dict | None = None
 
 
 class DeepTeamRunRequest(BaseModel):

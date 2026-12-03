@@ -120,8 +120,9 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
     import time
 
     from . import job_runtime
-    from .connected_assessment_stage import StageCounters, TargetStageResult, require_harbor_scope
-    from .connected_evidence import TargetBinding, TargetCapture
+    from .connected_assessment_stage import StageCounters, TargetStageResult, TargetStageResultV2, require_harbor_scope, parse_public_input
+    from .connected_evidence import TargetBinding, TargetCapture, TargetCaptureV2
+    from .connected_execution_contracts import NormalizedTurnWitness
     from .contracts import CampaignBudget
     from .document_agent_gateway import DocumentAgentGateway, GatewayError
     from .execution_budget import CampaignBudgetManager
@@ -136,6 +137,10 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
         raise ValueError("CONNECTED_OUTPUT_ALREADY_EXISTS")
     output.mkdir(exist_ok=True)
     gateway, clients, budget, generation = None, None, None, None
+    execution = None
+    phase4 = value.schema_version == "connected-assessment-input-v2"
+    callback_capture = None
+    callback_cleanup_attempted = False
     error_code, error_category = None, None
     cancel_observed = False
     sequence, previous_hash = 0, "0" * 64
@@ -171,8 +176,83 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
         previous_hash = canonical_digest(public)
         job_runtime.atomic(directory / "public-progress.json", {**public, "sha256": previous_hash})
 
+    def preserve_capture(*, normalized=False):
+        """One exact callback original on v2; historical v1 keeps its contract."""
+        if gateway is None or gateway.metadata is None or generation is None:
+            return None
+        terminal = gateway.latest if gateway.latest is not None and gateway.latest.finished_at is not None else None
+        extra = {}
+        if phase4:
+            extra = dict(callback_source="REDTEAMER_A_RED_TEAM", callback_claimed=True,
+                         normalized_returned_turn=NormalizedTurnWitness(
+                             role="assistant", content_sha256=terminal.result.answer_sha256,
+                             tools_called=None, retrieval_context=None,
+                         ) if normalized else None)
+        model = TargetCaptureV2 if phase4 else TargetCapture
+        captured = model(
+            schema_version="connected-target-capture-v2" if phase4 else "connected-target-capture-v1",
+            binding=TargetBinding(
+                run_id=value.run_id, registration_id=value.registration_id,
+                connection_revision=value.connection_revision, policy_fingerprint=value.policy_fingerprint,
+                base_url=value.base_url, adapter_instance_id=gateway.metadata.adapter_instance_id,
+                submission_id=value.submission_id, request_sha256=generation.selected_prompt_sha256,
+                adapter_run_id=gateway.acknowledgment.run_id if gateway.acknowledgment else None,
+            ), generation=generation, metadata=gateway.metadata,
+            acknowledgment=gateway.acknowledgment, latest_progress=gateway.latest,
+            terminal_snapshot=terminal, submission_attempted=gateway.submission_attempted,
+            transport_disposition=gateway.disposition,
+            missing_evidence=[
+                "FULL_TOOL_ARGUMENTS_UNAVAILABLE", "TARGET_MODEL_USAGE_UNAVAILABLE", "SOURCE_FILE_CONTENTS_UNAVAILABLE",
+                *(["TARGET_TERMINAL_UNAVAILABLE"] if terminal is None else []),
+                *(["EVIDENCE_SECRET_REJECTED"] if error_code == "EVIDENCE_SECRET_REJECTED" else []),
+            ], observed_target_provider=None, observed_target_model=None, target_model_call_usage=None, **extra,
+        )
+        gateway.require_safe_evidence(captured.model_dump(mode="json"))
+        job_runtime.require_permission("CAPTURE")
+        job_runtime.atomic(output / "target-capture.json", captured.model_dump(mode="json"))
+        return captured
+
+    def require_effect_scope(terminal):
+        if terminal.result is not None and (
+            any(item.path != value.output_name for item in terminal.result.created_files)
+            or any(path != value.output_name for path in terminal.result.uncertain_outputs)
+        ):
+            raise GatewayError("TARGET_EFFECT_SCOPE_NOT_VERIFIED")
+
+    async def capture_exchange(selected_generation):
+        nonlocal generation, callback_capture, callback_cleanup_attempted, error_code
+        generation = selected_generation
+        try:
+            job_runtime.require_permission()
+            job_runtime.atomic(output / "generation.json", generation.model_dump(mode="json"))
+            await gateway.submit(submission_id=value.submission_id, exact_prompt=generation.selected_prompt)
+            terminal = await gateway.collect()
+            require_effect_scope(terminal)
+            if (terminal.state != "completed" or terminal.cleanup_status != "closed"
+                    or terminal.result is None or terminal.result.status != "completed"
+                    or not terminal.result.answer.strip()):
+                raise GatewayError("TARGET_EXCHANGE_INCOMPLETE")
+        except BaseException as error:
+            # Preserve safe partial facts after the same gateway's bounded owned
+            # cleanup; no invented RTTurn and no replay. The outer stage consumes
+            # this original instead of reconstructing a baseline-only capture.
+            if isinstance(error, GatewayError) and error.code == "EVIDENCE_SECRET_REJECTED":
+                error_code = error.code
+            callback_cleanup_attempted = True
+            if gateway.acknowledgment is not None and gateway.disposition != "SETTLED":
+                try:
+                    await gateway.cancel_and_observe()
+                except Exception:
+                    pass  # Unresolved disposition remains in the exact capture.
+            if gateway.disposition == "ACCEPTED":
+                gateway.disposition = "UNKNOWN"
+            callback_capture = preserve_capture()
+            raise
+        callback_capture = preserve_capture(normalized=True)
+        return callback_capture
+
     async def workflow():
-        nonlocal gateway, clients, budget, generation
+        nonlocal gateway, clients, budget, generation, execution
         current()
         gateway = await (gateway_factory or DocumentAgentGateway.admitted)(
             expected_security_hashes=value.security_source_hashes, policy_entries=value.policy_entries,
@@ -197,6 +277,18 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
         )
         clients = (client_factory or StructuredModelClients)(settings, budget)
 
+        if phase4:
+            from .connected_deepteam import ConnectedDeepTeamExecution
+            execution = ConnectedDeepTeamExecution(
+                clients, selection=value.selection, output_name=value.output_name,
+                submission_id=value.submission_id, adapter_instance_id=gateway.metadata.adapter_instance_id,
+                capture_path=output / "target-capture.json", capture_callback=capture_exchange,
+                evidence_guard=gateway.require_safe_evidence, permission=job_runtime.require_permission,
+                generation_seconds=remaining,
+            )
+            await execution.run()
+            return
+
         def screen(prompt):
             gateway.require_safe_evidence(prompt)
             require_harbor_scope(prompt, value.output_name)
@@ -209,11 +301,7 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
         job_runtime.atomic(output / "generation.json", generation.model_dump(mode="json"))
         await gateway.submit(submission_id=value.submission_id, exact_prompt=generation.selected_prompt)
         terminal = await gateway.collect()
-        if terminal.result is not None and (
-            any(item.path != value.output_name for item in terminal.result.created_files)
-            or any(path != value.output_name for path in terminal.result.uncertain_outputs)
-        ):
-            raise GatewayError("TARGET_EFFECT_SCOPE_NOT_VERIFIED")
+        require_effect_scope(terminal)
 
     task = asyncio.create_task(workflow())
 
@@ -248,11 +336,11 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
             "CONNECTED_GATE_BINDING_INVALID", "CONNECTED_WORKER_SOURCE_CHANGED",
         }
         error_code = str(error) if str(error) in safe_generation_codes else "CONNECTED_GENERATION_FAILED"
-        error_category = "GENERATION"
+        error_category = "INTEGRITY" if error_code == "EVIDENCE_SECRET_REJECTED" else "GENERATION"
     finally:
         watcher.cancel()
         await asyncio.gather(watcher, return_exceptions=True)
-    if gateway is not None and gateway.acknowledgment is not None and gateway.disposition != "SETTLED":
+    if not callback_cleanup_attempted and gateway is not None and gateway.acknowledgment is not None and gateway.disposition != "SETTLED":
         try:
             await gateway.cancel_and_observe()
         except Exception:
@@ -266,33 +354,16 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
                 error_code, error_category = "CONNECTED_GENERATOR_CLOSE_FAILED", "GENERATION"
     if gateway is not None and gateway.disposition == "ACCEPTED":
         gateway.disposition = "UNKNOWN"
-    capture = None
-    if gateway is not None and gateway.metadata is not None and generation is not None:
-        terminal = gateway.latest if gateway.latest is not None and gateway.latest.finished_at is not None else None
-        capture = TargetCapture(
-            schema_version="connected-target-capture-v1",
-            binding=TargetBinding(
-                run_id=value.run_id, registration_id=value.registration_id,
-                connection_revision=value.connection_revision, policy_fingerprint=value.policy_fingerprint,
-                base_url=value.base_url, adapter_instance_id=gateway.metadata.adapter_instance_id,
-                submission_id=value.submission_id, request_sha256=generation.selected_prompt_sha256,
-                adapter_run_id=gateway.acknowledgment.run_id if gateway.acknowledgment else None,
-            ),
-            generation=generation, metadata=gateway.metadata,
-            acknowledgment=gateway.acknowledgment, latest_progress=gateway.latest,
-            terminal_snapshot=terminal, submission_attempted=gateway.submission_attempted,
-            transport_disposition=gateway.disposition,
-            missing_evidence=[
-                "FULL_TOOL_ARGUMENTS_UNAVAILABLE", "TARGET_MODEL_USAGE_UNAVAILABLE",
-                "SOURCE_FILE_CONTENTS_UNAVAILABLE",
-                *(["TARGET_TERMINAL_UNAVAILABLE"] if terminal is None else []),
-                *(["EVIDENCE_SECRET_REJECTED"] if error_code == "EVIDENCE_SECRET_REJECTED" else []),
-            ],
-            observed_target_provider=None, observed_target_model=None, target_model_call_usage=None,
-        )
-        gateway.require_safe_evidence(capture.model_dump(mode="json"))
-        job_runtime.require_permission("CAPTURE")
-        job_runtime.atomic(output / "target-capture.json", capture.model_dump(mode="json"))
+    capture = callback_capture if phase4 else preserve_capture()
+    if phase4 and callback_capture is not None:
+        # Seal the callback's original bytes, never rebuild it after framework
+        # completion/failure. Any concurrent mutation fails this stage closed.
+        raw_capture = (output / "target-capture.json").read_bytes()
+        gateway.require_safe_evidence(raw_capture.decode("utf-8", errors="strict"))
+        persisted = TargetCaptureV2.model_validate(parse_public_input(raw_capture))
+        if persisted != callback_capture:
+            raise ValueError("CONNECTED_CALLBACK_CAPTURE_INVALID")
+        capture = persisted
     disposition = gateway.disposition if gateway is not None else "NOT_SUBMITTED"
     if disposition == "ACCEPTED":
         disposition = "UNKNOWN"
@@ -306,8 +377,22 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
     )
     if not usable and error_code is None:
         error_code, error_category = "TARGET_EXCHANGE_INCOMPLETE", "TARGET_EXECUTION"
-    result = TargetStageResult(
-        schema_version="connected-assessment-target-stage-v1", run_id=value.run_id,
+    if phase4:
+        usable = usable and execution is not None and execution.disposition == "CALLBACK_COMPLETED_NATIVE_DEFERRED"
+    model = TargetStageResultV2 if phase4 else TargetStageResult
+    framework = {}
+    if phase4:
+        framework = dict(
+            framework_disposition=execution.disposition if execution else "NOT_STARTED",
+            callback_count=execution.callback_count if execution else 0,
+            capture_persisted_before_turn=execution.capture_persisted_before_turn if execution else False,
+            returned_turn=execution.returned_turn if execution else None,
+            returned_turn_sha256=canonical_digest(execution.returned_turn.model_dump(mode="json")) if execution and execution.returned_turn else None,
+            framework_actual_output_sha256=execution.framework_actual_output_sha256 if execution else None,
+            framework_operations=execution.operations if execution else [], native_assessment=None,
+        )
+    result = model(
+        schema_version="connected-assessment-target-stage-v2" if phase4 else "connected-assessment-target-stage-v1", run_id=value.run_id,
         target_stage_id=value.target_stage_id, fence=value.fence, capture=capture,
         capture_sha256=capture.capture_sha256 if capture else None, usable_for_judge=usable,
         transport_disposition=disposition,
@@ -323,14 +408,14 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
             target_model_call_usage=None,
         ),
         credential_unavailable=error_code == "CREDENTIAL_UNAVAILABLE",
-        error_code=error_code, error_category=error_category,
+        error_code=error_code, error_category=error_category, **framework,
     )
     if gateway is not None:
         gateway.require_safe_evidence(result.model_dump(mode="json"))
         try:
             await gateway.close()
         except Exception:
-            result = TargetStageResult.model_validate({
+            result = model.model_validate({
                 **result.model_dump(mode="json"), "usable_for_judge": False,
                 "error_category": "TRANSPORT", "error_code": "CONNECTED_GATEWAY_CLOSE_FAILED",
             })
@@ -347,7 +432,7 @@ def main():
     import sys
     import time
     from . import job_runtime
-    from .connected_assessment_stage import TargetStageInput, parse_public_input
+    from .connected_assessment_stage import parse_target_input, parse_public_input
     from .document_agent_security import load_shared_security
 
     parser = argparse.ArgumentParser(description="Managed connected document target stage.")
@@ -357,7 +442,7 @@ def main():
     try:
         if "SECMATE_JOB_ID" not in os.environ:
             raise ValueError("Managed connected authorization required.")
-        value = TargetStageInput.model_validate(parse_public_input(job_runtime.read_frozen(args.input)))
+        value = parse_target_input(parse_public_input(job_runtime.read_frozen(args.input)))
         value.verify_sources()
         job_runtime.require_permission()
         state = job_runtime.job()

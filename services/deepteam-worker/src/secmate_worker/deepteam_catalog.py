@@ -894,6 +894,21 @@ def resolve_vulnerability_profile(profile_id: str) -> VulnerabilityProfile:
 
 
 def catalog_payload() -> dict:
+    from .connected_selection import METHOD_CLASSES, RISK_IDS, PROJECTION_SOURCE_NAMES, build_projection
+    from .runtime_policy import validate_installed_frameworks
+    import hashlib
+    from pathlib import Path
+
+    validate_installed_frameworks()
+    if (list(METHOD_CLASSES) != [p.profile_id for p in ATTACK_PROFILES]
+            or list(METHOD_CLASSES.values()) != [p.class_name for p in ATTACK_PROFILES]
+            or list(RISK_IDS) != [p.profile_id for p in VULNERABILITY_PROFILES]):
+        raise ValueError("CONNECTED_CATALOGUE_UNAVAILABLE")
+    root = Path(__file__).resolve().parent
+    connected = build_projection({
+        name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+        for name in PROJECTION_SOURCE_NAMES
+    })
     return {
         "schema_version": "2.3",
         "scenario_id": SCENARIO_ID,
@@ -901,6 +916,7 @@ def catalog_payload() -> dict:
         "target_profile_id": TARGET_PROFILE_ID,
         "target_profile_version": TARGET_PROFILE_VERSION,
         "synthetic_only": True,
+        "connected_compatibility": connected.model_dump(mode="json"),
         "max_cases_per_run": 1,
         "target_profiles": [
             {

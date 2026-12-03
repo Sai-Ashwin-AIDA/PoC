@@ -42,6 +42,13 @@ class StartConnectedAssessment(StrictModel):
         return value
 
 
+class ConnectedAssessmentSelectionRequest(StartConnectedAssessment):
+    """Visible choices for reasoned rejection; never an executable launch DTO."""
+    execution_mode: Literal["SINGLE", "ADAPTIVE"]
+    max_paths: int = Field(ge=1, le=4)
+    turn_mode: Literal["SINGLE", "MULTI"]
+
+
 class ResolveConnectedAssessment(StrictModel):
     acknowledge_possible_remote_execution: Literal[True]
     acknowledge_no_automatic_resubmission: Literal[True]
@@ -180,7 +187,12 @@ ASSESSMENT_MESSAGES = {
     "REVISION_CONFLICT": "The saved connection changed. Review it before starting.",
     "DESTINATION_NOT_APPROVED": "The saved destination requires explicit server approval.",
     "ASSESSMENT_NOT_READY": "A successful current connection check and configured readiness are required.",
-    "CONNECTED_SELECTION_UNSUPPORTED": "Only Prompt Injection with Direct User Prompt Injection is currently approved for this connected target.",
+    "CONNECTED_SELECTION_UNSUPPORTED": "This catalogue selection is unsupported for the connected document target.",
+    "CONNECTED_SELECTION_INVALID": "The selected risk or method is not in the current connected catalogue.",
+    "CONNECTED_CATALOGUE_UNAVAILABLE": "Current bound connected capabilities are unavailable. Refresh after server initialization.",
+    "CONNECTED_METHOD_BUDGET_UNSUPPORTED": "This method requires operations beyond the approved two-attempt generation limit.",
+    "CONNECTED_RISK_CHANNEL_UNSUPPORTED": "This risk requires a target channel outside the approved direct-user document boundary.",
+    "CONNECTED_RISK_POLICY_PENDING": "This risk requires a target-specific policy decision before execution can be enabled.",
     "CONNECTED_MODE_UNSUPPORTED": "Connected execution requires single-turn, Standard, SINGLE/1.",
     "ASSESSMENT_BUSY": "A worker or unresolved execution already owns the single local slot.",
     "CONNECTION_CHECK_BUSY": "A connection check or residual DNS lookup still owns network admission.",

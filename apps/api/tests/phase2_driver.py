@@ -11,6 +11,10 @@ import pytest
 class Sandbox:
     def __init__(self, root, repo):
         self.root, self.repo = root, repo
+        self.catalog_diagnostics = None
+
+    def pytest_addoption(self, parser):
+        parser.addoption("--catalog-startup-diagnostics", help="New test-owned JSON output path.")
 
     @pytest.hookimpl(trylast=True)
     def pytest_configure(self, config):
@@ -24,6 +28,11 @@ class Sandbox:
         catalog.WORKER_ROOT = worker
         catalog.WORKER_PYTHON = worker / ".venv/Scripts/python.exe"
         catalog.get_deepteam_catalog.cache_clear()
+        diagnostic_path = config.getoption("--catalog-startup-diagnostics")
+        if diagnostic_path:
+            from catalog_startup_diagnostics import CatalogueStartupDiagnostics
+            self.catalog_diagnostics = CatalogueStartupDiagnostics(catalog, diagnostic_path)
+            self.catalog_diagnostics.install()
         from secmate_api import deepteam_runs as runs
         runs.WORKER_ROOT = worker
         runs.WORKER_PYTHON = catalog.WORKER_PYTHON
@@ -32,6 +41,10 @@ class Sandbox:
         from secmate_api import synthetic_chatmate_smoke as smoke
         smoke.WORKER_ROOT = worker
         smoke.WORKER_PYTHON = catalog.WORKER_PYTHON
+
+    def pytest_unconfigure(self, config):
+        if self.catalog_diagnostics is not None:
+            self.catalog_diagnostics.close()
 
 
 def main():

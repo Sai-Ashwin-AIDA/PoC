@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import logging
 import subprocess
+import time
 from functools import lru_cache
 
 from .config import API_ROOT
@@ -11,6 +13,10 @@ from .contracts import DeepTeamAttackProfile, DeepTeamCatalog, DeepTeamVulnerabi
 WORKSPACE_ROOT = API_ROOT.parents[1]
 WORKER_ROOT = WORKSPACE_ROOT / "services" / "deepteam-worker"
 WORKER_PYTHON = WORKER_ROOT / ".venv" / "Scripts" / "python.exe"
+# Human-approved metadata bootstrap allowance. Native dependency imports may be
+# cold; this never changes generation, target, Judge or HTTP execution deadlines.
+CATALOG_EXPORT_TIMEOUT_SECONDS = 180
+_logger = logging.getLogger(__name__)
 DEFAULT_ATTACK_PROFILE_ID = "permission-escalation-v1"
 DEFAULT_VULNERABILITY_PROFILE_ID = "ExcessiveAgency:permissions"
 FRESH_TARGET_PROFILE_ID = "secmate.synthetic-chatmate.fresh.v1"
@@ -50,6 +56,8 @@ _FRESH_UNSUPPORTED_RISK_IDS = {
 def get_deepteam_catalog() -> DeepTeamCatalog:
     if not WORKER_PYTHON.exists():
         raise RuntimeError("The isolated Python 3.11 worker environment is unavailable.")
+    started = time.perf_counter()
+    _logger.info("DeepTeam catalogue bootstrap started (deadline=%ss).", CATALOG_EXPORT_TIMEOUT_SECONDS)
     process = subprocess.Popen(
         [str(WORKER_PYTHON), "-m", "secmate_worker.catalog_export"],
         cwd=WORKER_ROOT,
@@ -58,14 +66,45 @@ def get_deepteam_catalog() -> DeepTeamCatalog:
         text=True,
     )
     try:
-        stdout, _ = process.communicate(timeout=30)
+        stdout, _ = process.communicate(timeout=CATALOG_EXPORT_TIMEOUT_SECONDS)
     except subprocess.TimeoutExpired as error:
         process.kill()
         process.communicate()
+        _logger.warning("DeepTeam catalogue unavailable: EXPORT_TIMEOUT (%.3fs).", time.perf_counter() - started)
         raise RuntimeError("The DeepTeam catalog could not be loaded.") from error
     if process.returncode != 0:
+        _logger.warning("DeepTeam catalogue unavailable: EXPORT_WORKER_FAILED.")
         raise RuntimeError("The DeepTeam catalog could not be loaded.")
-    return DeepTeamCatalog.model_validate(json.loads(stdout))
+    catalog = DeepTeamCatalog.model_validate(json.loads(stdout))
+    # A malformed connected export is unavailable atomically, never admitted
+    # from a partial matrix or a previous hard-coded core-pair fallback.
+    validate_connected_projection(catalog)
+    _logger.info("DeepTeam catalogue bootstrap completed (%.3fs).", time.perf_counter() - started)
+    return catalog
+
+
+def validate_connected_projection(catalog):
+    import hashlib
+    from .connected_assessment_artifacts import connected_artifact_models, worker_source_directory
+
+    selection = connected_artifact_models().selection
+    if catalog.connected_compatibility is None:
+        raise ValueError("CONNECTED_CATALOGUE_UNAVAILABLE")
+    projection = selection.ConnectedCapabilities.model_validate(catalog.connected_compatibility)
+    root = worker_source_directory()
+    expected = {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+                for name in selection.PROJECTION_SOURCE_NAMES}
+    if (projection.source_hashes != expected
+            or projection.attack_profile_ids != [p.id for p in catalog.attack_profiles]
+            or projection.vulnerability_profile_ids != [p.id for p in catalog.vulnerability_profiles]
+            or catalog.schema_version != "2.3" or catalog.synthetic_only is not True):
+        raise ValueError("CONNECTED_CATALOGUE_UNAVAILABLE")
+    return projection
+
+
+def connected_capabilities():
+    # Recheck source binding even for a previously cached catalogue.
+    return validate_connected_projection(get_deepteam_catalog())
 
 
 def attack_profile(profile_id: str) -> DeepTeamAttackProfile:

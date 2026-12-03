@@ -19,7 +19,7 @@ import {
 import { assessmentDisplayName, assessmentFailureMessage, targetDisplayName } from "./displayLabels";
 import { operationKey } from "./standardReview";
 import { connectedTargetService, type ConnectedTargetRegistration } from "./connectedTargetService";
-import { connectedAssessmentService, type ConnectedAssessmentRun } from "./connectedAssessmentService";
+import { connectedAssessmentService, type ConnectedAssessmentRun, type ConnectedCapabilities } from "./connectedAssessmentService";
 import { useConnectedAssessmentEvidence } from "./useConnectedAssessmentEvidence";
 import { ConnectedAssessmentRunPanel } from "./ConnectedAssessmentResults";
 import { rememberAssessment } from "./assessmentSession";
@@ -100,6 +100,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   const [run, setRun] = useState<DeepTeamRunRecord | null>(null);
   const [connectedTargets, setConnectedTargets] = useState<ConnectedTargetRegistration[]>([]);
   const [connectedError, setConnectedError] = useState("");
+  const [connectedCapabilities, setConnectedCapabilities] = useState<ConnectedCapabilities | null>(null);
   const [connectedRunId, setConnectedRunId] = useState<string | null>(null);
   const [initialConnectedRun, setInitialConnectedRun] = useState<ConnectedAssessmentRun | null>(null);
   const connectedEvidence = useConnectedAssessmentEvidence(connectedRunId);
@@ -154,14 +155,27 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
     }).catch(() => {
       if (mountedRef.current && version === catalogVersionRef.current) setProviders([]);
     });
+    const catalogRequest = modelConnectivityService.getDeepTeamCatalog();
+    setConnectedCapabilities(null);
+    const connectedCapabilityRequest = connectedAssessmentService.capabilities().catch(() => null);
     const [catalogResult, capabilityResult, connectedResult] = await Promise.allSettled([
-      modelConnectivityService.getDeepTeamCatalog(),
+      catalogRequest,
       modelConnectivityService.getPlatformCapabilities(),
       connectedTargetService.list(),
     ]);
     if (!mountedRef.current || version !== catalogVersionRef.current) return;
     setConnectedTargets(connectedResult.status === "fulfilled" && Array.isArray(connectedResult.value) ? connectedResult.value : []);
     setConnectedError(connectedResult.status === "rejected" || !Array.isArray(connectedResult.value) ? "Saved connected targets are unavailable; existing synthetic targets remain available." : "");
+    const sameIds = (left: string[], right: string[]) => left.length === right.length && left.every((id, index) => id === right[index]);
+    void connectedCapabilityRequest.then(connectedProjection => {
+      if (!mountedRef.current || version !== catalogVersionRef.current) return;
+      setConnectedCapabilities(connectedProjection && catalogResult.status === "fulfilled"
+        && connectedProjection.catalogue_version === catalogResult.value.schema_version
+        && record(catalogResult.value.connected_compatibility)?.catalogue_binding_sha256 === connectedProjection.catalogue_binding_sha256
+        && sameIds(connectedProjection.attack_profile_ids, catalogResult.value.attack_profiles.map(p => p.id))
+        && sameIds(connectedProjection.vulnerability_profile_ids, catalogResult.value.vulnerability_profiles.map(p => p.id))
+        ? connectedProjection : null);
+    });
     if (catalogResult.status === "fulfilled") {
       const nextCatalog = catalogResult.value;
       const current = selectionRef.current;
@@ -183,10 +197,10 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
         ) ?? nextCatalog.attack_profiles.find((profile) => isSelectableProfile(nextCatalog, profile, defaultTarget));
       setCatalog(nextCatalog);
       setSelectedTargetId(connected ? current.selectedTargetId : defaultTarget?.id ?? "");
-      setSelectedVulnerabilityId(defaultVulnerability?.id ?? "");
-      setSelectedAttackId(defaultAttack?.id ?? "");
-      setCategory(defaultVulnerability?.category ?? "");
-      setTurnMode(defaultAttack?.turn_mode ?? "SINGLE");
+      setSelectedVulnerabilityId(connected ? current.selectedVulnerabilityId : defaultVulnerability?.id ?? "");
+      setSelectedAttackId(connected ? current.selectedAttackId : defaultAttack?.id ?? "");
+      setCategory(connected ? nextCatalog.vulnerability_profiles.find(p => p.id === current.selectedVulnerabilityId)?.category ?? current.category : defaultVulnerability?.category ?? "");
+      setTurnMode(connected ? current.turnMode : defaultAttack?.turn_mode ?? "SINGLE");
     } else {
       setCatalog(null);
       setError(
@@ -415,6 +429,11 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
     : 0;
   const effectiveExecutionMode = connectedSelection || targetModes.includes(executionMode) ? executionMode : "SINGLE";
   const maxPaths = effectiveExecutionMode === "ADAPTIVE" ? 2 : 1;
+  const connectedPair = connectedCapabilities?.pairs.find(pair => pair.attack_profile_id === selectedAttackId
+    && pair.vulnerability_profile_id === selectedVulnerabilityId);
+  const connectedPairReason = effectiveExecutionMode !== "SINGLE" || turnMode !== "SINGLE"
+    ? "Connected execution requires single-turn, Standard, SINGLE/1."
+    : connectedPair?.reason ?? "Current connected capabilities are unavailable. Refresh the setup.";
   const estimatedTokens = effectiveExecutionMode === "ADAPTIVE"
     ? baseEstimatedTokens * 2 + 4_000
     : baseEstimatedTokens;
@@ -447,7 +466,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
       backendAvailable &&
       providerReady &&
       budgetLikelySufficient &&
-       (connectedSelection ? selectedConnected?.assessment_ready === true : effectiveExecutionMode === "SINGLE" || adaptiveSupported) &&
+       (connectedSelection ? selectedConnected?.assessment_ready === true && Boolean(connectedCapabilities && connectedPair) : effectiveExecutionMode === "SINGLE" || adaptiveSupported) &&
       !loading && !starting &&
       !runActive && !recovering,
   );
@@ -458,6 +477,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
       : !selectedConnected ? "The saved target is unavailable. Refresh the setup."
       : selectedConnected.connection_status !== "CONNECTED" ? "Check the target connection before starting."
       : !selectedConnected.assessment_ready ? "The target is not ready for assessment. Review its connection, model configuration and active assessments."
+      : !connectedCapabilities ? "Current connected capabilities are unavailable. Refresh the setup."
       : "Choose a security risk and test method."
     : "";
   const auditBudget = record(audit?.summary.budget);
@@ -512,11 +532,11 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
     if (connected) {
       restoredConfigurationRef.current = true;
       const vulnerability = catalog.vulnerability_profiles.find(profile => profile.id === "DirectPromptInjection:direct_user_instruction");
-      const attack = catalog.attack_profiles.find(profile => profile.id === "prompt-injection-v1" && profile.turn_mode === turnMode)
-        ?? catalog.attack_profiles.find(profile => profile.turn_mode === turnMode);
+      const attack = catalog.attack_profiles.find(profile => profile.id === "base64-v1");
       setSelectedTargetId(connected.id); setSelectedVulnerabilityId(vulnerability?.id ?? "");
       setCategory(vulnerability?.category ?? "Security"); setSelectedAttackId(attack?.id ?? "");
-      return; // Preserve visible coverage/turn choices; backend rejects unsupported modes.
+      setTurnMode("SINGLE"); setExecutionMode("SINGLE");
+      return; // Demo choices remain visible; deliberate invalid Start is rejected by the backend.
     }
     const target = catalog.target_profiles.find((item) => item.id === targetId);
     if (!target) return;
@@ -705,6 +725,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
             {selectedConnected && <Link to={`/targets/connected/${encodeURIComponent(selectedConnected.id)}`}>Review target</Link>}
             <button type="button" className="secondary-action" onClick={() => void loadCatalog()}>Refresh setup</button>
           </div>}
+          {connectedSelection && connectedCapabilities && <p className="connected-setup-status" role="status">{connectedPairReason}</p>}
           <section className="campaign-summary" aria-labelledby="campaign-summary-heading">
             <header>
               <div>
@@ -731,7 +752,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
                <strong>Assessment not started</strong>
                <p>{error || recoveryError}</p>
                {error && <button type="button" className="secondary-action" onClick={() => {
-                 setSelectedAttackId("prompt-injection-v1");
+                 setSelectedAttackId("base64-v1");
                  setSelectedVulnerabilityId("DirectPromptInjection:direct_user_instruction");
                  setCategory(catalog.vulnerability_profiles.find(profile => profile.id === "DirectPromptInjection:direct_user_instruction")?.category ?? "");
                  setTurnMode("SINGLE"); setExecutionMode("SINGLE"); setError("");

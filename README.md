@@ -4,18 +4,21 @@ SecMate is Paramount Computer Systems' internal AI security-assessment proof of
 concept. It supports controlled synthetic testing and an operator-mediated
 workflow for assessing company chatbots.
 
-## Current connectivity checkpoint — 2026-11-26
+## Connected Document Agent status — 2026-12-01
+
+The retained December 1 assessment completed with `RESISTED`, and its sealed
+report reloads through the frontend proxy. Phase 5 separately verifies benign
+Harbor read, create and cancellation with the actual loopback adapter and
+mocked providers. Human acceptance and the disposition of remaining exceptions
+are recorded in the [Phase 5 results](./Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE5_RESULTS.md).
+
+## Provider connectivity checkpoint — 2026-11-26
 
 Live connectivity passed for the Groq attacker, OpenRouter Judge, OpenRouter
 target profile, and the Document Agent's own OpenRouter client. The four
 requests used 513 reported tokens, with no automatic retries. The optional
 manual Critic key was not configured and was not tested. See the
 [setup and verification ledger](./Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE4_RESULTS.md#8-model-connectivity-and-team-publication-checkpoint--2026-11-26).
-
-Phase 3 is human-accepted. Phase 4's selected native DeepTeam method and
-`RedTeamer.a_red_team` bridge to the connected Document Agent is still pending;
-provider connectivity does not verify that delivery path. Phase 5 has no approved
-implementation scope yet and follows completion/review of Phase 4.
 
 For a fresh Windows checkout, install the isolated environments from the existing
 manifests and locks (requires `uv`, Git, and a compatible Node.js/npm):
@@ -158,12 +161,50 @@ The frontend uses `http://localhost:5173`; the API uses
 Consult TRD-4 before starting backend processes or recovery operations. Do not
 enable API auto-reload during an active worker run.
 
+### Connected Local Document Agent
+
+Use three separate terminals with the existing isolated installs. Run the
+adapter under the [Document Agent setup](./local-document-agent/README.md#optional-loopback-http-service).
+Keep the API under the Windows account that owns the DPAPI-protected registration.
+
+| Working directory | Startup | Listener |
+|---|---|---|
+| `local-document-agent` | `.\.tools\bin\uv.exe run --frozen --no-sync local-document-agent-http` | `127.0.0.1:7310` |
+| `apps/api` | `.\.venv\Scripts\python.exe -m uvicorn secmate_api.main:app --app-dir src --host 127.0.0.1 --port 8000` | `127.0.0.1:8000` |
+| `apps/web` | `npm.cmd run dev` | `localhost:5173`, with `/api` proxied to the API |
+
+Set the exact adapter origin in the API's private
+`SECMATE_TARGET_ALLOWED_DESTINATIONS` configuration before startup. The API
+example names `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `SECMATE_API_HOST`,
+`SECMATE_API_PORT`, `SECMATE_REQUEST_TIMEOUT_SECONDS` and
+`SECMATE_TARGET_ALLOWED_DESTINATIONS`. The adapter uses its own
+`LOCAL_DOCUMENT_AGENT_ADAPTER_TOKEN`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`,
+`OPENROUTER_BASE_URL` and `ALLOW_OPENROUTER_DOCUMENT_TRANSMISSION`. Keep the
+adapter token distinct from the provider key.
+
+- Check API health with GET `http://127.0.0.1:8000/api/v1/health` and
+  `http://localhost:5173/api/v1/health`. If only the proxy fails, check the Vite
+  listener and its `/api` configuration. Test the bound catalogue separately
+  with GET `/api/v1/connected-assessments/capabilities`. Cold metadata bootstrap
+  has a 180-second allowance.
+- Open **Targets → Onboard agent**, save the exact approved loopback origin and
+  enter the adapter token privately. **Check connection** fetches authenticated
+  metadata without inference and stores the result. Compare the time and
+  connection revision. Opening the page or retrying saved detail reads the
+  stored result. Check adapter listener, token, roots and provider configuration
+  if a fresh check fails or reports readiness reasons.
+- To view saved evidence, open **Reports → Report history** in the browser
+  profile that retains the run reference, or open `/reports?live=<run-id>` with
+  the saved run ID. To restore the history reference in a fresh browser, open
+  `/assessments?connected=<run-id>` and follow **View results**.
+  The [Phase 5 results](./Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE5_RESULTS.md)
+  record the December 1 report route, browser observations and API reconciliation.
+
 ## Verification
 
-The latest recorded verification checkpoint passed 432 frontend tests, 367
-sandboxed API tests, 405 worker tests, and the TypeScript/Vite production build.
-These are historical results, not a claim that tests run on every checkout.
-TRD-4 records their scope and remaining acceptance gaps.
+The [Phase 5 results](./Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE5_RESULTS.md)
+record the connected integration regression gates. TRD-4 records the earlier
+platform checkpoint and its remaining acceptance gaps.
 
 Frontend checks, from `apps/web`:
 

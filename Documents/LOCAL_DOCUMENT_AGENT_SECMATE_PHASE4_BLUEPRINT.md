@@ -2,6 +2,10 @@
 
 **Status** Documentation and proposed implementation contract, 2026-11-26.
 
+**Implementation and acceptance status** See the
+[current Phase 4 results](./LOCAL_DOCUMENT_AGENT_SECMATE_PHASE4_RESULTS.md#23-latest-assessment-and-phase-5-readiness--2026-12-01).
+The statuses below describe the original handover and live test proposal.
+
 **Reviewed source** `d88656fdeb4f26b94ecf1e37da8ad86f77f6223e`, branch `main`,
 `https://github.com/Paramount-Assure/secmate.git`. The initial worktree was clean.
 

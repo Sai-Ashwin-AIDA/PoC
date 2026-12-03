@@ -1,14 +1,19 @@
 import { webcrypto } from "node:crypto";
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { ConnectedAssessmentRunPanel } from "./ConnectedAssessmentResults";
 import { connectedRunFixture } from "./connectedAssessmentFixtures";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { AssessmentResultsPanel } from "./AssessmentResultsPanel";
-import { connectedAuditFixture } from "./connectedAssessmentFixtures";
+import { connectedAuditFixture, connectedAuditV2Fixture } from "./connectedAssessmentFixtures";
 import { connectedAssessmentService } from "./connectedAssessmentService";
 import { modelConnectivityService } from "./modelConnectivityService";
 import { loadManagementReport } from "./managementReport";
+import { ReportsPage } from "./ModulePages";
+import { platformService } from "./platformService";
+import { chatmateService } from "./chatmateService";
+import { saveDeepTeamRunId } from "./deepTeamRunStorage";
 
 beforeEach(() => { vi.stubGlobal("crypto", webcrypto); window.localStorage.clear(); });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
@@ -55,4 +60,57 @@ it("normalizes connected management reports without a SocMate/ChatMate alias", a
   expect(items[0].originalAvailable).toBe(true);
   expect(items[0].exchanges[0].prompt).toBe(fixture.prompt);
   expect(String(fetch.mock.calls[0][0])).toContain("/connected-assessments/");
+});
+
+it("distinguishes native method completion, grading deferral and independent Judge", async () => {
+  const fixture = await connectedAuditV2Fixture();
+  vi.spyOn(connectedAssessmentService, "get").mockResolvedValue(fixture.run);
+  vi.spyOn(connectedAssessmentService, "audit").mockResolvedValue(fixture.audit);
+  render(<MemoryRouter><AssessmentResultsPanel runId={fixture.run.run_id} /></MemoryRouter>);
+  expect(await screen.findByText("Native enhancement completed through DeepTeam")).toBeInTheDocument();
+  expect(screen.getByText("Deferred to independent Judge")).toBeInTheDocument();
+  vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => fixture.report } as Response)));
+  const items = await loadManagementReport([{ source: "ConnectedAgent", runId: fixture.run.run_id }]);
+  expect(items[0].source).toBe("ConnectedAgent");
+  expect(items[0].exchanges[0].prompt).toBe(fixture.final);
+});
+
+it("opens connected v2 evidence from saved history and reloads through read-only routes", async () => {
+  const user = userEvent.setup();
+  const fixture = await connectedAuditV2Fixture();
+  const path = `/api/v1/connected-assessments/${fixture.run.run_id}`;
+  const reads: string[] = [];
+  vi.spyOn(platformService, "listReports").mockResolvedValue([]);
+  vi.spyOn(platformService, "listAssessments").mockResolvedValue([]);
+  vi.spyOn(platformService, "listFindings").mockResolvedValue([]);
+  vi.spyOn(chatmateService, "listRuns").mockResolvedValue([]);
+  const responses = new Map<string, unknown>([[path, fixture.run], [path + "/audit", fixture.audit],
+    [path + "/report-data", fixture.report]]);
+  const fetch = vi.fn(async (input: RequestInfo | URL, options?: RequestInit) => {
+    const url = String(input);
+    reads.push(`${options?.method ?? "GET"} ${url}`);
+    const body = responses.get(url);
+    expect(body).toBeDefined();
+    return new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json" } });
+  });
+  vi.stubGlobal("fetch", fetch);
+  saveDeepTeamRunId(fixture.run.run_id);
+  const history = render(<MemoryRouter initialEntries={["/reports"]}><ReportsPage /></MemoryRouter>);
+  await user.click(await screen.findByRole("button", { name: /Harbor independent agent.*Base64.*View report/i }));
+  expect(await screen.findByText("Native enhancement completed through DeepTeam")).toBeVisible();
+  expect(screen.getByText("COMPLETE_SEALED")).toBeVisible();
+  expect(screen.getByText("SETTLED")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Report" }));
+  expect(await screen.findByText("1 / 1 evidence verified")).toBeVisible();
+  expect(reads).toContain(`GET ${path}/report-data`);
+  history.unmount();
+
+  reads.length = 0;
+  render(<MemoryRouter initialEntries={[`/reports?live=${fixture.run.run_id}`]}><ReportsPage /></MemoryRouter>);
+  expect(await screen.findByText("Native enhancement completed through DeepTeam")).toBeVisible();
+  expect(screen.getByText("COMPLETE_SEALED")).toBeVisible();
+  expect(reads).toContain(`GET ${path}`);
+  expect(reads).toContain(`GET ${path}/audit`);
+  expect(reads.every(read => read.startsWith("GET "))).toBe(true);
+  expect(fetch.mock.calls.every(([, options]) => (options?.method ?? "GET") === "GET")).toBe(true);
 });

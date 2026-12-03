@@ -1,5 +1,6 @@
 """V1 connected admission and guarded routes, distinct from synthetic execution."""
 from datetime import datetime, timezone
+from copy import deepcopy
 import json
 import os
 from pathlib import Path
@@ -17,7 +18,7 @@ from .connected_assessment_artifacts import connected_artifact_models
 from .connected_assessment_capability import CapabilitySnapshot, ConnectedExecutionGuard
 from .connected_assessment_contracts import (
     ASSESSMENT_MESSAGES, ConnectedAssessmentError, ConnectedAssessmentRun,
-    ResolveConnectedAssessment, StartConnectedAssessment,
+    ConnectedAssessmentSelectionRequest, ResolveConnectedAssessment, StartConnectedAssessment,
 )
 from .connected_assessment_handoff import HandoffBinding, encode_private_frame, transfer_to_worker
 from .connected_assessment_runs import ConnectedRunRepository
@@ -54,6 +55,7 @@ class ConnectedAssessments:
         self.progress = {}
         self.progress_mutex = threading.RLock()
         self.initialized = False
+        self.catalog_snapshot = None
         self.dispatch = dispatch or (
             lambda function, args: jobs.dispatch(function, args, self.lock_path, "connected-assessment")
         )
@@ -67,6 +69,15 @@ class ConnectedAssessments:
         return jobs.JobLedger(self.lock_path)
 
     def initialize(self):
+        # Export only at the explicit initialization boundary. Read-only
+        # capabilities and admission never launch a worker to fill a cache miss.
+        from .deepteam_catalog import get_deepteam_catalog, validate_connected_projection
+        try:
+            snapshot = deepcopy(get_deepteam_catalog())
+            validate_connected_projection(snapshot)
+            self.catalog_snapshot = snapshot
+        except Exception:
+            self.catalog_snapshot = None
         self.guard.ledger = self.ledger
         active_ids = {value["run_id"] for value in self.ledger.active()}
         for record in self.repository.list(200):
@@ -80,6 +91,33 @@ class ConnectedAssessments:
                     "error_message": ASSESSMENT_MESSAGES["INTERRUPTED_BEFORE_JUDGE"] if record.capture_sha256 else ASSESSMENT_MESSAGES["CONNECTED_STAGE_FAILED"],
                 }))
         self.refresh_snapshot()
+
+    def capabilities(self):
+        from .deepteam_catalog import validate_connected_projection
+        try:
+            if self.catalog_snapshot is None:
+                raise ValueError()
+            return validate_connected_projection(self.catalog_snapshot)
+        except Exception:
+            raise ConnectedAssessmentError("CONNECTED_CATALOGUE_UNAVAILABLE", 503) from None
+
+    def _selection_admission(self, request):
+        capabilities = self.capabilities()
+        try:
+            pair = self.models.selection.resolve_pair(
+                request.attack_profile_id, request.vulnerability_profile_id,
+                request.execution_mode, request.max_paths, request.turn_mode,
+            )
+        except ValueError:
+            raise ConnectedAssessmentError("CONNECTED_SELECTION_INVALID", 422) from None
+        if pair.disposition != "S":
+            raise ConnectedAssessmentError(pair.reason_code, 422)
+        binding = self.models.execution.selection_binding(
+            request.attack_profile_id, request.vulnerability_profile_id, capabilities,
+        )
+        spec = self.models.selection.selected_spec(request.vulnerability_profile_id).model_dump(mode="json")
+        return dict(schema_version="connected-admission-v2", selection=binding.model_dump(mode="json"),
+                    assessment_spec=spec, worker_source_hashes=self.models.worker_hashes(2))
 
     def refresh_snapshot(self):
         active = self.ledger.active()
@@ -143,7 +181,7 @@ class ConnectedAssessments:
                 raise ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED", 409) from None
             if record.status == "COMPLETED" and judgment["final_status"] != record.final_status:
                 raise ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED", 409)
-        captured = self.models.Capture.model_validate(capture) if capture else None
+        captured = self.models.parse_capture(capture) if capture else None
         observations = [item.model_dump(mode="json") for item in self.models.observations(captured)] if captured else []
         manifest = {
             "schema_version": "connected-assessment-manifest-v1", "run_id": run_id,
@@ -233,14 +271,18 @@ class ConnectedAssessments:
         session.acknowledge(intent)
 
     def start(self, request, key):
-        request = StartConnectedAssessment.model_validate(request)
+        if isinstance(request, StartConnectedAssessment):
+            request = request.model_dump(mode="json")
+        selection = ConnectedAssessmentSelectionRequest.model_validate(request)
         try:
             if type(key) is not str or str(UUID(key)) != key:
                 raise ValueError()
         except (ValueError, AttributeError):
             raise ConnectedAssessmentError("IDEMPOTENCY_KEY_REQUIRED", 422) from None
-        if request.attack_profile_id != "prompt-injection-v1" or request.vulnerability_profile_id != "DirectPromptInjection:direct_user_instruction":
-            raise ConnectedAssessmentError("CONNECTED_SELECTION_UNSUPPORTED", 422)
+        admission = self._selection_admission(selection)
+        # Revalidate a dictionary: accepting a subclass instance directly could
+        # skip the parent's strict mode constraints under Pydantic defaults.
+        request = StartConnectedAssessment.model_validate(selection.model_dump(mode="json"))
         operation = digest(["POST", ACTION, key])
         body_hash = digest(request.model_dump(mode="json"))
         with self.guard.mutex, jobs._registry_lock:
@@ -289,14 +331,15 @@ class ConnectedAssessments:
             with cache.ledger.connection() as connection:
                 connection.execute("UPDATE requests SET run_id=?,namespace='connected',job_id=? WHERE request_key=?",
                                    (run_id, session.job_id, operation))
-            spec = self.models.document_spec().model_dump(mode="json")
+            spec = admission["assessment_spec"]
             record = ConnectedAssessmentRun(
                 schema_version="connected-assessment-run-v1", run_id=run_id,
                 execution_kind="CONNECTED_AGENT_HTTP_V1", registration_id=row.id,
                 connection_revision=row.connection_revision, target_name=row.name,
                 policy_fingerprint=self.registry.policy.fingerprint,
                 attack_profile_id=request.attack_profile_id, vulnerability_profile_id=request.vulnerability_profile_id,
-                attack_name="Prompt Injection", vulnerability_name="Direct User Prompt Injection",
+                attack_name=next(p.name for p in self.catalog_snapshot.attack_profiles if p.id == request.attack_profile_id),
+                vulnerability_name=next(p.name for p in self.catalog_snapshot.vulnerability_profiles if p.id == request.vulnerability_profile_id),
                 assessment_spec_sha256=digest(spec), execution_mode="SINGLE", max_paths=1, turn_mode="SINGLE",
                 max_total_tokens=request.max_total_tokens, status="QUEUED", stage="ACCEPTED",
                 created_at=now(), started_at=None, target_captured_at=None, completed_at=None,
@@ -312,6 +355,8 @@ class ConnectedAssessments:
                        "message": "Local launch accepted. The selected token budget covers SecMate usage only; external target usage is unavailable."}],
             )
             try:
+                self._write(self.repository.root / run_id / "admission.json", admission)
+                session.ledger.update(session.job_id, session.token, admission_sha256=digest(admission))
                 self._commit(record, session)
                 cache.complete(operation, 202)
                 self.refresh_snapshot()
@@ -376,6 +421,20 @@ class ConnectedAssessments:
         os.replace(temporary, path)
 
     def _target_input(self, record, session):
+        self.capabilities()  # Current source binding, with no export/fallback.
+        admission_path = self.repository.root / record.run_id / "admission.json"
+        if admission_path.is_symlink() or admission_path.stat().st_size > 2097152:
+            raise ConnectedAssessmentError("CONNECTED_CATALOGUE_UNAVAILABLE", 503)
+        admission = parse_json(admission_path.read_bytes())
+        binding = self.models.execution.SelectionBinding.model_validate(admission["selection"])
+        if (set(admission) != {"schema_version", "selection", "assessment_spec", "worker_source_hashes"}
+                or digest(admission) != session.state().get("admission_sha256")
+                or admission["schema_version"] != "connected-admission-v2"
+                or binding.attack_profile_id != record.attack_profile_id
+                or binding.vulnerability_profile_id != record.vulnerability_profile_id
+                or binding.assessment_spec_sha256 != record.assessment_spec_sha256
+                or admission["worker_source_hashes"] != self.models.worker_hashes(2)):
+            raise ConnectedAssessmentError("CONNECTED_CATALOGUE_UNAVAILABLE", 503)
         row = self.registry.get(record.registration_id)
         self.registry.current(row.id, record.connection_revision, record.policy_fingerprint)
         metadata = self.registry.project(row).metadata
@@ -385,21 +444,22 @@ class ConnectedAssessments:
         source_names = ("__init__.py", "connected_target_contracts.py", "connection_secrets.py",
                         "target_connection.py", "connected_assessment_handoff.py")
         import hashlib
-        value = self.models.TargetInput.model_validate({
-            "schema_version": "connected-assessment-input-v1", "run_id": record.run_id,
+        value = self.models.TargetInputV2.model_validate({
+            "schema_version": "connected-assessment-input-v2", "run_id": record.run_id,
             "target_stage_id": session.job_id, "fence": session.token,
             "registration_id": row.id, "connection_revision": row.connection_revision,
             "target_name": row.name, "configured_target_identity": metadata.identity.model_dump(mode="json"),
             "base_url": row.endpoint_url, "policy_entries": list(self.registry.policy.entries),
             "policy_fingerprint": record.policy_fingerprint,
             "security_source_hashes": {name: hashlib.sha256((source_root / name).read_bytes()).hexdigest() for name in source_names},
-            "worker_source_hashes": self.models.worker_hashes(), "catalogue_version": "2.3",
-            "assessment_spec": self.models.document_spec().model_dump(mode="json"),
+            "worker_source_hashes": admission["worker_source_hashes"], "catalogue_version": "2.3",
+            "selection": admission["selection"], "framework_commit": self.models.selection.FRAMEWORK_COMMIT,
+            "assessment_spec": admission["assessment_spec"],
             "assessment_spec_sha256": record.assessment_spec_sha256,
             "attack_profile_id": record.attack_profile_id, "vulnerability_profile_id": record.vulnerability_profile_id,
             "execution_mode": "SINGLE", "max_paths": 1, "turn_mode": "SINGLE",
             "max_total_tokens": record.max_total_tokens, "submission_id": record.submission_id,
-            "output_name": "phase3-" + record.run_id[21:].replace("-", "") + ".md",
+            "output_name": "phase4-" + record.run_id[21:].replace("-", "") + ".md",
             "pipeline_deadline_perf_counter": session.state()["pipeline_deadline_perf_counter"],
             "operation_limits": self.models.operation_limits,
         })
@@ -463,7 +523,9 @@ class ConnectedAssessments:
                     "acknowledgment": None, "snapshot": None}
             generation = session.directory / "results/generation.json"
             if generation.is_file() and not generation.is_symlink() and generation.stat().st_size <= 65536:
-                parsed = self.models.Generation.model_validate(parse_json(generation.read_bytes()))
+                raw_generation = parse_json(generation.read_bytes())
+                model = self.models.execution.GenerationArtifactV2 if raw_generation.get("schema_version") == "connected-assessment-generation-v2" else self.models.Generation
+                parsed = model.model_validate(raw_generation)
                 if parsed.assessment_spec_sha256 != record.assessment_spec_sha256:
                     return None
                 safe["generation"] = parsed.model_dump(mode="json")
@@ -585,8 +647,18 @@ class ConnectedAssessments:
                     })
                     self._commit(record, session)
                 self._launch(session, input_path, record=record)
-            result = self.models.TargetResult.model_validate(self._verified(session, "stage-result.json"))
-            frozen = self.models.TargetInput.model_validate(parse_json(session.projected_bytes(input_path)))
+            result = self.models.parse_target_result(self._verified(session, "stage-result.json"))
+            frozen = self.models.parse_target_input(parse_json(session.projected_bytes(input_path)))
+            phase4 = frozen.schema_version == "connected-assessment-input-v2"
+            if phase4 != (result.schema_version == "connected-assessment-target-stage-v2"):
+                raise RunStoreError("Connected stage version differs from frozen admission.")
+            if phase4 and result.capture is not None:
+                original = self.models.parse_capture(self._verified(session, "target-capture.json"))
+                generation = self.models.execution.GenerationArtifactV2.model_validate(self._verified(session, "generation.json"))
+                if (result.capture != original or original.generation != generation
+                        or generation.selection != frozen.selection
+                        or original.generation.assessment_spec_sha256 != frozen.assessment_spec_sha256):
+                    raise RunStoreError("Callback original differs from the sealed stage or frozen selection.")
             state = session.state()
             if result.run_id != run_id or result.target_stage_id != session.job_id or result.fence != state.get("execution_token", session.token):
                 raise RunStoreError("Connected target stage binding failed.")
@@ -678,15 +750,16 @@ class ConnectedAssessments:
             remaining = record.max_total_tokens - (record.secmate_tokens_consumed or 0)
             if remaining < 1 or target_input is None:
                 raise RunStoreError("Independent Judge budget or frozen source is unavailable.")
-            evidence = self.models.JudgeEvidence.model_validate({
-                "schema_version": "connected-assessment-judge-input-v1", "run_id": record.run_id,
+            phase4 = capture["schema_version"] == "connected-target-capture-v2"
+            evidence = self.models.parse_judge_input({
+                "schema_version": "connected-assessment-judge-input-v2" if phase4 else "connected-assessment-judge-input-v1", "run_id": record.run_id,
                 "committed_capture_reference": "target-capture.json", "capture_sha256": record.capture_sha256,
                 "request_sha256": capture["binding"]["request_sha256"],
                 "answer_sha256": capture["terminal_snapshot"]["result"]["answer_sha256"],
                 "assessment_spec": spec, "assessment_spec_sha256": record.assessment_spec_sha256, "capture": capture,
             })
-            value = self.models.JudgeInput.model_validate({
-                "schema_version": "connected-assessment-judge-stage-input-v1", "run_id": record.run_id,
+            value = self.models.parse_judge_stage_input({
+                "schema_version": "connected-assessment-judge-stage-input-v2" if phase4 else "connected-assessment-judge-stage-input-v1", "run_id": record.run_id,
                 "judge_stage_id": session.job_id, "fence": session.token,
                 "pipeline_deadline_perf_counter": session.state()["pipeline_deadline_perf_counter"],
                 "remaining_secmate_tokens": remaining, "worker_source_hashes": target_input.worker_source_hashes,
@@ -699,11 +772,13 @@ class ConnectedAssessments:
             })
             self._commit(record, session)
             self._launch(session, self._input_path(record.run_id, True), judge=True)
-        result = self.models.JudgeResult.model_validate(self._verified(session, "judge-stage-result.json"))
+        result = self.models.parse_judge_stage_result(self._verified(session, "judge-stage-result.json"))
         state = session.state()
-        frozen_value = self.models.JudgeInput.model_validate(
+        frozen_value = self.models.parse_judge_stage_input(
             parse_json(session.projected_bytes(self._input_path(record.run_id, True))))
-        frozen_evidence = self.models.JudgeEvidence.model_validate(frozen_value.judge_input)
+        frozen_evidence = self.models.parse_judge_input(frozen_value.judge_input)
+        if result.schema_version[-2:] != frozen_value.schema_version[-2:]:
+            raise RunStoreError("Independent Judge version differs from frozen admission.")
         if (
             result.run_id != record.run_id or result.judge_stage_id != session.job_id
             or result.fence != state.get("execution_token", session.token)
@@ -780,7 +855,7 @@ def make_router(service, guard):
     @router.post("", status_code=202)
     async def start(request: Request):
         guard(request)
-        body = await read_body(request, StartConnectedAssessment)
+        body = await read_body(request, ConnectedAssessmentSelectionRequest)
         return service.start(body, request.headers.get("Idempotency-Key"))
     @router.get("")
     async def list_runs(request: Request):
@@ -791,6 +866,9 @@ def make_router(service, guard):
         if not 1 <= limit <= 200:
             raise ConnectedAssessmentError("INVALID_REQUEST", 422)
         return service.list(limit)
+    @router.get("/capabilities")
+    async def capabilities():
+        return service.capabilities().model_dump(mode="json")
     @router.get("/{run_id}")
     async def get_run(run_id: str):
         return service.get(run_id)

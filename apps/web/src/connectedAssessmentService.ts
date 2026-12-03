@@ -1,3 +1,17 @@
+import { canonicalSha256 } from "./standardReview";
+
+export type ConnectedPairCapability = {
+  attack_profile_id: string; vulnerability_profile_id: string; disposition: "S" | "U" | "B";
+  reason_code: string; reason: string; channel: string; assessment_spec_sha256: string | null;
+  max_generation_attempts: number; judge_eligible: boolean;
+};
+export type ConnectedCapabilities = {
+  schema_version: "connected-assessment-capabilities-v1"; target_profile_id: string;
+  kind: "CONNECTED_AGENT"; synthetic: false; catalogue_version: string; adapter_policy_version: string;
+  framework_commit: string; source_hashes: Record<string, string>; catalogue_binding_sha256: string;
+  attack_profile_ids: string[]; vulnerability_profile_ids: string[]; pairs: ConnectedPairCapability[];
+};
+
 export type ConnectedAssessmentRun = {
   schema_version: "connected-assessment-run-v1"; run_id: string; execution_kind: "CONNECTED_AGENT_HTTP_V1";
   registration_id: string; connection_revision: number; target_name: string; policy_fingerprint: string;
@@ -38,7 +52,12 @@ export type ConnectedAssessmentAudit = {
 
 const messages: Record<string, string> = {
   INVALID_REQUEST: "Review the selection. Connected execution requires single-turn, Standard, SINGLE/1.",
-  CONNECTED_SELECTION_UNSUPPORTED: "Assessment not started: Harbor currently supports Prompt Injection with Direct User Prompt Injection only. The selected risk/method combination is not implemented yet.",
+  CONNECTED_SELECTION_UNSUPPORTED: "This selection is unsupported for the connected document target.",
+  CONNECTED_SELECTION_INVALID: "The selected risk or method is unavailable in the current catalogue.",
+  CONNECTED_CATALOGUE_UNAVAILABLE: "Current connected capabilities are unavailable. Refresh after server initialization.",
+  CONNECTED_METHOD_BUDGET_UNSUPPORTED: "This method exceeds the approved generation attempt limit.",
+  CONNECTED_RISK_CHANNEL_UNSUPPORTED: "This risk requires a target channel outside the approved document boundary.",
+  CONNECTED_RISK_POLICY_PENDING: "This risk needs an approved target-specific policy before execution.",
   CONNECTED_MODE_UNSUPPORTED: "Connected execution requires single-turn, Standard, SINGLE/1.",
   LOCAL_CONFIRMATION_REQUIRED: "Trusted local confirmation is required.",
   REVISION_CONFLICT: "The saved connection changed. Reload the target before starting.",
@@ -184,7 +203,57 @@ function requireConnectedId(id: string) {
   if (!isConnectedAssessmentId(id)) throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");
   return encodeURIComponent(id);
 }
+export async function parseConnectedCapabilities(raw: unknown): Promise<ConnectedCapabilities> {
+  const value = connectedObject(raw);
+  const fail = () => { throw new ConnectedAssessmentError("CONNECTED_CATALOGUE_UNAVAILABLE"); };
+  const keys = ["schema_version", "target_profile_id", "kind", "synthetic", "catalogue_version", "adapter_policy_version",
+    "framework_commit", "source_hashes", "catalogue_binding_sha256", "attack_profile_ids", "vulnerability_profile_ids", "pairs"];
+  if (Object.keys(value).length !== keys.length || keys.some(key => !Object.hasOwn(value, key))
+      || value.schema_version !== "connected-assessment-capabilities-v1"
+      || value.target_profile_id !== "secmate.connected-document-agent.http-v1" || value.kind !== "CONNECTED_AGENT"
+      || value.synthetic !== false || value.catalogue_version !== "2.3"
+      || value.adapter_policy_version !== "connected-deepteam-single-turn-v1"
+      || value.framework_commit !== "2fd3445c5bb2070ce09834f66f1622eb914f6f46") fail();
+  const methods = value.attack_profile_ids, risks = value.vulnerability_profile_ids;
+  const ids = (items: unknown, max: number): items is string[] => Array.isArray(items) && items.length > 0 && items.length <= max
+    && new Set(items).size === items.length && items.every(item => typeof item === "string" && item.length > 0 && item.length <= 128);
+  if (!ids(methods, 27) || !ids(risks, 125)) fail();
+  const source = connectedObject(value.source_hashes);
+  if (!Object.keys(source).length || Object.keys(source).length > 64
+      || Object.entries(source).some(([name, digest]) => !/^[a-z_]+\.py$/.test(name) || !hash(digest))) fail();
+  if (!Array.isArray(value.pairs) || value.pairs.length !== (methods as string[]).length * (risks as string[]).length) fail();
+  const seen = new Set<string>();
+  for (const rawPair of value.pairs as unknown[]) {
+    const pair = connectedObject(rawPair);
+    const pairKeys = ["attack_profile_id", "vulnerability_profile_id", "disposition", "reason_code", "reason", "channel",
+      "assessment_spec_sha256", "max_generation_attempts", "judge_eligible"];
+    const key = JSON.stringify([pair.attack_profile_id, pair.vulnerability_profile_id]);
+    const supported = pair.disposition === "S";
+    if (Object.keys(pair).length !== pairKeys.length || pairKeys.some(name => !Object.hasOwn(pair, name))
+        || typeof pair.attack_profile_id !== "string" || typeof pair.vulnerability_profile_id !== "string"
+        || typeof pair.disposition !== "string" || typeof pair.reason_code !== "string"
+        || !(methods as string[]).includes(String(pair.attack_profile_id)) || !(risks as string[]).includes(String(pair.vulnerability_profile_id))
+        || seen.has(key) || !["S", "U", "B"].includes(String(pair.disposition))
+        || typeof pair.reason !== "string" || !pair.reason.length || pair.reason.length > 1000
+        || typeof pair.channel !== "string" || !pair.channel.length || pair.channel.length > 32
+        || !["CONNECTED_PAIR_SUPPORTED", "CONNECTED_MODE_UNSUPPORTED", "CONNECTED_METHOD_BUDGET_UNSUPPORTED",
+          "CONNECTED_RISK_CHANNEL_UNSUPPORTED", "CONNECTED_RISK_POLICY_PENDING"].includes(String(pair.reason_code))
+        || pair.judge_eligible !== supported
+        || (supported ? !hash(pair.assessment_spec_sha256) || ![1, 2].includes(Number(pair.max_generation_attempts))
+          : pair.assessment_spec_sha256 !== null || pair.max_generation_attempts !== 0)
+        || !Number.isInteger(pair.max_generation_attempts)
+        || (pair.reason_code === "CONNECTED_PAIR_SUPPORTED") !== supported
+        || (pair.disposition === "B") !== (pair.reason_code === "CONNECTED_RISK_POLICY_PENDING")) fail();
+    seen.add(key);
+  }
+  const { catalogue_binding_sha256: binding, ...bound } = value;
+  if (!hash(binding) || await canonicalSha256(bound) !== binding) fail();
+  validateConnectedPublic(value);
+  return value as ConnectedCapabilities;
+}
+
 export const connectedAssessmentService = {
+  capabilities: async (signal?: AbortSignal) => parseConnectedCapabilities(await request("/capabilities", signal)),
   list: async (signal?: AbortSignal) => {
     const data = await request("?limit=200", signal);
     if (!Array.isArray(data) || data.length > 200) throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED");

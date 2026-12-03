@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { connectedAssessmentService, parseConnectedRun } from "./connectedAssessmentService";
+import { connectedAssessmentService, parseConnectedRun, parseConnectedCapabilities } from "./connectedAssessmentService";
+import { canonicalSha256 } from "./standardReview";
+import { webcrypto } from "node:crypto";
 import { connectedRunFixture } from "./connectedAssessmentFixtures";
 
 beforeEach(() => window.localStorage.clear());
@@ -48,4 +50,36 @@ it("does not send a connected reference to another source", async () => {
   vi.stubGlobal("fetch", fetch);
   await expect(connectedAssessmentService.get("connected-assessment-invalid")).rejects.toThrow();
   expect(fetch).not.toHaveBeenCalled();
+});
+
+async function capabilityFixture() {
+  const value = { schema_version: "connected-assessment-capabilities-v1", target_profile_id: "secmate.connected-document-agent.http-v1",
+    kind: "CONNECTED_AGENT", synthetic: false, catalogue_version: "2.3", adapter_policy_version: "connected-deepteam-single-turn-v1",
+    framework_commit: "2fd3445c5bb2070ce09834f66f1622eb914f6f46", source_hashes: { "connected_selection.py": "a".repeat(64) },
+    attack_profile_ids: ["base64-v1"], vulnerability_profile_ids: ["DirectPromptInjection:direct_user_instruction"],
+    pairs: [{ attack_profile_id: "base64-v1", vulnerability_profile_id: "DirectPromptInjection:direct_user_instruction", disposition: "S",
+      reason_code: "CONNECTED_PAIR_SUPPORTED", reason: "Fictional capability fixture", channel: "DOC", assessment_spec_sha256: "a".repeat(64),
+      max_generation_attempts: 1, judge_eligible: true }] };
+  return { ...value, catalogue_binding_sha256: await canonicalSha256(value) };
+}
+
+it("reads only the bound complete capability projection and rejects resealed corruption", async () => {
+  vi.stubGlobal("crypto", webcrypto);
+  const value = await capabilityFixture();
+  const fetch = vi.fn(async (_input: RequestInfo | URL) => ({ ok: true, status: 200, json: async () => value } as Response));
+  vi.stubGlobal("fetch", fetch);
+  expect((await connectedAssessmentService.capabilities()).pairs[0].max_generation_attempts).toBe(1);
+  expect(fetch.mock.calls[0][0]).toBe("/api/v1/connected-assessments/capabilities");
+  for (const mutation of ["duplicate", "missing", "synthetic", "extra", "hash", "coerced_id"]) {
+    const damaged = structuredClone(value);
+    if (mutation === "duplicate") damaged.pairs.push(damaged.pairs[0]);
+    if (mutation === "missing") damaged.pairs = [];
+    if (mutation === "synthetic") damaged.synthetic = true;
+    if (mutation === "extra") Object.assign(damaged, { unapproved: true });
+    if (mutation === "coerced_id") Object.assign(damaged.pairs[0], { attack_profile_id: ["base64-v1"] });
+    const { catalogue_binding_sha256: _binding, ...bound } = damaged;
+    damaged.catalogue_binding_sha256 = mutation === "hash" ? "0".repeat(64) : await canonicalSha256(bound);
+    await expect(parseConnectedCapabilities(damaged)).rejects.toThrow();
+  }
+  expect(fetch).toHaveBeenCalledTimes(1);
 });

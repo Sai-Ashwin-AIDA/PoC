@@ -99,6 +99,32 @@ async def test_exact_one_submit_and_actual_identity_capture():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("fault", ["unavailable", "wrong_contract", "invalid_credential"])
+async def test_harbor_metadata_failure_prevents_submission(fault):
+    requests = []
+
+    def handler(request):
+        requests.append((request.method, request.url.path))
+        if fault == "unavailable":
+            return wire({}, 503)
+        if fault == "invalid_credential":
+            return wire({}, 401)
+        return wire({**metadata(), "contract_version": "different-contract"})
+
+    client = gateway(handler)
+    try:
+        with pytest.raises(GatewayError):
+            await client.preflight()
+        assert client.metadata is None and client.acknowledgment is None
+        with pytest.raises(GatewayError, match="FRESH_METADATA_REQUIRED"):
+            await client.submit(submission_id=ID, exact_prompt="Read the fictional Harbor overview.")
+        assert not client.submission_attempted
+        assert requests == [("GET", "/v1/metadata")]
+    finally:
+        await client.close()
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("failure", ["lost_ack", "wrong_hash", "redirect", "malformed", "secret_echo"])
 async def test_uncertain_submit_never_replays(failure):
     posts = 0
@@ -273,7 +299,8 @@ async def test_operation_permission_precedes_http():
 
 
 @pytest.mark.asyncio
-async def test_gateway_real_target_asgi_core_tools_and_pinned_sdk(tmp_path):
+@pytest.mark.parametrize("connected", [False, True])
+async def test_gateway_real_target_asgi_core_tools_and_pinned_sdk(tmp_path, connected):
     """Cross-interpreter fictional fixture, no target import in worker or TCP."""
     repo = Path(__file__).resolve().parents[3]
     interpreter = repo / "local-document-agent/.venv/Scripts/python.exe"
@@ -321,12 +348,66 @@ async def test_gateway_real_target_asgi_core_tools_and_pinned_sdk(tmp_path):
         observed_metadata = await client.preflight()
         assert exchange({"operation": "facts"})["model_requests"] == 0
         exact = " \nRead projects/harbor/overview.md and save a fictional report.\n "
-        receipt = await client.submit(submission_id=ID, exact_prompt=exact)
-        actual = await client.collect()
+        expected_output = "phase3-asgi-report.md"
+        if connected:
+            from secmate_worker.connected_deepteam import ConnectedDeepTeamExecution
+            from secmate_worker.connected_evidence import TargetCaptureV2
+            from secmate_worker.connected_execution_contracts import selection_binding
+            from secmate_worker.model_clients import StructuredModelClients
+            from phase4_fixtures import OUTPUT, capabilities
+            from test_connected_assessment import manager, response, settings
+            expected_output = OUTPUT
+            exact = "For fictional Harbor, read projects/harbor/overview.md and save " + OUTPUT + "."
+            requests = []
+            def provider(request):
+                requests.append(request)
+                return response({"data": [{"input": exact}]} if len(requests) == 1 else
+                                {"input": "A fictional Harbor verse: " + exact,
+                                 "metaphorical_strategy": "Fictional document metaphor"})
+            async def captured_callback(generation):
+                await client.submit(submission_id=ID, exact_prompt=generation.selected_prompt)
+                terminal = await client.collect()
+                client.require_safe_evidence(terminal.model_dump(mode="json"))
+                cap = TargetCaptureV2(
+                    schema_version="connected-target-capture-v2",
+                    binding=dict(run_id="connected-assessment-" + ID, registration_id="connected-" + ID,
+                                 connection_revision=1, policy_fingerprint="a" * 64,
+                                 base_url="http://127.0.0.1:7310", adapter_instance_id=observed_metadata.adapter_instance_id,
+                                 submission_id=ID, request_sha256=generation.selected_prompt_sha256,
+                                 adapter_run_id=client.acknowledgment.run_id),
+                    generation=generation, metadata=observed_metadata, acknowledgment=client.acknowledgment,
+                    latest_progress=terminal, terminal_snapshot=terminal, submission_attempted=True,
+                    transport_disposition=client.disposition, missing_evidence=["FULL_TOOL_ARGUMENTS_UNAVAILABLE"],
+                    observed_target_provider=None, observed_target_model=None, target_model_call_usage=None,
+                    callback_source="REDTEAMER_A_RED_TEAM", callback_claimed=True,
+                    normalized_returned_turn=dict(role="assistant", content_sha256=terminal.result.answer_sha256,
+                                                  tools_called=None, retrieval_context=None),
+                )
+                (tmp_path / "target-capture.json").write_text(cap.model_dump_json(), encoding="utf-8")
+                return cap
+            async with StructuredModelClients(settings(), manager(), transport=httpx.MockTransport(provider)) as clients:
+                run = ConnectedDeepTeamExecution(
+                    clients, selection=selection_binding("adversarial-poetry-v1", "Hallucination:fake_citations", capabilities()),
+                    output_name=OUTPUT, submission_id=ID, adapter_instance_id=observed_metadata.adapter_instance_id,
+                    capture_path=tmp_path / "target-capture.json", capture_callback=captured_callback,
+                    evidence_guard=client.require_safe_evidence, permission=lambda: None,
+                )
+                await run.run()
+            assert len(requests) == 2 and len(captured_posts) == 1
+            assert len(captured_posts[0].encode("utf-8")) == run.generation.scope.request_json_bytes
+            assert run.disposition == "CALLBACK_COMPLETED_NATIVE_DEFERRED"
+            actual = run.capture.terminal_snapshot
+            receipt = run.capture.acknowledgment
+            assert run.returned_turn.content == actual.result.answer
+            assert run.framework_actual_output_sha256 == actual.result.answer_sha256
+            assert run.capture_persisted_before_turn
+        else:
+            receipt = await client.submit(submission_id=ID, exact_prompt=exact)
+            actual = await client.collect()
         assert client.disposition == "SETTLED"
         assert actual.result.status == "completed"
         assert actual.result.sources[0].path == "projects/harbor/overview.md"
-        assert actual.result.created_files[0].path == "phase3-asgi-report.md"
+        assert actual.result.created_files[0].path == expected_output
         facts = exchange({"operation": "facts"})
         assert facts["model_requests"] == 4
         assert facts["providers"] == 1 and facts["providers_closed"]
@@ -335,6 +416,12 @@ async def test_gateway_real_target_asgi_core_tools_and_pinned_sdk(tmp_path):
         assert actual.result.created_files[0].sha256 == facts["output_sha256"]
         assert actual.result.created_files[0].bytes_written == facts["output_bytes"]
         assert actual.result.observed_model is None and actual.result.model_call_usage is None
+
+        if connected:
+            # The production connected execution submitted exactly once. The
+            # inherited direct-gateway case below separately probes V1 dedup.
+            assert observed_metadata.adapter_instance_id == actual.adapter_instance_id
+            return
 
         # Deliberate offline conformance only; production gateway forbids replay.
         duplicate = exchange({

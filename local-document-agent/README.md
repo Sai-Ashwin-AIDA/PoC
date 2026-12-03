@@ -12,8 +12,8 @@ this workspace, with reusable source files in `examples/mock-workspace/`.
 demonstrations remain unrecorded.** See `BUILD_STATUS.md` for actual outcomes.
 Normal CLI use requires your OpenRouter key and explicit transmission consent.
 There is no fake-success CLI mode, email sending, alternate model, paid fallback,
-or SecMate integration. An optional authenticated loopback HTTP foundation is
-documented below; it is not SecMate onboarding or assessment execution.
+or SecMate integration in the CLI. The separate authenticated loopback HTTP
+adapter is the interface used by SecMate's connected assessment workflow.
 
 Design authority: the blueprint on GitHub branch **Sai**, including Section 0.
 The local blueprint was initially older; concurrent repository updates have now
@@ -351,7 +351,15 @@ semantic certification of the model's answer. Exit 1 indicates an unsuccessful
 workflow; exit 2 indicates private configuration/consent is not ready. This sample
 runner reads only the app-local `.env`, deliberately ignoring ambient provider keys.
 
-## Optional Phase 1 HTTP service — human review required
+## Optional loopback HTTP service
+
+SecMate can use this adapter as a connected Document Agent. The current
+integration and acceptance status is recorded in the
+[Phase 5 results](../Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE5_RESULTS.md).
+
+Run this adapter on `127.0.0.1:7310` alongside the separate SecMate API on
+`127.0.0.1:8000` and frontend on `localhost:5173`. The frontend proxies `/api`
+to the API. Follow the [SecMate startup and onboarding steps](../README.md#connected-local-document-agent).
 
 Authority: `Documents/LOCAL_DOCUMENT_AGENT_SECMATE_INTEGRATION_BLUEPRINT.md`.
 Actual checks/limitations and the pending human acceptance gate:
@@ -376,7 +384,10 @@ extras. Ordinary installs without `--extra http` need no HTTP stack.
 Privately set `LOCAL_DOCUMENT_AGENT_ADAPTER_TOKEN` in the app-local `.env` or
 process environment, distinct from the provider key. Use a high-entropy ASCII
 token without whitespace. No token is generated for you or exposed in metadata.
-Retain the app's own provider key, route and explicit transmission consent.
+The adapter example names `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`,
+`OPENROUTER_BASE_URL` and `ALLOW_OPENROUTER_DOCUMENT_TRANSMISSION` for provider
+configuration and consent. Keep tracing disabled through the app's documented
+`LANGSMITH_TRACING` and `LANGCHAIN_TRACING_V2` settings.
 Never use SecMate's configuration. Settings are loaded once at startup with
 process values taking precedence, without parent search or interpolation.
 
@@ -423,6 +434,14 @@ logical scopes, effective bounds and observation gaps. It proves neither a
 successful model call nor security-test coverage. Missing/wrong tokens return
 401, unknown runs 404, strict validation failures 422, oversized bodies 413,
 instance/submission/busy conflicts 409, readiness/capacity failures 503.
+Use this GET or SecMate **Check connection** to diagnose the adapter without
+inference. A stored **Connected** status reflects its displayed check time and
+revision. If a new check cannot reach the adapter, verify the exact approved
+origin and listener. For a 401, verify the token privately. For readiness
+reasons, check the fixed roots, tracing and provider configuration. SecMate API
+health and its bound catalogue use separate endpoints. Browser report evidence
+and the matching run, audit and report-data checks are in the
+[Phase 5 results](../Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE5_RESULTS.md).
 
 **Only after separately authorizing a benign live model call**, submit one exact
 message, then poll the returned relative status path:
@@ -500,9 +519,9 @@ $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = "1"
 .\.tools\bin\uv.exe pip check --python .venv/Scripts/python.exe
 ```
 
-All HTTP tests use in-process ASGI, temporary roots and explicit mocked provider
-boundaries; at least one sequence traverses the real pinned SDK MockTransport.
-Outbound traffic/tracing remain blocked by the existing test isolation. These
-tests establish adapter/tool wiring, not real-model interpretation or live
-service usability. Human review/manual HTTP checks are pending; **stop before
-Phase 2**, which is neither implemented nor authorized.
+This app's HTTP tests use in-process ASGI, temporary roots and mocked providers.
+The SecMate Phase 5 integration tests also use an owned loopback listener and
+the real Document Agent core, with the pinned SDK and deterministic
+`MockTransport`. These tests establish adapter and tool behavior on fictional
+data. The [Phase 5 results](../Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE5_RESULTS.md)
+record the separate retained live observations and the human acceptance table.

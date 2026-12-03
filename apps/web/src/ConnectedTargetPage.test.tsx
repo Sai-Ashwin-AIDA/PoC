@@ -26,14 +26,41 @@ describe("saved connected-target detail", () => {
     await user.click(screen.getByRole("button", { name: "Check connection" }));
     expect(screen.getByRole("button", { name: "Checking…" })).toBeDisabled();
     expect(screen.getByText("Updating connection…")).toBeInTheDocument();
+    const checkedAt = "2026-11-24T16:00:00+00:00";
     finish({ ok: true, json: async () => connectedFixture({
-      connection_status: "CONNECTED", connection_error: null, last_checked_at: "2026-11-24T16:00:00+00:00",
+      connection_status: "CONNECTED", connection_error: null, last_checked_at: checkedAt, connection_revision: 2,
     }) });
     expect(await screen.findByText("Connected")).toBeInTheDocument();
     expect(screen.getByText("Connection checked successfully.")).toBeInTheDocument();
+    expect(screen.getByText("Connection revision").parentElement).toHaveTextContent("2");
+    expect(screen.getByText("Last check").parentElement?.querySelector("time")).toHaveAttribute("datetime", checkedAt);
     expect(screen.queryByText("Previous failure.")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Check connection" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("clears the last check confirmation when navigating to a different saved target", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => connectedFixture({ id: "old-id" }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => connectedFixture({
+        id: "old-id", connection_status: "CONNECTED", last_checked_at: "2026-11-24T16:00:00+00:00",
+      }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => connectedFixture({
+        id: "new-id", name: "New saved agent", connection_status: "NOT_CHECKED",
+      }) });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<MemoryRouter initialEntries={["/targets/connected/old-id"]}>
+      <Link to="/targets/connected/new-id">Other target</Link>
+      <Routes><Route path="/targets/connected/:targetId" element={<ConnectedTargetPage />} /></Routes>
+    </MemoryRouter>);
+    await user.click(await screen.findByRole("button", { name: "Check connection" }));
+    expect(await screen.findByText("Connection checked successfully.")).toBeVisible();
+    await user.click(screen.getByRole("link", { name: "Other target" }));
+    expect(await screen.findByRole("heading", { name: "New saved agent" })).toBeVisible();
+    expect(screen.getByText("Not checked")).toBeVisible();
+    expect(screen.queryByText("Connection checked successfully.")).not.toBeInTheDocument();
+    expect(fetchMock.mock.calls.map(([, init]) => init.method)).toEqual(["GET", "POST", "GET"]);
   });
   it("refreshes persisted status after a lost check response without repeating the check", async () => {
     const user = userEvent.setup();

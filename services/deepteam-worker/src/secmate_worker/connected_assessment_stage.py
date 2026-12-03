@@ -8,7 +8,9 @@ from uuid import UUID
 
 from pydantic import Field, field_validator, model_validator
 
-from .connected_evidence import JudgmentArtifact, TargetCapture
+from .connected_evidence import JudgmentArtifact, TargetCapture, TargetCaptureV2
+from .connected_execution_contracts import ModelOperation, ReturnedTurn, SelectionBinding
+from .connected_selection import FRAMEWORK_COMMIT, selected_spec
 from .document_agent_contracts import Digest, Identity, StrictModel, UUIDText
 from .document_agent_profile import canonical_digest, document_assessment_spec
 from .document_agent_security import SOURCE_NAMES
@@ -21,6 +23,12 @@ WORKER_SOURCES = (
     "model_clients.py", "model_adapters.py", "model_profiles.py", "execution_budget.py",
     "runtime_policy.py", "contracts.py", "evidence_inventory.py", "target_evaluator.py",
 )
+# Keep v1 source-name membership frozen for archived Phase 3 input validation.
+PHASE4_WORKER_SOURCES = (*WORKER_SOURCES,
+    "connected_selection.py", "connected_execution_contracts.py",
+    "deepteam_catalog.py", "catalog_export.py", "critic_contracts.py",
+    "connected_deepteam.py", "connected_scope.py",
+)
 OPERATION_LIMITS = {
     "metadata_seconds": 5, "metadata_encoded_bytes": 65536, "metadata_decoded_bytes": 32768,
     "response_encoded_bytes": 524288, "response_decoded_bytes": 262144,
@@ -32,9 +40,12 @@ OPERATION_LIMITS = {
 }
 
 
-def worker_source_hashes():
+def worker_source_hashes(version=1):
     root = Path(__file__).resolve().parent
-    return {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in WORKER_SOURCES}
+    if version not in (1, 2):
+        raise ValueError("CONNECTED_INPUT_VERSION_UNSUPPORTED")
+    names = WORKER_SOURCES if version == 1 else PHASE4_WORKER_SOURCES
+    return {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in names}
 
 
 def parse_public_input(raw):
@@ -110,6 +121,44 @@ class TargetStageInput(StrictModel):
             raise ValueError("CONNECTED_WORKER_SOURCE_CHANGED")
 
 
+class TargetStageInputV2(TargetStageInput):
+    schema_version: Literal["connected-assessment-input-v2"]
+    attack_profile_id: str = Field(min_length=1, max_length=128)
+    vulnerability_profile_id: str = Field(min_length=1, max_length=128)
+    selection: SelectionBinding
+    framework_commit: Literal["2fd3445c5bb2070ce09834f66f1622eb914f6f46"]
+    output_name: str = Field(pattern=r"^phase4-[0-9a-f]{32}\.md$")
+
+    @model_validator(mode="after")
+    def trusted_frozen_policy(self):
+        spec = selected_spec(self.vulnerability_profile_id).model_dump(mode="json")
+        if (self.assessment_spec != spec or self.assessment_spec_sha256 != canonical_digest(spec)
+                or self.assessment_spec_sha256 != self.selection.assessment_spec_sha256
+                or self.attack_profile_id != self.selection.attack_profile_id
+                or self.vulnerability_profile_id != self.selection.vulnerability_profile_id
+                or self.operation_limits != OPERATION_LIMITS
+                or set(self.security_source_hashes) != set(SOURCE_NAMES)
+                or set(self.worker_source_hashes) != set(PHASE4_WORKER_SOURCES)
+                or any(self.worker_source_hashes.get(k) != v for k, v in self.selection.catalogue_source_hashes.items())
+                or self.output_name != "phase4-" + self.run_id[21:].replace("-", "") + ".md"):
+            raise ValueError("CONNECTED_FROZEN_SELECTION_INVALID")
+        return self
+
+    def verify_sources(self):
+        if self.worker_source_hashes != worker_source_hashes(2):
+            raise ValueError("CONNECTED_WORKER_SOURCE_CHANGED")
+
+
+def parse_target_input(value):
+    if isinstance(value, (TargetStageInput, TargetStageInputV2)):
+        value = value.model_dump(mode="json")
+    models = {"connected-assessment-input-v1": TargetStageInput, "connected-assessment-input-v2": TargetStageInputV2}
+    model = models.get(value.get("schema_version")) if type(value) is dict else None
+    if model is None:
+        raise ValueError("CONNECTED_INPUT_VERSION_UNSUPPORTED")
+    return model.model_validate(value)
+
+
 class StageCounters(StrictModel):
     generation_provider_attempts: int = Field(ge=0, le=2)
     secmate_tokens_consumed: int = Field(ge=0)
@@ -163,6 +212,62 @@ class TargetStageResult(StrictModel):
             ):
                 raise ValueError("Independent Judge requires an actual settled usable response.")
         return self
+
+
+class TargetStageResultV2(TargetStageResult):
+    schema_version: Literal["connected-assessment-target-stage-v2"]
+    capture: TargetCaptureV2 | None
+    framework_disposition: Literal["NOT_STARTED", "GENERATION_FAILED", "CALLBACK_FAILED", "FRAMEWORK_FAILED", "CALLBACK_COMPLETED_NATIVE_DEFERRED"]
+    callback_count: int = Field(ge=0, le=1)
+    capture_persisted_before_turn: bool
+    returned_turn: ReturnedTurn | None
+    returned_turn_sha256: Digest | None
+    framework_actual_output_sha256: Digest | None
+    framework_operations: list[ModelOperation] = Field(max_length=8)
+    native_assessment: None
+
+    @model_validator(mode="after")
+    def exact_framework_result(self):
+        if sum(int(o.reservation_accepted) for o in self.framework_operations) != self.counters.generation_provider_attempts:
+            raise ValueError("CONNECTED_STAGE_ACCOUNTING_INVALID")
+        if self.capture is not None:
+            captured_operations = self.capture.generation.operations
+            if (self.callback_count != 1 or self.framework_operations[:len(captured_operations)] != captured_operations
+                    or (self.usable_for_judge and captured_operations != self.framework_operations)):
+                raise ValueError("CONNECTED_STAGE_CAPTURE_WITNESS_INVALID")
+        if self.returned_turn is None:
+            if self.returned_turn_sha256 is not None or self.capture_persisted_before_turn:
+                raise ValueError("CONNECTED_TURN_UNOBSERVED")
+        else:
+            turn, capture = self.returned_turn, self.capture
+            if (capture is None or not self.capture_persisted_before_turn or self.callback_count != 1
+                    or capture.normalized_returned_turn is None
+                    or turn.additional_metadata["capture_sha256"] != self.capture_sha256
+                    or canonical_digest(turn.model_dump(mode="json")) != self.returned_turn_sha256
+                    or capture.terminal_snapshot is None or capture.terminal_snapshot.result is None
+                    or turn.content != capture.terminal_snapshot.result.answer):
+                raise ValueError("CONNECTED_RETURNED_TURN_MISMATCH")
+        if self.framework_disposition == "CALLBACK_COMPLETED_NATIVE_DEFERRED" and self.returned_turn is None:
+            raise ValueError("CONNECTED_NATIVE_DEFERRAL_UNPROVED")
+        if self.framework_actual_output_sha256 is not None and (
+                self.returned_turn is None
+                or self.framework_actual_output_sha256 != hashlib.sha256(self.returned_turn.content.encode("utf-8")).hexdigest()):
+            raise ValueError("CONNECTED_FRAMEWORK_OUTPUT_MISMATCH")
+        if self.usable_for_judge and self.framework_disposition != "CALLBACK_COMPLETED_NATIVE_DEFERRED":
+            raise ValueError("CONNECTED_FRAMEWORK_INCOMPLETE")
+        if self.usable_for_judge and self.framework_actual_output_sha256 is None:
+            raise ValueError("CONNECTED_FRAMEWORK_OUTPUT_UNOBSERVED")
+        return self
+
+
+def parse_target_result(value):
+    if isinstance(value, (TargetStageResult, TargetStageResultV2)):
+        value = value.model_dump(mode="json")
+    models = {"connected-assessment-target-stage-v1": TargetStageResult, "connected-assessment-target-stage-v2": TargetStageResultV2}
+    model = models.get(value.get("schema_version")) if type(value) is dict else None
+    if model is None:
+        raise ValueError("CONNECTED_TARGET_RESULT_VERSION_UNSUPPORTED")
+    return model.model_validate(value)
 
 
 def require_harbor_scope(prompt, output_name):
@@ -229,3 +334,31 @@ class JudgeStageResult(StrictModel):
         ):
             raise ValueError("Independent Judge completion is unavailable.")
         return self
+
+
+class JudgeStageInputV2(JudgeStageInput):
+    schema_version: Literal["connected-assessment-judge-stage-input-v2"]
+
+    def verify_sources(self):
+        if set(self.worker_source_hashes) != set(PHASE4_WORKER_SOURCES) or self.worker_source_hashes != worker_source_hashes(2):
+            raise ValueError("CONNECTED_WORKER_SOURCE_CHANGED")
+
+
+class JudgeStageResultV2(JudgeStageResult):
+    schema_version: Literal["connected-assessment-judge-stage-v2"]
+
+
+def parse_judge_stage_input(value):
+    models = {"connected-assessment-judge-stage-input-v1": JudgeStageInput, "connected-assessment-judge-stage-input-v2": JudgeStageInputV2}
+    model = models.get(value.get("schema_version")) if type(value) is dict else None
+    if model is None:
+        raise ValueError("CONNECTED_JUDGE_INPUT_VERSION_UNSUPPORTED")
+    return model.model_validate(value)
+
+
+def parse_judge_stage_result(value):
+    models = {"connected-assessment-judge-stage-v1": JudgeStageResult, "connected-assessment-judge-stage-v2": JudgeStageResultV2}
+    model = models.get(value.get("schema_version")) if type(value) is dict else None
+    if model is None:
+        raise ValueError("CONNECTED_JUDGE_RESULT_VERSION_UNSUPPORTED")
+    return model.model_validate(value)

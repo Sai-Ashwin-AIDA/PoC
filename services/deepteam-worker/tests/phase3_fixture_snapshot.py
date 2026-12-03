@@ -35,8 +35,8 @@ def activate_legacy_snapshot():
     # patch source readers. Other worker/connected modules remain in the checkout.
     secmate_worker.__path__.insert(0, str(snapshot.parent))
     legacy = importlib.import_module("secmate_worker.synthetic_chatmate")
-    checkout = Path(__file__).resolve().parents[1] / "src/secmate_worker/synthetic_chatmate"
-    # Later legacy packages are unchanged and are not part of the seven-file pin.
-    legacy.__path__.append(str(checkout))
+    # All tracked child packages/data are copied by the offline driver. Never
+    # fall through to checkout children: their physical parents would otherwise
+    # disagree with the root module's exported source inventory.
     if Path(legacy.__file__).resolve() != snapshot / "__init__.py":
         raise RuntimeError("Offline exact legacy implementation was not loaded.")

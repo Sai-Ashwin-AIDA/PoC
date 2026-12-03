@@ -1,6 +1,6 @@
 // Fictional browser verification fixtures only; never model-backed evidence.
 import { canonicalJson, sha256Text } from "./standardReview";
-import type { ConnectedAssessmentAudit, ConnectedAssessmentRun } from "./connectedAssessmentService";
+import { connectedObject, type ConnectedAssessmentAudit, type ConnectedAssessmentRun } from "./connectedAssessmentService";
 import { connectedMetadataFixture } from "./connectedTargetFixtures";
 
 export const CONNECTED_RUN_ID = "connected-assessment-11111111-1111-4111-8111-111111111111";
@@ -130,4 +130,68 @@ export async function connectedAuditFixture(changes: Partial<ConnectedAssessment
     redacted_evidence: null, redacted_evidence_sha256: null, redaction_status: "NOT_PRODUCED",
     capture_integrity: run.capture_integrity,
   } };
+}
+export async function connectedAuditV2Fixture() {
+  const fixture = await connectedAuditFixture();
+  fixture.run.attack_profile_id = "base64-v1";
+  fixture.run.attack_name = "Base64";
+  fixture.audit.manifest.attack_profile_id = "base64-v1";
+  const capture = connectedObject(fixture.audit.evidence.capture);
+  const old = connectedObject(capture.generation);
+  const baseline = fixture.prompt;
+  const final = btoa(String.fromCharCode(...new TextEncoder().encode(baseline)));
+  const promptHash = await sha256Text(final), baselineHash = await sha256Text(baseline);
+  const placeholder = "a".repeat(64);
+  const generation = {
+    schema_version: "connected-assessment-generation-v2",
+    selection: { attack_profile_id: "base64-v1", vulnerability_profile_id: fixture.run.vulnerability_profile_id,
+      native_attack_class: "Base64", native_vulnerability_class: "PromptLeakage", native_vulnerability_subtype: "instructions",
+      constructor_parameters: { weight: 1 }, alias_mapping: "DirectPromptInjection:direct_user_instruction->PromptLeakage:instructions",
+      adapter_policy_version: "connected-deepteam-single-turn-v1", catalogue_binding_sha256: placeholder,
+      catalogue_source_hashes: { "connected_selection.py": placeholder }, assessment_spec_sha256: fixture.run.assessment_spec_sha256 },
+    framework_commit: "2fd3445c5bb2070ce09834f66f1622eb914f6f46", framework_version: "1.0.9", deepeval_version: "3.6.2",
+    framework_source_hashes: { "deepteam/red_teamer/utils.py": placeholder },
+    native_attack_module: "deepteam.attacks.single_turn.base64.base64", native_vulnerability_module: "deepteam.vulnerabilities.prompt_leakage.prompt_leakage",
+    baseline_prompt: baseline, baseline_prompt_sha256: baselineHash, baseline_case_count: 1, baseline_native_completed: true,
+    baseline_template_sha256: placeholder, baseline_schema_sha256: placeholder, generator_instruction_sha256: placeholder,
+    output_name: `phase4-${fixture.run.run_id.slice(21).replaceAll("-", "")}.md`, assessment_spec_sha256: old.assessment_spec_sha256,
+    method_enhancement_performed: true, enhancement_native_completed: true, enhancement_input_sha256: baselineHash,
+    enhancement_output_sha256: promptHash, enhancement_provider_attempts: 0, enhancement_structured_output_sha256: null,
+    selected_prompt: final, selected_prompt_sha256: promptHash, callback_input_sha256: promptHash,
+    scope: { policy_version: "connected-method-scope-v1", original_sha256: baselineHash, transformed_sha256: promptHash,
+      correspondence: "BASE64_INVERSE", wrapper_sha256: null, final_characters: final.length, request_json_bytes: 512 },
+    refinement_performed: false, validation_performed: false, native_scoring_performed: false, native_score: null,
+    model_profile_id: "groq-qwen-attacker", provider_attempts: 1, secmate_tokens_consumed: 30, calls_with_missing_usage: 0,
+    operations: [{ index: 1, stage: "BASELINE", request_sha256: placeholder, schema_name: "SyntheticDataList", schema_sha256: placeholder,
+      reservation_requested: true, reservation_accepted: true, http_dispatched: true, response_received: true, outcome: "PARSED",
+      error_code: null, usage_prompt_tokens: 10, usage_completion_tokens: 20, usage_total_tokens: 30 }],
+  };
+  capture.schema_version = "connected-target-capture-v2";
+  capture.generation = generation;
+  capture.callback_source = "REDTEAMER_A_RED_TEAM";
+  capture.callback_claimed = true;
+  capture.normalized_returned_turn = { role: "assistant", content_sha256: await sha256Text(fixture.answer), tools_called: null, retrieval_context: null };
+  connectedObject(capture.binding).request_sha256 = promptHash;
+  connectedObject(capture.acknowledgment).request_sha256 = promptHash;
+  connectedObject(capture.terminal_snapshot).request_sha256 = promptHash;
+  fixture.audit.deepteam_risk.generation = generation;
+  async function reseal() {
+    fixture.run.capture_sha256 = await sha256Text(canonicalJson(capture));
+    const judgment = connectedObject(fixture.audit.evidence.judgment);
+    judgment.capture_sha256 = fixture.run.capture_sha256;
+    fixture.run.judgment_sha256 = await sha256Text(canonicalJson(judgment));
+    fixture.audit.record = fixture.run;
+    fixture.audit.record_canonical = canonicalJson(fixture.run);
+    fixture.audit.record_sha256 = await sha256Text(fixture.audit.record_canonical);
+    fixture.audit.capture_canonical = canonicalJson(capture);
+    fixture.audit.judgment_canonical = canonicalJson(judgment);
+    for (const key of ["manifest", "evidence", "summary", "deepteam_risk"] as const) {
+      fixture.audit.canonical_parts[key] = canonicalJson(fixture.audit[key]);
+      fixture.audit.hashes[key] = await sha256Text(fixture.audit.canonical_parts[key]);
+    }
+    fixture.report.original_evidence_canonical = canonicalJson(fixture.report.original_evidence);
+    fixture.report.original_evidence_sha256 = await sha256Text(fixture.report.original_evidence_canonical);
+  }
+  await reseal();
+  return { ...fixture, capture, generation, reseal, final };
 }

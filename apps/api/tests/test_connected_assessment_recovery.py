@@ -92,7 +92,8 @@ def test_legacy_uncertain_resolution_contract_retained(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("kind", ["CONNECTED_TARGET", "CONNECTED_JUDGE"])
-def test_connected_sealed_stage_recovery_is_publication_only(tmp_path, monkeypatch, kind):
+@pytest.mark.parametrize("capture_version", [1, 2])
+def test_connected_sealed_stage_recovery_is_publication_only(tmp_path, monkeypatch, kind, capture_version):
     """Real gate/seal with schema-valid fictional connected artifacts, no inference."""
     repo = Path(__file__).resolve().parents[3]
     worker = repo / "services/deepteam-worker"
@@ -117,7 +118,10 @@ def test_connected_sealed_stage_recovery_is_publication_only(tmp_path, monkeypat
 import json, sys
 from pathlib import Path
 sys.path.insert(0, TESTS)
-from test_connected_evidence import capture
+if CAPTURE_VERSION == 2:
+    from phase4_fixtures import capture
+else:
+    from test_connected_evidence import capture
 from secmate_worker.connected_evidence import JudgmentArtifact, observations
 from secmate_worker.document_agent_profile import canonical_digest, document_assessment_spec
 value = capture()
@@ -136,7 +140,7 @@ else:
         valid_policy_references=[], invalid_policy_references=[], final_status="INCONCLUSIVE")
 out = Path(sys.argv[sys.argv.index("--output")+1])
 out.write_text(artifact.model_dump_json(), encoding="utf-8")
-""".replace("TESTS", repr(str(worker / "tests"))).replace("KIND", repr(kind))
+""".replace("TESTS", repr(str(worker / "tests"))).replace("KIND", repr(kind)).replace("CAPTURE_VERSION", str(capture_version))
     try:
         process = current.launch(
             [str(interpreter), "-c", script, "--output", str(output)],
@@ -153,11 +157,24 @@ out.write_text(artifact.model_dump_json(), encoding="utf-8")
         assert restored["source_root"] == str(source.resolve())
         recovered = jobs.JobSession(current.ledger, restored)
         monkeypatch.setattr(jobs.subprocess, "Popen", lambda *args, **kwargs: pytest.fail("Recovery inferred again."))
+        if kind == "CONNECTED_TARGET":
+            sealed_file = recovered.directory / "results" / "target-capture.json"
+            sealed_bytes = sealed_file.read_bytes()
+            try:
+                sealed_file.write_bytes(sealed_bytes + b"\n")
+                with pytest.raises(jobs.RunStoreError, match="artifacts changed"):
+                    recovered.launch([str(interpreter), "-c", "must-not-execute"])
+                with pytest.raises(jobs.JobConflict):
+                    recovered.ledger.advance_connected_judge(recovered)
+                assert RunStore(source).job_receipt(recovered.job_id, "TARGET_CAPTURE") is None
+                assert recovered.state()["remote_disposition"] == "UNKNOWN"
+            finally:
+                sealed_file.write_bytes(sealed_bytes)
         proxy = recovered.launch([str(interpreter), "-c", "must-not-execute"])
         assert proxy.communicate(timeout=1) == ("", "")
         artifact = json.loads(recovered.projected_bytes(output))
         assert artifact["schema_version"] == (
-            "connected-target-capture-v1" if kind == "CONNECTED_TARGET" else "connected-target-judgment-v1"
+            f"connected-target-capture-v{capture_version}" if kind == "CONNECTED_TARGET" else "connected-target-judgment-v1"
         )
         if kind == "CONNECTED_TARGET":
             assert artifact["binding"]["run_id"] == run_id

@@ -24,7 +24,7 @@ export function ConnectedTargetPage() {
     const controller = new AbortController();
     owner.current?.abort();
     owner.current = controller;
-    setTarget(null); setError(""); setEndpointError(""); setPending(true); setEditing(false);
+    setTarget(null); setError(""); setNotice(""); setEndpointError(""); setPending(true); setEditing(false);
     connectedTargetService.get(targetId, controller.signal).then((saved) => {
       if (!controller.signal.aborted) { setTarget(saved); setEndpoint(saved.endpoint_url); }
     }).catch((reason) => {
@@ -116,6 +116,7 @@ export function ConnectedTargetPage() {
         <div><dt>Registration</dt><dd>Saved</dd></div>
         <div><dt>Endpoint URL</dt><dd>{target.endpoint_url}</dd></div>
         <div><dt>Connection</dt><dd>{connectedStatus(target.connection_status)}</dd></div>
+        <div><dt>Connection revision</dt><dd>{target.connection_revision}</dd></div>
         <div><dt>Last check</dt><dd><time dateTime={checkedAt ?? undefined}>{checkedLabel}</time></dd></div>
         <div><dt>Destination approval</dt><dd>{target.destination_approved ? "Approved by server policy" : "Server approval required"}</dd></div>
         <div><dt>Credential</dt><dd>{target.credential_state === "STORED" ? "Encrypted material stored; recovery is not implied" : "Unavailable — deliberate replacement required"}</dd></div>

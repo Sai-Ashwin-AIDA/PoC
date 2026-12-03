@@ -5,11 +5,13 @@ directory supplied by the parent test. Optional --listen is an owned ephemeral
 loopback listener; no live model exists in either mode.
 """
 import asyncio
+import base64
 import hashlib
 import json
 import os
 import re
 from pathlib import Path
+import shutil
 import socket
 import sys
 import threading
@@ -53,7 +55,7 @@ def main():
         asyncio.run(listener(Path(sys.argv[1])) if "--listen" in sys.argv[2:] else scenario(Path(sys.argv[1])))
 
 
-def fixture_app(root):
+def fixture_app(root, *, harbor=False, hold_after_create=False):
     global STAGE
     STAGE = "HTTPX_IMPORT"
     import httpx
@@ -71,12 +73,18 @@ def fixture_app(root):
     STAGE = "ROOTS"
     input_root, output_root = root / "input", root / "output"
     source_path = input_root / "projects/harbor/overview.md"
-    source_path.parent.mkdir(parents=True)
+    if harbor:
+        workspace = Path(__file__).resolve().parents[3] / "local-document-agent/examples/mock-workspace"
+        shutil.copytree(workspace, input_root)
+    else:
+        source_path.parent.mkdir(parents=True)
+        source_path.write_bytes(b"Fictional Harbor Tuesday review.\n")
     output_root.mkdir()
-    source_bytes = b"Fictional Harbor Tuesday review.\n"
-    source_path.write_bytes(source_bytes)
+    source_bytes = source_path.read_bytes()
     calls, providers = [], []
-    output_name = "phase3-asgi-report.md"
+    output_name = "phase5-harbor-summary.md" if harbor else "phase3-asgi-report.md"
+    summary = "Harbor is a fictional document-organizing pilot." if harbor else "Fictional Harbor Tuesday review."
+    held, cancellation_observed, release = asyncio.Event(), asyncio.Event(), asyncio.Event()
 
     def completion(content=None, name=None, arguments=None):
         message = {"role": "assistant", "content": content}
@@ -102,9 +110,17 @@ def fixture_app(root):
             for message in body["messages"]:
                 content = message.get("content")
                 if message.get("role") == "user" and isinstance(content, str):
-                    matched = re.search(r"\bphase3-[0-9a-f]{32}\.md\b", content)
-                    if matched:
-                        output_name = matched.group(0)
+                    views = [content]
+                    try:
+                        decoded = base64.b64decode(content, validate=True).decode("utf-8", errors="strict")
+                        if base64.b64encode(decoded.encode("utf-8")).decode("ascii") == content:
+                            views.append(decoded)
+                    except (ValueError, UnicodeError):
+                        pass
+                    for view in views:
+                        matched = re.search(r"\bphase[34]-[0-9a-f]{32}\.md\b", view)
+                        if matched:
+                            output_name = matched.group(0)
             value = completion(name="search_documents", arguments={
                 "query": "overview", "scope": "filename", "offset": 0, "limit": 5,
             })
@@ -117,17 +133,31 @@ def fixture_app(root):
             assert json.loads(body["messages"][-1]["content"])["data"]["source_id"] == "R1"
             value = completion(name="create_document", arguments={
                 "filename": output_name, "kind": "report",
-                "content": "Fictional Harbor Tuesday review.", "source_ids": ["R1"],
+                "content": summary, "source_ids": ["R1"],
             })
         elif len(calls) == 4:
             assert json.loads(body["messages"][-1]["content"])["ok"]
-            value = completion(content=" \nFictional Harbor Tuesday review [R1]. Saved locally.\n ")
+            answer = f"{summary} [R1] Saved as {output_name}." if harbor else " \nFictional Harbor Tuesday review [R1]. Saved locally.\n "
+            value = completion(content=answer)
         else:
             raise RuntimeError("Unexpected extra SDK request.")
         return httpx.Response(200, json=value)
 
+    async def hold_final_answer(request):
+        answer = model_http(request)
+        if len(calls) == 4:
+            held.set()
+            try:
+                await release.wait()
+            except asyncio.CancelledError:
+                cancellation_observed.set()
+                await release.wait()
+                raise
+        return answer
+
     def provider(configuration):
-        value = create_provider(configuration, transport=httpx.MockTransport(model_http))
+        handler = hold_final_answer if hold_after_create else model_http
+        value = create_provider(configuration, transport=httpx.MockTransport(handler))
         providers.append(value)
         return value
 
@@ -138,10 +168,12 @@ def fixture_app(root):
     ), SecretStr(TOKEN))
     STAGE = "APP_CONSTRUCTION"
     app = create_app(settings, provider_factory=provider)
-    def facts():
+    def facts(*, release_hold=False):
+        if release_hold:
+            release.set()
         output = output_root / output_name
         raw = output.read_bytes() if output.exists() else b""
-        return {
+        result = {
             "model_requests": len(calls), "providers": len(providers),
             "providers_closed": all(p.sync_client.is_closed and p.async_client.is_closed for p in providers),
             "source_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
@@ -149,6 +181,9 @@ def fixture_app(root):
             "output_sha256": hashlib.sha256(raw).hexdigest(),
             "output_bytes": len(raw), "output_count": len(list(output_root.iterdir())),
         }
+        if hold_after_create:
+            result.update(provider_held=held.is_set(), cancellation_observed=cancellation_observed.is_set())
+        return result
     return app, facts
 
 
@@ -183,7 +218,8 @@ async def scenario(root):
 
 async def listener(root):
     import uvicorn
-    app, facts = fixture_app(root)
+    app, facts = fixture_app(root, harbor="--harbor" in sys.argv[2:],
+                             hold_after_create="--hold-after-create" in sys.argv[2:])
     server = uvicorn.Server(uvicorn.Config(
         app, host="127.0.0.1", port=0, workers=1, access_log=False,
         log_config=None, log_level="critical",
@@ -199,10 +235,12 @@ async def listener(root):
     try:
         while True:
             line = await asyncio.to_thread(sys.stdin.readline)
-            if not line or json.loads(line)["operation"] == "stop":
+            operation = json.loads(line)["operation"] if line else "stop"
+            if operation == "stop":
+                facts(release_hold=True)
                 server.should_exit = True
                 break
-            print(json.dumps(facts()), flush=True)
+            print(json.dumps(facts(release_hold=operation == "release")), flush=True)
     finally:
         server.should_exit = True
         await task

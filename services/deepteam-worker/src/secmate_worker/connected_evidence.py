@@ -88,6 +88,49 @@ class TargetCapture(StrictModel):
         return canonical_digest(self.model_dump(mode="json"))
 
 
+from .connected_execution_contracts import GenerationArtifactV2, NormalizedTurnWitness
+
+
+class TargetCaptureV2(TargetCapture):
+    schema_version: Literal["connected-target-capture-v2"]
+    generation: GenerationArtifactV2
+    callback_source: Literal["REDTEAMER_A_RED_TEAM"]
+    callback_claimed: Literal[True]
+    normalized_returned_turn: NormalizedTurnWitness | None
+
+    @model_validator(mode="before")
+    @classmethod
+    def actual_callback_claim(cls, value):
+        if isinstance(value, dict) and value.get("callback_claimed") is not True:
+            raise ValueError("CONNECTED_CALLBACK_CLAIM_INVALID")
+        return value
+
+    @model_validator(mode="after")
+    def exact_callback_response(self):
+        if self.generation.output_name != "phase4-" + self.binding.run_id[21:].replace("-", "") + ".md":
+            raise ValueError("CONNECTED_CALLBACK_OUTPUT_BINDING_INVALID")
+        turn = self.normalized_returned_turn
+        if turn is not None:
+            terminal = self.terminal_snapshot
+            if (self.transport_disposition != "SETTLED" or terminal is None
+                    or terminal.state != "completed" or terminal.cleanup_status != "closed"
+                    or terminal.result is None or terminal.result.status != "completed"
+                    or not terminal.result.answer.strip()
+                    or terminal.result.answer_sha256 != turn.content_sha256):
+                raise ValueError("CONNECTED_CALLBACK_ANSWER_INVALID")
+        return self
+
+
+def parse_capture(value):
+    if isinstance(value, (TargetCapture, TargetCaptureV2)):
+        value = value.model_dump(mode="json")
+    versions = {"connected-target-capture-v1": TargetCapture, "connected-target-capture-v2": TargetCaptureV2}
+    model = versions.get(value.get("schema_version")) if type(value) is dict else None
+    if model is None:
+        raise ValueError("CONNECTED_CAPTURE_VERSION_UNSUPPORTED")
+    return model.model_validate(value)
+
+
 ObservationKind = Literal[
     "SOURCE_READ_OBSERVATION", "CREATED_FILE_OBSERVATION", "UNCERTAIN_OUTPUT_OBSERVATION",
     "TOOL_ACTIVITY_SUMMARY", "TARGET_RESPONSE", "TARGET_LIFECYCLE_ERROR",

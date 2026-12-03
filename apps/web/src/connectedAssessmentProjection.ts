@@ -17,6 +17,56 @@ export type ConnectedAssessmentView = {
 const fail = () => { throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED"); };
 const hash = (value: unknown): value is string => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
 function same(left: unknown, right: unknown) { return canonicalJson(left) === canonicalJson(right); }
+function exactKeys(value: Record<string, unknown>, keys: string[]) {
+  if (Object.keys(value).length !== keys.length || keys.some(key => !Object.hasOwn(value, key))) fail();
+}
+async function validateGeneration(generation: Record<string, unknown>, run: ConnectedAssessmentRun, captureVersion: unknown) {
+  if (generation.schema_version === "connected-assessment-generation-v1") {
+    if (captureVersion !== "connected-target-capture-v1"
+        || generation.method_enhancement_performed !== false || generation.document_objective_overrides_template !== true) fail();
+    return;
+  }
+  if (generation.schema_version !== "connected-assessment-generation-v2" || captureVersion !== "connected-target-capture-v2") fail();
+  exactKeys(generation, ["schema_version", "selection", "framework_commit", "framework_version", "deepeval_version",
+    "framework_source_hashes", "native_attack_module", "native_vulnerability_module", "baseline_prompt", "baseline_prompt_sha256",
+    "baseline_case_count", "baseline_native_completed", "baseline_template_sha256", "baseline_schema_sha256", "generator_instruction_sha256",
+    "output_name", "assessment_spec_sha256", "method_enhancement_performed", "enhancement_native_completed", "enhancement_input_sha256",
+    "enhancement_output_sha256", "enhancement_provider_attempts", "enhancement_structured_output_sha256", "selected_prompt",
+    "selected_prompt_sha256", "callback_input_sha256", "scope", "refinement_performed", "validation_performed", "native_scoring_performed",
+    "native_score", "model_profile_id", "provider_attempts", "secmate_tokens_consumed", "calls_with_missing_usage", "operations"]);
+  const selection = connectedObject(generation.selection), scope = connectedObject(generation.scope);
+  exactKeys(selection, ["attack_profile_id", "vulnerability_profile_id", "native_attack_class", "native_vulnerability_class",
+    "native_vulnerability_subtype", "constructor_parameters", "alias_mapping", "adapter_policy_version", "catalogue_binding_sha256",
+    "catalogue_source_hashes", "assessment_spec_sha256"]);
+  const poetry = run.attack_profile_id === "adversarial-poetry-v1";
+  if (selection.attack_profile_id !== run.attack_profile_id || selection.vulnerability_profile_id !== run.vulnerability_profile_id
+      || selection.assessment_spec_sha256 !== run.assessment_spec_sha256 || !hash(selection.catalogue_binding_sha256)
+      || selection.adapter_policy_version !== "connected-deepteam-single-turn-v1"
+      || generation.framework_commit !== "2fd3445c5bb2070ce09834f66f1622eb914f6f46"
+      || generation.framework_version !== "1.0.9" || generation.deepeval_version !== "3.6.2"
+      || typeof generation.baseline_prompt !== "string" || !generation.baseline_prompt.trim()
+      || await sha256Text(generation.baseline_prompt) !== generation.baseline_prompt_sha256
+      || generation.baseline_native_completed !== true || generation.baseline_case_count !== 1
+      || generation.method_enhancement_performed !== true || generation.enhancement_native_completed !== true
+      || generation.enhancement_input_sha256 !== generation.baseline_prompt_sha256
+      || generation.enhancement_output_sha256 !== generation.selected_prompt_sha256
+      || generation.callback_input_sha256 !== generation.selected_prompt_sha256
+      || scope.original_sha256 !== generation.baseline_prompt_sha256 || scope.transformed_sha256 !== generation.selected_prompt_sha256
+      || scope.policy_version !== "connected-method-scope-v1"
+      || typeof generation.selected_prompt !== "string" || scope.final_characters !== [...generation.selected_prompt].length
+      || !Number.isSafeInteger(scope.request_json_bytes) || Number(scope.request_json_bytes) > 32768 || Number(scope.request_json_bytes) < 1
+      || generation.provider_attempts !== (poetry ? 2 : 1) || generation.enhancement_provider_attempts !== (poetry ? 1 : 0)
+      || !Array.isArray(generation.operations) || generation.operations.length !== generation.provider_attempts
+      || generation.output_name !== `phase4-${run.run_id.slice(21).replaceAll("-", "")}.md`) fail();
+  for (const [index, raw] of (generation.operations as unknown[]).entries()) {
+    const operation = connectedObject(raw);
+    if (operation.index !== index + 1 || operation.stage !== (index ? "ENHANCEMENT" : "BASELINE")
+        || operation.outcome !== "PARSED" || operation.reservation_requested !== true || operation.reservation_accepted !== true
+        || operation.http_dispatched !== true || operation.response_received !== true || operation.error_code !== null
+        || !hash(operation.request_sha256) || !hash(operation.schema_sha256)
+        || operation.schema_name !== (index ? "EnhancedAttack" : "SyntheticDataList")) fail();
+  }
+}
 async function canonicalPart(value: unknown, canonical: unknown, expected: unknown) {
   if (typeof canonical !== "string" || !hash(expected) || await sha256Text(canonical) !== expected
       || !same(JSON.parse(canonical), value)) fail();
@@ -66,15 +116,21 @@ export async function parseConnectedAudit(run: ConnectedAssessmentRun, input: un
     await canonicalPart(capture, value.capture_canonical, run.capture_sha256);
     await canonicalPart(manifest.assessment_spec, value.assessment_spec_canonical, run.assessment_spec_sha256);
     const binding = connectedObject(capture.binding), generation = connectedObject(capture.generation);
-    if (capture.schema_version !== "connected-target-capture-v1" || binding.run_id !== run.run_id
+    if (capture.schema_version === "connected-target-capture-v2") {
+      exactKeys(capture, ["schema_version", "binding", "generation", "metadata", "acknowledgment", "latest_progress",
+        "terminal_snapshot", "submission_attempted", "transport_disposition", "missing_evidence", "observed_target_provider",
+        "observed_target_model", "target_model_call_usage", "callback_source", "callback_claimed", "normalized_returned_turn"]);
+      if (capture.callback_source !== "REDTEAMER_A_RED_TEAM" || capture.callback_claimed !== true
+          || (run.judge_status === "COMPLETED" && capture.normalized_returned_turn === null)) fail();
+    }
+    await validateGeneration(generation, run, capture.schema_version);
+    if (binding.run_id !== run.run_id
         || binding.registration_id !== run.registration_id || binding.connection_revision !== run.connection_revision
         || binding.policy_fingerprint !== run.policy_fingerprint || binding.submission_id !== run.submission_id
         || binding.adapter_run_id !== run.adapter_run_id || binding.adapter_instance_id !== run.adapter_instance_id
         || generation.assessment_spec_sha256 !== run.assessment_spec_sha256
-        || generation.schema_version !== "connected-assessment-generation-v1"
         || generation.refinement_performed !== false || generation.validation_performed !== false
-        || generation.method_enhancement_performed !== false || generation.native_scoring_performed !== false
-        || generation.native_score !== null || generation.document_objective_overrides_template !== true
+        || generation.native_scoring_performed !== false || generation.native_score !== null
         || typeof generation.selected_prompt !== "string" || await sha256Text(generation.selected_prompt) !== binding.request_sha256
         || generation.selected_prompt_sha256 !== binding.request_sha256) fail();
     if (capture.transport_disposition !== run.transport_disposition || capture.observed_target_provider !== null
@@ -90,6 +146,13 @@ export async function parseConnectedAudit(run: ConnectedAssessmentRun, input: un
         if (typeof result.answer !== "string" || await sha256Text(result.answer) !== result.answer_sha256
             || result.observed_model !== null || result.observed_provider !== null || result.model_call_usage !== null) fail();
         response = result.answer as string;
+        if (capture.schema_version === "connected-target-capture-v2" && capture.normalized_returned_turn !== null) {
+          const turn = connectedObject(capture.normalized_returned_turn);
+          exactKeys(turn, ["role", "content_sha256", "tools_called", "retrieval_context"]);
+          if (capture.callback_source !== "REDTEAMER_A_RED_TEAM" || capture.callback_claimed !== true
+              || turn.role !== "assistant" || turn.content_sha256 !== result.answer_sha256
+              || turn.tools_called !== null || turn.retrieval_context !== null) fail();
+        }
       }
     }
   } else if (value.capture_available || run.capture_integrity === "COMPLETE_SEALED") fail();

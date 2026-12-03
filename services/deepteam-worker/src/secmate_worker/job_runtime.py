@@ -116,7 +116,7 @@ def bind_connected_submission(adapter_instance_id, submission_id, request_sha256
     value = job()
     public = [
         json.loads(data) for data in _inputs.values()
-        if json.loads(data).get("schema_version") == "connected-assessment-input-v1"
+        if json.loads(data).get("schema_version") in {"connected-assessment-input-v1", "connected-assessment-input-v2"}
     ]
     if value.get("kind") != "CONNECTED_TARGET" or len(public) != 1 or _connected_intent is not None:
         raise RuntimeError("Connected submission binding is unavailable")

@@ -16,6 +16,8 @@ PURE_SOURCES = (
     "connected_assessment.py", "connected_assessment_judge.py", "connected_assessment_stage.py",
     "connected_evidence.py", "document_agent_contracts.py", "document_agent_profile.py",
     "document_agent_security.py", "evidence_inventory.py",
+    "connected_selection.py",
+    "connected_execution_contracts.py",
 )
 _mutex = threading.RLock()
 _loaded = None
@@ -58,6 +60,18 @@ class ConnectedArtifactModels:
     observations: object
     judgment_for_output: object
     Acknowledgment: type
+    selection: object
+    execution: object
+    TargetInputV2: type
+    TargetResultV2: type
+    JudgeEvidenceV2: type
+    CaptureV2: type
+    parse_capture: object
+    parse_target_input: object
+    parse_target_result: object
+    parse_judge_input: object
+    parse_judge_stage_input: object
+    parse_judge_stage_result: object
 
 
 def _forbidden(name):
@@ -97,6 +111,8 @@ def connected_artifact_models(expected_hashes=None):
                 profile = importlib.import_module("secmate_worker.document_agent_profile")
                 generation = importlib.import_module("secmate_worker.connected_assessment")
                 wire = importlib.import_module("secmate_worker.document_agent_contracts")
+                selection = importlib.import_module("secmate_worker.connected_selection")
+                execution = importlib.import_module("secmate_worker.connected_execution_contracts")
             finally:
                 sys.path.remove(str(root.parent))
             if any(_forbidden(name) for name in set(sys.modules) - before):
@@ -116,6 +132,11 @@ def connected_artifact_models(expected_hashes=None):
                 generation.GenerationArtifact, wire.Metadata, wire.RunSnapshot,
                 evidence.observations, judge.judgment_for_output,
                 wire.Acknowledgement,
+                selection,
+                execution, stage.TargetStageInputV2, stage.TargetStageResultV2,
+                judge.ConnectedJudgeInputV2, evidence.TargetCaptureV2,
+                evidence.parse_capture, stage.parse_target_input, stage.parse_target_result,
+                judge.parse_judge_input, stage.parse_judge_stage_input, stage.parse_judge_stage_result,
             )
             return _loaded
         except Exception:

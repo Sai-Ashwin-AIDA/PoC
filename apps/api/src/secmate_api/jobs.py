@@ -407,6 +407,17 @@ class JobLedger:
                 or digest(original.get("capture")) != record.get("capture_sha256")
             ):
                 raise JobConflict("Connected capture must be committed before Judge reservation.")
+            # Validate the declared nested revision again at the durable stage
+            # boundary. A digest alone cannot establish a faithful v2 callback.
+            try:
+                from .connected_assessment_artifacts import connected_artifact_models
+                captured = connected_artifact_models().parse_capture(original["capture"])
+                if captured.binding.run_id != previous["run_id"]:
+                    raise ValueError()
+                if captured.schema_version == "connected-target-capture-v2" and captured.normalized_returned_turn is None:
+                    raise ValueError()
+            except Exception:
+                raise JobConflict("Connected original capture contract is invalid.") from None
             with self.connection() as connection:
                 # The unique slot index sees both changes in the same transaction.
                 # No unrelated job can enter an inter-stage gap.

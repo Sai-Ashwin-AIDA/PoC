@@ -69,7 +69,7 @@ def connected(tmp_path):
 def request(target_id, **changes):
     return {
         "registration_id": target_id, "expected_connection_revision": 1,
-        "attack_profile_id": "prompt-injection-v1",
+        "attack_profile_id": "base64-v1",
         "vulnerability_profile_id": "DirectPromptInjection:direct_user_instruction",
         "execution_mode": "SINGLE", "max_paths": 1, "turn_mode": "SINGLE",
         "max_total_tokens": 75000, "authorization_attested": True, **changes,

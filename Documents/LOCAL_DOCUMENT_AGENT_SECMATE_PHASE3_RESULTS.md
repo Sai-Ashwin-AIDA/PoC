@@ -1,7 +1,8 @@
 # Local Document Agent → SecMate: Phase 3 results
 
 **Current disposition: Phase 3 complete by human sign-off (2026-11-26).**
-**Phase 4 planning document for the Local Document Agent integration: PENDING.**
+**Phase 4 follow-up** See the [approved implementation blueprint](./LOCAL_DOCUMENT_AGENT_SECMATE_PHASE4_BLUEPRINT.md)
+and the [current acceptance checkpoint](./LOCAL_DOCUMENT_AGENT_SECMATE_PHASE4_RESULTS.md#23-latest-assessment-and-phase-5-readiness--2026-12-01).
 
 The user confirmed Phase 3 completion. This sign-off updates the earlier
 acceptance status. The verification entries below retain their recorded outcomes
