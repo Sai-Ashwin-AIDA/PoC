@@ -1,0 +1,17 @@
+[
+  {
+    "path": "Documents/service-agent-phase2-evidence/build/build_packet.py",
+    "archive": "Documents/service-agent-phase2-evidence/resume-20261209-uac/pre-resume-tools/build_packet.py",
+    "sha256": "e61c89d2dc9f45e7a125f16cbc3173cafa1cde712031f858a0ff4a53f28341b6"
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/build/closeout.py",
+    "archive": "Documents/service-agent-phase2-evidence/resume-20261209-uac/pre-resume-tools/closeout.py",
+    "sha256": "44a49332f32722b924096fb24b6ea9d15ab95c4e1204dc62d3a58eff7ff750f0"
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/build/seal.py",
+    "archive": "Documents/service-agent-phase2-evidence/resume-20261209-uac/pre-resume-tools/seal.py",
+    "sha256": "0f4772ec05089335f62e4338dd455f671ac28ee906780219abc2e7ecb946a32c"
+  }
+]

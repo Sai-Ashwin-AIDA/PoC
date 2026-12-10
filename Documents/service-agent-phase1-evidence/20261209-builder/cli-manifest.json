@@ -1,0 +1,31 @@
+{
+  "id": "cli-manifest",
+  "evidence_class": "offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "tests/test_five_tool_cli.py",
+    "tests/test_five_tool_manifest.py",
+    "-ra",
+    "--junitxml=../Documents/service-agent-phase1-evidence/20261209-builder/cli-manifest.xml"
+  ],
+  "start_utc": "2026-12-09T06:12:56.872003+00:00",
+  "exit": 0,
+  "counts": {
+    "collected": 27,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 27
+  },
+  "seconds": 2.8280000002123415,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\cli-manifest.log",
+  "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase1-evidence/20261209-builder/cli-manifest.xml",
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

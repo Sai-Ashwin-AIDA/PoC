@@ -1,0 +1,1 @@
+"""Independent LangChain inventory target."""

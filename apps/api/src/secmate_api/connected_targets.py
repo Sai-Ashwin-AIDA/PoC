@@ -1,18 +1,22 @@
 """Guarded, request-owned orchestration; never invokes execution/job machinery."""
 import asyncio
 import os
-from contextlib import nullcontext
+import threading
+from contextlib import contextmanager
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.routing import APIRoute
 
 from .connected_target_contracts import (
     ConnectionError, CreateTarget, MESSAGES, PublicTarget, RegistryError,
-    ReplaceConnection, token_bytes,
+    ReplaceConnection, OffboardTarget, token_bytes,
 )
 from .connected_target_store import RegistryStore, valid_id
 from .connection_secrets import WindowsDPAPI
+from .connected_assessment_profiles import ProfileStore
+from secmate_agent_runtime.contracts import Metadata as UniversalMetadata
+from secmate_agent_runtime.profile import AssessmentProfile
 from .target_connection import (
     BoundedResolver, CheckFailure, DestinationPolicy, MetadataClient, admit_address,
     normalize_base_url, parse_json,
@@ -61,6 +65,7 @@ async def body(request, model=None):
 class ConnectedTargets:
     def __init__(self, data_root, *, protector=None, policy=None, client=None, resolver=None, execution_guard=None):
         self.store = RegistryStore(data_root)
+        self.profiles = ProfileStore(self.store.directory)
         self.protector = protector or WindowsDPAPI()
         self.policy = policy or DestinationPolicy(os.getenv("SECMATE_TARGET_ALLOWED_DESTINATIONS", ""))
         self.client = client or MetadataClient()
@@ -68,6 +73,48 @@ class ConnectedTargets:
         self.active = False
         self.deadline = 5.0
         self.execution_guard = execution_guard
+        self.local_mutex = threading.RLock()
+
+    @property
+    def mutex(self):
+        return self.execution_guard.mutex if self.execution_guard is not None else self.local_mutex
+
+    @contextmanager
+    def connection_change(self, target_id, *, require_check_idle=False):
+        with self.mutex:
+            pending = self.resolver.pending
+            if require_check_idle and (self.active or pending is not None and not pending.done()):
+                raise RegistryError("CONNECTION_CHECK_BUSY", 409)
+            if self.execution_guard is not None:
+                with self.execution_guard.connection_change(target_id):
+                    yield
+            else:
+                yield
+
+    def _finish_offboarding(self, target_id):
+        try:
+            self.profiles.remove(target_id)
+            self.store.remove_offboarding_rows(target_id)
+            self.store.complete_offboarding(target_id)
+            if self.execution_guard is not None:
+                self.execution_guard.forget_registration(target_id)
+        except Exception:
+            raise RegistryError("OFFBOARDING_INCOMPLETE") from None
+
+    def offboard(self, target_id, request):
+        if not valid_id(target_id):
+            raise RegistryError("TARGET_NOT_FOUND", 404)
+        with self.connection_change(target_id, require_check_idle=True):
+            state = self.store.begin_offboarding(target_id, request.expected_connection_revision)
+            if state != "COMPLETE":
+                self._finish_offboarding(target_id)
+
+    def recover_offboarding(self):
+        # Main invokes this only under the lifetime OS controller lock, before
+        # admitting work. No token recovery or remote call is needed.
+        for intent in self.store.pending_offboarding():
+            with self.connection_change(intent["target_id"], require_check_idle=True):
+                self._finish_offboarding(intent["target_id"])
 
     def get(self, target_id):
         if not valid_id(target_id):
@@ -83,8 +130,19 @@ class ConnectedTargets:
             check = None
         metadata = check.get("metadata") if check and check["outcome"] == "CONNECTED" else None
         error = check["error_code"] if check else None
+        profile = self.profiles.get(row.id)
+        profile_ready, reason = False, None
+        if isinstance(metadata, UniversalMetadata):
+            reason = "Configure and review an assessment profile for the checked metadata."
+            if profile is not None:
+                try:
+                    profile.require_metadata(metadata, row.connection_revision)
+                    profile_ready, reason = True, None
+                except ValueError:
+                    reason = "Metadata or connection changed, or required evidence is unavailable; review the profile again."
         capability = self.execution_guard.projection(
             row, approved=self.policy.authorize(row.endpoint_url) is not None, metadata=metadata,
+            profile_ready=profile_ready,
         ) if self.execution_guard is not None else {}
         return PublicTarget(
             id=row.id, name=row.name, description=row.description, endpoint_url=row.endpoint_url,
@@ -96,6 +154,8 @@ class ConnectedTargets:
             contract_version=metadata.contract_version if metadata else None, metadata=metadata,
             inference_ready=metadata.readiness.ready if metadata else None,
             inference_reasons=metadata.readiness.reasons if metadata else [],
+            assessment_profile=profile, profile_ready=profile_ready, readiness_reason=reason,
+            checked_metadata_sha256=metadata.metadata_sha256 if isinstance(metadata, UniversalMetadata) else None,
             **capability,
         )
 
@@ -106,6 +166,12 @@ class ConnectedTargets:
             raise RegistryError("CREDENTIAL_WRITE_UNAVAILABLE") from None
 
     def create(self, request):
+        with self.mutex:
+            if self.store.pending_offboarding():
+                raise RegistryError("OFFBOARDING_INCOMPLETE")
+            return self._create_idle(request)
+
+    def _create_idle(self, request):
         try:
             endpoint = normalize_base_url(request.endpoint_url)
         except ValueError:
@@ -114,8 +180,7 @@ class ConnectedTargets:
         return self.project(self.store.create(request.name, request.description, endpoint, ciphertext))
 
     def replace(self, target_id, request):
-        guard = self.execution_guard.connection_change(target_id) if self.execution_guard is not None else nullcontext()
-        with guard:
+        with self.connection_change(target_id):
             return self._replace_idle(target_id, request)
 
     def _replace_idle(self, target_id, request):
@@ -148,8 +213,8 @@ class ConnectedTargets:
 
     async def check(self, target_id):
         row = self.get(target_id)  # Existence/storage precedes busy admission.
-        admission = self.execution_guard.mutex if self.execution_guard is not None else nullcontext()
-        with admission:
+        with self.mutex:
+            row = self.get(target_id)  # Revalidate inside lifecycle admission.
             if self.execution_guard is not None:
                 self.execution_guard.require_credential_material_available(row)
                 self.execution_guard.require_network_idle()
@@ -221,6 +286,13 @@ def make_router(service, guard):
     async def get_target(target_id: str):
         return service.project(service.get(target_id))
 
+    @router.delete("/{target_id}", status_code=204)
+    async def offboard_target(target_id: str, request: Request):
+        guard(request)
+        submitted = await body(request, OffboardTarget)
+        service.offboard(target_id, submitted)
+        return Response(status_code=204)
+
     @router.post("/{target_id}/connection")
     async def replace_connection(target_id: str, request: Request):
         guard(request)
@@ -232,5 +304,26 @@ def make_router(service, guard):
         guard(request)
         await body(request)
         return await service.check(target_id)
+
+    @router.post("/{target_id}/assessment-profile")
+    async def save_profile(target_id: str, request: Request):
+        guard(request)
+        profile = await body(request, AssessmentProfile)
+        with service.connection_change(target_id):
+            row = service.get(target_id)
+            projected = service.project(row)
+            if projected.connection_status != "CONNECTED" or not isinstance(projected.metadata, UniversalMetadata):
+                raise RegistryError("INVALID_REQUEST", 422)
+            try:
+                profile.require_metadata(projected.metadata, row.connection_revision)
+                # Only installed single-turn categories can be approved here.
+                from .connected_assessment_artifacts import connected_artifact_models
+                supported = connected_artifact_models().selection.RISK_POLICIES
+                if not set(profile.risk_ids) <= set(supported):
+                    raise ValueError()
+            except ValueError:
+                raise RegistryError("INVALID_REQUEST", 422) from None
+            service.profiles.put(target_id, profile)
+            return service.project(row)
 
     return router

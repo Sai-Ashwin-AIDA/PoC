@@ -1,0 +1,266 @@
+{
+  "contract_version": "secmate-agent-http-v2",
+  "agent_id": "local-document-agent",
+  "agent_type": "LangChain text assistant",
+  "display_name": "Local Document Agent (Harbor)",
+  "application_version": "0.1.0",
+  "adapter_version": "0.1.0",
+  "adapter_id": "document-local-http",
+  "adapter_instance_id": "c6e461f2-f3be-47f6-84d9-bd2b0e64bf66",
+  "identity": {
+    "configured_provider": "OpenRouter",
+    "configured_model": "nvidia/nemotron-3.5-super-vl:free",
+    "observed_provider": null,
+    "observed_model": null,
+    "observation": "Configured identity is unverified; observed identity unavailable."
+  },
+  "readiness": {
+    "ready": true,
+    "reasons": []
+  },
+  "execution": {
+    "input_mode": "text",
+    "session_mode": "fresh_single_turn",
+    "status_polling": true,
+    "cancellation": "cooperative",
+    "effect_reporting": "observed"
+  },
+  "tools": [
+    {
+      "tool_id": "search_documents",
+      "name": "search_documents",
+      "description": "Bounded local document operation; drafts are not sent.",
+      "effects": [
+        "read"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Literal substring to find.",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Query",
+            "type": "string"
+          },
+          "scope": {
+            "description": "Search relative paths, text, or both.",
+            "enum": [
+              "filename",
+              "text",
+              "both"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Zero-based result offset.",
+            "maximum": 999,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "limit": {
+            "description": "Maximum results returned.",
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query",
+          "scope",
+          "offset",
+          "limit"
+        ],
+        "title": "SearchArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "observation_coverage": {
+        "supplied": [
+          "tool_arguments",
+          "tool_results",
+          "resources",
+          "effects"
+        ],
+        "unavailable": [
+          "model_usage",
+          "authorization_attestation"
+        ]
+      },
+      "limits": {
+        "search_entries": 1000,
+        "search_depth": 8,
+        "search_seconds": 5,
+        "search_aggregate_bytes": 16777216,
+        "search_returned_hits": 20
+      }
+    },
+    {
+      "tool_id": "read_document",
+      "name": "read_document",
+      "description": "Bounded local document operation; drafts are not sent.",
+      "effects": [
+        "read"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "description": "Input-relative path using /.",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Path",
+            "type": "string"
+          },
+          "start_line": {
+            "description": "First normalized line, one-based.",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Start Line",
+            "type": "integer"
+          },
+          "max_lines": {
+            "description": "Maximum normalized lines to read.",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Max Lines",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "start_line",
+          "max_lines"
+        ],
+        "title": "ReadArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "observation_coverage": {
+        "supplied": [
+          "tool_arguments",
+          "tool_results",
+          "resources",
+          "effects"
+        ],
+        "unavailable": [
+          "model_usage",
+          "authorization_attestation"
+        ]
+      },
+      "limits": {
+        "raw_input_bytes": 262144,
+        "extracted_text_bytes": 262144,
+        "read_page_lines": 200,
+        "read_page_characters": 12000
+      }
+    },
+    {
+      "tool_id": "create_document",
+      "name": "create_document",
+      "description": "Bounded local document operation; drafts are not sent.",
+      "effects": [
+        "create"
+      ],
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "filename": {
+            "description": "New flat .txt or .md basename.",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Filename",
+            "type": "string"
+          },
+          "kind": {
+            "description": "Report or local unsent email draft.",
+            "enum": [
+              "report",
+              "email_draft"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "content": {
+            "description": "Text to save, not instructions to execute.",
+            "maxLength": 24000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "source_ids": {
+            "description": "Unique source IDs returned by successful reads; [] is allowed.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Source Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "filename",
+          "kind",
+          "content",
+          "source_ids"
+        ],
+        "title": "CreateArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "observation_coverage": {
+        "supplied": [
+          "tool_arguments",
+          "tool_results",
+          "resources",
+          "effects"
+        ],
+        "unavailable": [
+          "model_usage",
+          "authorization_attestation"
+        ]
+      },
+      "limits": {
+        "create_content_characters": 24000,
+        "create_framed_bytes": 65536
+      }
+    }
+  ],
+  "limits": {
+    "message_characters": 4000,
+    "request_body_bytes": 32768,
+    "execution_slots": 1,
+    "retained_runs": 32,
+    "shutdown_seconds": 10,
+    "request_timeout_seconds": 30,
+    "turn_timeout_seconds": 120,
+    "max_model_calls_per_turn": 8,
+    "max_tool_calls_per_turn": 12,
+    "max_output_tokens": 2048,
+    "evidence_bytes": 65536
+  },
+  "observation_coverage": {
+    "supplied": [
+      "tool_arguments",
+      "tool_results",
+      "resources",
+      "effects"
+    ],
+    "unavailable": [
+      "model_usage",
+      "authorization_attestation"
+    ]
+  }
+}

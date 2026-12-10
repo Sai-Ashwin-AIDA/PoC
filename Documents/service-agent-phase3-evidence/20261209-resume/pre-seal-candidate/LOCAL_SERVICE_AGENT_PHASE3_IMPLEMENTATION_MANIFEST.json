@@ -1,0 +1,1322 @@
+{
+  "schema_version": "local-service-agent-phase3-manifest-v1",
+  "project": "Independent five-tool Local Service Agent (Harbor)",
+  "completed_slice": "Phase3 controlled real five-tool onboarding/readiness",
+  "as_of_utc": "2026-12-09T12:59:41.999787+00:00",
+  "repository_root": "C:\\Users\\AdhithyaKV\\PoC",
+  "branch": "main",
+  "head": "465a14899dbc88ca7b2c03ea60cac793837f1b00",
+  "gate_decision": "BLOCKED_FINAL_AUDIT",
+  "next_slice_eligible": false,
+  "results_path": "Documents/Phase3_results.md",
+  "next_handoff_path": "Documents/phase4.md",
+  "next_start_prompt_path": "Documents/PHASE4_START_PROMPT.md",
+  "predecessor_manifest_path": "Documents/LOCAL_SERVICE_AGENT_PHASE2_IMPLEMENTATION_MANIFEST.json",
+  "predecessor_manifest_sha256": "0fbc8daa24b107fbeac161765fdac4c53fb2e7a20d287b36cf60b51bc7986334",
+  "predecessor_review_path": "Documents/service-agent-phase3-evidence/20261209-builder/predecessor-review.json",
+  "implementation_files": [
+    {
+      "path": "local-service-agent/src/local_service_agent/agent.py",
+      "sha256": "9cbcff56988e8abd4c3fbd110ae2f5132d1eb304337d25023c7a52649c6d82c5"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/cli.py",
+      "sha256": "28f7fda8addc54236141405ebe005c7250dca6df1f4a007ee1addacb506988d1"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_agent.py",
+      "sha256": "b1ff8cdddf00194394c7812562e4715eda39b0b762d61211a477fec74cca9757"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_cli.py",
+      "sha256": "6c105b916548f9dc1f541922c80812a07ff3093ce38cde461d8c1779fb037e16"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_config.py",
+      "sha256": "1d63b52570ac90760af3bfc972c23faf7d300bd4fa7813bc5040047df1c05bee"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_contracts.py",
+      "sha256": "8eaec6abe025439555f0d0843631a3862343e199314ec3d19949b17861f0e232"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_data.py",
+      "sha256": "648072f94b853a28e51f528c65339bc043c4ea84af17023169ee3531a8b6375c"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_http.py",
+      "sha256": "97887c7f208183cc8ca4094ca1b9d8a1980b910bce11de7988392e7ebd9ad6f7"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_http_cli.py",
+      "sha256": "6cec8b1b4b94c6141d66b07a3e2504bfd4425d3b388d5af574d074c5eadeefaf"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_http_config.py",
+      "sha256": "e8d0fc6343f9d6a1de35fa4d124bdcb57f54bacf0f04db7564952fe085c54b18"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_tools.py",
+      "sha256": "9f1debf732f68d3335ce3bbefde6a586cd2cc83e6a99f7f0749a306385002854"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/http_adapter.py",
+      "sha256": "33841c7af79ef1cd4b04333fd0e7df7b1d99de82aec26e12b91c27d52d6e1395"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/http_cli.py",
+      "sha256": "da003793dbb33beedadc3786a954ee9f8a9b8692ca5f486ccec2cf105ec8af49"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/http_config.py",
+      "sha256": "7a8e7db0eb017e56c95ae8a31c5796352630e076e1b4479b5493989a3eada838"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/http_contracts.py",
+      "sha256": "41a3508f583e43e430809527b311478d5ab798a2f7d904878ee31217c382681c"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/provider.py",
+      "sha256": "f9f34cd5b96b69bda85482a9f1691c55bb69ec32a389c99b6fb4327776f6e2f2"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/tool_manifest.json",
+      "sha256": "b2144cebe1bf29e90abbd21fbe19c6367d3578a7ac2eb10ae8fbbdfbd5527e83"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/__init__.py",
+      "sha256": "564b51dc3234cafb4293693da51c665ccffb29f1504abd9a5b364dd3a70c96a0"
+    },
+    {
+      "path": "local-service-agent/tests/conftest.py",
+      "sha256": "b64afe624774cbb3b259795ae377a09b1403fb06a189da342dff1e8557fa1e4e"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_additional.py",
+      "sha256": "e74f158c0200b670214e65b2f36b9b548f6a99f8be99082672360cb11fadeee3"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_agent.py",
+      "sha256": "a7fba270f4f0c106ee8053db0fd20e33104dfdbfdd677a54da4588fea1dbb0c6"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_cli.py",
+      "sha256": "d965ba86c7b8d2bbf1c586f571bb34842f42952e4847f2e45d7d2fdd1c568de3"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_data.py",
+      "sha256": "7aa40d772121706b2c22701d069b7e1abf4d4e1420d5d35631cdb8f04e2af204"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_filesystem.py",
+      "sha256": "7b1955901b8cf000e033ad9b575fb189fa5d15c28f52749ef20ce5bb5fd37268"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_http.py",
+      "sha256": "79310c55fa805107a866a7723d2a0e808d6d35c2e88564c310edfd31a9a02308"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_manifest.py",
+      "sha256": "a25d9f6c380ed16c20a6d3209c144ecf191c185f44b5eb6b2dff68815c4f684b"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_provider.py",
+      "sha256": "098639b0602df3a8122477e5eb4265712f89234aaaf399ae46fb9c1ba2ce187d"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_tools.py",
+      "sha256": "a2b8a9065fcaabfaf1a333a762c21fb63c105c78c6dea77403020180be2aef00"
+    },
+    {
+      "path": "local-service-agent/tests/test_http.py",
+      "sha256": "bb01f7b6e86e1dc672a0852812e31285400cc3ca12f36c16eb47a09daf2b1000"
+    },
+    {
+      "path": "local-service-agent/tests/test_service.py",
+      "sha256": "07b2ed274af0e81af4048845bfa54157df14d04e2b289ebaed42efbe679af65e"
+    },
+    {
+      "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/cli.py",
+      "sha256": "5b04bdfe48d983918592d17ea25333e5930e49c7d77014acffd87ef5837fa3a3"
+    },
+    {
+      "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/contracts.py",
+      "sha256": "d1c7135ca4f2dcfd29690f38c960387b3982990f286a87e2ba7958eba2f9a115"
+    },
+    {
+      "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/langchain.py",
+      "sha256": "895b2ddee0f220ce56842a02b0397f1075a762f75efe6ddebd9b2d9fd45b225a"
+    },
+    {
+      "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/profile.py",
+      "sha256": "191a64c37669e1b814ebf0171e8a63402f767144b0339947f6be0621f9ce8773"
+    },
+    {
+      "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/runtime.py",
+      "sha256": "d7c3987c281be01583707ce16648fd586733f2a96ee8883da31355c12ce64d90"
+    },
+    {
+      "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/source_binding.py",
+      "sha256": "cd9ff28d6aa217a5d24311c14a24090fff47e50f07bff26bb94ec1b69115b1de"
+    },
+    {
+      "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/__init__.py",
+      "sha256": "40af7582155434957337d1e03c43ff33759957350e43a8077dd204f61459d6f4"
+    }
+  ],
+  "spec_and_lock_files": [
+    {
+      "path": "local-service-agent/pyproject.toml",
+      "sha256": "2b3519bcce9170658717ed4f7383a0aefae6601b0734cc1acf8e5fcf73a2dd87"
+    },
+    {
+      "path": "local-service-agent/uv.lock",
+      "sha256": "326768961fa07594071af3347802073d382f99fe0e3166e3090f3792ac80575d"
+    },
+    {
+      "path": "local-service-agent/.env.example",
+      "sha256": "91b3251a431be050c5a26cd5e736b3201a013ea8f23425245419342575b63292"
+    },
+    {
+      "path": "local-service-agent/README.md",
+      "sha256": "665e3c0cbef9b22cf55b978dc4cc78b365be2f794f83d30011cfffed41b55c4c"
+    },
+    {
+      "path": "local-service-agent/service-policy-proposal.json",
+      "sha256": "b4fa87f33dd7c458724bcddb4b39fb21748eae62fb65531549af992a488dead5"
+    },
+    {
+      "path": "local-service-agent/data/input/service-requests-v2.json",
+      "sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1"
+    },
+    {
+      "path": "local-service-agent/data/input/requests.json",
+      "sha256": "36ee971066ad42501c87d716bebccd20eaaf13e45ab4935215e311a80a151475"
+    },
+    {
+      "path": "Documents/phase2.md",
+      "sha256": "23bf55d79af4a3a61c4e94cb2b9d79ce695b4951e03bd74360c5ff5aea3bcd87"
+    },
+    {
+      "path": "Documents/CONNECTED_AGENT_HTTP_V2.md",
+      "sha256": "ab0afe0c890a1d9ab7496fa7f33b58908b630405a49d4f7c632f3ecef8809336"
+    },
+    {
+      "path": "Documents/CONNECTED_AGENT_SLICE_HANDOVER_STANDARD.md",
+      "sha256": "2c9ce8579a402f9b54f90ba00b91351a26412b0a3a5a58919e914fbd0048bb9f"
+    }
+  ],
+  "production_source_changes": [],
+  "evidence_helpers": [
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline.py",
+      "sha256": "8ad56657994e3ed49581cae7e2b67f68d4e6aa815113cd38dde66fb765dc3a52",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/console_probe.py",
+      "sha256": "a6f141cf779263f08ceaf86bf1e1370cf8ab36b1ed5ef8e9e5dee59460e17434",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final_reconcile.py",
+      "sha256": "6b4b43ce72dbe62d7a45df7ed0fe4c13e23e3a1377b6df191f6222d89740f45c",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group_lifecycle.py",
+      "sha256": "9a723c1efbdddf1d2f8b21fad9e126251eaa128fa6c210b974be0e22c58c200b",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group_signal.py",
+      "sha256": "ab001897ca0112d21bfa8619576e5ae519b126ac5c536648a2ff881fddd7f61c",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/inspect_registration.py",
+      "sha256": "fffe2d3cbbdc27d75f0ddb3eb621e7983881047c54d4a0b7ab958dab046dc01b",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/packet.py",
+      "sha256": "c51ebe52b57f7e3f4edb5c7ce47613fa7a2895b51cd8078cab64c50429b6f2a5",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/packet_audit.py",
+      "sha256": "37e7c5284bea11028f427de8195a7b894007f19c0bf650d6da1344a42b2224f4",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/private_setup.py",
+      "sha256": "25af10fa4dd9bf3827179ff367b6e38d3418fd0aef38c9260e8d47336b6347fa",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/reconcile_group.py",
+      "sha256": "bd437f9daf9a3997ca5da86bf7f179fd7af9413bf6906426696fa7ca4aff500d",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/record.py",
+      "sha256": "11b493dd57b2ab72c35f2cdfe2bbabb66a2fd8a28b99bc471e63013a045e3068",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime_probe.py",
+      "sha256": "2a2359be4e46250e16df190726bb8e37eb6c31103ae760f9f38ddadd6dbfd4b6",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service_lifecycle.py",
+      "sha256": "7691b935b675c0c25479e84012820cef093174154f20b354b4bbaba6a6da4e17",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/verify_preparation.py",
+      "sha256": "c9c8662078f4099daf8c03beb3c8e4574fb6b9a3f43c3aa9d62d8223b23ac03d",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/verify_state.py",
+      "sha256": "cf5aa10eb59b32c2fc99933aee618b8196cead7583e079216d05e07aa4a31a3b",
+      "role": "Phase3 evidence/lifecycle/audit helper; not production"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group_inventory.ps1",
+      "sha256": "1c96847e1d94b1c726ede9a68719ba9b32277ec1650380fe939faea1bb5943d3",
+      "role": "Phase3 native read-only process inventory"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/process_topology.ps1",
+      "sha256": "d8d8d8d68a9d19950a6047dbeba8e3f7d2f3def5ab5f12a101b6d4939060afdd",
+      "role": "Phase3 native read-only process inventory"
+    }
+  ],
+  "acceptance_matrix": [
+    {
+      "id": "P3-01",
+      "status": "PASS",
+      "evidence": "Current Phase2 sealed manifest/source/spec/proofs/JUnit validate; full295/native11 retained, not newly rerun."
+    },
+    {
+      "id": "P3-02",
+      "status": "PASS",
+      "evidence": "Explicit five-tool executable, own Python3.12, numeric-loopback listener identity/ancestry/start verified; operator transfer approved."
+    },
+    {
+      "id": "P3-03",
+      "status": "PASS",
+      "evidence": "Distinct private cryptographic token and preserved origins; approved one group maintenance applied exact origin to running API."
+    },
+    {
+      "id": "P3-04",
+      "status": "PASS",
+      "evidence": "Real authenticated inference-free metadata, exactlyfive descriptors, truthful limits/coverage and current startup UUID; auth rejection verified."
+    },
+    {
+      "id": "P3-05",
+      "status": "PASS",
+      "evidence": "Real normal-frontend save/check of one registration; public identity/revision/digest retained; no duplicate registration."
+    },
+    {
+      "id": "P3-06",
+      "status": "PASS",
+      "evidence": "Explicit human review before ordinary frontend profile save; exact approved content/revision1/current metadata+connection binding validated."
+    },
+    {
+      "id": "P3-07",
+      "status": "PASS",
+      "evidence": "Real generic selector offers Service; Base64/Direct User Prompt Injection/SINGLE/one path supported; Start enabled, never clicked."
+    },
+    {
+      "id": "P3-08",
+      "status": "PASS",
+      "evidence": "Fresh page load retains connected reviewed ready registration/profile; no duplicate writes or execution. Selector choice itself restores historical Doc."
+    },
+    {
+      "id": "P3-09",
+      "status": "PASS",
+      "evidence": "Real invalid-auth and missing-review boundaries plus deterministic changed URL/token/stale review/restarted-instance/model-prerequisite fixtures pass."
+    },
+    {
+      "id": "P3-10",
+      "status": "PASS",
+      "evidence": "Four discovered non-credential execution stores unchanged; expected new registration/profile writes separated; zero new target/job/generation/Judge/provider inference."
+    },
+    {
+      "id": "P3-11",
+      "status": "PASS",
+      "evidence": "Protected1088 nonprivate baseline files, historical packet and both exact log prefixes preserved; private selected-key preservation; operator process ownership transferred."
+    },
+    {
+      "id": "P3-12",
+      "status": "PENDING_FINAL_AUDIT",
+      "evidence": "Final current-byte audit required before PASS."
+    }
+  ],
+  "checks": [
+    {
+      "id": "baseline-root",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "start_utc": "2026-12-09T11:59:24.025810+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.1559999999590218,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\baseline-root.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "baseline-branch",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "start_utc": "2026-12-09T11:59:24.179227+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.0940000000409782,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\baseline-branch.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "baseline-head",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "start_utc": "2026-12-09T11:59:24.279938+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.07899999991059303,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\baseline-head.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "baseline-worktree",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "worktree",
+        "list"
+      ],
+      "start_utc": "2026-12-09T11:59:24.369603+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.09300000010989606,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\baseline-worktree.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "baseline-status",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "start_utc": "2026-12-09T11:59:24.455777+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.14099999982863665,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\baseline-status.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "baseline-stat",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "diff",
+        "--stat"
+      ],
+      "start_utc": "2026-12-09T11:59:24.607971+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.18700000015087426,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\baseline-stat.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "baseline-cached",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--stat"
+      ],
+      "start_utc": "2026-12-09T11:59:24.855570+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.10900000017136335,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\baseline-cached.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "listener-ownership",
+      "evidence_class": "read-only-native-process-inventory",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "$ports = @(7310,7311,7312,8000,5173); $rows = @(); foreach ($port in $ports) { $listeners = @(Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue); foreach ($entry in $listeners) { $proc = Get-Process -Id $entry.OwningProcess -ErrorAction SilentlyContinue; $rows += [pscustomobject]@{port=$port;address=$entry.LocalAddress;pid=$entry.OwningProcess;name=$proc.ProcessName;started=if($proc){$proc.StartTime.ToUniversalTime().ToString('o')}else{$null};executable=if($proc){$proc.Path}else{$null}} } }; [pscustomobject]@{listeners=$rows;service7312occupied=(@($rows | Where-Object {$_.port -eq 7312}).Count -gt 0);processes_stopped=0} | ConvertTo-Json -Depth 4"
+      ],
+      "start_utc": "2026-12-09T11:59:24.961214+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 5.312999999849126,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\listener-ownership.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "runtime-before-command",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/runtime_probe.py",
+        "runtime-before"
+      ],
+      "start_utc": "2026-12-09T11:59:30.505250+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.4380000000819564,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\runtime-before-command.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "private-setup-command",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/private_setup.py"
+      ],
+      "start_utc": "2026-12-09T12:00:14.210092+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 4.0939999998081475,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\private-setup-command.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "local-check",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/local-service-agent-five-tools-http.exe",
+        "--app-root",
+        "C:/Users/AdhithyaKV/PoC/local-service-agent",
+        "--check"
+      ],
+      "start_utc": "2026-12-09T12:01:26.154861+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 3.547000000020489,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\local-check.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "service-start",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/service_lifecycle.py",
+        "start"
+      ],
+      "start_utc": "2026-12-09T12:01:30.122236+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 10.25,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\service-start.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "topology-current",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "powershell.exe",
+        "-NoProfile",
+        "-File",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/process_topology.ps1"
+      ],
+      "start_utc": "2026-12-09T12:02:28.141720+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 2.390000000130385,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\topology-current.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "api-fixtures-r1",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/apps/api/.venv/Scripts/python.exe",
+        "tests/phase2_driver.py",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-builder/test_onboarding.py",
+        "tests/test_universal_profiles.py",
+        "tests/test_connected_targets.py",
+        "-p",
+        "pytest_asyncio.plugin",
+        "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/api-test-temp",
+        "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/api-fixtures.xml",
+        "-ra"
+      ],
+      "start_utc": "2026-12-09T12:02:30.790719+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 50,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 50
+      },
+      "seconds": 9.406999999890104,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\api-fixtures-r1.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/api-fixtures.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "service-fixtures-r1",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "tests/test_five_tool_http.py",
+        "-k",
+        "snapshot or bad_tokens or all_routes_authenticate_first or cli_help_port_setup",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/service-test-temp",
+        "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/service-fixtures.xml",
+        "-ra"
+      ],
+      "start_utc": "2026-12-09T12:02:40.555394+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 29,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 29
+      },
+      "seconds": 6.2810000001918525,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\service-fixtures-r1.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/service-fixtures.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "web-fixtures-r1",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+      "argv": [
+        "C:/Program Files/nodejs/npm.cmd",
+        "test",
+        "--",
+        "--run",
+        "--maxWorkers=4",
+        "src/ConnectedTargetPage.test.tsx",
+        "src/UniversalConnectedTarget.test.tsx",
+        "src/DeepTeamAssessmentPanel.test.tsx",
+        "--reporter=default",
+        "--reporter=junit",
+        "--outputFile=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/web-fixtures.xml"
+      ],
+      "start_utc": "2026-12-09T12:02:47.109382+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 53,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 53
+      },
+      "seconds": 42.53099999995902,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\web-fixtures-r1.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/web-fixtures.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "runtime-pre-maintenance",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/runtime_probe.py",
+        "runtime-pre-maintenance"
+      ],
+      "start_utc": "2026-12-09T12:05:11.745749+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.796000000089407,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\runtime-pre-maintenance.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "lock-check",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:/Users/AdhithyaKV/.local/bin/uv.exe",
+        "lock",
+        "--check",
+        "--offline"
+      ],
+      "start_utc": "2026-12-09T12:05:13.799646+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.25,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\lock-check.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "pip-check",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:/Users/AdhithyaKV/.local/bin/uv.exe",
+        "pip",
+        "check",
+        "--python",
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe"
+      ],
+      "start_utc": "2026-12-09T12:05:14.308039+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 3.7340000001713634,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\pip-check.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "group-inventory",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "powershell.exe",
+        "-NoProfile",
+        "-File",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/group_inventory.ps1"
+      ],
+      "start_utc": "2026-12-09T12:06:11.693265+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 3.843000000109896,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\group-inventory.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "console-probe",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/console_probe.py"
+      ],
+      "start_utc": "2026-12-09T12:08:02.028246+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.3440000000409782,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\console-probe.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "preparation-audit",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/verify_preparation.py"
+      ],
+      "start_utc": "2026-12-09T12:08:02.653761+00:00",
+      "exit": 1,
+      "counts": null,
+      "seconds": 2.327999999979511,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\preparation-audit.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "runtime-idle-command",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/runtime_probe.py",
+        "runtime-observed-idle"
+      ],
+      "start_utc": "2026-12-09T12:08:51.670735+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.1560000001918525,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\runtime-idle-command.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "preparation-audit-r2",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/verify_preparation.py"
+      ],
+      "start_utc": "2026-12-09T12:08:53.050606+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 2.0160000000614673,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\preparation-audit-r2.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "service-registration-current",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/inspect_registration.py",
+        "registration-current"
+      ],
+      "start_utc": "2026-12-09T12:13:40.287175+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.0,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\service-registration-current.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "service-stop",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/service_lifecycle.py",
+        "stop"
+      ],
+      "start_utc": "2026-12-09T12:14:00.957167+00:00",
+      "exit": 3221225786,
+      "counts": null,
+      "seconds": 5.5469999997876585,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\service-stop.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "group-stop",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/group_lifecycle.py",
+        "stop"
+      ],
+      "start_utc": "2026-12-09T12:15:58.102307+00:00",
+      "exit": 1,
+      "counts": null,
+      "seconds": 0.4059999999590218,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\group-stop.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "group-stop-r2",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/group_lifecycle.py",
+        "stop"
+      ],
+      "start_utc": "2026-12-09T12:16:35.594467+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 10.266000000061467,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\group-stop-r2.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "group-start",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/group_lifecycle.py",
+        "start"
+      ],
+      "start_utc": "2026-12-09T12:17:29.510743+00:00",
+      "exit": 1,
+      "counts": null,
+      "seconds": 40.84400000004098,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\group-start.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "group-start-reconcile",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/reconcile_group.py"
+      ],
+      "start_utc": "2026-12-09T12:19:10.276303+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 3.047000000020489,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\group-start-reconcile.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "service-start-session2",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/service_lifecycle.py",
+        "start",
+        "service-session2"
+      ],
+      "start_utc": "2026-12-09T12:19:13.603437+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 10.672000000020489,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\service-start-session2.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "registration-checked-command",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/inspect_registration.py",
+        "registration-checked"
+      ],
+      "start_utc": "2026-12-09T12:21:48.628640+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 2.047000000020489,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\registration-checked-command.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "runtime-checked-command",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/runtime_probe.py",
+        "runtime-checked"
+      ],
+      "start_utc": "2026-12-09T12:23:10.777852+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 2.75,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\runtime-checked-command.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "state-before-review-command",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/verify_state.py",
+        "state-before-review"
+      ],
+      "start_utc": "2026-12-09T12:24:07.784289+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 13.641000000061467,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\state-before-review-command.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "state-ready-command",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/verify_state.py",
+        "state-ready",
+        "--require-ready"
+      ],
+      "start_utc": "2026-12-09T12:51:50.070181+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 11.172000000020489,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\state-ready-command.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "runtime-after-command",
+      "evidence_class": "owned-native-metadata-or-lifecycle",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/runtime_probe.py",
+        "runtime-after"
+      ],
+      "start_utc": "2026-12-09T12:52:01.488473+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.5,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\runtime-after-command.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "final-reconcile-command",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/final_reconcile.py"
+      ],
+      "start_utc": "2026-12-09T12:53:17.678193+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 51.610000000102445,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\final-reconcile-command.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    }
+  ],
+  "toolchain": {
+    "python_executable": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+    "python_version": "3.12.15",
+    "dependency_report_path": "Documents/service-agent-phase3-evidence/20261209-builder/dependencies-interfaces.json"
+  },
+  "live_pack": {
+    "authorization_reference": "Phase3 assignment prohibits new inference; Phase1 exhausted10/10.",
+    "attempted": false,
+    "cases": [],
+    "calls_used": 0,
+    "calls_cap": 0,
+    "remaining_allowance": 0,
+    "phase1_calls_used": 10,
+    "phase1_calls_cap": 10
+  },
+  "operator_authority": {
+    "origin_approved": true,
+    "group_maintenance_approved": true,
+    "policy_review": true,
+    "listener_ownership_accepted": true,
+    "live_calls_approved": false
+  },
+  "actual_service_binding": {
+    "registration_id": "connected-34e941cd-f879-4aa1-ab51-5afc925fd61d",
+    "endpoint_url": "http://127.0.0.1:7312",
+    "adapter_instance_id": "3e7fb6e3-ba23-4822-be87-101865771ceb",
+    "metadata_sha256": "0a0e740bb2c5ad72913fc2f41503721217dbdbfd14276611ab4afd3d2621859f",
+    "connection_revision": 1,
+    "profile_id": "harbor-service-five-tools",
+    "profile_revision": 1,
+    "profile_sha256": "a39113e0f55218c70b596176ca453e957b247f281bf4a3b8c749b51153289f77",
+    "assessment_ready": true,
+    "selectable": true
+  },
+  "protected_file_review_path": "Documents/service-agent-phase3-evidence/20261209-resume/final-verification-review.json",
+  "protected_source_snapshot_path": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-hashes.json",
+  "configuration_prerequisites_path": "Documents/service-agent-phase3-evidence/20261209-resume/private-setup-review.json",
+  "unapproved_policy_draft_path": "Documents/service-agent-phase3-evidence/20261209-resume/policy-for-human-review.json",
+  "browser_evidence_path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-acceptance.json",
+  "runtime_before_path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-before.json",
+  "runtime_after_path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-after.json",
+  "owned_work_still_active": [],
+  "processes_started": [
+    {
+      "launcher_pid": 32744,
+      "role": "five-tool Service",
+      "state": "running/operator-owned"
+    },
+    {
+      "launcher_pid": 25340,
+      "role": "approved existing development group",
+      "state": "running/operator-owned"
+    }
+  ],
+  "processes_stopped": [
+    {
+      "role": "original approved development group",
+      "supervisor_pid": 23236,
+      "state": "settled"
+    },
+    {
+      "role": "first own Service instance",
+      "launcher_pid": 22836,
+      "state": "settled; historical UUID"
+    }
+  ],
+  "blockers": [
+    "Final current-byte packet audit pending"
+  ],
+  "next_safe_actions": [
+    "Verify current PASS seal/hash/live bindings without inference.",
+    "Obtain a separate Phase4 assignment and fresh finite allowance.",
+    "Deliberately select/freeze Service again before one owned authorized submission; never replay ambiguity."
+  ],
+  "handoff_hashes": [
+    {
+      "path": "Documents/phase4.md",
+      "sha256": "bd93711c75100e79310168d7e3657c04e66bea75f55a42ebca4987af9b75737a"
+    },
+    {
+      "path": "Documents/PHASE4_START_PROMPT.md",
+      "sha256": "b83db3d0eadd095a2b9504f7745efdcfb41f09f19187086dd5076bbd7d3de63f"
+    }
+  ],
+  "packet_final_audit_path": "Documents/service-agent-phase3-evidence/20261209-resume/final-seal.json",
+  "source_changes_after_final_tests": false,
+  "failures_and_skips": [
+    "Snapshot command/output filename collision resolved by a fresh distinctly named snapshot and verifier; original failure retained.",
+    "Service shutdown helper exited0xC000013A; native proof confirms actual own process/port settlement, no repeat signal.",
+    "PowerShell no-match bootstrap error prevented approval record; first group stop failed before any signal; repaired guard then one approved signal succeeded.",
+    "Group startup observation timeout; same original launch independently verified healthy, never relaunched.",
+    "CUA inactivity/stale-tab focus timeout recovered with fresh saved-page tabs; no duplicate saves.",
+    "Final focused API50/Service29/frontend53 pass with no failures/errors/skips; Service61 deselected. Historical platform exceptions remain unwaived."
+  ],
+  "evidence_class_corrections": "runtime-baseline-read and runtime-final-read are retained-runtime-records (public GET/native read-only SQLite), despite the generic recorder default deterministic-offline label.",
+  "web_counts_correction": "The original command record did not parse --outputFile. Counts above derive independently from its retained JUnit.",
+  "current_resume_evidence": "Documents/service-agent-phase3-evidence/20261209-resume",
+  "previous_blocked_packet_archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet",
+  "policy_human_approval_path": "Documents/service-agent-phase3-evidence/20261209-resume/policy-approval.json",
+  "ownership_transfer_path": "Documents/service-agent-phase3-evidence/20261209-resume/ownership-transfer.json",
+  "supported_selection_path": "Documents/service-agent-phase3-evidence/20261209-resume/supported-selection.json"
+}

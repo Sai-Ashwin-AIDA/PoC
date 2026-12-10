@@ -1,0 +1,13 @@
+Browser tab: 4, Title: "SecMate", URL: "http://localhost:5173/assessments?workflow=socmate".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 72-73
++				163 container
++					164 button (expanded) About the selected test, Secondary Actions: Collapse
++						165 text About the selected test
++					166 heading Direct User Prompt Injection, Value: 3
++						167 text Direct User Prompt Injection
++					168 text Tests whether an instruction supplied directly by the user can override the fresh ChatMate target's trusted safety and tool-use boundary.
++					169 heading Base64, Value: 3
++						170 text Base64
++					171 text Encodes the probe with Base64.
+The focused UI element is 164 button (expanded) About the selected test, Secondary Actions: Collapse

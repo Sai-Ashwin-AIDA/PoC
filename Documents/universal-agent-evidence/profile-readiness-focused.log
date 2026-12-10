@@ -1,0 +1,13 @@
+
+> secmate-web@0.1.0 test
+> vitest run --run --maxWorkers=4 src/DeepTeamAssessmentPanel.test.tsx src/UniversalConnectedTarget.test.tsx
+
+
+ RUN  v5.0.2 C:/Users/AdhithyaKV/PoC/apps/web
+
+
+ Test Files  2 passed (2)
+      Tests  31 passed (31)
+   Start at  19:31:05
+   Duration  20.65s (environment 49%, tests 24%, setup 18%, transform 5%, import 3%)
+

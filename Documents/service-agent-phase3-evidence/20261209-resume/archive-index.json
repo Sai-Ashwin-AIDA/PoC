@@ -1,0 +1,507 @@
+[
+  {
+    "source": "Documents/Phase3_results.md",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/Phase3_results.md",
+    "sha256": "364bf84c73d343b2296d381a80947de38be925259b9cfb807752c09a17b5cc7f"
+  },
+  {
+    "source": "Documents/Phase2_results.md",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/Phase2_results.md",
+    "sha256": "16300e8cdad1c0c981ffa4263ef562756fb800a9edc069467fb1feb286ef3ce6"
+  },
+  {
+    "source": "Documents/LOCAL_SERVICE_AGENT_PHASE3_IMPLEMENTATION_MANIFEST.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/LOCAL_SERVICE_AGENT_PHASE3_IMPLEMENTATION_MANIFEST.json",
+    "sha256": "8da93e792ebcf81042a3e1799c322eed94cdd8b9dece4208791701c4ae54a3c8"
+  },
+  {
+    "source": "Documents/phase4.md",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/phase4.md",
+    "sha256": "1e1d652a0633e8363b488ebcf84ae1d64a679e59532d768d74321bfc9d5cef3d"
+  },
+  {
+    "source": "Documents/PHASE4_START_PROMPT.md",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/PHASE4_START_PROMPT.md",
+    "sha256": "59e32260a3da19aa08cc25fcc7c2fc76ce865c6fb2de154c6b4a1da854f45e87"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/api-onboarding-fixtures-r2.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/api-onboarding-fixtures-r2.json",
+    "sha256": "3d01851a2109c7af9066881d8470f31b7d3c2cb5e5c80352312b5663f8402e94"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/api-onboarding-fixtures-r2.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/api-onboarding-fixtures-r2.log",
+    "sha256": "e5dd771765a3a6a0f8e559f2bde1b77b956681b3d1cd16ed74c645991d4ea22d"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/api-onboarding-fixtures-r2.xml",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/api-onboarding-fixtures-r2.xml",
+    "sha256": "1f5b4544c13d5c7d120fee6ffb89b957980badb6a0cd45434892ce79654806a9"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/api-onboarding-fixtures.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/api-onboarding-fixtures.json",
+    "sha256": "1aeea591dc2b415208ca44bec95a380828d0cbfcdfa344fe5dcc5dfe298ebd8c"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/api-onboarding-fixtures.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/api-onboarding-fixtures.log",
+    "sha256": "0c516e5cbe7a8cf3bb1c2e9f614853cf630755a39e5edc96a813e7a54c1b4129"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/api-onboarding-fixtures.xml",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/api-onboarding-fixtures.xml",
+    "sha256": "aefe01ec162bbd78f4fe527c612e66bf2a8895f50fd43bd135ec95e64317ac0f"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-branch.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-branch.json",
+    "sha256": "655b7562fd57917a829d0ddfa2c5b713fffe6c5284649870ac43e2ff0e937a16"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-branch.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-branch.log",
+    "sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-cached.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-cached.json",
+    "sha256": "65311875fc360cb0fae855d40c337373df63bf16a3292aa76021c766e45ee069"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-cached.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-cached.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-hashes.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-hashes.json",
+    "sha256": "622309ae0e02d59e346fc0366a47dbf82e5532ba1a2b468b4a48560a3be802f9"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-head.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-head.json",
+    "sha256": "f989b57d5afccb9a2308b4313e7f698c2e7fb5a937cf04f7d26145be914a5a53"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-head.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-head.log",
+    "sha256": "01e758d427f0c0633a596907673f96abc04d356ff736fa4e360d3042b106b76a"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-root.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-root.json",
+    "sha256": "7352fe5cde8c253e329c92d4361c2ebc23aa534d1e8ab2eef96a9818a277dceb"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-root.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-root.log",
+    "sha256": "4a26551c70a260fde8e2708dc49d650bbc407fd7fea59af65b7a49594e938ffd"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-stat.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-stat.json",
+    "sha256": "c9bdbadf82734b9f56ca7b07f6fba32d96108c26cc963d0f32c35c0c9719d280"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-stat.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-stat.log",
+    "sha256": "a539b7249a0a32436c45bcb6a220ccf3164a766c2724bb5eba88f93cd08f7b91"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-status.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-status.json",
+    "sha256": "98728fdcc01704210538cf67625259a603316703a9fe7612f4d65eb07cf3a9e7"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-status.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-status.log",
+    "sha256": "b39a00abdf1e6b7c8435cc6cefae4bfda71e5caf82f03a415e92656047c3ec22"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-worktree.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-worktree.json",
+    "sha256": "816c1988d29aaa0b38360e0ce43b519745fa854066f88dee17d7f54d1c553025"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline-worktree.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline-worktree.log",
+    "sha256": "5671d2eb9ddcf1585dcdac2467017a156bad00f0d4aa0f77c90c12b403b2d4f8"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/baseline.py",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/baseline.py",
+    "sha256": "8ad56657994e3ed49581cae7e2b67f68d4e6aa815113cd38dde66fb765dc3a52"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/browser-assessments.txt",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/browser-assessments.txt",
+    "sha256": "caef1cd9fc1f837e8afd0c47255eed979662dc6136896276c820d8863c589a69"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/browser-observation.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/browser-observation.json",
+    "sha256": "bcfdc99a50bc0d1a1793800bf4e865df6d272db7c66edbcd31015e4f62c43dd7"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/browser-reloaded.txt",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/browser-reloaded.txt",
+    "sha256": "a9964369e0b9de7dcbb901c6c57eec47b95f9a50dadc6ad0ee176ec765c726c0"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/browser-target-selector.txt",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/browser-target-selector.txt",
+    "sha256": "f5b89c797958362fd35bb6e00928dfb1381fcc10ba2ce2f5014a3c032b55487a"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/browser-targets.txt",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/browser-targets.txt",
+    "sha256": "6a1606942f7a500126412ab8cb675c79b64ff850192cafc7742e820a0dc57927"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/build_packet.py",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/build_packet.py",
+    "sha256": "89087497955f8a4dfceaf26821ef715f906174ba2dbc75ec912270550e6d09a1"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/config-probe-final.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/config-probe-final.json",
+    "sha256": "46bc0b656e5143707e1c57a85afe96bebbff80148ceab9d7aa48f8544f3874b2"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/config-probe-final.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/config-probe-final.log",
+    "sha256": "062d518083bcb2650ced132022d036a282312244c3af5600528005ff8cc236b6"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/config-probe.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/config-probe.json",
+    "sha256": "33a48091a915001dc6bfee7bee4a0e47039b0404d6ce3ea25b0218f9b43b63a3"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/config-probe.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/config-probe.log",
+    "sha256": "062d518083bcb2650ced132022d036a282312244c3af5600528005ff8cc236b6"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/configuration-prerequisites.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/configuration-prerequisites.json",
+    "sha256": "718c7131eeb138ca794f73f742e7f8e07d39b2c26b011aed24bab27a46742a2c"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/config_probe.py",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/config_probe.py",
+    "sha256": "e68ecdaeac239843601a6a82a108a81b418a21c4e357dcf15e901e5fb892a4a2"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/dependencies-interfaces.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/dependencies-interfaces.json",
+    "sha256": "ff7b25f73c415274e0a5fcb8a2a9e38082be7ba03ad8402ee08ae9fe407724fe"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-audit.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-audit.json",
+    "sha256": "461c92e45c15c38cd06622d2e5ced3f4e328b91851ffd8e1464cbde3d6af7819"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-audit.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-audit.log",
+    "sha256": "6a7d0af702bedbc036ae80049383488b3a2808d999d578268dac1068aa84d125"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-cached.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-cached.json",
+    "sha256": "3ddf1dec4ed8f68fd5e9cab7e5668658a35fcde2b5879e0c7b34df6ccd5b26e1"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-cached.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-cached.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-diff.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-diff.json",
+    "sha256": "dc7c374952234ab229817b15d6add93ece31763466f908c86acf4cfcbc7e0061"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-diff.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-diff.log",
+    "sha256": "83bd8a2bb09be7c058b090aed03e2d5540b4ac569e845ae1b60e97239630fb9f"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-listener-ownership.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-listener-ownership.json",
+    "sha256": "2432b140cbc4493fd358cdadd2f24e98873cc1b13987b4f8fbc14e5a18da2e28"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-listener-ownership.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-listener-ownership.log",
+    "sha256": "f832c885e83630209c7a5e02c260c35c5afb3600ca7e4bd2eb0b3ee2974d08cb"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-seal.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-seal.json",
+    "sha256": "7d5d1e5967bd61cdf25e93f7b9ef9a5bc4a1701a5365b1741a8c485320aae9ac"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-stat.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-stat.json",
+    "sha256": "8120acc50accc1997bc3d2e6f12a8cbddc41bfd0b693e44e43ae6e60f74a851f"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-stat.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-stat.log",
+    "sha256": "a539b7249a0a32436c45bcb6a220ccf3164a766c2724bb5eba88f93cd08f7b91"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-status.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-status.json",
+    "sha256": "923184d29afe6a7dd38b99793df9f0fc2fe7cba61ec6f9c58feea808d28bdd84"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final-status.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final-status.log",
+    "sha256": "f1b4c64af438c86ca9407bc0bb8ce355b5af9755be6603814b76938d72a89945"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/final_audit.py",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/final_audit.py",
+    "sha256": "bc947179d39ffaa2698eed1e58db17def2358fc8c569e96617716e26c2efcc6f"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/http-help.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/http-help.json",
+    "sha256": "7bd1b98e7b7ffdf0d6382606bab6bf10045a3a953569185309bbe6295c97c945"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/http-help.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/http-help.log",
+    "sha256": "bf73e1b9bf9af7e8633ca48435a606e9cf111c6f76e65d7d9bb8b8c85000a956"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/http-local-check.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/http-local-check.json",
+    "sha256": "12ab1e0f4d8f6f1f33cc16dfcbe872cb48257bde4f7cb2c6b2e050f1850189aa"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/http-local-check.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/http-local-check.log",
+    "sha256": "5757a75e5d7fbac079ea9ae61481bef571e80a6eb8cf9e62de37ce8a657f6919"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/independent-checks.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/independent-checks.json",
+    "sha256": "6a309a880d7232879ea7ab670f76f2c30de8ac24dc990fc6332279df8274b8a2"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/independent-checks.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/independent-checks.log",
+    "sha256": "906f6e4c046ce75c60285adb41cf82f4a8ed2f0abf9897e0305c40c81ace2457"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/independent_checks.py",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/independent_checks.py",
+    "sha256": "85f0e80661faeaf8b8f36c388b63d6f9cdf2e468cba8c8f8f2c12aed2cd8f428"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/listener-ownership.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/listener-ownership.json",
+    "sha256": "90f73d6f9da52dd20b16150bdfd33c3c69807817229673b1cd3b35c5b70a3950"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/listener-ownership.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/listener-ownership.log",
+    "sha256": "f832c885e83630209c7a5e02c260c35c5afb3600ca7e4bd2eb0b3ee2974d08cb"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/lock-check.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/lock-check.json",
+    "sha256": "02294fe5f5b1f2c8f02f37a5e83d5a0a9657c17be5eba6bfb7c67af624936158"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/lock-check.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/lock-check.log",
+    "sha256": "7c08c2a6307c9806c530538d6209d7f154e3bdf89414bc61e0eb546df649673c"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/packet-build-r2.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/packet-build-r2.json",
+    "sha256": "c1ca2751d5b69fc9161b65d983b37f2f8688a84381fcff1e4c56b0d58a54e81e"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/packet-build-r2.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/packet-build-r2.log",
+    "sha256": "258edfa753f253987e4a7f1746a07e119517ef4e4e11e9106a62676274b98b93"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/packet-build.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/packet-build.json",
+    "sha256": "6c3f66fc6c973165fd1c24b33b6ab4a849cbedd7a5d29227022d8c2e7f9bbfe5"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/packet-build.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/packet-build.log",
+    "sha256": "1b4b7a5fbabfedda3012fa8166b4698424b51941b8b02cfab7b15941f881c4da"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/packet-preaudit.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/packet-preaudit.json",
+    "sha256": "c9b35a8d61f2cdce01f746c2c5d1716a1b688bb22bd0230494d9a663b578ff00"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/packet-preaudit.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/packet-preaudit.log",
+    "sha256": "187d881ce1904e41890a1f9dadb5f08346d537f92b961a0c74c87a465847e0de"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/pip-check.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/pip-check.json",
+    "sha256": "0a0154c524711417a844577c004dede992c13a74a31950b251c6cd0fc7f9cdb6"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/pip-check.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/pip-check.log",
+    "sha256": "b4ca6a108bb09b76473e983e56655b1ebccb45d8f830c9565ff8776ff4987b75"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/policy-review-draft.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/policy-review-draft.json",
+    "sha256": "c6824566db3bf0f02c5061706d72eb4d66b4ec644a9be3c87d16f356bc59a02d"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/predecessor-review.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/predecessor-review.json",
+    "sha256": "a629d6b5883888bf88d48c76d825adb441d45b596f2ea724160a9fa9744d00bd"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/preflight.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/preflight.json",
+    "sha256": "9ef09ce52ed18e8ba9214bbca764c49cd72ad6ab17d6c2f36de65aaeed928048"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/preflight.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/preflight.log",
+    "sha256": "e5ec9132d3126074b0dc92606eecdc8a8e4568938a489b43eb2ccc2eeb9b0b94"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/preflight.py",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/preflight.py",
+    "sha256": "7968452d0a2d160562eef3f608b8ca7d660a3a2cc9219cf2f92d3104a6f19aac"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/preservation-and-no-submission-review.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/preservation-and-no-submission-review.json",
+    "sha256": "1989e6339cbc130c1dc2585e328b21b97dddb81b03340dc43f1266b6c40be52b"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/preservation-reconcile.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/preservation-reconcile.json",
+    "sha256": "ff2adb871961a46dd1f51b3356e7fd58ef51137a30f31ee5b84271d20bba762e"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/preservation-reconcile.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/preservation-reconcile.log",
+    "sha256": "0e1a68a56dd658dd0152bb12cf0c904213b3e2843c64e851aec268587ecc9387"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/process-topology.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/process-topology.json",
+    "sha256": "256a4b628e43a2778146852e605e3a8a3d51c34a5afa1f49e3e9662f5a894c9a"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/process-topology.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/process-topology.log",
+    "sha256": "1aab14a061cabe186b21e3a8317c7fa661447c850a991a9fd2db12ba09f472d0"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/process_topology.ps1",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/process_topology.ps1",
+    "sha256": "d8d8d8d68a9d19950a6047dbeba8e3f7d2f3def5ab5f12a101b6d4939060afdd"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/reading-inventory.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/reading-inventory.json",
+    "sha256": "069bbcf26f0cc36c09994301b34a30a9762d2d5c43417567c65fb643d778b904"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/reconcile.py",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/reconcile.py",
+    "sha256": "f45b89f5eec57ff24be8ed9f34c8905ca03cf992ffbb634649b530332f0d020c"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/record.py",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/record.py",
+    "sha256": "e94b1526fcaee2b6c3600befed96e94251268409fb8cdf8505cd6d88aeee7837"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/runtime-baseline-read.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/runtime-baseline-read.json",
+    "sha256": "f8bd96635dfa0763bf926d93456d2c1514392d417eddf4f647433813ac9a58e9"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/runtime-baseline-read.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/runtime-baseline-read.log",
+    "sha256": "d2a514a9eb847c6d1042e841fd90c7dc7c78ed0cae78b5c502f47090993a50aa"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/runtime-baseline.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/runtime-baseline.json",
+    "sha256": "1c17a78175d6445887864c26360dd3e195bd3c5794ed96cf7d115e50adfd2494"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/runtime-final-read.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/runtime-final-read.json",
+    "sha256": "7edb32f230085f675496705e1a43df503e1d903bf32e4b8b50b8c52413361e67"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/runtime-final-read.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/runtime-final-read.log",
+    "sha256": "5791a66717419783630509a2eaf03348af67fb98bbbcb02fbc6ed792c96906cf"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/runtime-final.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/runtime-final.json",
+    "sha256": "1c17a78175d6445887864c26360dd3e195bd3c5794ed96cf7d115e50adfd2494"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/runtime_probe.py",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/runtime_probe.py",
+    "sha256": "2a2359be4e46250e16df190726bb8e37eb6c31103ae760f9f38ddadd6dbfd4b6"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/service-metadata-auth.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/service-metadata-auth.json",
+    "sha256": "bc5f4291d971f5cbc121f50cd8890d18f669cd8245232b3dd925eba0d392794d"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/service-metadata-auth.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/service-metadata-auth.log",
+    "sha256": "86ffb9d38180805c6840b66ee6c700719182b8b5ecbab50e3a1fd331583f62e3"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/service-metadata-auth.xml",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/service-metadata-auth.xml",
+    "sha256": "9f0a7765b13c97f504521c30c660b9778e4d553f0ae42583d09cecc0a6ba56c9"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/test_onboarding.py",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/test_onboarding.py",
+    "sha256": "711e72fa543670473b17d62a467a573aae70af4b9eb4df93f2d476e888e08bc2"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/web-onboarding-fixtures.json",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/web-onboarding-fixtures.json",
+    "sha256": "b5e0c6c0ccaa28414d088eff3a390fb51f51c37cfdb1e91a485d18eb9e6a5de7"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/web-onboarding-fixtures.log",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/web-onboarding-fixtures.log",
+    "sha256": "a4deb6a85d29fc3dd67dcec369497a02e60178843b1d175ec5fff5aad4e850bb"
+  },
+  {
+    "source": "Documents/service-agent-phase3-evidence/20261209-builder/web-onboarding-fixtures.xml",
+    "archive": "Documents/service-agent-phase3-evidence/20261209-resume/previous-blocked-packet/evidence/web-onboarding-fixtures.xml",
+    "sha256": "cac083866ac6965f994cd342a7d16b2230ebd736a10ae1478d0c7ac8f67b8af0"
+  }
+]

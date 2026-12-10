@@ -1,0 +1,74 @@
+{
+  "pid": 5952,
+  "state": "settled",
+  "start_utc": "2026-12-09T10:19:59.380176+00:00",
+  "elevated": true,
+  "outcomes": [
+    {
+      "id": "native-elevated",
+      "evidence_class": "native-Windows-elevated-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_five_tool_filesystem.py",
+        "-ra",
+        "--basetemp=C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\native-elevated-temp",
+        "--junitxml=C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\native-elevated.xml"
+      ],
+      "start_utc": "2026-12-09T10:19:59.385156+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 11
+      },
+      "seconds": 3.75,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\native-elevated.log",
+      "junit_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\native-elevated.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "provider/tracing environment removed",
+        "PHASE2_PROOF_DIR=test-owned"
+      ]
+    },
+    {
+      "id": "full-elevated",
+      "evidence_class": "native-Windows-elevated-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-ra",
+        "--basetemp=C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\full-elevated-temp",
+        "--junitxml=C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\full-elevated.xml"
+      ],
+      "start_utc": "2026-12-09T10:20:03.137467+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 295,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 295
+      },
+      "seconds": 20.610000000102445,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\full-elevated.log",
+      "junit_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\full-elevated.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "provider/tracing environment removed",
+        "PHASE2_PROOF_DIR=test-owned"
+      ]
+    }
+  ],
+  "finished_utc": "2026-12-09T10:20:23.745040+00:00"
+}

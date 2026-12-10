@@ -1,0 +1,26 @@
+[
+  {
+    "path": "apps/web/package.json",
+    "sha256": "3aa112d14a4be999e996dc90e4b77678c13ecf9b83e07a91df2eba79bef06cfc"
+  },
+  {
+    "path": "README.md",
+    "sha256": "41cc6e485d4ba2a56418dd4b2924e47afd0cf80c90dd6ae1de8bf18aeec827ed"
+  },
+  {
+    "path": "Documents/LOCAL_SERVICE_AGENT_PHASE3_IMPLEMENTATION_MANIFEST.json",
+    "sha256": "e77ca97b8b3f0113a4f77ed5f5886b5970a3043e98d2a0f84926e33a5c670dee"
+  },
+  {
+    "path": "Documents/phase4.md",
+    "sha256": "7eeca7fa983624c191462d68efb50695b89130aee9c4b4b9f0bb3d56c0cdb561"
+  },
+  {
+    "path": "Documents/PHASE4_START_PROMPT.md",
+    "sha256": "79b1f844c95f3b1b9ab4174d322a61ad3e6137a9132a4a3b64413a34811446a0"
+  },
+  {
+    "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-seal.json",
+    "sha256": "c9c329c1958b1d481941016ce8a9c737354a86237abb52c9523520cda0fcbf16"
+  }
+]

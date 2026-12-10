@@ -1,0 +1,38 @@
+{
+    "listeners":  [
+                      {
+                          "port":  7310,
+                          "address":  "127.0.0.1",
+                          "pid":  26384,
+                          "name":  "python",
+                          "started":  "2026-12-08T14:44:30.5128895Z",
+                          "executable":  "C:\\Users\\AdhithyaKV\\PoC\\local-document-agent\\.python\\cpython-3.12.16-windows-x86_64-none\\python.exe"
+                      },
+                      {
+                          "port":  7311,
+                          "address":  "127.0.0.1",
+                          "pid":  9620,
+                          "name":  "python",
+                          "started":  "2026-12-08T14:44:30.6124282Z",
+                          "executable":  "C:\\Users\\AdhithyaKV\\PoC\\local-document-agent\\.python\\cpython-3.12.16-windows-x86_64-none\\python.exe"
+                      },
+                      {
+                          "port":  8000,
+                          "address":  "127.0.0.1",
+                          "pid":  21396,
+                          "name":  "python",
+                          "started":  "2026-12-08T14:44:30.5151637Z",
+                          "executable":  "C:\\Users\\AdhithyaKV\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe"
+                      },
+                      {
+                          "port":  5173,
+                          "address":  "::1",
+                          "pid":  13996,
+                          "name":  "node",
+                          "started":  "2026-12-08T14:44:30.5359107Z",
+                          "executable":  "C:\\Program Files\\nodejs\\node.exe"
+                      }
+                  ],
+    "service7312occupied":  false,
+    "processes_stopped":  0
+}

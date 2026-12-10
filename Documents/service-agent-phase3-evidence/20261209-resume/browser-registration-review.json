@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-12-09T12:04:46.524Z",
+  "registration_id": "connected-34e941cd-f879-4aa1-ab51-5afc925fd61d",
+  "url": "http://localhost:5173/targets/connected/connected-34e941cd-f879-4aa1-ab51-5afc925fd61d",
+  "registration_saved_once": true,
+  "connection_revision": 1,
+  "check_attempted_once": true,
+  "connection_error": "DESTINATION_NOT_APPROVED",
+  "running_destination_approved": false,
+  "profile_saved": false,
+  "launch_clicked": false,
+  "reload_preserved_registration": true,
+  "token_values_or_hashes_retained": false
+}

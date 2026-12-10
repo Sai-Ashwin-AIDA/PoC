@@ -1,0 +1,26 @@
+{
+  "name": "api-maintenance-final",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+  "argv": [
+    "C:\\Users\\AdhithyaKV\\PoC\\apps\\api\\.venv\\Scripts\\python.exe",
+    "tests/phase2_driver.py",
+    "tests/test_connected_target_offboarding.py",
+    "-p",
+    "pytest_asyncio.plugin",
+    "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/api-maintenance-final-temp",
+    "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/api-maintenance-final.xml",
+    "-ra"
+  ],
+  "start_utc": "2026-12-10T07:28:24.238581+00:00",
+  "exit": 0,
+  "seconds": 45.009051099885255,
+  "counts": {
+    "tests": 32,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 32
+  },
+  "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\api-maintenance-final.log",
+  "junit": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\api-maintenance-final.xml"
+}

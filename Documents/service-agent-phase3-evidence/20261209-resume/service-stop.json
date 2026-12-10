@@ -1,0 +1,22 @@
+{
+  "id": "service-stop",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+    "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/service_lifecycle.py",
+    "stop"
+  ],
+  "start_utc": "2026-12-09T12:14:00.957167+00:00",
+  "exit": 3221225786,
+  "counts": null,
+  "seconds": 5.5469999997876585,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\service-stop.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

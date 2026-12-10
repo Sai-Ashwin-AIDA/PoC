@@ -1,0 +1,6 @@
+{
+  "changed_since_initial_freeze": [
+    "apps/web/src/DeepTeamAssessmentPanel.tsx",
+    "services/deepteam-worker/src/secmate_worker/connected_selection.py"
+  ]
+}

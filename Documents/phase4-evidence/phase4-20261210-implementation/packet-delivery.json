@@ -1,0 +1,14 @@
+{
+  "name": "packet-delivery",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "C:\\Users\\AdhithyaKV\\PoC\\apps\\api\\.venv\\Scripts\\python.exe",
+    "Documents/phase4-evidence/phase4-20261210-implementation/check_packet.py"
+  ],
+  "start_utc": "2026-12-10T07:36:39.414563+00:00",
+  "exit": 0,
+  "seconds": 0.8329646000638604,
+  "counts": null,
+  "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\packet-delivery.log",
+  "junit": null
+}

@@ -1,0 +1,22 @@
+{
+  "id": "resume-final-staged",
+  "evidence_class": "offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--stat"
+  ],
+  "start_utc": "2026-12-09T06:41:20.853566+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 0.06199999991804361,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-final-staged.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "resume-native-elevated",
+  "evidence_class": "native-Windows-elevated-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/test_five_tool_filesystem.py",
+    "-ra",
+    "--junitxml=C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-native-elevated.xml"
+  ],
+  "start_utc": "2026-12-09T06:34:55.963013+00:00",
+  "exit": 0,
+  "counts": {
+    "collected": 11,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 11
+  },
+  "seconds": 2.719000000040978,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-native-elevated.log",
+  "junit_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-native-elevated.xml",
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

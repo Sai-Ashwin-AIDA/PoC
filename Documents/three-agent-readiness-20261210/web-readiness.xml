@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="51" failures="0" errors="0" time="18.6329171">
+    <testsuite name="src/ConnectedTargetPage.test.tsx" timestamp="2026-12-10T06:02:25.201Z" hostname="CSN-IT-LAP-431" tests="22" failures="0" errors="0" skipped="0" time="4.5412237">
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; shows checking feedback then replaces a failed status and clears its old error" time="0.4131004">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; clears the last check confirmation when navigating to a different saved target" time="0.1612283">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; refreshes persisted status after a lost check response without repeating the check" time="0.0677357">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; does not auto-check; an explicit check keeps connectivity/readiness/live states separate" time="0.1020811">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders saved failure DESTINATION_NOT_APPROVED without removing registration" time="0.0283313">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders saved failure CREDENTIAL_UNAVAILABLE without removing registration" time="0.0308986">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; omits blank replacement token, submits revision and invalidates without auto-check" time="0.1348028">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; refetches safe detail on revision conflict and requires deliberate resubmission" time="0.5932285">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders configured identity and real create-only capabilities as untrusted text, without browser persistence" time="0.0462086">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders read-only local-inventory-agent metadata and offers assessment setup when supported" time="0.0554986">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders read-only local-service-agent metadata and offers assessment setup when supported" time="0.0330094">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; aborts obsolete route ownership and ignores a late response for another ID" time="0.06853">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot; &quot; and retains an omitted token" time="0.1850792">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot;\r\n&quot; and retains an omitted token" time="0.1692092">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot; &quot; and retains an omitted token" time="0.1870135">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3453048">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3447784">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.2053401">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3460577">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3447087">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; sends replacement-token bytes unchanged while trimming only the endpoint" time="0.5340047">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; does not silently trim an invalid replacement credential" time="0.1418858">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/TargetOnboardingPage.test.tsx" timestamp="2026-12-10T06:02:25.209Z" hostname="CSN-IT-LAP-431" tests="13" failures="0" errors="0" skipped="0" time="11.5464931">
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; has only four fields; saves once, clears token, navigates without storage or target contact" time="1.5473917">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; shows sanitized duplicate error and never retries automatically" time="1.006292">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; aborts pending ownership and clears the input on unmount" time="1.1619933">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot; &quot; without altering the token" time="0.6026579">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot;\r\n&quot; without altering the token" time="0.5964874">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot; &quot; without altering the token" time="0.6092216">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="0.9895468">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.0589055">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.0287179">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="0.9461967">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.048176">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; does not trim a token with boundary whitespace into a valid credential" time="0.5363543">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; preserves URL case and base path when pasting at the cursor" time="0.4117985">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/TargetsPage.test.tsx" timestamp="2026-12-10T06:02:25.212Z" hostname="CSN-IT-LAP-431" tests="15" failures="0" errors="0" skipped="0" time="2.2154112">
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; renders exactly one shared card per API summary and filters the combined list without a false empty state" time="0.6695619">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; opens SocMate through the same accessible dialog and restores focus" time="0.2645382">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; opens Synthetic ChatMate through the same accessible dialog and restores focus" time="0.2918314">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; shows compact authoritative identity, guardrails, memory and a full-width tool inventory" time="0.114641">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps capability names and statuses readable with the previous projection shape" time="0.0491479">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps the dialog body below the header with one vertical content scroller" time="0.0440119">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; supports direct links, unknown IDs, safe Close and Escape while preserving unrelated query parameters" time="0.151664">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; makes only GET inventory requests, offers onboarding and renders no smoke controls" time="0.103523">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps responsive content structurally stackable at a 390px jsdom viewport" time="0.0419251">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; combines connected cards with both synthetics, one search/count and separate routing" time="0.3077303">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; shows server readiness on a connected card 0" time="0.0322002">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; shows server readiness on a connected card 1" time="0.0304216">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; shows server readiness on a connected card 2" time="0.0318242">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; shows server readiness on a connected card 3" time="0.0367233">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps synthetic cards and onboarding reachable during registry failure" time="0.0430059">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/UniversalConnectedTarget.test.tsx" timestamp="2026-12-10T06:02:25.216Z" hostname="CSN-IT-LAP-431" tests="1" failures="0" errors="0" skipped="0" time="0.3297891">
+        <testcase classname="src/UniversalConnectedTarget.test.tsx" name="renders arbitrary v2 tools and requires operator policy review before a save" time="0.3275988">
+        </testcase>
+    </testsuite>
+</testsuites>

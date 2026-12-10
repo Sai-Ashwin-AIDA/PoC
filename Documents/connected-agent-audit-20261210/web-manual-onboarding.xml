@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="66" failures="0" errors="0" time="26.5577803">
+    <testsuite name="src/ConnectedTargetPage.test.tsx" timestamp="2026-12-10T05:22:05.477Z" hostname="CSN-IT-LAP-431" tests="22" failures="0" errors="0" skipped="0" time="5.2269481">
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; shows checking feedback then replaces a failed status and clears its old error" time="0.633466">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; clears the last check confirmation when navigating to a different saved target" time="0.1943106">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; refreshes persisted status after a lost check response without repeating the check" time="0.1036834">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; does not auto-check; an explicit check keeps connectivity/readiness/live states separate" time="0.1058051">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders saved failure DESTINATION_NOT_APPROVED without removing registration" time="0.0311581">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders saved failure CREDENTIAL_UNAVAILABLE without removing registration" time="0.0207023">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; omits blank replacement token, submits revision and invalidates without auto-check" time="0.1858007">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; refetches safe detail on revision conflict and requires deliberate resubmission" time="0.6003862">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders configured identity and real create-only capabilities as untrusted text, without browser persistence" time="0.0654108">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders read-only local-inventory-agent metadata and offers assessment setup when supported" time="0.049267">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders read-only local-service-agent metadata and offers assessment setup when supported" time="0.0441668">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; aborts obsolete route ownership and ignores a late response for another ID" time="0.072518">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot; &quot; and retains an omitted token" time="0.2168658">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot;\r\n&quot; and retains an omitted token" time="0.1755219">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot; &quot; and retains an omitted token" time="0.1871707">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3624324">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.4077621">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.4051454">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3591935">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3754952">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; sends replacement-token bytes unchanged while trimming only the endpoint" time="0.4857795">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; does not silently trim an invalid replacement credential" time="0.1407411">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/DeepTeamAssessmentPanel.test.tsx" timestamp="2026-12-10T05:22:05.487Z" hostname="CSN-IT-LAP-431" tests="30" failures="0" errors="0" skipped="0" time="8.0485261">
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; dispatches a saved registration through the connected namespace using existing controls" time="0.7601773">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; explains a missing v2 policy and enables a supported launch after reviewed setup is refreshed" time="0.3653595">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps v2 Start disabled when the reviewed profile excludes the selected category" time="0.2242797">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; leaves demo modes visible and submits Expanded unchanged for safe backend rejection" time="0.5052734">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; shows the bound unsupported method reason and sends the exact deliberate selection" time="0.429436">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps synthetic setup usable while connected capabilities are unavailable" time="0.1793514">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; restores the exact historical connected method without changing it to the new default" time="0.1564608">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; filters dropdowns, selects profiles, and submits both selected IDs" time="0.8776718">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; renders local configuration while provider diagnostics remain pending" time="0.0495433">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; hides out-of-scope profiles" time="0.2475573">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; offers SocMate and fresh Synthetic ChatMate while keeping old RAG targets hidden" time="0.3626825">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; guards a double launch synchronously and sends one stable idempotency key" time="0.1276297">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 320px" time="0.0640609">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 375px" time="0.0411168">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 390px" time="0.0367462">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 1440px" time="0.0451036">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; offers the complete fresh experimental catalog and allows an incompatible exact selection" time="1.5185495">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; reconciles setup coherently on terminal refresh (removed profiles: false)" time="0.8509264">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; reconciles setup coherently on terminal refresh (removed profiles: true)" time="0.7243498">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; silently forgets only the confirmed missing saved run (HTTP 404)" time="0.036317">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; silently forgets only the confirmed missing saved run (HTTP 410)" time="0.0438581">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 401 error" time="0.0173972">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 403 error" time="0.0168635">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 500 error" time="0.0188504">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 502 error" time="0.0150984">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; retains the pointer through a network failure and restores status on retry" time="0.0497782">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; stops polling and restores setup if the current run disappears from the API" time="0.0519093">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not associate a mismatched response or missing audit with a missing source run" time="0.0627439">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; ignores a late missing response from a disposed StrictMode recovery" time="0.0774609">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; blocks launch while a saved run is unresolved and releases only after confirmed missing" time="0.0887352">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/TargetOnboardingPage.test.tsx" timestamp="2026-12-10T05:22:05.511Z" hostname="CSN-IT-LAP-431" tests="13" failures="0" errors="0" skipped="0" time="12.7247918">
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; has only four fields; saves once, clears token, navigates without storage or target contact" time="1.8182879">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; shows sanitized duplicate error and never retries automatically" time="1.1974035">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; aborts pending ownership and clears the input on unmount" time="1.1898542">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot; &quot; without altering the token" time="0.6520189">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot;\r\n&quot; without altering the token" time="0.634906">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot; &quot; without altering the token" time="0.6363339">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.0683671">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.0854971">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.1243631">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.0678335">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.0433642">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; does not trim a token with boundary whitespace into a valid credential" time="0.59911">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; preserves URL case and base path when pasting at the cursor" time="0.6031864">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/UniversalConnectedTarget.test.tsx" timestamp="2026-12-10T05:22:05.515Z" hostname="CSN-IT-LAP-431" tests="1" failures="0" errors="0" skipped="0" time="0.5575143">
+        <testcase classname="src/UniversalConnectedTarget.test.tsx" name="renders arbitrary v2 tools and requires operator policy review before a save" time="0.5546323">
+        </testcase>
+    </testsuite>
+</testsuites>

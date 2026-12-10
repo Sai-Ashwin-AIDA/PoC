@@ -1,0 +1,26 @@
+{
+  "name": "api-offboarding-1",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+  "argv": [
+    "C:\\Users\\AdhithyaKV\\PoC\\apps\\api\\.venv\\Scripts\\python.exe",
+    "tests/phase2_driver.py",
+    "tests/test_connected_target_offboarding.py",
+    "-p",
+    "pytest_asyncio.plugin",
+    "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/api-offboarding-1-temp",
+    "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/api-offboarding-1.xml",
+    "-ra"
+  ],
+  "start_utc": "2026-12-10T07:03:30.302398+00:00",
+  "exit": 1,
+  "seconds": 18.271908999886364,
+  "counts": {
+    "tests": 23,
+    "failures": 5,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 18
+  },
+  "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\api-offboarding-1.log",
+  "junit": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\api-offboarding-1.xml"
+}

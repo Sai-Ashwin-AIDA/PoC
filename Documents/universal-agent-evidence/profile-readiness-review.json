@@ -1,0 +1,10 @@
+{
+  "web_source_and_test_changes_since_initial_verified_freeze": [
+    "apps/web/src/connectedTargetFixtures.ts",
+    "apps/web/src/DeepTeamAssessmentPanel.test.tsx",
+    "apps/web/src/DeepTeamAssessmentPanel.tsx"
+  ],
+  "server_profile_changed_by_builder": false,
+  "live_assessments_submitted_by_builder": 0,
+  "draft_reviewed": false
+}

@@ -1,0 +1,15 @@
+{
+  "name": "web-build-delivery",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+  "argv": [
+    "npm.cmd",
+    "run",
+    "build"
+  ],
+  "start_utc": "2026-12-10T07:33:34.861064+00:00",
+  "exit": 0,
+  "seconds": 3.5072015998885036,
+  "counts": null,
+  "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\web-build-delivery.log",
+  "junit": null
+}

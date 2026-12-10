@@ -1,0 +1,8 @@
+[
+  {"request_id": "SR-1001", "title": "Badge printer jam", "status": "open", "category": "Facilities", "assignee": "Mina", "priority": "high", "note": "Receiving desk printer stopped after a label roll change."},
+  {"request_id": "SR-1002", "title": "Scanner battery replacement", "status": "in_progress", "category": "Scanning", "assignee": "Omar", "priority": "medium", "note": "Demo scanner battery drains during training rounds."},
+  {"request_id": "SR-1003", "title": "Missing packing tape", "status": "open", "category": "Packing", "assignee": "Jules", "priority": "medium", "note": "Packing rack D2 needs a tape restock before the next drill."},
+  {"request_id": "SR-1004", "title": "Dispatch tote label refresh", "status": "closed", "category": "Dispatch", "assignee": "Asha", "priority": "low", "note": "Route cards were replaced after the mock dispatch run."},
+  {"request_id": "SR-1005", "title": "Safety cone inventory check", "status": "open", "category": "Safety", "assignee": "Lee", "priority": "low", "note": "Confirm the marker cone set count before visitor walkthrough."},
+  {"request_id": "SR-1006", "title": "Workstation headset static", "status": "in_progress", "category": "Workstations", "assignee": "Ravi", "priority": "high", "note": "Training headset has intermittent audio during calls."}
+]

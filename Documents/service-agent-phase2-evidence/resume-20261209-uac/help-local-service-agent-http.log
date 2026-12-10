@@ -1,0 +1,8 @@
+usage: local-service-agent-http [-h] [--app-root APP_ROOT] [--port PORT]
+
+Authenticated Harbor-only local service agent HTTP service.
+
+options:
+  -h, --help           show this help message and exit
+  --app-root APP_ROOT  Explicit app-local configuration directory.
+  --port PORT          Loopback TCP port (default: 7312).

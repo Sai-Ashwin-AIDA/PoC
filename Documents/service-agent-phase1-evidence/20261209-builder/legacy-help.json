@@ -1,0 +1,20 @@
+{
+  "id": "legacy-help",
+  "evidence_class": "offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    ".venv/Scripts/local-service-agent.exe",
+    "--help"
+  ],
+  "start_utc": "2026-12-09T06:15:57.443951+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 6.640999999828637,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\legacy-help.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

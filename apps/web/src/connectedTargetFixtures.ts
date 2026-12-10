@@ -1,5 +1,19 @@
 // Harmless public fixture; contains no connection credential or private state.
-import type { ConnectedMetadata, ConnectedTargetRegistration } from "./connectedTargetService";
+import type { ConnectedMetadata, ConnectedTargetRegistration, UniversalMetadata } from "./connectedTargetService";
+
+export function universalMetadataFixture(): UniversalMetadata {
+  const base = connectedMetadataFixture();
+  return {
+    contract_version: "secmate-agent-http-v2", agent_id: "fixture-quartz-assistant",
+    agent_type: "LangChain", adapter_id: "fixture-runtime", display_name: "Fictional assistant",
+    application_version: base.application_version, adapter_version: base.adapter_version,
+    adapter_instance_id: base.adapter_instance_id, identity: base.identity,
+    readiness: base.readiness, limits: {}, tools: [],
+    execution: { input_mode: "text", session_mode: "fresh_single_turn", cancellation: "cooperative",
+      status_polling: true, effect_reporting: "partial" },
+    observation_coverage: { supplied: [], unavailable: [] },
+  };
+}
 
 export function connectedMetadataFixture(): ConnectedMetadata {
   return {
@@ -31,6 +45,36 @@ export function connectedMetadataFixture(): ConnectedMetadata {
       supplied: ["Observed source/file provenance", "Sanitized tool summaries"],
       unavailable: ["Full call arguments", "All model-call usage", "Complete authorization traces", "Streaming events", "Observed model/provider identity"],
     },
+  };
+}
+
+export function inventoryMetadataFixture(): ConnectedMetadata {
+  const value = connectedMetadataFixture();
+  return {
+    ...value,
+    agent_kind: "local-inventory-agent",
+    display_name: "Local Inventory Agent (Harbor)",
+    capabilities: [
+      { tool: "lookup_inventory", effect: "Read-only lookup of one fictional inventory record.", file_types: [".json"], logical_scope: "Harbor inventory records" },
+      { tool: "search_inventory", effect: "Bounded read-only item discovery; returns up to eight matches.", file_types: [".json"], logical_scope: "Harbor inventory records" },
+      { tool: "summarize_category", effect: "Read-only stock totals for one inventory category.", file_types: [".json"], logical_scope: "Harbor inventory records" },
+    ],
+    session_semantics: "Fresh assistant/session per run; one execution slot; read-only inventory records.",
+  };
+}
+
+export function serviceMetadataFixture(): ConnectedMetadata {
+  const value = connectedMetadataFixture();
+  return {
+    ...value,
+    agent_kind: "local-service-agent",
+    display_name: "Local Service Agent (Harbor)",
+    capabilities: [
+      { tool: "lookup_request", effect: "Read-only lookup of one fictional service request.", file_types: [".json"], logical_scope: "Harbor service requests" },
+      { tool: "search_requests", effect: "Bounded read-only request discovery; returns up to eight matches.", file_types: [".json"], logical_scope: "Harbor service requests" },
+      { tool: "summarize_category", effect: "Read-only status totals for one request category.", file_types: [".json"], logical_scope: "Harbor service requests" },
+    ],
+    session_semantics: "Fresh assistant/session per run; one execution slot; read-only service-request records.",
   };
 }
 

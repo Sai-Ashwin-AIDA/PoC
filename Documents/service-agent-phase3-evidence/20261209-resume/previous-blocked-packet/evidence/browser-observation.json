@@ -1,0 +1,22 @@
+{
+  "observed_at_utc": "2026-12-09T11:18:15.583Z",
+  "url": "http://localhost:5173/assessments?workflow=socmate&connected=connected-assessment-3751a768-023d-44db-8d82-dfad94e0d752",
+  "actions": [
+    "opened Targets",
+    "opened Assessments",
+    "expanded target selector",
+    "collapsed selector",
+    "reloaded page"
+  ],
+  "target_selector": [
+    "SocMate",
+    "Synthetic ChatMate",
+    "Doc Agent",
+    "Inventory agent"
+  ],
+  "service_present": false,
+  "launch_clicked": false,
+  "registration_saved": false,
+  "profile_saved": false,
+  "limitation": "Read-only inspection of existing UI; no Service registration/readiness or report acceptance established."
+}

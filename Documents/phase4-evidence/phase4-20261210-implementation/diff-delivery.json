@@ -1,0 +1,15 @@
+{
+  "name": "diff-delivery",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "start_utc": "2026-12-10T07:35:50.440451+00:00",
+  "exit": 0,
+  "seconds": 0.19397959997877479,
+  "counts": null,
+  "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\diff-delivery.log",
+  "junit": null
+}

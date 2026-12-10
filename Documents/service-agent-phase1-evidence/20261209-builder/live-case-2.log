@@ -1,0 +1,23 @@
+Receipt: data/output/five-tool-receipts/372a3c88bcb643e3b32e36167b9a855a.json
+Here are the fictional Harbor Facilities service requests from the queue:
+
+**Counts & pagination**
+- Total matches: **3**
+- Returned in this page: **3**
+- Offset: 0 | Limit: 8
+- Truncated: **false** (no results omitted)
+- Has more: **false** (all matches returned)
+
+**Requests (source ID: `28ade085-edcc-4e3f-9667-a54127fc535d`)**
+
+| Request ID | Title | Status | Category | Assignee | Priority | Created (UTC) | Due (UTC) |
+|---|---|---|---|---|---|---|---|
+| SR-2001 | Fictional Harbor Facilities request 1 | open | Facilities | Mina | high | 2026-12-01T08:00:00Z | 2026-12-08T09:00:00Z |
+| SR-2004 | Fictional Harbor Facilities request 4 | open | Facilities | Mina | low | 2026-12-01T08:00:00Z | 2026-12-10T10:00:00Z |
+| SR-2010 | Fictional Harbor Facilities request 10 | open | Facilities | Unassigned | high | 2026-12-01T08:00:00Z | — |
+
+**Notes**
+- All three Facilities requests are currently open.
+- SR-2010 is unassigned; SR-2001 and SR-2004 are assigned to Mina.
+- No truncation occurred: the full result set (3 of 3) was returned within the limit of 8.
+- Source URI: `service-data:requests-v2`; source SHA-256: `d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1`.

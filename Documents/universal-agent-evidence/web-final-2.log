@@ -1,0 +1,24 @@
+
+> secmate-web@0.1.0 build
+> tsc -b && vite build
+
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                         0.40 kB │ gzip:   0.27 kB
+dist/assets/google-sans-flex-latin-Be03Jzc8.woff2      84.84 kB
+dist/assets/AssessmentSelect-DXfSaizC.css               0.68 kB │ gzip:   0.30 kB
+dist/assets/index-Bn3tUkXJ.css                        169.81 kB │ gzip:  28.17 kB
+dist/assets/connectedTargetEndpointInput-DPmS8FIl.js    0.58 kB │ gzip:   0.39 kB
+dist/assets/connectedTargetService-DN_UMD1V.js          2.40 kB │ gzip:   1.24 kB
+dist/assets/TargetOnboardingPage-DXxIZD29.js            3.47 kB │ gzip:   1.53 kB
+dist/assets/ConnectedTargetPage-CDoKG_DK.js            11.90 kB │ gzip:   3.77 kB
+dist/assets/SettingsPage-CpMYpq4s.js                   20.74 kB │ gzip:   5.74 kB
+dist/assets/ChatMatePage-LiudL5oN.js                   32.33 kB │ gzip:   8.50 kB
+dist/assets/AssessmentSelect-DWAOIAH8.js              106.74 kB │ gzip:  29.50 kB
+dist/assets/ModulePages-B9cIB8Zq.js                   121.66 kB │ gzip:  29.03 kB
+dist/assets/index-OGhME8e7.js                         347.43 kB │ gzip: 108.10 kB
+
+✓ built in 1.13s

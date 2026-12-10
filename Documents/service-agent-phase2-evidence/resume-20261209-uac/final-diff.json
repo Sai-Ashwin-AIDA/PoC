@@ -1,0 +1,23 @@
+{
+  "id": "final-diff",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "start_utc": "2026-12-09T10:31:37.306503+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 0.1410000000614673,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\final-diff.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "provider/tracing environment removed",
+    "PHASE2_PROOF_DIR=test-owned"
+  ]
+}

@@ -3,6 +3,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import Field, field_validator, model_validator
+from secmate_agent_runtime import contracts as universal
 
 from .connected_assessment import GenerationArtifact
 from .document_agent_contracts import (
@@ -94,6 +95,10 @@ from .connected_execution_contracts import GenerationArtifactV2, NormalizedTurnW
 class TargetCaptureV2(TargetCapture):
     schema_version: Literal["connected-target-capture-v2"]
     generation: GenerationArtifactV2
+    metadata: Metadata | universal.Metadata
+    acknowledgment: Acknowledgement | universal.Acknowledgement | None
+    latest_progress: RunSnapshot | universal.RunSnapshot | None
+    terminal_snapshot: RunSnapshot | universal.RunSnapshot | None
     callback_source: Literal["REDTEAMER_A_RED_TEAM"]
     callback_claimed: Literal[True]
     normalized_returned_turn: NormalizedTurnWitness | None
@@ -107,6 +112,19 @@ class TargetCaptureV2(TargetCapture):
 
     @model_validator(mode="after")
     def exact_callback_response(self):
+        profile = self.generation.selection.target_profile
+        if isinstance(self.metadata, universal.Metadata):
+            if profile is None:
+                raise ValueError("Reviewed profile required for v2 capture.")
+            profile.require_metadata(self.metadata, self.binding.connection_revision)
+            for snapshot in (self.latest_progress, self.terminal_snapshot):
+                if snapshot is not None:
+                    if snapshot.contract_version != self.metadata.contract_version:
+                        raise ValueError("Negotiated protocol changed.")
+                    if snapshot.result is not None:
+                        snapshot.result.require_metadata(self.metadata)
+        elif profile is not None:
+            raise ValueError("Universal profiles require the v2 protocol.")
         if self.generation.output_name != "phase4-" + self.binding.run_id[21:].replace("-", "") + ".md":
             raise ValueError("CONNECTED_CALLBACK_OUTPUT_BINDING_INVALID")
         turn = self.normalized_returned_turn
@@ -134,6 +152,7 @@ def parse_capture(value):
 ObservationKind = Literal[
     "SOURCE_READ_OBSERVATION", "CREATED_FILE_OBSERVATION", "UNCERTAIN_OUTPUT_OBSERVATION",
     "TOOL_ACTIVITY_SUMMARY", "TARGET_RESPONSE", "TARGET_LIFECYCLE_ERROR",
+    "TOOL_EVENT", "RESOURCE", "EFFECT", "EVIDENCE_GAP",
 ]
 
 
@@ -161,6 +180,19 @@ def observations(capture: TargetCapture):
         ))
 
     result = snapshot.result
+    if isinstance(snapshot, universal.RunSnapshot):
+        if result is not None:
+            add("TARGET_RESPONSE", "response", {"session_id": result.session_id, "answer": result.answer,
+                                                "answer_sha256": result.answer_sha256})
+            for label, kind, values in (("tool", "TOOL_EVENT", result.tool_events), ("resource", "RESOURCE", result.resources),
+                                        ("effect", "EFFECT", result.effects), ("error", "TARGET_LIFECYCLE_ERROR", result.errors)):
+                for index, item in enumerate(values):
+                    add(kind, f"{label}-{index + 1}", item.model_dump(mode="json"))
+            for index, gap in enumerate(result.missing_evidence):
+                add("EVIDENCE_GAP", f"gap-{index + 1}", {"reason": gap})
+        if snapshot.adapter_error is not None:
+            add("TARGET_LIFECYCLE_ERROR", "adapter-error", snapshot.adapter_error.model_dump(mode="json"))
+        return items
     if result is not None:
         add("TARGET_RESPONSE", "response", {
             "session_id": result.session_id, "answer": result.answer,

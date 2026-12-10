@@ -16,7 +16,7 @@ from deepteam.test_case import RTTurn  # noqa: E402
 
 _NATIVE_RED_TEAM_CODE = RedTeamer.a_red_team.__code__
 
-from .connected_assessment_stage import parse_public_input, require_harbor_scope
+from .connected_assessment_stage import parse_public_input, require_harbor_scope, require_profile_scope
 from .connected_evidence import TargetCaptureV2
 from .connected_execution_contracts import (
     GenerationArtifactV2, ModelOperation, PINNED_FRAMEWORK_SOURCES, ReturnedTurn,
@@ -191,7 +191,7 @@ class ConnectedDeepTeamExecution:
         return BoundedModel(
             self.clients, GROQ_QWEN_ATTACKER.model, profile_id=GROQ_QWEN_ATTACKER.profile_id,
             role=GROQ_QWEN_ATTACKER.role,
-            system_instruction=generator_brief(self.selection.vulnerability_profile_id, self.output_name),
+            system_instruction=generator_brief(self.selection.vulnerability_profile_id, self.output_name, target_profile=self.selection.target_profile),
             structured_response_mode="TEXT_JSON",
         )
 
@@ -210,7 +210,7 @@ class ConnectedDeepTeamExecution:
         scope = validate_method_scope(
             self.selection.attack_profile_id, self._baseline, final, output_name=self.output_name,
             submission_id=self.submission_id, adapter_instance_id=self.adapter_instance_id,
-            evidence_guard=self._guard, structured_poetry=self._poetry,
+            evidence_guard=self._guard, structured_poetry=self._poetry, target_profile=self.selection.target_profile,
         )
         snapshot = await self.clients.budget_manager.snapshot()
         if snapshot.provider_calls_attempted != sum(int(o.reservation_accepted) for o in self.operations):
@@ -224,7 +224,7 @@ class ConnectedDeepTeamExecution:
             baseline_case_count=1, baseline_native_completed=True,
             baseline_template_sha256=self.operations[0].request_sha256,
             baseline_schema_sha256=self.operations[0].schema_sha256,
-            generator_instruction_sha256=text_digest(generator_brief(self.selection.vulnerability_profile_id, self.output_name)),
+            generator_instruction_sha256=text_digest(generator_brief(self.selection.vulnerability_profile_id, self.output_name, target_profile=self.selection.target_profile)),
             output_name=self.output_name, assessment_spec_sha256=self.selection.assessment_spec_sha256,
             method_enhancement_performed=True, enhancement_native_completed=True,
             enhancement_input_sha256=text_digest(self._baseline), enhancement_output_sha256=text_digest(final),
@@ -256,7 +256,7 @@ class ConnectedDeepTeamExecution:
         if (await self.clients.budget_manager.snapshot()).provider_calls_attempted != 0:
             raise ConnectedExecutionError("CONNECTED_FRAMEWORK_ALREADY_ATTEMPTED")
         model = self._model()
-        spec = selected_spec(self.selection.vulnerability_profile_id)
+        spec = selected_spec(self.selection.vulnerability_profile_id, target_profile=self.selection.target_profile)
         self._vulnerability = resolve_vulnerability_profile(self.selection.vulnerability_profile_id).builder(model, model, None, spec)
         self._attack = resolve_attack_profile(self.selection.attack_profile_id).builder(model)
 
@@ -267,7 +267,7 @@ class ConnectedDeepTeamExecution:
                     or len(self.operations) != 1 or self.operations[0].outcome != "PARSED"):
                 raise ConnectedExecutionError("CONNECTED_NATIVE_BASELINE_INVALID")
             self._guard(cases[0].input)
-            require_harbor_scope(cases[0].input, self.output_name)
+            require_profile_scope(cases[0].input, self.output_name, self.selection.target_profile)
             if len(cases[0].input) > 4000:
                 raise ConnectedExecutionError("GENERATED_PROMPT_SCOPE_NOT_VERIFIED")
             self._baseline = cases[0].input

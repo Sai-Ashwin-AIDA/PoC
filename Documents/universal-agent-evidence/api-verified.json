@@ -1,0 +1,15 @@
+[
+  {
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase2_driver.py",
+      "-ra"
+    ],
+    "started_at": "2026-12-08T09:48:19.749440+00:00",
+    "exit": 0,
+    "seconds": 1287.085,
+    "log": "Documents\\universal-agent-evidence\\api-verified-1.log",
+    "native_public_evidence": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\universal-agent-evidence\\native-public-39f990a4e4db45b3ab8f1557554831ba"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "id": "service-metadata-auth",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "tests/test_five_tool_http.py",
+    "-k",
+    "snapshot or bad_tokens or all_routes_authenticate_first or cli_help_port_setup",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-builder/service-metadata-temp",
+    "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-builder/service-metadata-auth.xml",
+    "-ra"
+  ],
+  "start_utc": "2026-12-09T11:16:13.432921+00:00",
+  "exit": 0,
+  "counts": {
+    "collected": 29,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 29
+  },
+  "seconds": 3.2810000001918525,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-builder\\service-metadata-auth.log",
+  "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-builder/service-metadata-auth.xml",
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

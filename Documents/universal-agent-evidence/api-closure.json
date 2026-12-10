@@ -1,0 +1,15 @@
+[
+  {
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase2_driver.py",
+      "-ra"
+    ],
+    "started_at": "2026-12-08T09:09:50.351181+00:00",
+    "exit": 1,
+    "seconds": 1437.986,
+    "log": "Documents\\universal-agent-evidence\\api-closure-1.log",
+    "native_public_evidence": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\universal-agent-evidence\\native-public-ccaed06bf5234d4fa69b49179cfa612d"
+  }
+]

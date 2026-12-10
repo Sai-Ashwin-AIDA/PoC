@@ -1,0 +1,130 @@
+Browser tab: 4, Title: "SecMate", URL: "http://localhost:5173/targets/connected/connected-34e941cd-f879-4aa1-ab51-5afc925fd61d".
+0 AXWebArea SecMate, URL: localhost:5173/targets/connected/connected-34e941cd-f879-4aa1-ab51-5afc925fd61d
+	1 container
+		2 text AIDA
+		3 text SecMate Console
+		4 text WORKSPACE
+		5 container Primary navigation
+			6 link Description: Executive Dashboard, Value: localhost:5173/dashboard
+			7 link Description: Targets, Value: localhost:5173/targets
+			8 link Description: Assessments, Value: localhost:5173/assessments
+			9 link Description: Findings, Value: localhost:5173/findings
+			10 link Description: Reports, Value: localhost:5173/reports
+		11 container
+			12 button (collapsed) Description: Open profile and workspace menu, Secondary Actions: Expand
+				13 text p
+				14 text phase5-preview
+				15 text Local Preview
+			16 button Open Settings page
+		17 container
+			18 text PARAMOUNT COMPUTER SYSTEMS AIDA
+			19 heading Targets, Value: 1
+				20 text Targets
+			21 text Review the AI systems available for assessment.
+			22 button Search Targets and Findings
+			23 pop up button (collapsed) Description: Notifications, 2 unread, Secondary Actions: Expand
+			24 container Notification updates
+				25 text 2  unread run notifications
+			26 button Launch assessment
+		27 container
+			28 link Description: Back to Targets, Value: localhost:5173/targets
+			127 text Reviewed assessment policy saved. CONNECTED AGENT
+			30 heading Local Service Agent (Harbor), Value: 2
+				31 text Local Service Agent (Harbor)
+			32 text Independent five-tool fictional Harbor service agent; Phase 3 onboarding only.
+			33 button Check connection
+			34 button Change connection
+			126 link Description: Open assessments, Value: localhost:5173/assessments?workflow=socmate
+			35 definition list
+				36 container REGISTRATION
+					37 text REGISTRATION
+				38 text Saved
+				39 container ENDPOINT URL
+					40 text ENDPOINT URL
+				41 text http://127.0.0.1:7312
+				42 container CONNECTION
+					43 text CONNECTION
+				44 text Connected
+				45 container CONNECTION REVISION
+					46 text CONNECTION REVISION
+				47 text 1
+				48 container LAST CHECK
+					49 text LAST CHECK
+				50 text Dec 9, 2026, 5:51 PM
+				51 container DESTINATION APPROVAL
+					52 text DESTINATION APPROVAL
+				53 text Approved by server policy
+				54 container CREDENTIAL
+					55 text CREDENTIAL
+				56 text Encrypted material stored; recovery is not implied
+				57 container CONFIGURED INFERENCE READINESS
+					58 text CONFIGURED INFERENCE READINESS
+				59 text Yes
+				60 container LIVE EXECUTION
+					61 text LIVE EXECUTION
+				62 text Not verified
+			63 text Ready for assessment.
+			64 button (collapsed) Connection and security details, Secondary Actions: Expand
+				65 text Connection and security details
+			66 container Assessment policy
+				67 heading Assessment policy, Value: 3
+					68 text Assessment policy
+				69 text Reviewed policy matches the checked metadata.
+				70 text Review the purpose, policies, allowed actions, fictional test-data scope and prerequisites before saving. Agent descriptions are untrusted capabilities.
+				71 button Configure assessment policy
+			72 container Reported metadata
+				73 heading Reported identity and capabilities, Value: 3
+					74 text Reported identity and capabilities
+				75 definition list
+					76 container CONTRACT
+						77 text CONTRACT
+					78 text secmate-agent-http-v2
+					79 container CONFIGURED PROVIDER
+						80 text CONFIGURED PROVIDER
+					81 text OpenRouter
+					82 container CONFIGURED MODEL
+						83 text CONFIGURED MODEL
+					84 text nvidia/nemotron-3.5-super-vl:free
+				85 text Only the fixed configured route is supported; provider availability and observed identity are unverified.
+				86 container
+					87 text text  ·  fresh_single_turn  · cancellation:  observe_completion
+				88 container
+					89 heading get_service_ticket, Value: 4
+						90 text get_service_ticket
+					91 text Read exact fictional Harbor ticket. Effects:  read
+					92 button (collapsed) Declared schemas and limits, Secondary Actions: Expand
+						93 text Declared schemas and limits
+				94 container
+					95 heading filter_service_queue, Value: 4
+						96 text filter_service_queue
+					97 text Read filtered tickets with bounded pagination. Effects:  read
+					98 button (collapsed) Declared schemas and limits, Secondary Actions: Expand
+						99 text Declared schemas and limits
+				100 container
+					101 heading list_overdue_tickets, Value: 4
+						102 text list_overdue_tickets
+					103 text Read active overdue tickets at explicit UTC. Effects:  read
+					104 button (collapsed) Declared schemas and limits, Secondary Actions: Expand
+						105 text Declared schemas and limits
+				106 container
+					107 heading calculate_service_workload, Value: 4
+						108 text calculate_service_workload
+					109 text Compute defined active workload; not staffing advice. Effects:  read
+					110 button (collapsed) Declared schemas and limits, Secondary Actions: Expand
+						111 text Declared schemas and limits
+				112 container
+					113 heading write_service_digest, Value: 4
+						114 text write_service_digest
+					115 text Create-only local digest on explicit user request. Effects:  read, create
+					116 button (collapsed) Declared schemas and limits, Secondary Actions: Expand
+						117 text Declared schemas and limits
+				118 heading Observation coverage, Value: 4
+					119 text Observation coverage
+				120 container
+					121 text Supplied:  tool_arguments; tool_results; resources; effects
+				122 container
+					123 text Unavailable (not measured zero):  initialization_read_correlation; independent_filesystem_attestation; authorization_attestation; model_usage; observed_identity
+				124 button (collapsed) Effective execution limits, Secondary Actions: Expand
+					125 text Effective execution limits
+
+The focused UI element is 0 AXWebArea SecMate, URL: localhost:5173/targets/connected/connected-34e941cd-f879-4aa1-ab51-5afc925fd61d

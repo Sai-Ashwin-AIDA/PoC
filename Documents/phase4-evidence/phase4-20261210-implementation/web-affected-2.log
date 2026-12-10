@@ -1,0 +1,98 @@
+
+> secmate-web@0.1.0 test
+> vitest run --run --maxWorkers=4 src/ConnectedTargetOffboarding.test.tsx src/ConnectedTargetPage.test.tsx src/connectedTargetService.test.ts src/TargetsPage.test.tsx src/TargetOnboardingPage.test.tsx src/UniversalConnectedTarget.test.tsx src/ConnectedTargets.routing.test.tsx src/DeepTeamAssessmentPanel.test.tsx src/ConnectedAssessmentResults.test.tsx src/ModulePages.test.tsx --reporter=default --reporter=junit --outputFile=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/web-affected-2.xml
+
+
+ RUN  v5.0.2 C:/Users/AdhithyaKV/PoC/apps/web
+
+ ✓ src/ModulePages.test.tsx (9 tests) 4599ms
+   ✓ ReportsPage deep links (9)
+     ✓ does not substitute another report for an invalid report ID 1301ms
+     ✓ shows the selected report full width before report history 986ms
+     ✓ deletes a generated browser report 690ms
+     ✓ allows an unavailable saved live report to be removed 753ms
+     ✓ makes unavailable saved references selectable for retry or removal instead of phantom counts 412ms
+ ✓ src/ConnectedTargetPage.test.tsx (22 tests) 8308ms
+   ✓ saved connected-target detail (22)
+     ✓ shows checking feedback then replaces a failed status and clears its old error 1313ms
+     ✓ clears the last check confirmation when navigating to a different saved target 354ms
+     ✓ refetches safe detail on revision conflict and requires deliberate resubmission 820ms
+     ✓ trims pasted connection-change URL edges " " and retains an omitted token 414ms
+     ✓ trims pasted connection-change URL edges "\r\n" and retains an omitted token 368ms
+     ✓ trims pasted connection-change URL edges " " and retains an omitted token 359ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 522ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 550ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 489ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 474ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 438ms
+     ✓ sends replacement-token bytes unchanged while trimming only the endpoint 674ms
+ ✓ src/TargetOnboardingPage.test.tsx (13 tests) 14774ms
+   ✓ save-first onboarding (13)
+     ✓ has only four fields; saves once, clears token, navigates without storage or target contact 2232ms
+     ✓ shows sanitized duplicate error and never retries automatically 1396ms
+     ✓ aborts pending ownership and clears the input on unmount 1241ms
+     ✓ accepts a pasted URL with boundary whitespace " " without altering the token 790ms
+     ✓ accepts a pasted URL with boundary whitespace "\r\n" without altering the token 758ms
+     ✓ accepts a pasted URL with boundary whitespace " " without altering the token 767ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1097ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1084ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1176ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1152ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1158ms
+     ✓ does not trim a token with boundary whitespace into a valid credential 1007ms
+     ✓ preserves URL case and base path when pasting at the cursor 902ms
+ ✓ src/DeepTeamAssessmentPanel.test.tsx (30 tests) 21621ms
+   ✓ DeepTeamAssessmentPanel (30)
+     ✓ dispatches a saved registration through the connected namespace using existing controls 1919ms
+     ✓ explains a missing v2 policy and enables a supported launch after reviewed setup is refreshed 740ms
+     ✓ keeps v2 Start disabled when the reviewed profile excludes the selected category 439ms
+     ✓ leaves demo modes visible and submits Expanded unchanged for safe backend rejection 841ms
+     ✓ shows the bound unsupported method reason and sends the exact deliberate selection 1044ms
+     ✓ keeps synthetic setup usable while connected capabilities are unavailable 364ms
+     ✓ restores the exact historical connected method without changing it to the new default 423ms
+     ✓ filters dropdowns, selects profiles, and submits both selected IDs 1559ms
+     ✓ hides out-of-scope profiles 405ms
+     ✓ offers SocMate and fresh Synthetic ChatMate while keeping old RAG targets hidden 711ms
+     ✓ offers the complete fresh experimental catalog and allows an incompatible exact selection 2214ms
+     ✓ reconciles setup coherently on terminal refresh (removed profiles: false) 2779ms
+     ✓ reconciles setup coherently on terminal refresh (removed profiles: true) 3296ms
+     ✓ does not erase references based on an unrelated HTTP 401 error 538ms
+     ✓ retains the pointer through a network failure and restores status on retry 344ms
+     ✓ stops polling and restores setup if the current run disappears from the API 540ms
+     ✓ does not associate a mismatched response or missing audit with a missing source run 770ms
+     ✓ ignores a late missing response from a disposed StrictMode recovery 381ms
+ ✓ src/TargetsPage.test.tsx (15 tests) 5442ms
+   ✓ TargetsPage projection (15)
+     ✓ renders exactly one shared card per API summary and filters the combined list without a false empty state 1595ms
+     ✓ opens SocMate through the same accessible dialog and restores focus 484ms
+     ✓ opens Synthetic ChatMate through the same accessible dialog and restores focus 369ms
+     ✓ shows compact authoritative identity, guardrails, memory and a full-width tool inventory 416ms
+     ✓ supports direct links, unknown IDs, safe Close and Escape while preserving unrelated query parameters 381ms
+     ✓ makes only GET inventory requests, offers onboarding and renders no smoke controls 396ms
+     ✓ combines connected cards with both synthetics, one search/count and separate routing 558ms
+ ✓ src/ConnectedAssessmentResults.test.tsx (5 tests) 2367ms
+   ✓ uses connected readers, preserves original facts after Judge failure and labels unavailable usage 1148ms
+   ✓ opens connected v2 evidence from saved history and reloads through read-only routes 897ms
+ ✓ src/ConnectedTargetOffboarding.test.tsx (7 tests) 2436ms
+   ✓ identifies the disposable target, defaults focus to cancel, traps focus, and cancels without deletion 1048ms
+   ✓ sends one revision-guarded request despite duplicate clicks, locks dialog and invalidates selectors 393ms
+   ✓ shows actionable REVISION_CONFLICT and reconciles without repeating deletion 311ms
+ ✓ src/ConnectedTargets.routing.test.tsx (4 tests) 2260ms
+   ✓ connected targets use the authenticated Targets shell (4)
+     ✓ preserves login return path for /targets/onboard 796ms
+     ✓ loads the lazy onboarding page inside the existing shell 531ms
+     ✓ loads safe detail without a metadata check on navigation 729ms
+ ✓ src/connectedTargetService.test.ts (2 tests) 33ms
+ ✓ src/UniversalConnectedTarget.test.tsx (1 test) 1009ms
+   ✓ renders arbitrary v2 tools and requires operator policy review before a save 1003ms
+
+ Test Files  10 passed (10)
+      Tests  108 passed (108)
+   Start at  12:43:38
+   Duration  46.36s (environment 42%, tests 37%, setup 11%, transform 5%, import 5%)
+
+Environment  jsdom was created 10 times · 70.42s total, 42% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JUNIT report written to C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/web-affected-2.xml

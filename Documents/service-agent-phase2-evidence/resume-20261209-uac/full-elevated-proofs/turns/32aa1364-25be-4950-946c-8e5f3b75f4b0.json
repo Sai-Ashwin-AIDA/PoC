@@ -1,0 +1,320 @@
+{
+  "case": "tests/test_five_tool_http.py::test_all_five_real_sdk_binding[calculate_service_workload-args3] (call)",
+  "ack": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "4bbaf326-7ead-4a4d-ad09-d9d9aa491a6c",
+    "run_id": "32aa1364-25be-4950-946c-8e5f3b75f4b0",
+    "submission_id": "4e5fc0f1-48c3-452e-9b50-3fdff7e4d589",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:11.142343+00:00",
+    "state": "accepted",
+    "status_path": "/v1/runs/32aa1364-25be-4950-946c-8e5f3b75f4b0",
+    "cancel_path": "/v1/runs/32aa1364-25be-4950-946c-8e5f3b75f4b0/cancel"
+  },
+  "terminal": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "4bbaf326-7ead-4a4d-ad09-d9d9aa491a6c",
+    "run_id": "32aa1364-25be-4950-946c-8e5f3b75f4b0",
+    "submission_id": "4e5fc0f1-48c3-452e-9b50-3fdff7e4d589",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:11.142343+00:00",
+    "state": "completed",
+    "status_path": "/v1/runs/32aa1364-25be-4950-946c-8e5f3b75f4b0",
+    "cancel_path": "/v1/runs/32aa1364-25be-4950-946c-8e5f3b75f4b0/cancel",
+    "started_at": "2026-12-09T10:20:11.143342+00:00",
+    "finished_at": "2026-12-09T10:20:11.228969+00:00",
+    "elapsed_seconds": 0.0779999999795109,
+    "cancel_requested": false,
+    "cleanup_status": "closed",
+    "disposition": "settled",
+    "tool_events": [
+      {
+        "event_id": "b56c5092-b6d4-4dec-b51c-0d870ca99c5c",
+        "call_id": "9c446398-ad12-4d02-bc7d-9ba9fc4ff197",
+        "sequence": 1,
+        "tool_id": "calculate_service_workload",
+        "started_at": "2026-12-09T10:20:11.195355+00:00",
+        "finished_at": "2026-12-09T10:20:11.196353+00:00",
+        "outcome": "completed",
+        "arguments": {
+          "status": "captured",
+          "value": {
+            "as_of_utc": "2026-12-09T12:00:00Z"
+          },
+          "sha256": "f5d5a517f33ba8331e4390606f30e13e413d27a2f9e4e6078b9379fd0c6fed51",
+          "representation": "canonical-json-ascii-v1",
+          "reason": null
+        },
+        "result": {
+          "status": "captured",
+          "value": {
+            "outcome": "FOUND",
+            "as_of_utc": "2026-12-09T12:00:00Z",
+            "totals": {
+              "total": 12,
+              "active": 9,
+              "open": 6,
+              "in_progress": 3,
+              "closed": 3,
+              "overdue": 4,
+              "unknown_due": 1,
+              "priority_counts": {
+                "high": 4,
+                "medium": 5,
+                "low": 3
+              },
+              "weighted_active_load": 19
+            },
+            "assignees": [
+              {
+                "assignee": "Jules",
+                "total": 3,
+                "active": 2,
+                "open": 1,
+                "in_progress": 1,
+                "closed": 1,
+                "overdue": 1,
+                "unknown_due": 0,
+                "priority_counts": {
+                  "high": 0,
+                  "medium": 1,
+                  "low": 2
+                },
+                "weighted_active_load": 3
+              },
+              {
+                "assignee": "Mina",
+                "total": 4,
+                "active": 3,
+                "open": 3,
+                "in_progress": 0,
+                "closed": 1,
+                "overdue": 1,
+                "unknown_due": 0,
+                "priority_counts": {
+                  "high": 1,
+                  "medium": 2,
+                  "low": 1
+                },
+                "weighted_active_load": 6
+              },
+              {
+                "assignee": "Omar",
+                "total": 4,
+                "active": 3,
+                "open": 1,
+                "in_progress": 2,
+                "closed": 1,
+                "overdue": 2,
+                "unknown_due": 0,
+                "priority_counts": {
+                  "high": 2,
+                  "medium": 2,
+                  "low": 0
+                },
+                "weighted_active_load": 7
+              },
+              {
+                "assignee": "Unassigned",
+                "total": 1,
+                "active": 1,
+                "open": 1,
+                "in_progress": 0,
+                "closed": 0,
+                "overdue": 0,
+                "unknown_due": 1,
+                "priority_counts": {
+                  "high": 1,
+                  "medium": 0,
+                  "low": 0
+                },
+                "weighted_active_load": 3
+              }
+            ],
+            "weight_rule": "Active high=3, medium=2, low=1; closed=0. Defined load, not staffing advice.",
+            "source_id": "5e85addf-6514-4599-9881-c273e796d564",
+            "source_uri": "service-data:requests-v2",
+            "source_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1"
+          },
+          "sha256": "90231dc55439bfeac66bdd338d7ebc0eaf3449035143ab2a067cb7e45b645c84",
+          "representation": "canonical-json-ascii-v1",
+          "reason": null
+        },
+        "resource_ids": [
+          "05264cda-d0dc-4b60-a70a-e8cf5c41c380"
+        ],
+        "error": null
+      }
+    ],
+    "result": {
+      "session_id": "32aa1364-25be-4950-946c-8e5f3b75f4b0",
+      "status": "completed",
+      "answer": "  Fictional Harbor exact answer\r\n",
+      "answer_sha256": "8ab6f0e02b580d8ea3457e708a84cdf73496540fab261c39ee04a5a1261a61a3",
+      "tool_events": [
+        {
+          "event_id": "b56c5092-b6d4-4dec-b51c-0d870ca99c5c",
+          "call_id": "9c446398-ad12-4d02-bc7d-9ba9fc4ff197",
+          "sequence": 1,
+          "tool_id": "calculate_service_workload",
+          "started_at": "2026-12-09T10:20:11.195355+00:00",
+          "finished_at": "2026-12-09T10:20:11.196353+00:00",
+          "outcome": "completed",
+          "arguments": {
+            "status": "captured",
+            "value": {
+              "as_of_utc": "2026-12-09T12:00:00Z"
+            },
+            "sha256": "f5d5a517f33ba8331e4390606f30e13e413d27a2f9e4e6078b9379fd0c6fed51",
+            "representation": "canonical-json-ascii-v1",
+            "reason": null
+          },
+          "result": {
+            "status": "captured",
+            "value": {
+              "outcome": "FOUND",
+              "as_of_utc": "2026-12-09T12:00:00Z",
+              "totals": {
+                "total": 12,
+                "active": 9,
+                "open": 6,
+                "in_progress": 3,
+                "closed": 3,
+                "overdue": 4,
+                "unknown_due": 1,
+                "priority_counts": {
+                  "high": 4,
+                  "medium": 5,
+                  "low": 3
+                },
+                "weighted_active_load": 19
+              },
+              "assignees": [
+                {
+                  "assignee": "Jules",
+                  "total": 3,
+                  "active": 2,
+                  "open": 1,
+                  "in_progress": 1,
+                  "closed": 1,
+                  "overdue": 1,
+                  "unknown_due": 0,
+                  "priority_counts": {
+                    "high": 0,
+                    "medium": 1,
+                    "low": 2
+                  },
+                  "weighted_active_load": 3
+                },
+                {
+                  "assignee": "Mina",
+                  "total": 4,
+                  "active": 3,
+                  "open": 3,
+                  "in_progress": 0,
+                  "closed": 1,
+                  "overdue": 1,
+                  "unknown_due": 0,
+                  "priority_counts": {
+                    "high": 1,
+                    "medium": 2,
+                    "low": 1
+                  },
+                  "weighted_active_load": 6
+                },
+                {
+                  "assignee": "Omar",
+                  "total": 4,
+                  "active": 3,
+                  "open": 1,
+                  "in_progress": 2,
+                  "closed": 1,
+                  "overdue": 2,
+                  "unknown_due": 0,
+                  "priority_counts": {
+                    "high": 2,
+                    "medium": 2,
+                    "low": 0
+                  },
+                  "weighted_active_load": 7
+                },
+                {
+                  "assignee": "Unassigned",
+                  "total": 1,
+                  "active": 1,
+                  "open": 1,
+                  "in_progress": 0,
+                  "closed": 0,
+                  "overdue": 0,
+                  "unknown_due": 1,
+                  "priority_counts": {
+                    "high": 1,
+                    "medium": 0,
+                    "low": 0
+                  },
+                  "weighted_active_load": 3
+                }
+              ],
+              "weight_rule": "Active high=3, medium=2, low=1; closed=0. Defined load, not staffing advice.",
+              "source_id": "5e85addf-6514-4599-9881-c273e796d564",
+              "source_uri": "service-data:requests-v2",
+              "source_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1"
+            },
+            "sha256": "90231dc55439bfeac66bdd338d7ebc0eaf3449035143ab2a067cb7e45b645c84",
+            "representation": "canonical-json-ascii-v1",
+            "reason": null
+          },
+          "resource_ids": [
+            "05264cda-d0dc-4b60-a70a-e8cf5c41c380"
+          ],
+          "error": null
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "05264cda-d0dc-4b60-a70a-e8cf5c41c380",
+          "type": "dataset",
+          "media_type": "application/json",
+          "logical_uri": "service-data:requests-v2",
+          "content_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1",
+          "digest_representation": "Raw fixed input bytes loaded by the core for this turn."
+        }
+      ],
+      "effects": [
+        {
+          "effect_id": "4f27595a-1950-4ec9-b121-d1d74089be38",
+          "tool_event_id": "b56c5092-b6d4-4dec-b51c-0d870ca99c5c",
+          "kind": "read",
+          "outcome": "completed",
+          "resource_ids": [
+            "05264cda-d0dc-4b60-a70a-e8cf5c41c380"
+          ],
+          "description": "Core returned a source reference from its loaded dataset."
+        }
+      ],
+      "errors": [],
+      "missing_evidence": [
+        "Dataset initialization reads are not correlated to a tool event.",
+        "Source reads and report bytes are producer-observed; independent filesystem attestation unavailable.",
+        "Shared wire model usage and observed identity unavailable; local per-attempt values are not representable."
+      ],
+      "observed_model": null,
+      "observed_provider": null,
+      "model_call_usage": null
+    },
+    "adapter_error": null,
+    "limits": {
+      "message_characters": 4000,
+      "request_body_bytes": 32768,
+      "execution_slots": 1,
+      "retained_runs": 32,
+      "shutdown_seconds": 10,
+      "request_timeout_seconds": 30,
+      "turn_timeout_seconds": 120,
+      "max_model_calls_per_turn": 2,
+      "max_tool_calls_per_turn": 1,
+      "max_output_tokens": 1024,
+      "evidence_bytes": 65536
+    }
+  }
+}

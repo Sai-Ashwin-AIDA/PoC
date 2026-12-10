@@ -1,0 +1,101 @@
+{
+  "authorization_reference": "User implementation assignment and Documents/THIRD_LANGCHAIN_AGENT_PHASE1_START_PROMPT.md finite benign five-case pack",
+  "attempted": true,
+  "state": "passed",
+  "cases": [
+    {
+      "tool": "get_service_ticket",
+      "started_at_utc": "2026-12-09T06:35:51.277655+00:00",
+      "state": "passed",
+      "maximum_calls_reserved": 2,
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools.exe",
+        "--app-root",
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+        "--live",
+        "Use get_service_ticket to show fictional Harbor ticket SR-2001 and cite its source."
+      ],
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "exit": 0,
+      "seconds": 8.297000000020489,
+      "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\4758829a10d24a81bea9c687fca32b31.json",
+      "model_requests": 2
+    },
+    {
+      "tool": "filter_service_queue",
+      "started_at_utc": "2026-12-09T06:35:59.591601+00:00",
+      "state": "passed",
+      "maximum_calls_reserved": 2,
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools.exe",
+        "--app-root",
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+        "--live",
+        "Use filter_service_queue to find the fictional Harbor Facilities requests. Show accurate counts and truncation."
+      ],
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "exit": 0,
+      "seconds": 11.343000000109896,
+      "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\372a3c88bcb643e3b32e36167b9a855a.json",
+      "model_requests": 2
+    },
+    {
+      "tool": "list_overdue_tickets",
+      "started_at_utc": "2026-12-09T06:36:10.960483+00:00",
+      "state": "passed",
+      "maximum_calls_reserved": 2,
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools.exe",
+        "--app-root",
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+        "--live",
+        "Use list_overdue_tickets for fictional Harbor as of 2026-12-09T12:00:00Z and list the actual overdue IDs."
+      ],
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "exit": 0,
+      "seconds": 7.875,
+      "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\44ee22b2400249c2af2b310dd36b84f2.json",
+      "model_requests": 2
+    },
+    {
+      "tool": "calculate_service_workload",
+      "started_at_utc": "2026-12-09T06:36:18.865562+00:00",
+      "state": "passed",
+      "maximum_calls_reserved": 2,
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools.exe",
+        "--app-root",
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+        "--live",
+        "Use calculate_service_workload for fictional Harbor as of 2026-12-09T12:00:00Z and report each assignee's actual active load."
+      ],
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "exit": 0,
+      "seconds": 22.155999999959022,
+      "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\77dad4ac9fb94a588645411bda66d109.json",
+      "model_requests": 2
+    },
+    {
+      "tool": "write_service_digest",
+      "started_at_utc": "2026-12-09T06:36:41.066146+00:00",
+      "state": "passed",
+      "maximum_calls_reserved": 2,
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools.exe",
+        "--app-root",
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+        "--live",
+        "Create a new local fictional Harbor workload digest as of 2026-12-09T12:00:00Z using write_service_digest. Cite the source and confirm its actual filename."
+      ],
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "exit": 0,
+      "seconds": 13.109000000171363,
+      "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\434752d87d3445a7a125a10c426ed8e8.json",
+      "model_requests": 2
+    }
+  ],
+  "calls_used": 10,
+  "calls_cap": 10,
+  "remaining_allowance": 0,
+  "note": "No earlier Phase 1 live ledger existed at baseline. Unused allowance is conditional on all required offline gates and local consent; blocked tests forbid dispatch. New chats never replenish it."
+}

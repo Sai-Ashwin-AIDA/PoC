@@ -1,0 +1,42 @@
+{
+  "at_utc": "2026-12-10T06:26:54.411280+00:00",
+  "scope": "Documentation only; Phase 3 operator acceptance and Phase 4 plan, not implementation",
+  "files": [
+    {
+      "path": "Documents/phase4.md",
+      "bytes": 15870,
+      "sha256": "094a202ea77d6ed533d63858c4cfaa9dea5ca06c9f1b198800791bd7b070d4ad"
+    },
+    {
+      "path": "Documents/PHASE4_START_PROMPT.md",
+      "bytes": 2390,
+      "sha256": "642fbd76bd415307f4ea429a4489ac86a9242fe0cfeaa37ac4c8c8d478eed5f6"
+    },
+    {
+      "path": "Documents/PHASE4_UI_COPY_REVIEW.md",
+      "bytes": 5971,
+      "sha256": "968f4802963faca1824df6026a004e2c7c80e068fcd28c270c3f01ff5b7ae58e"
+    },
+    {
+      "path": "Documents/Phase3_results.md",
+      "bytes": 101511,
+      "sha256": "6e9663973855dc0473975865870000260f1686022277695cd700d9c9d9744a58"
+    },
+    {
+      "path": "Documents/phase4-planning-20261210/phase4.before.md",
+      "bytes": 48417,
+      "sha256": "7f5467d1ad247f21ea0f3b4cc47974d7b25152850667492db78520c2a41975fc"
+    },
+    {
+      "path": "Documents/phase4-planning-20261210/PHASE4_START_PROMPT.before.md",
+      "bytes": 6117,
+      "sha256": "d1e93f2dfcd6b03a15ac1fe0a66ae003ed754825c4b8d00cad6b87639df87db0"
+    }
+  ],
+  "links_and_document_whitespace": "PASS",
+  "acceptance_rows": 11,
+  "pending_ui_review_items": 10,
+  "application_tests": "Not run: no application source changes in this planning turn",
+  "frontend_cleanup_authorized": false,
+  "provider_or_target_calls": 0
+}

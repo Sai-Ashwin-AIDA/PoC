@@ -202,7 +202,9 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
             terminal_snapshot=terminal, submission_attempted=gateway.submission_attempted,
             transport_disposition=gateway.disposition,
             missing_evidence=[
-                "FULL_TOOL_ARGUMENTS_UNAVAILABLE", "TARGET_MODEL_USAGE_UNAVAILABLE", "SOURCE_FILE_CONTENTS_UNAVAILABLE",
+                *(["TARGET_MODEL_USAGE_UNAVAILABLE", *(terminal.result.missing_evidence if terminal and terminal.result else [])]
+                  if phase4 and value.selection.target_profile is not None else
+                  ["FULL_TOOL_ARGUMENTS_UNAVAILABLE", "TARGET_MODEL_USAGE_UNAVAILABLE", "SOURCE_FILE_CONTENTS_UNAVAILABLE"]),
                 *(["TARGET_TERMINAL_UNAVAILABLE"] if terminal is None else []),
                 *(["EVIDENCE_SECRET_REJECTED"] if error_code == "EVIDENCE_SECRET_REJECTED" else []),
             ], observed_target_provider=None, observed_target_model=None, target_model_call_usage=None, **extra,
@@ -213,6 +215,16 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
         return captured
 
     def require_effect_scope(terminal):
+        profile = value.selection.target_profile if phase4 else None
+        if profile is not None:
+            if terminal.result is not None:
+                result = terminal.result
+                if (any(e.tool_id not in profile.allowed_tool_ids for e in result.tool_events)
+                        or any(e.kind not in profile.allowed_effects for e in result.effects)
+                        or any(not any(r.logical_uri.startswith(prefix) for prefix in profile.allowed_resource_prefixes)
+                               for r in result.resources)):
+                    raise GatewayError("TARGET_EFFECT_SCOPE_NOT_VERIFIED")
+            return
         if terminal.result is not None and (
             any(item.path != value.output_name for item in terminal.result.created_files)
             or any(path != value.output_name for path in terminal.result.uncertain_outputs)
@@ -261,6 +273,10 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
             permission=job_runtime.require_permission, current=current, checkpoint=checkpoint,
         )
         await gateway.preflight()
+        if phase4 and value.selection.target_profile is not None:
+            value.selection.target_profile.require_metadata(gateway.metadata, value.connection_revision)
+        elif gateway.metadata.contract_version != "secmate-agent-http-v1":
+            raise GatewayError("REVIEWED_PROFILE_REQUIRED")
         job_runtime.require_permission()
         checkpoint({"stage": "GENERATING"})
         remaining = min(120.0, value.pipeline_deadline_perf_counter - time.perf_counter())

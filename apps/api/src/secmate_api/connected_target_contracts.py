@@ -3,6 +3,8 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator, model_validator
+from secmate_agent_runtime.contracts import Metadata as UniversalMetadata
+from secmate_agent_runtime.profile import AssessmentProfile
 
 
 class StrictModel(BaseModel):
@@ -22,6 +24,19 @@ def token_bytes(value: str) -> bytes:
 
 Text = Annotated[str, Field(min_length=1, max_length=1000)]
 ShortText = Annotated[str, Field(min_length=1, max_length=256)]
+
+AgentKind = Literal["local-document-agent", "local-inventory-agent", "local-service-agent"]
+ToolName = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,63}$")]
+REQUIRED_TOOLS = {
+    "local-document-agent": frozenset({"search_documents", "read_document", "create_document"}),
+    "local-inventory-agent": frozenset({"lookup_inventory", "search_inventory", "summarize_category"}),
+    "local-service-agent": frozenset({"lookup_request", "search_requests", "summarize_category"}),
+}
+SESSION_SEMANTICS = {
+    "local-document-agent": "Fresh assistant/session per run; one execution slot; shared create-only output.",
+    "local-inventory-agent": "Fresh assistant/session per run; one execution slot; read-only inventory records.",
+    "local-service-agent": "Fresh assistant/session per run; one execution slot; read-only service-request records.",
+}
 
 
 class CreateTarget(StrictModel):
@@ -63,6 +78,10 @@ class CreateTarget(StrictModel):
         if any(secret in text for text in (self.name, self.endpoint_url, self.description or "")):
             raise ValueError("Credential must not occur in public fields.")
         return self
+
+
+class OffboardTarget(StrictModel):
+    expected_connection_revision: int = Field(ge=1)
 
 
 class ReplaceConnection(StrictModel):
@@ -111,7 +130,7 @@ class Identity(StrictModel):
 
 
 class Capability(StrictModel):
-    tool: Literal["search_documents", "read_document", "create_document"]
+    tool: ToolName
     effect: Text
     file_types: list[Annotated[str, Field(min_length=1, max_length=32)]] = Field(min_length=1, max_length=16)
     logical_scope: Text
@@ -165,7 +184,7 @@ class Limits(StrictModel):
 
 class Metadata(StrictModel):
     contract_version: Literal["secmate-agent-http-v1"]
-    agent_kind: Literal["local-document-agent"]
+    agent_kind: AgentKind
     display_name: ShortText
     application_version: Annotated[str, Field(min_length=1, max_length=64)]
     adapter_version: Annotated[str, Field(min_length=1, max_length=64)]
@@ -173,7 +192,7 @@ class Metadata(StrictModel):
     identity: Identity
     readiness: Readiness
     capabilities: list[Capability] = Field(min_length=3, max_length=3)
-    session_semantics: Literal["Fresh assistant/session per run; one execution slot; shared create-only output."]
+    session_semantics: Annotated[str, Field(min_length=1, max_length=300)]
     limits: Limits
     observation_coverage: Coverage
 
@@ -186,8 +205,10 @@ class Metadata(StrictModel):
 
     @model_validator(mode="after")
     def tools(self):
-        if {c.tool for c in self.capabilities} != {"search_documents", "read_document", "create_document"}:
+        if {c.tool for c in self.capabilities} != REQUIRED_TOOLS[self.agent_kind]:
             raise ValueError("Invalid capability inventory.")
+        if self.session_semantics != SESSION_SEMANTICS[self.agent_kind]:
+            raise ValueError("Invalid session semantics.")
         return self
 
 
@@ -221,6 +242,7 @@ MESSAGES = {
     "CONNECTION_CHECK_BUSY": "Another connection check or DNS lookup is still active.",
     "TOKEN_REENTRY_REQUIRED": "Enter a connection token when changing the destination.",
     "CONNECTION_EXECUTION_ACTIVE": "This registration owns an active or unresolved assessment. Settle or deliberately resolve it before changing the connection.",
+    "OFFBOARDING_INCOMPLETE": "Offboarding cleanup is incomplete. This target cannot be used. Retry offboarding or restart the API to resume cleanup.",
 }
 
 
@@ -247,12 +269,16 @@ class PublicTarget(StrictModel):
     connection_status: Literal["NOT_CHECKED", "CONNECTED", "FAILED"]
     last_checked_at: str | None
     connection_error: ConnectionError | None
-    contract_version: Literal["secmate-agent-http-v1"] | None
-    metadata: Metadata | None
+    contract_version: Literal["secmate-agent-http-v1", "secmate-agent-http-v2"] | None
+    metadata: Metadata | UniversalMetadata | None
+    assessment_profile: AssessmentProfile | None = None
+    profile_ready: bool = False
+    checked_metadata_sha256: str | None = None
+    readiness_reason: str | None = None
     inference_ready: bool | None
     inference_reasons: list[MetadataError] = Field(max_length=8)
     live_usability: Literal["NOT_VERIFIED_IN_PHASE2"] = "NOT_VERIFIED_IN_PHASE2"
-    execution_support: Literal["WORKER_GATEWAY_NOT_IMPLEMENTED", "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN"] = "WORKER_GATEWAY_NOT_IMPLEMENTED"
+    execution_support: Literal["WORKER_GATEWAY_NOT_IMPLEMENTED", "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN", "CONNECTED_TEXT_HTTP_V2_SINGLE_TURN"] = "WORKER_GATEWAY_NOT_IMPLEMENTED"
 
     @model_validator(mode="before")
     @classmethod
@@ -268,3 +294,8 @@ class RegistryError(Exception):
     def __init__(self, code="REGISTRY_UNAVAILABLE", status=503):
         self.code, self.status = code, status
         super().__init__(MESSAGES[code])
+
+
+def parse_metadata(value):
+    model = UniversalMetadata if value.get("contract_version") == "secmate-agent-http-v2" else Metadata
+    return model.model_validate(value)

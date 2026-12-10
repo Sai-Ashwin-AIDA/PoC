@@ -21,7 +21,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         settings = load_adapter_settings(arguments.app_root)
         import uvicorn
-        from .http_adapter import create_app
+        from .http_v2 import create_app
 
         diagnostics = DiagnosticLog(arguments.app_root)
         app = create_app(settings, diagnostics=diagnostics)

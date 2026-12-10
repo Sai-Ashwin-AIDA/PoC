@@ -1,0 +1,17 @@
+
+> secmate-web@0.1.0 test
+> vitest run --run --maxWorkers=4
+
+
+ RUN  v5.0.2 C:/Users/AdhithyaKV/PoC/apps/web
+
+
+ Test Files  46 passed (46)
+      Tests  609 passed (609)
+   Start at  12:04:23
+   Duration  96.39s (environment 57%, tests 26%, setup 12%, import 4%, transform 1%)
+
+Environment  jsdom was created 46 times · 204.05s total, 57% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

@@ -1,0 +1,9 @@
+Browser tab: 1, Title: "SecMate", URL: "http://localhost:5173/assessments?workflow=socmate&connected=connected-assessment-3751a768-023d-44db-8d82-dfad94e0d752".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~						43 combo box (expanded) Target, Value: Doc Agent, Secondary Actions: Collapse
++						162 list Target
++							163 SocMate
++							164 Synthetic ChatMate
++							165 (selected) Doc Agent
++							166 Inventory agent
+The focused UI element is 43 combo box (expanded) Target, Value: Doc Agent, Secondary Actions: Collapse

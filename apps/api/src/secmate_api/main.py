@@ -80,6 +80,7 @@ async def lifespan(application):
         chatmate_runs._load_records()
         synthetic_chatmate_smoke.load_records()
         try:
+            connected_target_service.recover_offboarding()
             connected_assessment_service.initialize()
         except (RunStoreError, RegistryError):
             # A connected storage fault must not reset it or disable old targets.

@@ -1,0 +1,164 @@
+C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+...............FFFFF...                                                  [100%]
+================================== FAILURES ===================================
+__________ test_durable_execution_ownership_blocks_removal[PREPARED] __________
+tests\test_connected_target_offboarding.py:139: in test_durable_execution_ownership_blocks_removal
+    job = guard.ledger.prepare("test-owned-run", "CONNECTED_TARGET", service.store.directory / "fake-runs")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_connected_targets.py:28: in forbidden
+    pytest.fail("Unexpected runtime/network integration")
+E   Failed: Unexpected runtime/network integration
+__________ test_durable_execution_ownership_blocks_removal[RUNNING] ___________
+tests\test_connected_target_offboarding.py:139: in test_durable_execution_ownership_blocks_removal
+    job = guard.ledger.prepare("test-owned-run", "CONNECTED_TARGET", service.store.directory / "fake-runs")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_connected_targets.py:28: in forbidden
+    pytest.fail("Unexpected runtime/network integration")
+E   Failed: Unexpected runtime/network integration
+_________ test_durable_execution_ownership_blocks_removal[UNCERTAIN] __________
+tests\test_connected_target_offboarding.py:139: in test_durable_execution_ownership_blocks_removal
+    job = guard.ledger.prepare("test-owned-run", "CONNECTED_TARGET", service.store.directory / "fake-runs")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_connected_targets.py:28: in forbidden
+    pytest.fail("Unexpected runtime/network integration")
+E   Failed: Unexpected runtime/network integration
+_________ test_durable_execution_ownership_blocks_removal[PUBLISHING] _________
+tests\test_connected_target_offboarding.py:139: in test_durable_execution_ownership_blocks_removal
+    job = guard.ledger.prepare("test-owned-run", "CONNECTED_TARGET", service.store.directory / "fake-runs")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_connected_targets.py:28: in forbidden
+    pytest.fail("Unexpected runtime/network integration")
+E   Failed: Unexpected runtime/network integration
+________ test_durable_execution_ownership_blocks_removal[RECONCILING] _________
+tests\test_connected_target_offboarding.py:139: in test_durable_execution_ownership_blocks_removal
+    job = guard.ledger.prepare("test-owned-run", "CONNECTED_TARGET", service.store.directory / "fake-runs")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_connected_targets.py:28: in forbidden
+    pytest.fail("Unexpected runtime/network integration")
+E   Failed: Unexpected runtime/network integration
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_connected_target_offboarding.py::test_durable_execution_ownership_blocks_removal[PREPARED]
+FAILED tests/test_connected_target_offboarding.py::test_durable_execution_ownership_blocks_removal[RUNNING]
+FAILED tests/test_connected_target_offboarding.py::test_durable_execution_ownership_blocks_removal[UNCERTAIN]
+FAILED tests/test_connected_target_offboarding.py::test_durable_execution_ownership_blocks_removal[PUBLISHING]
+FAILED tests/test_connected_target_offboarding.py::test_durable_execution_ownership_blocks_removal[RECONCILING]
+5 failed, 18 passed, 1 warning in 15.46s

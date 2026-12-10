@@ -1,0 +1,42 @@
+{
+  "service_token_established": true,
+  "cryptographic_random_bits": 384,
+  "provider_token_different": true,
+  "other_runtime_adapters_rejected_service_token": [
+    {
+      "port": 7310,
+      "method": "GET",
+      "path": "/v1/metadata",
+      "status": 401,
+      "provider_requests": 0
+    },
+    {
+      "port": 7311,
+      "method": "GET",
+      "path": "/v1/metadata",
+      "status": 401,
+      "provider_requests": 0
+    }
+  ],
+  "other_adapter_private_configs_read": false,
+  "provider_and_other_private_settings_preserved": true,
+  "tracing_or_consent_changed": false,
+  "changed_private_keys": [
+    "local-service-agent/.env:LOCAL_SERVICE_AGENT_ADAPTER_TOKEN",
+    "apps/api/.env:SECMATE_TARGET_ALLOWED_DESTINATIONS"
+  ],
+  "previous_approved_origins": [
+    "http://127.0.0.1:7310",
+    "http://127.0.0.1:7311"
+  ],
+  "configured_approved_origins": [
+    "http://127.0.0.1:7310",
+    "http://127.0.0.1:7311",
+    "http://127.0.0.1:7312"
+  ],
+  "origin_human_approval_reused": true,
+  "running_api_policy_loaded": false,
+  "private_values_or_hashes_retained": false,
+  "provider_requests": 0,
+  "target_runs": 0
+}

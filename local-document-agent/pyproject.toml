@@ -9,6 +9,7 @@ description = "Independent bounded LangChain document assistant with a local CLI
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "secmate-agent-runtime==0.1.0",
     "langchain==1.5.2",
     "langchain-core==1.8.4",
     "langgraph==1.2.16",
@@ -34,3 +35,6 @@ packages = ["src/local_document_agent"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-config --strict-markers"
+
+[tool.uv.sources]
+secmate-agent-runtime = { path = "../shared/secmate-agent-runtime", editable = true }

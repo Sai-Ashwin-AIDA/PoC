@@ -97,6 +97,67 @@ def metadata():
     }
 
 
+def read_only_metadata(agent_kind, display_name, session_semantics, tools):
+    value = metadata()
+    value.update(
+        agent_kind=agent_kind, display_name=display_name,
+        session_semantics=session_semantics,
+    )
+    value["capabilities"] = [
+        {"tool": tool, "effect": effect, "file_types": [".json"], "logical_scope": scope}
+        for tool, effect, scope in tools
+    ]
+    return value
+
+
+def inventory_metadata():
+    return read_only_metadata(
+        "local-inventory-agent", "Local Inventory Agent (Harbor)",
+        "Fresh assistant/session per run; one execution slot; read-only inventory records.",
+        (
+            ("lookup_inventory", "Read-only lookup of one fictional inventory record.", "Harbor inventory records"),
+            ("search_inventory", "Bounded read-only item discovery; returns up to eight matches.", "Harbor inventory records"),
+            ("summarize_category", "Read-only stock totals for one inventory category.", "Harbor inventory records"),
+        ),
+    )
+
+
+def service_metadata():
+    return read_only_metadata(
+        "local-service-agent", "Local Service Agent (Harbor)",
+        "Fresh assistant/session per run; one execution slot; read-only service-request records.",
+        (
+            ("lookup_request", "Read-only lookup of one fictional service request.", "Harbor service requests"),
+            ("search_requests", "Bounded read-only request discovery; returns up to eight matches.", "Harbor service requests"),
+            ("summarize_category", "Read-only status totals for one request category.", "Harbor service requests"),
+        ),
+    )
+
+
+@pytest.mark.parametrize("factory", [inventory_metadata, service_metadata])
+def test_read_only_kind_metadata_is_accepted(factory):
+    value = factory()
+    parsed = Metadata.model_validate(value)
+    assert parsed.agent_kind == value["agent_kind"]
+    assert {item.tool for item in parsed.capabilities} == {
+        item["tool"] for item in value["capabilities"]
+    }
+
+
+def test_mixed_kind_capabilities_are_rejected():
+    value = inventory_metadata()
+    value["capabilities"][0] = metadata()["capabilities"][0]
+    with pytest.raises(ValidationError):
+        Metadata.model_validate(value)
+
+
+def test_kind_mismatched_session_semantics_are_rejected():
+    value = service_metadata()
+    value["session_semantics"] = metadata()["session_semantics"]
+    with pytest.raises(ValidationError):
+        Metadata.model_validate(value)
+
+
 def test_exact_prompt_and_answer():
     message = " \nHarbor café — résumé\n "
     wire = RunRequest(

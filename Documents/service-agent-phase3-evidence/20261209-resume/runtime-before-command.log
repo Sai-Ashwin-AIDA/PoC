@@ -1,0 +1,1 @@
+{"evidence": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\runtime-before.json", "public_gets": [{"method": "GET", "path": "/api/v1/connected-targets", "status": 200}, {"method": "GET", "path": "/api/v1/connected-assessments/capabilities", "status": 200}], "service_registration_ids": [], "database_count": 4, "active_jobs": []}

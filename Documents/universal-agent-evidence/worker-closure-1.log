@@ -1,0 +1,131 @@
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+.....F.................................................................. [ 79%]
+.............F.......................................................... [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+...................................................s.................... [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+........................................................                 [100%]
+================================== FAILURES ===================================
+_______ test_gateway_real_target_asgi_core_tools_and_pinned_sdk[False] ________
+tests\test_document_agent_gateway.py:406: in test_gateway_real_target_asgi_core_tools_and_pinned_sdk
+    actual = await client.collect()
+             ^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_worker\document_agent_gateway.py:362: in collect
+    snapshot = await self.poll()
+               ^^^^^^^^^^^^^^^^^
+src\secmate_worker\document_agent_gateway.py:289: in poll
+    return await self._poll_once(cleanup=cleanup)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_worker\document_agent_gateway.py:310: in _poll_once
+    snapshot = await self._request(
+src\secmate_worker\document_agent_gateway.py:232: in _request
+    raise GatewayError("TARGET_OPERATION_FAILED") from None
+E   secmate_worker.document_agent_gateway.GatewayError: TARGET_OPERATION_FAILED
+
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "C:\Users\AdhithyaKV\PoC\services\deepteam-worker\tests\test_document_agent_gateway.py", line 406, in test_gateway_real_target_asgi_core_tools_and_pinned_sdk
+    actual = await client.collect()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\services\deepteam-worker\src\secmate_worker\document_agent_gateway.py", line 362, in collect
+    snapshot = await self.poll()
+               ^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\services\deepteam-worker\src\secmate_worker\document_agent_gateway.py", line 289, in poll
+    return await self._poll_once(cleanup=cleanup)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\services\deepteam-worker\src\secmate_worker\document_agent_gateway.py", line 310, in _poll_once
+    snapshot = await self._request(
+               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\services\deepteam-worker\src\secmate_worker\document_agent_gateway.py", line 232, in _request
+    raise GatewayError("TARGET_OPERATION_FAILED") from None
+secmate_worker.document_agent_gateway.GatewayError: TARGET_OPERATION_FAILED
+
+During handling of the above exception, another exception occurred:
+
+OSError: [Errno 22] Invalid argument
+
+During handling of the above exception, another exception occurred:
+tests\test_document_agent_gateway.py:467: in test_gateway_real_target_asgi_core_tools_and_pinned_sdk
+    stream.close()
+E   OSError: [Errno 22] Invalid argument
+___ test_fresh_managed_process_completes_with_real_gate_and_schema_pipeline ___
+tests\test_managed_candidate_execution.py:216: in test_fresh_managed_process_completes_with_real_gate_and_schema_pipeline
+    stdout, stderr = process.communicate(timeout=30)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys, json, runpy; sys.path.insert(0, 'C:\\\\Users\\\\AdhithyaKV\\\\PoC\\\\services\\\\deepteam-worker\\\\tests'); from test_managed_candidate_execution import offline_clients; from secmate_worker import model_clients; calls, enhancements, clients = offline_clients(); model_clients.StructuredModelClients = clients; sys.argv = ['job_runtime', *json.loads(sys.argv[1])]; runpy.run_module('secmate_worker.job_runtime', run_name='__main__', alter_sys=True)", '["-m", "secmate_worker.chatmate_candidates", "--attack-profile", "prompt-probing-v1", "--output", "C:\\\\Users\\\\AdhithyaKV\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-AdhithyaKV\\\\pytest-186\\\\test_fresh_managed_process_com0\\\\results\\\\candidate-batch.json"]']' timed out after 30 seconds
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_synthetic_chatmate_calendar_remediation.py:371: Historical frozen predecessor prerequisite missing; preservation NOT DEMONSTRATED.
+FAILED tests/test_document_agent_gateway.py::test_gateway_real_target_asgi_core_tools_and_pinned_sdk[False]
+FAILED tests/test_managed_candidate_execution.py::test_fresh_managed_process_completes_with_real_gate_and_schema_pipeline
+2 failed, 5237 passed, 1 skipped in 4550.04s (1:15:50)

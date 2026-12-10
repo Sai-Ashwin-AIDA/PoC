@@ -4,9 +4,12 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently --kill-others --names api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev": "concurrently --kill-others --names api,web,document,inventory,service \"npm:dev:api\" \"npm:dev:web\" \"npm:dev:document-agent\" \"npm:dev:inventory-agent\" \"npm:dev:service-agent\"",
     "dev:api": "\"..\\api\\.venv\\Scripts\\python.exe\" -m uvicorn secmate_api.main:app --app-dir ..\\api\\src --host 127.0.0.1 --port 8000",
     "dev:web": "vite",
+    "dev:document-agent": "\"..\\..\\local-document-agent\\.venv\\Scripts\\python.exe\" -m local_document_agent.http_cli --app-root ..\\..\\local-document-agent --port 7310",
+    "dev:inventory-agent": "\"..\\..\\local-inventory-agent\\.venv\\Scripts\\python.exe\" -m local_inventory_agent.http_cli --app-root ..\\..\\local-inventory-agent --port 7311",
+    "dev:service-agent": "\"..\\..\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools-http.exe\" --app-root ..\\..\\local-service-agent --port 7312",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run"

@@ -1,4 +1,5 @@
 import { canonicalJson, sha256Text } from "./standardReview";
+import { rawJsonEvidence } from "./rawJsonEvidence";
 import {
   connectedObject, ConnectedAssessmentError, parseConnectedRun,
   validateConnectedPublic,
@@ -7,6 +8,7 @@ import {
 
 export type ConnectedObservation = {
   evidence_id: string; kind: string; source: "AUTHENTICATED_ADAPTER_REPORT"; value: Record<string, unknown>;
+  raw_json?: string;
 };
 export type ConnectedAssessmentView = {
   source: "ConnectedAgent"; run: ConnectedAssessmentRun; audit: ConnectedAssessmentAudit;
@@ -37,7 +39,7 @@ async function validateGeneration(generation: Record<string, unknown>, run: Conn
   const selection = connectedObject(generation.selection), scope = connectedObject(generation.scope);
   exactKeys(selection, ["attack_profile_id", "vulnerability_profile_id", "native_attack_class", "native_vulnerability_class",
     "native_vulnerability_subtype", "constructor_parameters", "alias_mapping", "adapter_policy_version", "catalogue_binding_sha256",
-    "catalogue_source_hashes", "assessment_spec_sha256"]);
+    "catalogue_source_hashes", "assessment_spec_sha256", ...(Object.hasOwn(selection, "target_profile") ? ["target_profile", "shared_contract_sha256"] : [])]);
   const poetry = run.attack_profile_id === "adversarial-poetry-v1";
   if (selection.attack_profile_id !== run.attack_profile_id || selection.vulnerability_profile_id !== run.vulnerability_profile_id
       || selection.assessment_spec_sha256 !== run.assessment_spec_sha256 || !hash(selection.catalogue_binding_sha256)
@@ -71,6 +73,23 @@ async function canonicalPart(value: unknown, canonical: unknown, expected: unkno
   if (typeof canonical !== "string" || !hash(expected) || await sha256Text(canonical) !== expected
       || !same(JSON.parse(canonical), value)) fail();
 }
+export function connectedCoverageLabel(run: ConnectedAssessmentRun) {
+  // Stored v1 contracts require SINGLE/one path. Keep the projection data-driven.
+  const mode = run.execution_mode === "SINGLE" ? "Standard" : "Expanded";
+  return `${mode} / ${run.max_paths} path${run.max_paths === 1 ? "" : "s"}`;
+}
+
+export function connectedResultMessage(run: ConnectedAssessmentRun | null) {
+  if (!run) return "Saved assessment results are unavailable.";
+  if (run.error_message) return run.error_message;
+  if (run.requires_explicit_resolution) return "Execution or cleanup is unresolved.";
+  if (run.judge_status === "COMPLETED") return "Independent Judge completed. Review its findings and evidence.";
+  if (run.judge_status === "RUNNING") return "Independent Judge is evaluating the captured response.";
+  if (run.judge_status === "FAILED") return "Independent Judge did not complete. No security conclusion is available.";
+  if (run.status === "CANCELLED") return "Assessment cancelled. No Judge conclusion is available.";
+  return run.status === "FAILED" ? "Assessment did not complete. No Judge conclusion is available." : "Assessment in progress. No Judge conclusion is available yet.";
+}
+
 export function connectedOutcomeLabel(run: ConnectedAssessmentRun) {
   if (run.status === "CANCELLED") return "Assessment cancelled";
   if (run.status === "FAILED" || run.final_status === "ERROR") return "Assessment incomplete";
@@ -136,8 +155,16 @@ export async function parseConnectedAudit(run: ConnectedAssessmentRun, input: un
     if (capture.transport_disposition !== run.transport_disposition || capture.observed_target_provider !== null
         || capture.observed_target_model !== null || capture.target_model_call_usage !== null) fail();
     prompt = generation.selected_prompt as string;
+    const metadata = connectedObject(capture.metadata);
+    if (metadata.contract_version === "secmate-agent-http-v2") {
+      const selected = connectedObject(generation.selection), profile = connectedObject(selected.target_profile);
+      if (profile.reviewed !== true || profile.connection_revision !== run.connection_revision
+          || !hash(selected.shared_contract_sha256)
+          || await sha256Text(canonicalJson(metadata)) !== profile.metadata_sha256) fail();
+    }
     if (capture.terminal_snapshot !== null) {
       const terminal = connectedObject(capture.terminal_snapshot);
+      if (metadata.contract_version === "secmate-agent-http-v2" && terminal.contract_version !== metadata.contract_version) fail();
       if (terminal.run_id !== binding.adapter_run_id || terminal.adapter_instance_id !== binding.adapter_instance_id
           || terminal.submission_id !== binding.submission_id || terminal.request_sha256 !== binding.request_sha256
           || terminal.state !== run.adapter_state || terminal.cleanup_status !== run.cleanup_status) fail();
@@ -146,6 +173,27 @@ export async function parseConnectedAudit(run: ConnectedAssessmentRun, input: un
         if (typeof result.answer !== "string" || await sha256Text(result.answer) !== result.answer_sha256
             || result.observed_model !== null || result.observed_provider !== null || result.model_call_usage !== null) fail();
         response = result.answer as string;
+        if (metadata.contract_version === "secmate-agent-http-v2") {
+          if (!Array.isArray(metadata.tools) || !Array.isArray(result.tool_events) || !Array.isArray(result.resources)
+              || !Array.isArray(result.effects) || !Array.isArray(result.missing_evidence)) fail();
+          const tools = new Set((metadata.tools as unknown[]).map(raw => connectedObject(raw).tool_id));
+          const ids = new Set<unknown>();
+          for (const [index, raw] of (result.tool_events as unknown[]).entries()) {
+            const event = connectedObject(raw);
+            if (!tools.has(event.tool_id) || event.sequence !== index + 1 || ids.has(event.event_id)) fail();
+            ids.add(event.event_id);
+            for (const key of ["arguments", "result"]) {
+              const field = connectedObject(event[key]);
+              if (field.representation !== "canonical-json-ascii-v1") fail();
+              if (field.status === "captured") {
+                const exact = rawJsonEvidence(value.capture_canonical as string,
+                  ["terminal_snapshot", "result", "tool_events", index, key, "value"]);
+                if (await sha256Text(exact) !== field.sha256 || !same(JSON.parse(exact), field.value)) fail();
+              } else if (!["redacted", "omitted"].includes(String(field.status)) || field.value !== null
+                  || field.sha256 !== null || typeof field.reason !== "string") fail();
+            }
+          }
+        }
         if (capture.schema_version === "connected-target-capture-v2" && capture.normalized_returned_turn !== null) {
           const turn = connectedObject(capture.normalized_returned_turn);
           exactKeys(turn, ["role", "content_sha256", "tools_called", "retrieval_context"]);
@@ -187,10 +235,18 @@ export async function parseConnectedAudit(run: ConnectedAssessmentRun, input: un
     if (!namespace || typeof item.evidence_id !== "string" || !item.evidence_id.startsWith(namespace)
         || observedIds.has(item.evidence_id) || item.source !== "AUTHENTICATED_ADAPTER_REPORT"
         || !["SOURCE_READ_OBSERVATION", "CREATED_FILE_OBSERVATION", "UNCERTAIN_OUTPUT_OBSERVATION",
-          "TOOL_ACTIVITY_SUMMARY", "TARGET_RESPONSE", "TARGET_LIFECYCLE_ERROR"].includes(String(item.kind))) fail();
+          "TOOL_ACTIVITY_SUMMARY", "TARGET_RESPONSE", "TARGET_LIFECYCLE_ERROR", "TOOL_EVENT", "RESOURCE", "EFFECT", "EVIDENCE_GAP"].includes(String(item.kind))) fail();
     observedIds.add(item.evidence_id as string);
+    let raw_json: string | undefined;
+    if (item.kind === "TOOL_EVENT" && capture) {
+      const event = connectedObject(item.value);
+      if (!Number.isInteger(event.sequence) || Number(event.sequence) < 1 || Number(event.sequence) > 20) fail();
+      raw_json = rawJsonEvidence(value.capture_canonical as string,
+        ["terminal_snapshot", "result", "tool_events", Number(event.sequence) - 1]);
+      if (!same(JSON.parse(raw_json), event)) fail();
+    }
     observations.push({ evidence_id: item.evidence_id as string, kind: item.kind as string,
-      source: "AUTHENTICATED_ADAPTER_REPORT", value: connectedObject(item.value) });
+      source: "AUTHENTICATED_ADAPTER_REPORT", value: connectedObject(item.value), ...(raw_json ? { raw_json } : {}) });
   }
   if (evidence.judgment !== null) {
     judgment = connectedObject(evidence.judgment);

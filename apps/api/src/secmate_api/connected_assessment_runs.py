@@ -102,7 +102,7 @@ class ConnectedRunRepository:
                 if (selected["attack_profile_id"] != payload["attack_profile_id"]
                         or selected["vulnerability_profile_id"] != payload["vulnerability_profile_id"]):
                     raise RunStoreError("Connected selected capture does not match its accepted record.")
-                trusted_spec = models.selection.selected_spec(selected["vulnerability_profile_id"]).model_dump(mode="json")
+                trusted_spec = models.selection.selected_spec(selected["vulnerability_profile_id"], target_profile=models.execution.SelectionBinding.model_validate(selected).target_profile).model_dump(mode="json")
             else:
                 trusted_spec = models.document_spec().model_dump(mode="json")
             if assessment_spec is not None and assessment_spec != trusted_spec:

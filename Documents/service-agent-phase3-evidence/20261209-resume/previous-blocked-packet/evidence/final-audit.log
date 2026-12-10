@@ -1,0 +1,12 @@
+{
+  "authored_files_checked": 16,
+  "known_secret_scan_files": 97,
+  "known_secret_findings": 0,
+  "whitespace_findings": 0,
+  "links_valid": true,
+  "source_hashes_verified": true,
+  "helpers_parse": true,
+  "packet_only": true,
+  "phase3_pass": false,
+  "phase4_eligible": false
+}

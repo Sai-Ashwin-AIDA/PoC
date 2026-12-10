@@ -1,0 +1,24 @@
+{
+  "id": "packet-seal",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+    "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase2-evidence/build/seal.py",
+    "--evidence",
+    "Documents/service-agent-phase2-evidence/resume-20261209-uac"
+  ],
+  "start_utc": "2026-12-09T10:33:03.312863+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 2.4839999999385327,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\packet-seal.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "provider/tracing environment removed",
+    "PHASE2_PROOF_DIR=test-owned"
+  ]
+}

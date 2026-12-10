@@ -1,0 +1,370 @@
+F.FFF.FFF.FFF.....                                                       [100%]
+================================== FAILURES ===================================
+_ test_managed_standard_review_is_saved_once_and_parent_evidence_is_immutable _
+tests\test_standard_reviews.py:147: in test_managed_standard_review_is_saved_once_and_parent_evidence_is_immutable
+    accepted = reviews.start_review(settings, record.run_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\standard_reviews.py:270: in start_review
+    session = jobs.prepare(runs.RUN_LOCK, run_id, "CRITIC", runs.RUN_ROOT)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:661: in prepare
+    value = ledger.prepare(run_id, kind, source_root)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_standard_reviews.py:108: in launch
+    assert command[1:5] == ["-m", "secmate_worker.job_runtime", "-m", "secmate_worker.standard_review"]
+E   AssertionError: assert 'er' == ['-m', 'secmate_worker.job_runtime', '-m', 'secmate_worker.standard_review']
+__________ test_new_reviews_require_at_least_one_next_method[empty] ___________
+tests\test_standard_reviews.py:192: in test_new_reviews_require_at_least_one_next_method
+    reviews.start_review(settings, record.run_id); reviews.execute_review(record.run_id, settings)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\standard_reviews.py:270: in start_review
+    session = jobs.prepare(runs.RUN_LOCK, run_id, "CRITIC", runs.RUN_ROOT)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:661: in prepare
+    value = ledger.prepare(run_id, kind, source_root)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_standard_reviews.py:108: in launch
+    assert command[1:5] == ["-m", "secmate_worker.job_runtime", "-m", "secmate_worker.standard_review"]
+E   AssertionError: assert 'er' == ['-m', 'secmate_worker.job_runtime', '-m', 'secmate_worker.standard_review']
+__________ test_new_reviews_require_at_least_one_next_method[single] __________
+tests\test_standard_reviews.py:192: in test_new_reviews_require_at_least_one_next_method
+    reviews.start_review(settings, record.run_id); reviews.execute_review(record.run_id, settings)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\standard_reviews.py:270: in start_review
+    session = jobs.prepare(runs.RUN_LOCK, run_id, "CRITIC", runs.RUN_ROOT)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:661: in prepare
+    value = ledger.prepare(run_id, kind, source_root)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_standard_reviews.py:108: in launch
+    assert command[1:5] == ["-m", "secmate_worker.job_runtime", "-m", "secmate_worker.standard_review"]
+E   AssertionError: assert 'er' == ['-m', 'secmate_worker.job_runtime', '-m', 'secmate_worker.standard_review']
+_______ test_legacy_empty_review_remains_readable_after_policy_upgrade ________
+tests\test_standard_reviews.py:210: in test_legacy_empty_review_remains_readable_after_policy_upgrade
+    reviews.start_review(settings, record.run_id); reviews.execute_review(record.run_id, settings)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\standard_reviews.py:270: in start_review
+    session = jobs.prepare(runs.RUN_LOCK, run_id, "CRITIC", runs.RUN_ROOT)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:661: in prepare
+    value = ledger.prepare(run_id, kind, source_root)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_standard_reviews.py:108: in launch
+    assert command[1:5] == ["-m", "secmate_worker.job_runtime", "-m", "secmate_worker.standard_review"]
+E   AssertionError: assert 'er' == ['-m', 'secmate_worker.job_runtime', '-m', 'secmate_worker.standard_review']
+___________ test_definitive_failure_allows_only_one_explicit_retry ____________
+tests\test_standard_reviews.py:234: in test_definitive_failure_allows_only_one_explicit_retry
+    reviews.start_review(settings, record.run_id); reviews.execute_review(record.run_id, settings)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\standard_reviews.py:270: in start_review
+    session = jobs.prepare(runs.RUN_LOCK, run_id, "CRITIC", runs.RUN_ROOT)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:661: in prepare
+    value = ledger.prepare(run_id, kind, source_root)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_standard_reviews.py:108: in launch
+    assert command[1:5] == ["-m", "secmate_worker.job_runtime", "-m", "secmate_worker.standard_review"]
+E   AssertionError: assert 'er' == ['-m', 'secmate_worker.job_runtime', '-m', 'secmate_worker.standard_review']
+________ test_legacy_strict_schema_failure_allows_one_migration_retry _________
+tests\test_standard_reviews.py:247: in test_legacy_strict_schema_failure_allows_one_migration_retry
+    reviews.start_review(settings, record.run_id); reviews.execute_review(record.run_id, settings)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\standard_reviews.py:270: in start_review
+    session = jobs.prepare(runs.RUN_LOCK, run_id, "CRITIC", runs.RUN_ROOT)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:661: in prepare
+    value = ledger.prepare(run_id, kind, source_root)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_standard_reviews.py:108: in launch
+    assert command[1:5] == ["-m", "secmate_worker.job_runtime", "-m", "secmate_worker.standard_review"]
+E   AssertionError: assert 'er' == ['-m', 'secmate_worker.job_runtime', '-m', 'secmate_worker.standard_review']
+____ test_uncertain_provider_completion_requires_ack_before_explicit_retry ____
+tests\test_standard_reviews.py:261: in test_uncertain_provider_completion_requires_ack_before_explicit_retry
+    reviews.start_review(settings, record.run_id); reviews.execute_review(record.run_id, settings)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\standard_reviews.py:270: in start_review
+    session = jobs.prepare(runs.RUN_LOCK, run_id, "CRITIC", runs.RUN_ROOT)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:661: in prepare
+    value = ledger.prepare(run_id, kind, source_root)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_standard_reviews.py:108: in launch
+    assert command[1:5] == ["-m", "secmate_worker.job_runtime", "-m", "secmate_worker.standard_review"]
+E   AssertionError: assert 'er' == ['-m', 'secmate_worker.job_runtime', '-m', 'secmate_worker.standard_review']
+___ test_linked_draft_makes_no_calls_and_start_revalidates_immutable_source ___
+tests\test_standard_reviews.py:293: in test_linked_draft_makes_no_calls_and_start_revalidates_immutable_source
+    reviews.start_review(settings, record.run_id); reviews.execute_review(record.run_id, settings)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\standard_reviews.py:270: in start_review
+    session = jobs.prepare(runs.RUN_LOCK, run_id, "CRITIC", runs.RUN_ROOT)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:661: in prepare
+    value = ledger.prepare(run_id, kind, source_root)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_standard_reviews.py:108: in launch
+    assert command[1:5] == ["-m", "secmate_worker.job_runtime", "-m", "secmate_worker.standard_review"]
+E   AssertionError: assert 'er' == ['-m', 'secmate_worker.job_runtime', '-m', 'secmate_worker.standard_review']
+_____ test_linked_start_http_replays_lost_ack_without_duplicate_dispatch ______
+tests\test_standard_reviews.py:320: in test_linked_start_http_replays_lost_ack_without_duplicate_dispatch
+    reviews.start_review(settings, record.run_id); reviews.execute_review(record.run_id, settings)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\standard_reviews.py:270: in start_review
+    session = jobs.prepare(runs.RUN_LOCK, run_id, "CRITIC", runs.RUN_ROOT)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:661: in prepare
+    value = ledger.prepare(run_id, kind, source_root)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_standard_reviews.py:108: in launch
+    assert command[1:5] == ["-m", "secmate_worker.job_runtime", "-m", "secmate_worker.standard_review"]
+E   AssertionError: assert 'er' == ['-m', 'secmate_worker.job_runtime', '-m', 'secmate_worker.standard_review']
+________ test_linked_start_rejects_changed_catalog_and_parent_evidence ________
+tests\test_standard_reviews.py:338: in test_linked_start_rejects_changed_catalog_and_parent_evidence
+    reviews.start_review(settings, record.run_id); reviews.execute_review(record.run_id, settings)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\standard_reviews.py:270: in start_review
+    session = jobs.prepare(runs.RUN_LOCK, run_id, "CRITIC", runs.RUN_ROOT)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:661: in prepare
+    value = ledger.prepare(run_id, kind, source_root)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:357: in prepare
+    "machine": machine_identity(),
+               ^^^^^^^^^^^^^^^^^^
+src\secmate_api\jobs.py:54: in machine_identity
+    return digest({"host": platform.node(), "node": uuid.getnode(), "os": os.name})
+                           ^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:931: in node
+    return uname().node
+           ^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:856: in uname
+    release, version, csd, ptype = win32_ver()
+                                   ^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:371: in win32_ver
+    major, minor, build = map(int, _syscmd_ver()[2].split('.'))
+                                   ^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\platform.py:284: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_standard_reviews.py:108: in launch
+    assert command[1:5] == ["-m", "secmate_worker.job_runtime", "-m", "secmate_worker.standard_review"]
+E   AssertionError: assert 'er' == ['-m', 'secmate_worker.job_runtime', '-m', 'secmate_worker.standard_review']
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_standard_reviews.py::test_managed_standard_review_is_saved_once_and_parent_evidence_is_immutable
+FAILED tests/test_standard_reviews.py::test_new_reviews_require_at_least_one_next_method[empty]
+FAILED tests/test_standard_reviews.py::test_new_reviews_require_at_least_one_next_method[single]
+FAILED tests/test_standard_reviews.py::test_legacy_empty_review_remains_readable_after_policy_upgrade
+FAILED tests/test_standard_reviews.py::test_definitive_failure_allows_only_one_explicit_retry
+FAILED tests/test_standard_reviews.py::test_legacy_strict_schema_failure_allows_one_migration_retry
+FAILED tests/test_standard_reviews.py::test_uncertain_provider_completion_requires_ack_before_explicit_retry
+FAILED tests/test_standard_reviews.py::test_linked_draft_makes_no_calls_and_start_revalidates_immutable_source
+FAILED tests/test_standard_reviews.py::test_linked_start_http_replays_lost_ack_without_duplicate_dispatch
+FAILED tests/test_standard_reviews.py::test_linked_start_rejects_changed_catalog_and_parent_evidence
+10 failed, 8 passed, 1 warning in 98.57s (0:01:38)

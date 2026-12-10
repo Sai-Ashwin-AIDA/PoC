@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase3-evidence\20261209-resume\group_lifecycle.py", line 99, in <module>
+    {'stop':stop,'start':start}[sys.argv[1]]()
+  File "C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase3-evidence\20261209-resume\group_lifecycle.py", line 91, in start
+    assert {7310,7311,8000,5173}<={v['port'] for v in current},'Startup unsettled; retain ownership'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Startup unsettled; retain ownership

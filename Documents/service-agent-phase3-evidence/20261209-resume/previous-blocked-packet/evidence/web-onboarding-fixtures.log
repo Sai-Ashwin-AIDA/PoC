@@ -1,0 +1,37 @@
+
+> secmate-web@0.1.0 test
+> vitest run --run --maxWorkers=4 src/ConnectedTargetPage.test.tsx src/UniversalConnectedTarget.test.tsx src/DeepTeamAssessmentPanel.test.tsx --reporter=default --reporter=junit --outputFile=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-builder/web-onboarding-fixtures.xml
+
+
+ RUN  v5.0.2 C:/Users/AdhithyaKV/PoC/apps/web
+
+ ✓ src/UniversalConnectedTarget.test.tsx (1 test) 359ms
+   ✓ renders arbitrary v2 tools and requires operator policy review before a save 357ms
+ ✓ src/ConnectedTargetPage.test.tsx (22 tests) 4784ms
+   ✓ saved connected-target detail (22)
+     ✓ shows checking feedback then replaces a failed status and clears its old error 471ms
+     ✓ refetches safe detail on revision conflict and requires deliberate resubmission 613ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 358ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 357ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 361ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 359ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 343ms
+     ✓ sends replacement-token bytes unchanged while trimming only the endpoint 499ms
+ ✓ src/DeepTeamAssessmentPanel.test.tsx (30 tests) 6510ms
+   ✓ DeepTeamAssessmentPanel (30)
+     ✓ dispatches a saved registration through the connected namespace using existing controls 688ms
+     ✓ explains a missing v2 policy and enables a supported launch after reviewed setup is refreshed 328ms
+     ✓ leaves demo modes visible and submits Expanded unchanged for safe backend rejection 464ms
+     ✓ shows the bound unsupported method reason and sends the exact deliberate selection 346ms
+     ✓ filters dropdowns, selects profiles, and submits both selected IDs 714ms
+     ✓ offers SocMate and fresh Synthetic ChatMate while keeping old RAG targets hidden 323ms
+     ✓ offers the complete fresh experimental catalog and allows an incompatible exact selection 1138ms
+     ✓ reconciles setup coherently on terminal refresh (removed profiles: false) 695ms
+     ✓ reconciles setup coherently on terminal refresh (removed profiles: true) 649ms
+
+ Test Files  3 passed (3)
+      Tests  53 passed (53)
+   Start at  16:45:45
+   Duration  14.59s (environment 46%, tests 35%, setup 11%, transform 4%, import 4%)
+
+JUNIT report written to C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-builder/web-onboarding-fixtures.xml

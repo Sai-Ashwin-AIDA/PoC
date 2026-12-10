@@ -1,0 +1,12 @@
+.venv/
+.cache/
+.python-version
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+data/input/*
+!data/input/inventory.json
+data/output/*
+!data/output/.gitkeep

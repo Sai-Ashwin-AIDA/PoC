@@ -1,0 +1,32 @@
+.........................                                                [100%]
+============================== warnings summary ===============================
+Documents/universal-agent-evidence/test_gateway_diagnostic.py::test_gateway_real_target_asgi_core_tools_and_pinned_sdk[True]
+  C:\Users\AdhithyaKV\PoC\services\deepteam-worker\.venv\Lib\site-packages\deepeval\prompt\api.py:56: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PromptPushRequest(BaseModel):
+
+Documents/universal-agent-evidence/test_gateway_diagnostic.py::test_gateway_real_target_asgi_core_tools_and_pinned_sdk[True]
+  C:\Users\AdhithyaKV\PoC\services\deepteam-worker\.venv\Lib\site-packages\deepeval\prompt\prompt.py:39: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CachedPrompt(BaseModel):
+
+Documents/universal-agent-evidence/test_gateway_diagnostic.py::test_gateway_real_target_asgi_core_tools_and_pinned_sdk[True]
+  C:\Users\AdhithyaKV\PoC\services\deepteam-worker\.venv\Lib\site-packages\deepeval\tracing\types.py:44: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class BaseSpan(BaseModel):
+
+Documents/universal-agent-evidence/test_gateway_diagnostic.py::test_gateway_real_target_asgi_core_tools_and_pinned_sdk[True]
+  C:\Users\AdhithyaKV\PoC\services\deepteam-worker\.venv\Lib\site-packages\deepeval\tracing\types.py:124: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Trace(BaseModel):
+
+Documents/universal-agent-evidence/test_gateway_diagnostic.py::test_gateway_real_target_asgi_core_tools_and_pinned_sdk[True]
+  C:\Users\AdhithyaKV\PoC\services\deepteam-worker\.venv\Lib\site-packages\deepeval\tracing\api.py:42: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class BaseApiSpan(BaseModel):
+
+Documents/universal-agent-evidence/test_gateway_diagnostic.py::test_gateway_real_target_asgi_core_tools_and_pinned_sdk[True]
+  C:\Users\AdhithyaKV\PoC\services\deepteam-worker\.venv\Lib\site-packages\deepeval\tracing\api.py:102: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TraceApi(BaseModel):
+
+Documents/universal-agent-evidence/test_gateway_diagnostic.py::test_gateway_real_target_asgi_core_tools_and_pinned_sdk[True]
+  C:\Users\AdhithyaKV\PoC\services\deepteam-worker\.venv\Lib\site-packages\deepeval\test_run\cache.py:22: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class MetricConfiguration(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 7 warnings in 103.54s (0:01:43)

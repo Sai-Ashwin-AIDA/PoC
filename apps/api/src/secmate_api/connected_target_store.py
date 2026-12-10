@@ -7,7 +7,7 @@ import sqlite3
 import threading
 from uuid import UUID, uuid4
 
-from .connected_target_contracts import Metadata, RegistryError, ConnectionError, MESSAGES
+from .connected_target_contracts import Metadata, RegistryError, ConnectionError, MESSAGES, parse_metadata
 from .connection_secrets import MAX_CIPHERTEXT, SECRET_FORMAT
 from .target_connection import normalize_base_url, parse_json
 
@@ -33,6 +33,32 @@ _COLUMNS = {
     "connection_credentials": ("target_id", "secret_format", "ciphertext", "credential_state"),
     "connection_checks": ("target_id", "connection_revision", "policy_fingerprint", "checked_at", "outcome", "error_code", "metadata_json"),
 }
+_OFFBOARD_SCHEMA = """CREATE TABLE offboarding (
+    target_id TEXT PRIMARY KEY, connection_revision INTEGER NOT NULL,
+    state TEXT NOT NULL CHECK(state IN ('PENDING','COMPLETE')))"""
+
+
+def scrub_sqlite(path):
+    """Compact owned pages and truncate WAL. Busy readers mean incomplete cleanup.
+
+    This is application-store maintenance, not forensic filesystem erasure.
+    Caller holds lifecycle exclusion; never remove sidecars by hand.
+    """
+    connection = None
+    try:
+        if not path.exists():
+            return
+        connection = sqlite3.connect(path.resolve().as_uri() + "?mode=rw", uri=True, timeout=0.1)
+        connection.execute("PRAGMA secure_delete=ON")
+        connection.execute("PRAGMA synchronous=FULL")
+        connection.execute("VACUUM")
+        if connection.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0] != 0:
+            raise RegistryError("OFFBOARDING_INCOMPLETE")
+    except Exception:
+        raise RegistryError("OFFBOARDING_INCOMPLETE") from None
+    finally:
+        if connection is not None:
+            connection.close()
 
 
 def now():
@@ -80,12 +106,14 @@ class RegistryStore:
 
     @staticmethod
     def _schema(connection):
-        if connection.execute("PRAGMA user_version").fetchone()[0] != 1:
+        version = connection.execute("PRAGMA user_version").fetchone()[0]
+        if version not in (1, 2):
             raise RegistryError()
         tables = {r[0] for r in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        if tables != set(_COLUMNS):
+        columns_by_table = {**_COLUMNS, **({"offboarding": ("target_id", "connection_revision", "state")} if version == 2 else {})}
+        if tables != set(columns_by_table):
             raise RegistryError()
-        for table, columns in _COLUMNS.items():
+        for table, columns in columns_by_table.items():
             if tuple(r[1] for r in connection.execute(f"PRAGMA table_info({table})")) != columns:
                 raise RegistryError()
 
@@ -122,8 +150,12 @@ class RegistryStore:
             connection.execute("PRAGMA foreign_keys=ON")
             if write:
                 connection.execute("PRAGMA synchronous=FULL")
+                connection.execute("PRAGMA secure_delete=ON")
             self._schema(connection)
             connection.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+            if write and connection.execute("PRAGMA user_version").fetchone()[0] == 1:
+                connection.execute(_OFFBOARD_SCHEMA)
+                connection.execute("PRAGMA user_version=2")
             yield connection
             if write:
                 connection.commit()
@@ -183,7 +215,7 @@ class RegistryStore:
                 if check["outcome"] == "CONNECTED":
                     if row["credential_state"] != "STORED" or check["error_code"] is not None or not isinstance(check["metadata_json"], str) or len(check["metadata_json"].encode("utf-8")) > 32768:
                         raise RegistryError()
-                    check["metadata"] = Metadata.model_validate(parse_json(check["metadata_json"].encode("utf-8")))
+                    check["metadata"] = parse_metadata(parse_json(check["metadata_json"].encode("utf-8")))
                 elif check["outcome"] == "FAILED":
                     if check["metadata_json"] is not None:
                         raise RegistryError()
@@ -198,16 +230,59 @@ class RegistryStore:
 
     def list_public_rows(self):
         with self.connection() as connection:
-            return self._rows(connection)
+            pending = self._intents(connection)
+            return [row for row in self._rows(connection) if row.id not in pending]
 
     def get_public_row(self, target_id):
+        with self.connection() as connection:
+            intent = self._intents(connection).get(target_id)
+            if intent is not None and intent["state"] == "PENDING":
+                raise RegistryError("OFFBOARDING_INCOMPLETE")
         return next((r for r in self.list_public_rows() if r.id == target_id), None)
 
     def _get(self, connection, target_id):
+        if target_id in self._intents(connection):
+            raise RegistryError("OFFBOARDING_INCOMPLETE")
         row = next((r for r in self._rows(connection) if r.id == target_id), None)
         if row is None:
             raise RegistryError("TARGET_NOT_FOUND", 404)
         return row
+
+    @staticmethod
+    def _intents(connection):
+        if connection is None or connection.execute("PRAGMA user_version").fetchone()[0] == 1:
+            return {}
+        return {r["target_id"]: dict(r) for r in connection.execute("SELECT * FROM offboarding")}
+
+    def pending_offboarding(self):
+        with self.connection() as connection:
+            return [r for r in self._intents(connection).values() if r["state"] == "PENDING"]
+
+    def begin_offboarding(self, target_id, revision):
+        with self.connection(write=True) as connection:
+            intent = self._intents(connection).get(target_id)
+            if intent is not None:
+                if intent["connection_revision"] != revision:
+                    raise RegistryError("REVISION_CONFLICT", 409)
+                return intent["state"]
+            row = self._get(connection, target_id)
+            if row.connection_revision != revision:
+                raise RegistryError("REVISION_CONFLICT", 409)
+            connection.execute("INSERT INTO offboarding VALUES (?,?,'PENDING')", (target_id, revision))
+        return "PENDING"
+
+    def remove_offboarding_rows(self, target_id):
+        with self.connection(write=True) as connection:
+            if self._intents(connection).get(target_id, {}).get("state") != "PENDING":
+                raise RegistryError("OFFBOARDING_INCOMPLETE")
+            for table in ("connection_checks", "connection_credentials"):
+                connection.execute(f"DELETE FROM {table} WHERE target_id=?", (target_id,))
+            connection.execute("DELETE FROM registrations WHERE id=?", (target_id,))
+        scrub_sqlite(self.path)
+
+    def complete_offboarding(self, target_id):
+        with self.connection(write=True) as connection:
+            connection.execute("UPDATE offboarding SET state='COMPLETE' WHERE target_id=?", (target_id,))
 
     @staticmethod
     def _ciphertext(ciphertext):
@@ -265,7 +340,7 @@ class RegistryStore:
             if (metadata is None) == (error_code is None):
                 raise RegistryError()
             if metadata is not None:
-                metadata = Metadata.model_validate(metadata.model_dump())
+                metadata = parse_metadata(metadata.model_dump(mode="json"))
             else:
                 ConnectionError(code=error_code, message=MESSAGES[error_code])
             if error_code == "CREDENTIAL_UNAVAILABLE":

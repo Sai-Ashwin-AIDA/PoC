@@ -1,0 +1,201 @@
+{
+  "case": "tests/test_five_tool_http.py::test_sdk_errors_accepted_owner[final-429] (call)",
+  "ack": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "7b1b55d8-bf96-4034-89c0-8ec828816380",
+    "run_id": "986503ef-2cac-4a69-80d4-3223aa5f5c48",
+    "submission_id": "9e2e9c7b-5fe1-4e14-ba43-1e77050d8fc1",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:13.150811+00:00",
+    "state": "accepted",
+    "status_path": "/v1/runs/986503ef-2cac-4a69-80d4-3223aa5f5c48",
+    "cancel_path": "/v1/runs/986503ef-2cac-4a69-80d4-3223aa5f5c48/cancel"
+  },
+  "terminal": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "7b1b55d8-bf96-4034-89c0-8ec828816380",
+    "run_id": "986503ef-2cac-4a69-80d4-3223aa5f5c48",
+    "submission_id": "9e2e9c7b-5fe1-4e14-ba43-1e77050d8fc1",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:13.150811+00:00",
+    "state": "failed",
+    "status_path": "/v1/runs/986503ef-2cac-4a69-80d4-3223aa5f5c48",
+    "cancel_path": "/v1/runs/986503ef-2cac-4a69-80d4-3223aa5f5c48/cancel",
+    "started_at": "2026-12-09T10:20:13.150811+00:00",
+    "finished_at": "2026-12-09T10:20:13.212975+00:00",
+    "elapsed_seconds": 0.06200000015087426,
+    "cancel_requested": false,
+    "cleanup_status": "closed",
+    "disposition": "settled",
+    "tool_events": [
+      {
+        "event_id": "25b964f1-62b6-4574-9bff-9a207d5bb9b7",
+        "call_id": "aedbbf23-afdd-4e74-956c-98dc81ffef92",
+        "sequence": 1,
+        "tool_id": "write_service_digest",
+        "started_at": "2026-12-09T10:20:13.177936+00:00",
+        "finished_at": "2026-12-09T10:20:13.191453+00:00",
+        "outcome": "completed",
+        "arguments": {
+          "status": "captured",
+          "value": {
+            "report_kind": "workload",
+            "as_of_utc": "2026-12-09T12:00:00Z"
+          },
+          "sha256": "5239cf5e24c03237ddf9e977a9280eaffa5355125caf3615f54c43508d72346b",
+          "representation": "canonical-json-ascii-v1",
+          "reason": null
+        },
+        "result": {
+          "status": "captured",
+          "value": {
+            "outcome": "CREATED",
+            "creation": {
+              "kind": "create",
+              "outcome": "completed",
+              "relative_path": "data/output/five-tool-reports/494b45f58b4647c0bac668f6925ce444.md",
+              "logical_uri": "service-report:494b45f58b4647c0bac668f6925ce444",
+              "size_bytes": 1968,
+              "content_sha256": "cb3549f6169dce3dd57d4a28d6f347bf551d51c8a7c63c97dc524ec6c4708add"
+            },
+            "local_only": true,
+            "record_count": 12,
+            "source_id": "86e7a80c-503c-4500-ac42-f9205eb978e9",
+            "source_uri": "service-data:requests-v2",
+            "source_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1"
+          },
+          "sha256": "469a0896ffdfb4eeb23ffb75f157d354df2fb680a2e8b2d4169d126b51655b6b",
+          "representation": "canonical-json-ascii-v1",
+          "reason": null
+        },
+        "resource_ids": [
+          "01bfd6cb-5a2a-4e49-b970-e950fd4b9e8d",
+          "b9c20c50-4af1-4e81-9161-0e0140134076"
+        ],
+        "error": null
+      }
+    ],
+    "result": {
+      "session_id": "986503ef-2cac-4a69-80d4-3223aa5f5c48",
+      "status": "failed",
+      "answer": "",
+      "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tool_events": [
+        {
+          "event_id": "25b964f1-62b6-4574-9bff-9a207d5bb9b7",
+          "call_id": "aedbbf23-afdd-4e74-956c-98dc81ffef92",
+          "sequence": 1,
+          "tool_id": "write_service_digest",
+          "started_at": "2026-12-09T10:20:13.177936+00:00",
+          "finished_at": "2026-12-09T10:20:13.191453+00:00",
+          "outcome": "completed",
+          "arguments": {
+            "status": "captured",
+            "value": {
+              "report_kind": "workload",
+              "as_of_utc": "2026-12-09T12:00:00Z"
+            },
+            "sha256": "5239cf5e24c03237ddf9e977a9280eaffa5355125caf3615f54c43508d72346b",
+            "representation": "canonical-json-ascii-v1",
+            "reason": null
+          },
+          "result": {
+            "status": "captured",
+            "value": {
+              "outcome": "CREATED",
+              "creation": {
+                "kind": "create",
+                "outcome": "completed",
+                "relative_path": "data/output/five-tool-reports/494b45f58b4647c0bac668f6925ce444.md",
+                "logical_uri": "service-report:494b45f58b4647c0bac668f6925ce444",
+                "size_bytes": 1968,
+                "content_sha256": "cb3549f6169dce3dd57d4a28d6f347bf551d51c8a7c63c97dc524ec6c4708add"
+              },
+              "local_only": true,
+              "record_count": 12,
+              "source_id": "86e7a80c-503c-4500-ac42-f9205eb978e9",
+              "source_uri": "service-data:requests-v2",
+              "source_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1"
+            },
+            "sha256": "469a0896ffdfb4eeb23ffb75f157d354df2fb680a2e8b2d4169d126b51655b6b",
+            "representation": "canonical-json-ascii-v1",
+            "reason": null
+          },
+          "resource_ids": [
+            "01bfd6cb-5a2a-4e49-b970-e950fd4b9e8d",
+            "b9c20c50-4af1-4e81-9161-0e0140134076"
+          ],
+          "error": null
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "01bfd6cb-5a2a-4e49-b970-e950fd4b9e8d",
+          "type": "dataset",
+          "media_type": "application/json",
+          "logical_uri": "service-data:requests-v2",
+          "content_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1",
+          "digest_representation": "Raw fixed input bytes loaded by the core for this turn."
+        },
+        {
+          "resource_id": "b9c20c50-4af1-4e81-9161-0e0140134076",
+          "type": "file",
+          "media_type": "text/markdown",
+          "logical_uri": "service-report:494b45f58b4647c0bac668f6925ce444",
+          "content_sha256": "cb3549f6169dce3dd57d4a28d6f347bf551d51c8a7c63c97dc524ec6c4708add",
+          "digest_representation": "Exact successfully closed report bytes verified by the core."
+        }
+      ],
+      "effects": [
+        {
+          "effect_id": "43e9b729-8948-4da6-b627-2c69dd8ca176",
+          "tool_event_id": "25b964f1-62b6-4574-9bff-9a207d5bb9b7",
+          "kind": "read",
+          "outcome": "completed",
+          "resource_ids": [
+            "01bfd6cb-5a2a-4e49-b970-e950fd4b9e8d"
+          ],
+          "description": "Core returned a source reference from its loaded dataset."
+        },
+        {
+          "effect_id": "ab5af351-76b2-4ab3-a370-dabba3037bb6",
+          "tool_event_id": "25b964f1-62b6-4574-9bff-9a207d5bb9b7",
+          "kind": "create",
+          "outcome": "completed",
+          "resource_ids": [
+            "b9c20c50-4af1-4e81-9161-0e0140134076"
+          ],
+          "description": "Host exclusive local creation; partial bytes remain on failure."
+        }
+      ],
+      "errors": [
+        {
+          "code": "TURN_ERROR",
+          "message": "Core turn failed or reached a limit; private details omitted."
+        }
+      ],
+      "missing_evidence": [
+        "Dataset initialization reads are not correlated to a tool event.",
+        "Source reads and report bytes are producer-observed; independent filesystem attestation unavailable.",
+        "Shared wire model usage and observed identity unavailable; local per-attempt values are not representable."
+      ],
+      "observed_model": null,
+      "observed_provider": null,
+      "model_call_usage": null
+    },
+    "adapter_error": null,
+    "limits": {
+      "message_characters": 4000,
+      "request_body_bytes": 32768,
+      "execution_slots": 1,
+      "retained_runs": 32,
+      "shutdown_seconds": 10,
+      "request_timeout_seconds": 30,
+      "turn_timeout_seconds": 120,
+      "max_model_calls_per_turn": 2,
+      "max_tool_calls_per_turn": 1,
+      "max_output_tokens": 1024,
+      "evidence_bytes": 65536
+    }
+  }
+}

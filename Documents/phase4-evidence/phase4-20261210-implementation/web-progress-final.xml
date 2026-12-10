@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="29" failures="0" errors="0" time="8.9270479">
+    <testsuite name="src/ConnectedTargetOffboarding.test.tsx" timestamp="2026-12-10T07:33:41.241Z" hostname="CSN-IT-LAP-431" tests="7" failures="0" errors="0" skipped="0" time="2.1301231">
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="identifies the disposable target, defaults focus to cancel, traps focus, and cancels without deletion" time="1.0268431">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="sends one revision-guarded request despite duplicate clicks, locks dialog and invalidates selectors" time="0.3272183">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="shows actionable REVISION_CONFLICT and reconciles without repeating deletion" time="0.2185317">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="shows actionable CONNECTION_EXECUTION_ACTIVE and reconciles without repeating deletion" time="0.1782583">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="shows actionable OFFBOARDING_INCOMPLETE and reconciles without repeating deletion" time="0.2100134">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="refreshes a stale detail on cross-tab invalidation without recreating it" time="0.0929115">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="keeps configured identity distinct from unknown observations under collapsed diagnostics" time="0.0718653">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ConnectedTargetPage.test.tsx" timestamp="2026-12-10T07:33:41.304Z" hostname="CSN-IT-LAP-431" tests="22" failures="0" errors="0" skipped="0" time="6.7969248">
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; shows checking feedback then replaces a failed status and clears its old error" time="1.0310685">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; clears the last check confirmation when navigating to a different saved target" time="0.291761">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; refreshes persisted status after a lost check response without repeating the check" time="0.11089">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; does not auto-check; an explicit check keeps connectivity/readiness/live states separate" time="0.1550686">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders saved failure DESTINATION_NOT_APPROVED without removing registration" time="0.0629726">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders saved failure CREDENTIAL_UNAVAILABLE without removing registration" time="0.0490843">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; omits blank replacement token, submits revision and invalidates without auto-check" time="0.2539982">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; refetches safe detail on revision conflict and requires deliberate resubmission" time="0.7202939">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders configured identity and real create-only capabilities as untrusted text, without browser persistence" time="0.1427086">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders read-only local-inventory-agent metadata and offers assessment setup when supported" time="0.1036675">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders read-only local-service-agent metadata and offers assessment setup when supported" time="0.0769961">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; aborts obsolete route ownership and ignores a late response for another ID" time="0.1098477">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot; &quot; and retains an omitted token" time="0.2545294">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot;\r\n&quot; and retains an omitted token" time="0.2670076">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot; &quot; and retains an omitted token" time="0.2522379">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.4271796">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.4396947">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.4561647">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.4398316">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3712584">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; sends replacement-token bytes unchanged while trimming only the endpoint" time="0.5703382">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; does not silently trim an invalid replacement credential" time="0.20224">
+        </testcase>
+    </testsuite>
+</testsuites>

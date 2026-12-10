@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.0.2, pluggy-1.7.0
+rootdir: C:\Users\AdhithyaKV\PoC\local-service-agent
+configfile: pyproject.toml
+collected 55 items
+
+tests\test_five_tool_provider.py .......................                 [ 41%]
+tests\test_five_tool_agent.py ................................           [100%]
+
+- generated xml file: C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase1-evidence\20261209-builder\focused-2.xml -
+============================= 55 passed in 3.46s ==============================

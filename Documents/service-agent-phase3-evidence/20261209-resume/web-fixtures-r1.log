@@ -1,0 +1,38 @@
+
+> secmate-web@0.1.0 test
+> vitest run --run --maxWorkers=4 src/ConnectedTargetPage.test.tsx src/UniversalConnectedTarget.test.tsx src/DeepTeamAssessmentPanel.test.tsx --reporter=default --reporter=junit --outputFile=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/web-fixtures.xml
+
+
+ RUN  v5.0.2 C:/Users/AdhithyaKV/PoC/apps/web
+
+ ✓ src/UniversalConnectedTarget.test.tsx (1 test) 939ms
+   ✓ renders arbitrary v2 tools and requires operator policy review before a save 934ms
+ ✓ src/ConnectedTargetPage.test.tsx (22 tests) 6123ms
+   ✓ saved connected-target detail (22)
+     ✓ shows checking feedback then replaces a failed status and clears its old error 1178ms
+     ✓ clears the last check confirmation when navigating to a different saved target 321ms
+     ✓ refetches safe detail on revision conflict and requires deliberate resubmission 780ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 390ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 362ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 391ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 328ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 362ms
+     ✓ sends replacement-token bytes unchanged while trimming only the endpoint 578ms
+ ✓ src/DeepTeamAssessmentPanel.test.tsx (30 tests) 9546ms
+   ✓ DeepTeamAssessmentPanel (30)
+     ✓ dispatches a saved registration through the connected namespace using existing controls 1215ms
+     ✓ explains a missing v2 policy and enables a supported launch after reviewed setup is refreshed 400ms
+     ✓ leaves demo modes visible and submits Expanded unchanged for safe backend rejection 504ms
+     ✓ shows the bound unsupported method reason and sends the exact deliberate selection 419ms
+     ✓ filters dropdowns, selects profiles, and submits both selected IDs 746ms
+     ✓ offers SocMate and fresh Synthetic ChatMate while keeping old RAG targets hidden 416ms
+     ✓ offers the complete fresh experimental catalog and allows an incompatible exact selection 1437ms
+     ✓ reconciles setup coherently on terminal refresh (removed profiles: false) 1112ms
+     ✓ reconciles setup coherently on terminal refresh (removed profiles: true) 938ms
+
+ Test Files  3 passed (3)
+      Tests  53 passed (53)
+   Start at  17:32:53
+   Duration  35.74s (environment 64%, tests 19%, setup 11%, transform 3%, import 3%)
+
+JUNIT report written to C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/web-fixtures.xml

@@ -1,0 +1,31 @@
+
+> secmate-web@0.1.0 test
+> vitest run --run --maxWorkers=4 src/ConnectedTargetOffboarding.test.tsx src/ConnectedTargetPage.test.tsx --reporter=default --reporter=junit --outputFile=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/web-progress-final.xml
+
+
+ RUN  v5.0.2 C:/Users/AdhithyaKV/PoC/apps/web
+
+ ✓ src/ConnectedTargetOffboarding.test.tsx (7 tests) 2130ms
+   ✓ identifies the disposable target, defaults focus to cancel, traps focus, and cancels without deletion 1027ms
+   ✓ sends one revision-guarded request despite duplicate clicks, locks dialog and invalidates selectors 327ms
+ ✓ src/ConnectedTargetPage.test.tsx (22 tests) 6797ms
+   ✓ saved connected-target detail (22)
+     ✓ shows checking feedback then replaces a failed status and clears its old error 1031ms
+     ✓ refetches safe detail on revision conflict and requires deliberate resubmission 720ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 427ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 440ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 456ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 440ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 371ms
+     ✓ sends replacement-token bytes unchanged while trimming only the endpoint 570ms
+
+ Test Files  2 passed (2)
+      Tests  29 passed (29)
+   Start at  13:03:26
+   Duration  14.45s (tests 38%, transform 27%, environment 20%, import 8%, setup 7%)
+
+  Transform  transforming modules took 6.38s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JUNIT report written to C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/web-progress-final.xml

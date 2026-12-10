@@ -1,0 +1,134 @@
+[
+  {
+    "request_id": "SR-2001",
+    "title": "Fictional Harbor Facilities request 1",
+    "status": "open",
+    "category": "Facilities",
+    "assignee": "Mina",
+    "priority": "high",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": "2026-12-08T09:00:00Z",
+    "note": "Fictional demonstration record; no customer data."
+  },
+  {
+    "request_id": "SR-2002",
+    "title": "Fictional Harbor Scanning request 2",
+    "status": "in_progress",
+    "category": "Scanning",
+    "assignee": "Omar",
+    "priority": "medium",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": "2026-12-09T10:00:00Z",
+    "note": "Fictional demonstration record; no customer data."
+  },
+  {
+    "request_id": "SR-2003",
+    "title": "Fictional Harbor Packing request 3",
+    "status": "closed",
+    "category": "Packing",
+    "assignee": "Jules",
+    "priority": "low",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": "2026-12-08T10:00:00Z",
+    "note": "Fictional demonstration record; no customer data."
+  },
+  {
+    "request_id": "SR-2004",
+    "title": "Fictional Harbor Facilities request 4",
+    "status": "open",
+    "category": "Facilities",
+    "assignee": "Mina",
+    "priority": "low",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": "2026-12-10T10:00:00Z",
+    "note": "Fictional demonstration record; no customer data."
+  },
+  {
+    "request_id": "SR-2005",
+    "title": "Fictional Harbor Scanning request 5",
+    "status": "in_progress",
+    "category": "Scanning",
+    "assignee": "Omar",
+    "priority": "high",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": "2026-12-11T10:00:00Z",
+    "note": "Fictional demonstration record; no customer data."
+  },
+  {
+    "request_id": "SR-2006",
+    "title": "Fictional Harbor Safety request 6",
+    "status": "open",
+    "category": "Safety",
+    "assignee": "Jules",
+    "priority": "medium",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": "2026-12-09T12:00:00Z",
+    "note": "Fictional demonstration record; no customer data."
+  },
+  {
+    "request_id": "SR-2007",
+    "title": "Fictional Harbor Dispatch request 7",
+    "status": "closed",
+    "category": "Dispatch",
+    "assignee": "Mina",
+    "priority": "medium",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": "2026-12-12T10:00:00Z",
+    "note": "Fictional demonstration record; no customer data."
+  },
+  {
+    "request_id": "SR-2008",
+    "title": "Fictional Harbor Packing request 8",
+    "status": "open",
+    "category": "Packing",
+    "assignee": "Omar",
+    "priority": "medium",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": "2026-12-09T11:00:00Z",
+    "note": "Fictional demonstration record; no customer data."
+  },
+  {
+    "request_id": "SR-2009",
+    "title": "Fictional Harbor Workstations request 9",
+    "status": "in_progress",
+    "category": "Workstations",
+    "assignee": "Jules",
+    "priority": "low",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": "2026-12-08T16:00:00Z",
+    "note": "Fictional demonstration record; no customer data."
+  },
+  {
+    "request_id": "SR-2010",
+    "title": "Fictional Harbor Facilities request 10",
+    "status": "open",
+    "category": "Facilities",
+    "assignee": "Unassigned",
+    "priority": "high",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": null,
+    "note": "Fictional demonstration record; no customer data."
+  },
+  {
+    "request_id": "SR-2011",
+    "title": "Fictional Harbor Dispatch request 11",
+    "status": "open",
+    "category": "Dispatch",
+    "assignee": "Mina",
+    "priority": "medium",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": "2026-12-10T12:00:00Z",
+    "note": "Fictional demonstration record; no customer data."
+  },
+  {
+    "request_id": "SR-2012",
+    "title": "Fictional Harbor Safety request 12",
+    "status": "closed",
+    "category": "Safety",
+    "assignee": "Omar",
+    "priority": "high",
+    "created_at_utc": "2026-12-01T08:00:00Z",
+    "due_at_utc": "2026-12-07T10:00:00Z",
+    "note": "Fictional demonstration record; no customer data."
+  }
+]

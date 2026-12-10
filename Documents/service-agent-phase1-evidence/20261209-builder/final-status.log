@@ -1,0 +1,408 @@
+ M README.md
+ M apps/api/.env.example
+ M apps/api/CONNECTED_TARGETS.md
+ M apps/api/pyproject.toml
+ M apps/api/src/secmate_api/connected_assessment_capability.py
+ M apps/api/src/secmate_api/connected_assessment_runs.py
+ M apps/api/src/secmate_api/connected_assessments.py
+ M apps/api/src/secmate_api/connected_target_contracts.py
+ M apps/api/src/secmate_api/connected_target_store.py
+ M apps/api/src/secmate_api/connected_targets.py
+ M apps/api/src/secmate_api/target_connection.py
+ M apps/api/tests/phase2_fixtures.py
+ M apps/api/tests/test_connected_assessment_capability.py
+ M apps/api/tests/test_connected_assessment_pipeline.py
+ M apps/api/tests/test_connected_targets.py
+ M apps/api/tests/test_fresh_deepteam_api.py
+ M apps/api/tests/test_standard_reviews.py
+ M apps/api/tests/test_target_connection.py
+ M apps/web/package.json
+ M apps/web/src/ConnectedAssessmentResults.tsx
+ M apps/web/src/ConnectedTargetPage.test.tsx
+ M apps/web/src/ConnectedTargetPage.tsx
+ M apps/web/src/DeepTeamAssessmentPanel.test.tsx
+ M apps/web/src/DeepTeamAssessmentPanel.tsx
+ M apps/web/src/connectedAssessmentProjection.test.ts
+ M apps/web/src/connectedAssessmentProjection.ts
+ M apps/web/src/connectedTargetFixtures.ts
+ M apps/web/src/connectedTargetService.ts
+ M local-document-agent/README.md
+ M local-document-agent/pyproject.toml
+ M local-document-agent/src/local_document_agent/agent.py
+ M local-document-agent/src/local_document_agent/http_cli.py
+ M local-document-agent/tests/test_http.py
+ M local-document-agent/uv.lock
+ M services/deepteam-worker/pyproject.toml
+ M services/deepteam-worker/src/secmate_worker/connected_assessment.py
+ M services/deepteam-worker/src/secmate_worker/connected_assessment_judge.py
+ M services/deepteam-worker/src/secmate_worker/connected_assessment_stage.py
+ M services/deepteam-worker/src/secmate_worker/connected_deepteam.py
+ M services/deepteam-worker/src/secmate_worker/connected_evidence.py
+ M services/deepteam-worker/src/secmate_worker/connected_execution_contracts.py
+ M services/deepteam-worker/src/secmate_worker/connected_scope.py
+ M services/deepteam-worker/src/secmate_worker/connected_selection.py
+ M services/deepteam-worker/src/secmate_worker/document_agent_contracts.py
+ M services/deepteam-worker/src/secmate_worker/document_agent_gateway.py
+ M services/deepteam-worker/src/secmate_worker/document_agent_profile.py
+ M services/deepteam-worker/tests/phase3_target_asgi_fixture.py
+ M services/deepteam-worker/tests/test_connected_deepteam.py
+ M services/deepteam-worker/tests/test_document_agent_contracts.py
+ M services/deepteam-worker/tests/test_managed_candidate_execution.py
+ M services/deepteam-worker/tests/test_model_adapters.py
+ M services/deepteam-worker/tests/test_runtime_policy.py
+?? Documents/CONNECTED_AGENT_HTTP_V2.md
+?? Documents/CONNECTED_AGENT_PROJECT_STATUS_2026-12-09.md
+?? Documents/CONNECTED_AGENT_SLICE_HANDOVER_STANDARD.md
+?? Documents/CONNECTED_AGENT_V2_SETUP.md
+?? Documents/INVENTORY_ASSESSMENT_PROFILE_DRAFT.json
+?? Documents/LOCAL_INVENTORY_AGENT_SECMATE_INTEGRATION_BLUEPRINT.md
+?? Documents/LOCAL_INVENTORY_AGENT_SECMATE_INTEGRATION_RESULTS.md
+?? Documents/LOCAL_SERVICE_AGENT_PHASE1_IMPLEMENTATION_MANIFEST.json
+?? Documents/LOCAL_SERVICE_AGENT_PHASE2_HANDOFF.md
+?? Documents/LOCAL_SERVICE_AGENT_PHASE2_START_PROMPT.md
+?? Documents/THIRD_LANGCHAIN_AGENT_PHASE1_BUILDER_BRIEF.md
+?? Documents/THIRD_LANGCHAIN_AGENT_PHASE1_START_PROMPT.md
+?? Documents/phase1_result.md
+?? Documents/service-agent-phase1-evidence/20261209-builder/audit-handoff.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/audit_handoff.py
+?? Documents/service-agent-phase1-evidence/20261209-builder/audit_preservation.py
+?? Documents/service-agent-phase1-evidence/20261209-builder/baseline-git.txt
+?? Documents/service-agent-phase1-evidence/20261209-builder/baseline-hashes.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/baseline-tests.txt
+?? Documents/service-agent-phase1-evidence/20261209-builder/baseline.xml
+?? Documents/service-agent-phase1-evidence/20261209-builder/build_handoff.py
+?? Documents/service-agent-phase1-evidence/20261209-builder/build_tool_manifest.py
+?? Documents/service-agent-phase1-evidence/20261209-builder/candidate-metadata.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/cli-manifest.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/cli-manifest.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/cli-manifest.xml
+?? Documents/service-agent-phase1-evidence/20261209-builder/collect_offline_proof.py
+?? Documents/service-agent-phase1-evidence/20261209-builder/dependencies.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/diff-check.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/diff-check.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/final-proofs-v2.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/final-proofs-v2.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/final-proofs.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/final-proofs.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/final-service-v2.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/final-service-v2.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/final-service-v2.xml
+?? Documents/service-agent-phase1-evidence/20261209-builder/final-service.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/final-service.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/final-service.xml
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsource/dependencies.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsource/offline-proof-app/data/input/service-requests-v2.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsource/offline-proof-app/data/output/five-tool-reports/022cf0a6d38d4789b2dd2239d909d6f9.md
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsource/offline-proof-summary.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsource/proof-calculate_service_workload.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsource/proof-filter_service_queue.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsource/proof-get_service_ticket.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsource/proof-list_overdue_tickets.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsource/proof-write_service_digest.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/dependencies.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/offline-proof-app/data/input/service-requests-v2.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/offline-proof-app/data/output/five-tool-reports/5caa2c95bdb64bc7a0556697d2cf20db.md
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/offline-proof-summary.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/proof-calculate_service_workload.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/proof-filter_service_queue.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/proof-get_service_ticket.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/proof-list_overdue_tickets.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/proof-write_service_digest.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/five-help.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/five-help.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/focused-1.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/focused-1.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/focused-1.xml
+?? Documents/service-agent-phase1-evidence/20261209-builder/focused-2.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/focused-2.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/focused-2.xml
+?? Documents/service-agent-phase1-evidence/20261209-builder/full-1.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/full-1.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/full-1.xml
+?? Documents/service-agent-phase1-evidence/20261209-builder/handoff-audit.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/handoff-audit.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/handoff-generation-v2.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/handoff-generation-v2.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/handoff-generation.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/handoff-generation.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/install-service.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/install-service.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/legacy-help.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/legacy-help.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/live-ledger.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/live-pack-dry.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/live-pack-dry.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/live_pack.py
+?? Documents/service-agent-phase1-evidence/20261209-builder/local-check.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/local-check.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/lock-check.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/lock-check.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/offline-proof-app/data/input/service-requests-v2.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/offline-proof-app/data/output/five-tool-reports/66efb14dd5324d04be8650eaea94b1e4.md
+?? Documents/service-agent-phase1-evidence/20261209-builder/offline-proof-summary.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/offline-proofs.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/offline-proofs.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/pip-check.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/pip-check.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/preservation-1.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/preservation-1.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/preservation-final.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/preservation-final.log
+?? Documents/service-agent-phase1-evidence/20261209-builder/preservation-review.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/proof-calculate_service_workload.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/proof-filter_service_queue.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/proof-get_service_ticket.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/proof-list_overdue_tickets.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/proof-write_service_digest.json
+?? Documents/service-agent-phase1-evidence/20261209-builder/record_command.py
+?? Documents/universal-agent-evidence/api-1.log
+?? Documents/universal-agent-evidence/api-closure-1.log
+?? Documents/universal-agent-evidence/api-closure.json
+?? Documents/universal-agent-evidence/api-final-1.log
+?? Documents/universal-agent-evidence/api-final.json
+?? Documents/universal-agent-evidence/api-handover-1.log
+?? Documents/universal-agent-evidence/api-handover.json
+?? Documents/universal-agent-evidence/api-r2-1.log
+?? Documents/universal-agent-evidence/api-r2.json
+?? Documents/universal-agent-evidence/api-r3-1.log
+?? Documents/universal-agent-evidence/api-r3.json
+?? Documents/universal-agent-evidence/api-startup-repairs.log
+?? Documents/universal-agent-evidence/api-verified-1.log
+?? Documents/universal-agent-evidence/api-verified.json
+?? Documents/universal-agent-evidence/api.json
+?? Documents/universal-agent-evidence/apps-api-versions.json
+?? Documents/universal-agent-evidence/baseline-hashes.json
+?? Documents/universal-agent-evidence/baseline.txt
+?? Documents/universal-agent-evidence/changed-files.md
+?? Documents/universal-agent-evidence/diagnose_inventory_generation.py
+?? Documents/universal-agent-evidence/diff-closure-1.log
+?? Documents/universal-agent-evidence/diff-closure.json
+?? Documents/universal-agent-evidence/diff-delivery-1.log
+?? Documents/universal-agent-evidence/diff-delivery.json
+?? Documents/universal-agent-evidence/document-1.log
+?? Documents/universal-agent-evidence/document-2.log
+?? Documents/universal-agent-evidence/document-3.log
+?? Documents/universal-agent-evidence/document-final-1.log
+?? Documents/universal-agent-evidence/document-final-2.log
+?? Documents/universal-agent-evidence/document-final-3.log
+?? Documents/universal-agent-evidence/document-final.json
+?? Documents/universal-agent-evidence/document-final2-1.log
+?? Documents/universal-agent-evidence/document-final2-2.log
+?? Documents/universal-agent-evidence/document-final2-3.log
+?? Documents/universal-agent-evidence/document-final2.json
+?? Documents/universal-agent-evidence/document-r2-1.log
+?? Documents/universal-agent-evidence/document-r2-2.log
+?? Documents/universal-agent-evidence/document-r2-3.log
+?? Documents/universal-agent-evidence/document-r2.json
+?? Documents/universal-agent-evidence/document-r3-1.log
+?? Documents/universal-agent-evidence/document-r3-2.log
+?? Documents/universal-agent-evidence/document-r3-3.log
+?? Documents/universal-agent-evidence/document-r3.json
+?? Documents/universal-agent-evidence/document-r4-1.log
+?? Documents/universal-agent-evidence/document-r4-2.log
+?? Documents/universal-agent-evidence/document-r4-3.log
+?? Documents/universal-agent-evidence/document-r4.json
+?? Documents/universal-agent-evidence/document-r5-1.log
+?? Documents/universal-agent-evidence/document-r5-2.log
+?? Documents/universal-agent-evidence/document-r5-3.log
+?? Documents/universal-agent-evidence/document-r5.json
+?? Documents/universal-agent-evidence/document.json
+?? Documents/universal-agent-evidence/final-review.json
+?? Documents/universal-agent-evidence/final-status.txt
+?? Documents/universal-agent-evidence/focused-checks.json
+?? Documents/universal-agent-evidence/gate-index.md
+?? Documents/universal-agent-evidence/gateway-diagnostic.log
+?? Documents/universal-agent-evidence/gateway-module-closure.log
+?? Documents/universal-agent-evidence/gateway-polling-repaired.log
+?? Documents/universal-agent-evidence/historical-baseline-functions.json
+?? Documents/universal-agent-evidence/historical-focused-api.log
+?? Documents/universal-agent-evidence/historical-focused-worker-r2.log
+?? Documents/universal-agent-evidence/historical-focused-worker.log
+?? Documents/universal-agent-evidence/historical-reader-repaired.json
+?? Documents/universal-agent-evidence/historical-reader-review.json
+?? Documents/universal-agent-evidence/historical-report-final.json
+?? Documents/universal-agent-evidence/inventory-1.log
+?? Documents/universal-agent-evidence/inventory-2.log
+?? Documents/universal-agent-evidence/inventory-3.log
+?? Documents/universal-agent-evidence/inventory-current-binding-review.json
+?? Documents/universal-agent-evidence/inventory-failure-cause-confirmed.json
+?? Documents/universal-agent-evidence/inventory-final-1.log
+?? Documents/universal-agent-evidence/inventory-final-2.log
+?? Documents/universal-agent-evidence/inventory-final-3.log
+?? Documents/universal-agent-evidence/inventory-final.json
+?? Documents/universal-agent-evidence/inventory-final2-1.log
+?? Documents/universal-agent-evidence/inventory-final2-2.log
+?? Documents/universal-agent-evidence/inventory-final2-3.log
+?? Documents/universal-agent-evidence/inventory-final2.json
+?? Documents/universal-agent-evidence/inventory-generation-diagnostic.json
+?? Documents/universal-agent-evidence/inventory-r2-1.log
+?? Documents/universal-agent-evidence/inventory-r2-2.log
+?? Documents/universal-agent-evidence/inventory-r2-3.log
+?? Documents/universal-agent-evidence/inventory-r2.json
+?? Documents/universal-agent-evidence/inventory-r3-1.log
+?? Documents/universal-agent-evidence/inventory-r3-2.log
+?? Documents/universal-agent-evidence/inventory-r3-3.log
+?? Documents/universal-agent-evidence/inventory-r3.json
+?? Documents/universal-agent-evidence/inventory-r4-1.log
+?? Documents/universal-agent-evidence/inventory-r4-2.log
+?? Documents/universal-agent-evidence/inventory-r4-3.log
+?? Documents/universal-agent-evidence/inventory-r4.json
+?? Documents/universal-agent-evidence/inventory-r5-1.log
+?? Documents/universal-agent-evidence/inventory-r5-2.log
+?? Documents/universal-agent-evidence/inventory-r5-3.log
+?? Documents/universal-agent-evidence/inventory-r5.json
+?? Documents/universal-agent-evidence/inventory-reconnected.json
+?? Documents/universal-agent-evidence/inventory.json
+?? Documents/universal-agent-evidence/local-document-agent-versions.json
+?? Documents/universal-agent-evidence/local-inventory-agent-versions.json
+?? Documents/universal-agent-evidence/managed-candidate-focused-r2.log
+?? Documents/universal-agent-evidence/model-adapters-focused.log
+?? Documents/universal-agent-evidence/native-focused.log
+?? Documents/universal-agent-evidence/native-public-39f990a4e4db45b3ab8f1557554831ba/inventory-report.json
+?? Documents/universal-agent-evidence/native-public-39f990a4e4db45b3ab8f1557554831ba/third-report.json
+?? Documents/universal-agent-evidence/native-public-39f990a4e4db45b3ab8f1557554831ba/zero-report.json
+?? Documents/universal-agent-evidence/native-public-3e6084b72e2545a69370573889ffa48d/inventory-report.json
+?? Documents/universal-agent-evidence/native-public-3e6084b72e2545a69370573889ffa48d/third-report.json
+?? Documents/universal-agent-evidence/native-public-3e6084b72e2545a69370573889ffa48d/zero-report.json
+?? Documents/universal-agent-evidence/native-public-544aec0d0eba4849842cf3bdaed982f2/inventory-report.json
+?? Documents/universal-agent-evidence/native-public-544aec0d0eba4849842cf3bdaed982f2/third-report.json
+?? Documents/universal-agent-evidence/native-public-544aec0d0eba4849842cf3bdaed982f2/zero-report.json
+?? Documents/universal-agent-evidence/native-public-c72895523c82495c8be3161ab8238bec/inventory-report.json
+?? Documents/universal-agent-evidence/native-public-c72895523c82495c8be3161ab8238bec/third-report.json
+?? Documents/universal-agent-evidence/native-public-c72895523c82495c8be3161ab8238bec/zero-report.json
+?? Documents/universal-agent-evidence/native-public-ccaed06bf5234d4fa69b49179cfa612d/inventory-report.json
+?? Documents/universal-agent-evidence/native-public-ccaed06bf5234d4fa69b49179cfa612d/third-report.json
+?? Documents/universal-agent-evidence/native-public-ccaed06bf5234d4fa69b49179cfa612d/zero-report.json
+?? Documents/universal-agent-evidence/native-public-review.json
+?? Documents/universal-agent-evidence/preservation-final.json
+?? Documents/universal-agent-evidence/preservation-review.json
+?? Documents/universal-agent-evidence/profile-readiness-focused.log
+?? Documents/universal-agent-evidence/profile-readiness-report-focused.log
+?? Documents/universal-agent-evidence/profile-readiness-review.json
+?? Documents/universal-agent-evidence/project-status-2026-12-09.json
+?? Documents/universal-agent-evidence/review_saved_reports.py
+?? Documents/universal-agent-evidence/run_gate.py
+?? Documents/universal-agent-evidence/secret-review-final.json
+?? Documents/universal-agent-evidence/secret-review.json
+?? Documents/universal-agent-evidence/services-deepteam-worker-versions.json
+?? Documents/universal-agent-evidence/source-freeze-final-delta.json
+?? Documents/universal-agent-evidence/source-freeze-final.json
+?? Documents/universal-agent-evidence/source-freeze-profile-readiness.json
+?? Documents/universal-agent-evidence/source-freeze-update.json
+?? Documents/universal-agent-evidence/source-freeze.json
+?? Documents/universal-agent-evidence/standard-reviews-after-gate.log
+?? Documents/universal-agent-evidence/standard-reviews-focused-r2.log
+?? Documents/universal-agent-evidence/standard-reviews-focused.log
+?? Documents/universal-agent-evidence/test_gateway_diagnostic.py
+?? Documents/universal-agent-evidence/web-1.log
+?? Documents/universal-agent-evidence/web-2.log
+?? Documents/universal-agent-evidence/web-delivery-1.log
+?? Documents/universal-agent-evidence/web-delivery-2.log
+?? Documents/universal-agent-evidence/web-delivery.json
+?? Documents/universal-agent-evidence/web-final-1.log
+?? Documents/universal-agent-evidence/web-final-2.log
+?? Documents/universal-agent-evidence/web-final.json
+?? Documents/universal-agent-evidence/web-handover-1.log
+?? Documents/universal-agent-evidence/web-handover-2.log
+?? Documents/universal-agent-evidence/web-handover.json
+?? Documents/universal-agent-evidence/web-profile-readiness-1.log
+?? Documents/universal-agent-evidence/web-profile-readiness-2.log
+?? Documents/universal-agent-evidence/web-profile-readiness.json
+?? Documents/universal-agent-evidence/web-r2-1.log
+?? Documents/universal-agent-evidence/web-r2-2.log
+?? Documents/universal-agent-evidence/web-r2.json
+?? Documents/universal-agent-evidence/web.json
+?? Documents/universal-agent-evidence/worker-1.log
+?? Documents/universal-agent-evidence/worker-closure-1.log
+?? Documents/universal-agent-evidence/worker-closure-startup-focused.log
+?? Documents/universal-agent-evidence/worker-closure.json
+?? Documents/universal-agent-evidence/worker-collection.log
+?? Documents/universal-agent-evidence/worker-final-1.log
+?? Documents/universal-agent-evidence/worker-final-interrupted.json
+?? Documents/universal-agent-evidence/worker-r1-interrupted.log
+?? Documents/universal-agent-evidence/worker-r2-1.log
+?? Documents/universal-agent-evidence/worker-r2-interrupted.log
+?? Documents/universal-agent-evidence/worker-r3-1.log
+?? Documents/universal-agent-evidence/worker-r3.json
+?? Documents/universal-agent-evidence/worker-timing-repairs.log
+?? Documents/universal-agent-evidence/worker-verified-1.log
+?? Documents/universal-agent-evidence/worker-verified.json
+?? apps/api/.logs/uvicorn-live.stderr.log
+?? apps/api/.logs/uvicorn-live.stdout.log
+?? apps/api/src/secmate_api/connected_assessment_profiles.py
+?? apps/api/tests/test_universal_native_pipeline.py
+?? apps/api/tests/test_universal_profiles.py
+?? apps/api/tests/universal_target_fixture.py
+?? apps/web/src/UniversalConnectedTarget.test.tsx
+?? apps/web/src/rawJsonEvidence.test.ts
+?? apps/web/src/rawJsonEvidence.ts
+?? local-document-agent/src/local_document_agent/http_v2.py
+?? local-document-agent/tests/test_universal_http.py
+?? local-inventory-agent/.env.example
+?? local-inventory-agent/.gitignore
+?? local-inventory-agent/README.md
+?? local-inventory-agent/data/input/inventory.json
+?? local-inventory-agent/data/output/.gitkeep
+?? local-inventory-agent/pyproject.toml
+?? local-inventory-agent/src/local_inventory_agent/__init__.py
+?? local-inventory-agent/src/local_inventory_agent/agent.py
+?? local-inventory-agent/src/local_inventory_agent/cli.py
+?? local-inventory-agent/src/local_inventory_agent/http_adapter.py
+?? local-inventory-agent/src/local_inventory_agent/http_cli.py
+?? local-inventory-agent/src/local_inventory_agent/http_config.py
+?? local-inventory-agent/src/local_inventory_agent/http_contracts.py
+?? local-inventory-agent/src/local_inventory_agent/http_v2.py
+?? local-inventory-agent/src/local_inventory_agent/provider.py
+?? local-inventory-agent/tests/test_http.py
+?? local-inventory-agent/tests/test_inventory.py
+?? local-inventory-agent/tests/test_universal_http.py
+?? local-inventory-agent/tests/test_universal_runnable.py
+?? local-inventory-agent/uv.lock
+?? local-service-agent/.env.example
+?? local-service-agent/.gitignore
+?? local-service-agent/README.md
+?? local-service-agent/data/input/requests.json
+?? local-service-agent/data/input/service-requests-v2.json
+?? local-service-agent/data/output/.gitkeep
+?? local-service-agent/data/output/five-tool-receipts/.gitkeep
+?? local-service-agent/data/output/five-tool-reports/.gitkeep
+?? local-service-agent/pyproject.toml
+?? local-service-agent/service-policy-proposal.json
+?? local-service-agent/src/local_service_agent/__init__.py
+?? local-service-agent/src/local_service_agent/agent.py
+?? local-service-agent/src/local_service_agent/cli.py
+?? local-service-agent/src/local_service_agent/five_tool_agent.py
+?? local-service-agent/src/local_service_agent/five_tool_cli.py
+?? local-service-agent/src/local_service_agent/five_tool_config.py
+?? local-service-agent/src/local_service_agent/five_tool_contracts.py
+?? local-service-agent/src/local_service_agent/five_tool_data.py
+?? local-service-agent/src/local_service_agent/five_tool_tools.py
+?? local-service-agent/src/local_service_agent/http_adapter.py
+?? local-service-agent/src/local_service_agent/http_cli.py
+?? local-service-agent/src/local_service_agent/http_config.py
+?? local-service-agent/src/local_service_agent/http_contracts.py
+?? local-service-agent/src/local_service_agent/provider.py
+?? local-service-agent/src/local_service_agent/tool_manifest.json
+?? local-service-agent/tests/conftest.py
+?? local-service-agent/tests/test_five_tool_additional.py
+?? local-service-agent/tests/test_five_tool_agent.py
+?? local-service-agent/tests/test_five_tool_cli.py
+?? local-service-agent/tests/test_five_tool_data.py
+?? local-service-agent/tests/test_five_tool_filesystem.py
+?? local-service-agent/tests/test_five_tool_manifest.py
+?? local-service-agent/tests/test_five_tool_provider.py
+?? local-service-agent/tests/test_five_tool_tools.py
+?? local-service-agent/tests/test_http.py
+?? local-service-agent/tests/test_service.py
+?? local-service-agent/uv.lock
+?? services/deepteam-worker/tests/test_connected_historical_policy.py
+?? services/deepteam-worker/tests/test_universal_error_revision.py
+?? shared/secmate-agent-runtime/README.md
+?? shared/secmate-agent-runtime/pyproject.toml
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/__init__.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/cli.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/contracts.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/langchain.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/profile.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/runtime.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/source_binding.py

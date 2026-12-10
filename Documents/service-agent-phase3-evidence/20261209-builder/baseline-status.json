@@ -1,0 +1,23 @@
+{
+  "id": "baseline-status",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "git",
+    "status",
+    "--porcelain=v1",
+    "--untracked-files=all"
+  ],
+  "start_utc": "2026-12-09T11:10:49.801102+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 0.15600000019185245,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-builder\\baseline-status.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

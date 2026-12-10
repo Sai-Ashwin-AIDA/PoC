@@ -1,0 +1,21 @@
+{
+  "source_spec_handoff_hashes_verified": 49,
+  "prior_full": {
+    "collected": 295,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 291
+  },
+  "prior_native": {
+    "collected": 11,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 7
+  },
+  "gate": "BLOCKED_TESTS",
+  "baseline_files": 945,
+  "live_calls": 0,
+  "predecessor_manifest_unchanged": true
+}

@@ -1,0 +1,23 @@
+{
+  "baseline_files": 605,
+  "verified_unchanged": 602,
+  "expected_changed": [
+    "local-service-agent/README.md",
+    "local-service-agent/pyproject.toml",
+    "local-service-agent/src/local_service_agent/provider.py"
+  ],
+  "unexpected_changed": [],
+  "missing": [],
+  "legacy_core_cli_http_tests_input_and_lock_unchanged": true,
+  "private_configuration": "Never modified; contents and hashes excluded. Baseline did not fingerprint ignored private files or ignored historical outputs; no stronger independent attestation claimed.",
+  "existing_outputs": "Application writes restricted to newly created five-tool directories; proof writes restricted to test-owned evidence root. No legacy output deleted/overwritten.",
+  "known_configured_secret_scan": {
+    "files": 161,
+    "findings": [],
+    "no_secret_values_or_hashes_recorded": true
+  },
+  "whitespace_findings": [],
+  "forbidden_runtime_imports": [],
+  "lock_packages": 48,
+  "staged_by_builder": false
+}

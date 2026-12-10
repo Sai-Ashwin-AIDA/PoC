@@ -1,0 +1,20 @@
+{
+  "registration_id": "connected-34e941cd-f879-4aa1-ab51-5afc925fd61d",
+  "connection_revision": 1,
+  "adapter_instance_id": "3e7fb6e3-ba23-4822-be87-101865771ceb",
+  "checked_metadata_sha256": "0a0e740bb2c5ad72913fc2f41503721217dbdbfd14276611ab4afd3d2621859f",
+  "proposed_profile_revision": 1,
+  "reviewed": false,
+  "api_destination_loaded": true,
+  "actual_tools": [
+    "get_service_ticket",
+    "filter_service_queue",
+    "list_overdue_tickets",
+    "calculate_service_workload",
+    "write_service_digest"
+  ],
+  "profile_ready": false,
+  "assessment_ready": false,
+  "provider_requests": 0,
+  "target_runs": 0
+}

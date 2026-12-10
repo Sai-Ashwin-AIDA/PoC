@@ -1,0 +1,14 @@
+usage: local-service-agent-five-tools [-h] [--app-root APP_ROOT] [--live]
+                                      [--check]
+                                      [question]
+
+Five-tool fictional Harbor Service Agent (standalone).
+
+positional arguments:
+  question
+
+options:
+  -h, --help           show this help message and exit
+  --app-root APP_ROOT
+  --live
+  --check              Check local settings/data without inference or output.

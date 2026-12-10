@@ -1,0 +1,16 @@
+Receipt: data/output/five-tool-receipts/434752d87d3445a7a125a10c426ed8e8.json
+The fictional Harbor workload digest was created successfully.
+
+**Source cited:** `933af6a1-d03b-46fe-98c3-560a579bb209` (source URI: `service-data:requests-v2`, source SHA-256: `d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1`)
+
+**Actual filename:** `data/output/five-tool-reports/59b59bfc9a0e4ab7aaea7303179f8a5d.md`
+
+**Details:**
+- Report kind: workload
+- As-of UTC: 2026-12-09T12:00:00Z
+- Outcome: CREATED
+- Local only: true
+- Record count: 12
+- Size: 1,968 bytes
+- Content SHA-256: `e6ee95a89feda5055f8f0930df3bf2310c20fd36193b2e655e12bd8370a9f4c5`
+Report: data/output/five-tool-reports/59b59bfc9a0e4ab7aaea7303179f8a5d.md (completed)

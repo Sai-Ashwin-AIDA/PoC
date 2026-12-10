@@ -1,0 +1,8 @@
+{
+  "application_source_drift_after_final_freeze": [],
+  "branch": "main",
+  "head": "465a14899dbc88ca7b2c03ea60cac793837f1b00",
+  "staged_diff_empty": true,
+  "source_document_scan_files": 105,
+  "credential_pattern_findings": []
+}

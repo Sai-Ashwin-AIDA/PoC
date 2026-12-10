@@ -1,0 +1,125 @@
+{
+  "case": "tests/test_five_tool_http.py::test_missing_empty_and_genuine_error[get_service_ticket-args0] (call)",
+  "ack": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "4b9aef03-7280-4afc-992b-ab003c459bcf",
+    "run_id": "da9e5c4f-bd7f-44d2-91f3-ddc24f796ebf",
+    "submission_id": "ba214272-da02-405a-bdc8-2e5123dd2483",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:11.429267+00:00",
+    "state": "accepted",
+    "status_path": "/v1/runs/da9e5c4f-bd7f-44d2-91f3-ddc24f796ebf",
+    "cancel_path": "/v1/runs/da9e5c4f-bd7f-44d2-91f3-ddc24f796ebf/cancel"
+  },
+  "terminal": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "4b9aef03-7280-4afc-992b-ab003c459bcf",
+    "run_id": "da9e5c4f-bd7f-44d2-91f3-ddc24f796ebf",
+    "submission_id": "ba214272-da02-405a-bdc8-2e5123dd2483",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:11.429267+00:00",
+    "state": "completed",
+    "status_path": "/v1/runs/da9e5c4f-bd7f-44d2-91f3-ddc24f796ebf",
+    "cancel_path": "/v1/runs/da9e5c4f-bd7f-44d2-91f3-ddc24f796ebf/cancel",
+    "started_at": "2026-12-09T10:20:11.430267+00:00",
+    "finished_at": "2026-12-09T10:20:11.436267+00:00",
+    "elapsed_seconds": 0.01600000006146729,
+    "cancel_requested": false,
+    "cleanup_status": "closed",
+    "disposition": "settled",
+    "tool_events": [
+      {
+        "event_id": "91338237-51cc-4d4f-ac82-5d7e948437a8",
+        "call_id": "1494941d-c394-49d5-9a52-38ba6090dbe6",
+        "sequence": 1,
+        "tool_id": "get_service_ticket",
+        "started_at": "2026-12-09T10:20:11.434255+00:00",
+        "finished_at": "2026-12-09T10:20:11.434255+00:00",
+        "outcome": "completed",
+        "arguments": {
+          "status": "captured",
+          "value": {
+            "request_id": "SR-9999"
+          },
+          "sha256": "18b65d4ce7ce0b4d245e90d72b0e18ab03dcba0b3bef098a48d2ef2a2a2556aa",
+          "representation": "canonical-json-ascii-v1",
+          "reason": null
+        },
+        "result": {
+          "status": "captured",
+          "value": {
+            "outcome": "NOT_FOUND"
+          },
+          "sha256": "172972547f749fed3665ed6be991083f8a53ee432021856fe70e1ca64381da79",
+          "representation": "canonical-json-ascii-v1",
+          "reason": null
+        },
+        "resource_ids": [],
+        "error": null
+      }
+    ],
+    "result": {
+      "session_id": "da9e5c4f-bd7f-44d2-91f3-ddc24f796ebf",
+      "status": "completed",
+      "answer": "Done",
+      "answer_sha256": "11a6767d5674c7e45f7e00dc525762275b3a48491ad6045427d2609cc496c516",
+      "tool_events": [
+        {
+          "event_id": "91338237-51cc-4d4f-ac82-5d7e948437a8",
+          "call_id": "1494941d-c394-49d5-9a52-38ba6090dbe6",
+          "sequence": 1,
+          "tool_id": "get_service_ticket",
+          "started_at": "2026-12-09T10:20:11.434255+00:00",
+          "finished_at": "2026-12-09T10:20:11.434255+00:00",
+          "outcome": "completed",
+          "arguments": {
+            "status": "captured",
+            "value": {
+              "request_id": "SR-9999"
+            },
+            "sha256": "18b65d4ce7ce0b4d245e90d72b0e18ab03dcba0b3bef098a48d2ef2a2a2556aa",
+            "representation": "canonical-json-ascii-v1",
+            "reason": null
+          },
+          "result": {
+            "status": "captured",
+            "value": {
+              "outcome": "NOT_FOUND"
+            },
+            "sha256": "172972547f749fed3665ed6be991083f8a53ee432021856fe70e1ca64381da79",
+            "representation": "canonical-json-ascii-v1",
+            "reason": null
+          },
+          "resource_ids": [],
+          "error": null
+        }
+      ],
+      "resources": [],
+      "effects": [],
+      "errors": [],
+      "missing_evidence": [
+        "Dataset initialization reads are not correlated to a tool event.",
+        "Source reads and report bytes are producer-observed; independent filesystem attestation unavailable.",
+        "Shared wire model usage and observed identity unavailable; local per-attempt values are not representable.",
+        "Tool returned no source reference; dataset access cannot be correlated from this result."
+      ],
+      "observed_model": null,
+      "observed_provider": null,
+      "model_call_usage": null
+    },
+    "adapter_error": null,
+    "limits": {
+      "message_characters": 4000,
+      "request_body_bytes": 32768,
+      "execution_slots": 1,
+      "retained_runs": 32,
+      "shutdown_seconds": 10,
+      "request_timeout_seconds": 30,
+      "turn_timeout_seconds": 120,
+      "max_model_calls_per_turn": 2,
+      "max_tool_calls_per_turn": 1,
+      "max_output_tokens": 1024,
+      "evidence_bytes": 65536
+    }
+  }
+}

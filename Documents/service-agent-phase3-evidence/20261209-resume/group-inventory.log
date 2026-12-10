@@ -1,0 +1,159 @@
+{
+    "supervisor":  23236,
+    "supervisorCreated":  "2026-12-08T14:44:28.4957630Z",
+    "tree":  [
+                 {
+                     "pid":  23236,
+                     "parent":  27700,
+                     "name":  "node.exe",
+                     "created":  "2026-12-08T14:44:28.4957630Z"
+                 },
+                 {
+                     "pid":  7536,
+                     "parent":  23236,
+                     "name":  "cmd.exe",
+                     "created":  "2026-12-08T14:44:29.3601680Z"
+                 },
+                 {
+                     "pid":  31524,
+                     "parent":  23236,
+                     "name":  "cmd.exe",
+                     "created":  "2026-12-08T14:44:29.4042320Z"
+                 },
+                 {
+                     "pid":  20052,
+                     "parent":  23236,
+                     "name":  "cmd.exe",
+                     "created":  "2026-12-08T14:44:29.4408130Z"
+                 },
+                 {
+                     "pid":  8004,
+                     "parent":  23236,
+                     "name":  "cmd.exe",
+                     "created":  "2026-12-08T14:44:29.4732970Z"
+                 },
+                 {
+                     "pid":  13140,
+                     "parent":  7536,
+                     "name":  "node.exe",
+                     "created":  "2026-12-08T14:44:29.7579650Z"
+                 },
+                 {
+                     "pid":  2500,
+                     "parent":  31524,
+                     "name":  "node.exe",
+                     "created":  "2026-12-08T14:44:29.7855010Z"
+                 },
+                 {
+                     "pid":  19804,
+                     "parent":  20052,
+                     "name":  "node.exe",
+                     "created":  "2026-12-08T14:44:29.8452880Z"
+                 },
+                 {
+                     "pid":  14264,
+                     "parent":  8004,
+                     "name":  "node.exe",
+                     "created":  "2026-12-08T14:44:29.8796370Z"
+                 },
+                 {
+                     "pid":  2172,
+                     "parent":  13140,
+                     "name":  "cmd.exe",
+                     "created":  "2026-12-08T14:44:30.4213660Z"
+                 },
+                 {
+                     "pid":  32756,
+                     "parent":  2500,
+                     "name":  "cmd.exe",
+                     "created":  "2026-12-08T14:44:30.4217870Z"
+                 },
+                 {
+                     "pid":  7252,
+                     "parent":  19804,
+                     "name":  "cmd.exe",
+                     "created":  "2026-12-08T14:44:30.4232280Z"
+                 },
+                 {
+                     "pid":  26084,
+                     "parent":  14264,
+                     "name":  "cmd.exe",
+                     "created":  "2026-12-08T14:44:30.5059390Z"
+                 },
+                 {
+                     "pid":  23340,
+                     "parent":  2172,
+                     "name":  "python.exe",
+                     "created":  "2026-12-08T14:44:30.4770090Z"
+                 },
+                 {
+                     "pid":  13996,
+                     "parent":  32756,
+                     "name":  "node.exe",
+                     "created":  "2026-12-08T14:44:30.5359100Z"
+                 },
+                 {
+                     "pid":  6968,
+                     "parent":  7252,
+                     "name":  "python.exe",
+                     "created":  "2026-12-08T14:44:30.4796330Z"
+                 },
+                 {
+                     "pid":  18264,
+                     "parent":  26084,
+                     "name":  "python.exe",
+                     "created":  "2026-12-08T14:44:30.5500380Z"
+                 },
+                 {
+                     "pid":  21396,
+                     "parent":  23340,
+                     "name":  "python.exe",
+                     "created":  "2026-12-08T14:44:30.5151630Z"
+                 },
+                 {
+                     "pid":  26384,
+                     "parent":  6968,
+                     "name":  "python.exe",
+                     "created":  "2026-12-08T14:44:30.5128890Z"
+                 },
+                 {
+                     "pid":  9620,
+                     "parent":  18264,
+                     "name":  "python.exe",
+                     "created":  "2026-12-08T14:44:30.6124280Z"
+                 }
+             ],
+    "listeners":  [
+                      {
+                          "port":  5173,
+                          "pid":  13996,
+                          "address":  "::1",
+                          "inDevelopmentGroup":  true
+                      },
+                      {
+                          "port":  8000,
+                          "pid":  21396,
+                          "address":  "127.0.0.1",
+                          "inDevelopmentGroup":  true
+                      },
+                      {
+                          "port":  7312,
+                          "pid":  13672,
+                          "address":  "127.0.0.1",
+                          "inDevelopmentGroup":  false
+                      },
+                      {
+                          "port":  7311,
+                          "pid":  9620,
+                          "address":  "127.0.0.1",
+                          "inDevelopmentGroup":  true
+                      },
+                      {
+                          "port":  7310,
+                          "pid":  26384,
+                          "address":  "127.0.0.1",
+                          "inDevelopmentGroup":  true
+                      }
+                  ],
+    "processesStopped":  0
+}

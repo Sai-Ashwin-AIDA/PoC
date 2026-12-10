@@ -1,0 +1,77 @@
+............................................FFFFF.                       [100%]Traceback (most recent call last):
+  File "C:\Users\AdhithyaKV\PoC\apps\api\tests\phase2_driver.py", line 65, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\tests\phase2_driver.py", line 60, in main
+    return pytest.main(["-q", "--tb=short", "-p", "no:cacheprovider", *sys.argv[1:]],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\_pytest\config\__init__.py", line 231, in main
+    return _main(args=args, plugins=plugins, prog="pytest.main()")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\_pytest\config\__init__.py", line 262, in _main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pluggy\_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pluggy\_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pluggy\_execution.py", line 195, in _multicall
+    raise exception
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pluggy\_execution.py", line 147, in _multicall
+    res = hook_impl.function(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\_pytest\main.py", line 380, in pytest_cmdline_main
+    return wrap_session(config, _main)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\_pytest\main.py", line 368, in wrap_session
+    config.hook.pytest_sessionfinish(
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pluggy\_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pluggy\_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pluggy\_execution.py", line 195, in _multicall
+    raise exception
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+    teardown.throw(exception)
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\_pytest\logging.py", line 901, in pytest_sessionfinish
+    return (yield)
+            ^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+    teardown.throw(exception)
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\_pytest\terminal.py", line 992, in pytest_sessionfinish
+    result = yield
+             ^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+    teardown.throw(exception)
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\_pytest\warnings.py", line 104, in pytest_sessionfinish
+    return (yield)
+            ^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pluggy\_execution.py", line 147, in _multicall
+    res = hook_impl.function(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\_pytest\tmpdir.py", line 378, in pytest_sessionfinish
+    tmp_path_factory._exit_stack.close()
+  File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\contextlib.py", line 609, in close
+    self.__exit__(None, None, None)
+  File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\contextlib.py", line 601, in __exit__
+    raise exc_details[1]
+  File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\contextlib.py", line 586, in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\contextlib.py", line 469, in _exit_wrapper
+    callback(*args, **kwds)
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\_pytest\pathlib.py", line 415, in cleanup_numbered_dir
+    cleanup_dead_symlinks(root)
+  File "C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\_pytest\pathlib.py", line 400, in cleanup_dead_symlinks
+    if not left_dir.resolve().exists():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1235, in exists
+    self.stat()
+  File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1013, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\AdhithyaKV\\AppData\\Local\\Temp\\pytest-of-AdhithyaKV\\pytest-current'

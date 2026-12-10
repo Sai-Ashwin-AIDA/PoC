@@ -1,0 +1,9 @@
+C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase1-evidence\20261209-builder\build_handoff.py:398: SyntaxWarning: invalid escape sequence '\.'
+  log), Documents/LOCAL_SERVICE_AGENT_PHASE1_IMPLEMENTATION_MANIFEST.json,
+C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase1-evidence\20261209-builder\build_handoff.py:392: SyntaxWarning: invalid escape sequence '\.'
+  # Avoid escape sequences in Windows examples while keeping actual paths legible.
+C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase1-evidence\20261209-builder\build_handoff.py:394: SyntaxWarning: invalid escape sequence '\.'
+  start = f"""# Next builder: Service Agent Phase 2 only, conditional on predecessor PASS
+C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase1-evidence\20261209-builder\build_handoff.py:393: SyntaxWarning: invalid escape sequence '\.'
+  (ROOT / HANDOFF).write_text(handoff, encoding="utf-8")
+Created implementation manifest, blocked A–I handoff and next-builder prompt. Gate BLOCKED_TESTS.

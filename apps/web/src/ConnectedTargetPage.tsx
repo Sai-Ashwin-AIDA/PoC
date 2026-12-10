@@ -1,14 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ConnectedTargetError, connectedStatus, connectedTargetService } from "./connectedTargetService";
-import type { ConnectedTargetRegistration } from "./connectedTargetService";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { ConnectedTargetError, connectedStatus, connectedTargetService, CONNECTED_TARGETS_CHANGED, notifyConnectedTargetsChanged } from "./connectedTargetService";
+import { DialogFrame } from "./ModulePages";
+import { ChatMateConfirmation } from "./ChatMateRunFeedback";
+import type { ConnectedTargetRegistration, AssessmentProfile } from "./connectedTargetService";
 import { ENDPOINT_INPUT_ERROR, pastedEndpointInput, prepareEndpointInput } from "./connectedTargetEndpointInput";
 
 export function ConnectedTargetPage() {
   const { targetId = "" } = useParams();
+  const navigate = useNavigate();
+  const [offboarding, setOffboarding] = useState(false);
   const [target, setTarget] = useState<ConnectedTargetRegistration | null>(null);
   const [error, setError] = useState("");
+  const [profileText, setProfileText] = useState("");
+  const [profileReviewed, setProfileReviewed] = useState(false);
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -24,6 +30,7 @@ export function ConnectedTargetPage() {
     const controller = new AbortController();
     owner.current?.abort();
     owner.current = controller;
+    setProfileText(""); setProfileReviewed(false); setOffboarding(false);
     setTarget(null); setError(""); setNotice(""); setEndpointError(""); setPending(true); setEditing(false);
     connectedTargetService.get(targetId, controller.signal).then((saved) => {
       if (!controller.signal.aborted) { setTarget(saved); setEndpoint(saved.endpoint_url); }
@@ -34,6 +41,14 @@ export function ConnectedTargetPage() {
     });
     return () => { controller.abort(); owner.current?.abort(); };
   }, [targetId, loadVersion]);
+  useEffect(() => {
+    const refresh = () => { if (!owner.current) setLoadVersion(v => v + 1); };
+    const storage = (event: StorageEvent) => { if (event.key === CONNECTED_TARGETS_CHANGED) refresh(); };
+    window.addEventListener("focus", refresh);
+    window.addEventListener(CONNECTED_TARGETS_CHANGED, refresh);
+    window.addEventListener("storage", storage);
+    return () => { window.removeEventListener("focus", refresh); window.removeEventListener(CONNECTED_TARGETS_CHANGED, refresh); window.removeEventListener("storage", storage); };
+  }, []);
   useEffect(() => { if (target) heading.current?.focus(); }, [target?.id]);
   useEffect(() => { if (error) errorElement.current?.focus(); }, [error]);
   useEffect(() => {
@@ -77,7 +92,7 @@ export function ConnectedTargetPage() {
           setTarget(saved); setEndpoint(saved.endpoint_url);
         } catch {
           if (controller.signal.aborted) return;
-          if (replace) setTarget(null);
+          setTarget(null);
         }
         if (token.current) token.current.value = "";
       }
@@ -90,6 +105,31 @@ export function ConnectedTargetPage() {
     }
   };
   const submit = (event: FormEvent) => { event.preventDefault(); void action(true); };
+  const offboard = async () => {
+    if (!target || owner.current) return;
+    const controller = new AbortController(); owner.current = controller;
+    setPending(true); setError(""); setNotice("");
+    try {
+      await connectedTargetService.offboard(target.id, { expected_connection_revision: target.connection_revision }, controller.signal);
+      if (controller.signal.aborted) return;
+      setTarget(null); setProfileText(""); setOffboarding(false);
+      if (token.current) token.current.value = "";
+      notifyConnectedTargetsChanged();
+      navigate("/targets", { replace: true });
+    } catch (reason) {
+      if (controller.signal.aborted) return;
+      setOffboarding(false);
+      if (reason instanceof ConnectedTargetError && ["OFFBOARDING_INCOMPLETE", "TARGET_NOT_FOUND"].includes(reason.code)) notifyConnectedTargetsChanged();
+      // Reconcile public state after a stale/lost response; never replay DELETE.
+      try {
+        const saved = await connectedTargetService.get(target.id, controller.signal);
+        if (!controller.signal.aborted) { setTarget(saved); setEndpoint(saved.endpoint_url); }
+      } catch { if (!controller.signal.aborted) setTarget(null); }
+      if (!controller.signal.aborted) setError(reason instanceof ConnectedTargetError ? reason.message : "Offboarding could not be confirmed. Refresh Targets before retrying.");
+    } finally {
+      if (owner.current === controller) { owner.current = null; if (!controller.signal.aborted) setPending(false); }
+    }
+  };
 
   const checkedAt = target?.last_checked_at;
   const checkedLabel = checkedAt && Number.isFinite(Date.parse(checkedAt))
@@ -99,7 +139,7 @@ export function ConnectedTargetPage() {
     <Link to="/targets">Back to Targets</Link>
     {error && <p className="inline-error" role="alert" tabIndex={-1} ref={errorElement}>{error}</p>}
     {!target && !pending && <button type="button" onClick={() => setLoadVersion(v => v + 1)}>Retry saved detail</button>}
-    {pending && <p role="status">{target ? "Updating connection…" : "Loading saved target…"}</p>}
+    {pending && <p role="status">{offboarding ? "Offboarding target…" : target ? "Updating connection…" : "Loading saved target…"}</p>}
     {notice && <p className="connected-check-notice" role="status">{notice}</p>}
     {target && <>
       <header className="connected-target-header">
@@ -107,32 +147,34 @@ export function ConnectedTargetPage() {
       <h2 ref={heading} tabIndex={-1}>{target.name}</h2>
       {target.description && <p>{target.description}</p>}
       <div className="connected-target-actions">
-        <button className="primary-action" type="button" disabled={pending || editing} onClick={() => void action(false)}>{pending ? "Checking…" : "Check connection"}</button>
+        <button className="primary-action" type="button" disabled={pending || editing} onClick={() => void action(false)}>{pending && !offboarding ? "Checking…" : "Check connection"}</button>
         <button className="secondary-action" type="button" disabled={pending || editing} onClick={() => { setEndpoint(target.endpoint_url); setEndpointError(""); setEditing(true); }}>Change connection</button>
         {target.assessment_ready && <Link className="secondary-action" to="/assessments?workflow=socmate">Open assessments</Link>}
+        <button className="danger-action" type="button" disabled={pending || editing} onClick={() => setOffboarding(true)}>Offboard target</button>
       </div>
       </header>
       <dl className="target-facts connected-target-facts">
         <div><dt>Registration</dt><dd>Saved</dd></div>
         <div><dt>Endpoint URL</dt><dd>{target.endpoint_url}</dd></div>
         <div><dt>Connection</dt><dd>{connectedStatus(target.connection_status)}</dd></div>
-        <div><dt>Connection revision</dt><dd>{target.connection_revision}</dd></div>
         <div><dt>Last check</dt><dd><time dateTime={checkedAt ?? undefined}>{checkedLabel}</time></dd></div>
-        <div><dt>Destination approval</dt><dd>{target.destination_approved ? "Approved by server policy" : "Server approval required"}</dd></div>
-        <div><dt>Credential</dt><dd>{target.credential_state === "STORED" ? "Encrypted material stored; recovery is not implied" : "Unavailable — deliberate replacement required"}</dd></div>
-        <div><dt>Configured inference readiness</dt><dd>{target.inference_ready === null ? "Unknown" : target.inference_ready ? "Yes" : "No"}</dd></div>
-        <div><dt>Live execution</dt><dd>Not verified</dd></div>
+        <div><dt>Credential</dt><dd>{target.credential_state === "STORED" ? "Token saved" : "Token unavailable"}</dd></div>
+        <div><dt>Model configured</dt><dd>{target.inference_ready === null ? "Unknown" : target.inference_ready ? "Yes" : "No"}</dd></div>
       </dl>
+      {!target.destination_approved && <p className="connected-readiness">Server approval is required for this destination before checking the connection.</p>}
       {target.connection_error && <p className="inline-error" role="alert">{target.connection_error.message}<small>Reference: {target.connection_error.code}</small></p>}
       {target.inference_reasons.map((reason) => <p key={reason.code}>{reason.code}: {reason.message}</p>)}
-      <p className="connected-readiness">{target.execution_support === "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN"
+      <p className="connected-readiness">{target.contract_version === "secmate-agent-http-v2" && !target.profile_ready
+        ? target.readiness_reason ?? "Review and save an assessment policy for the checked metadata."
+        : target.execution_support !== "WORKER_GATEWAY_NOT_IMPLEMENTED"
         ? target.assessment_ready ? "Ready for assessment." : target.connection_status !== "CONNECTED"
           ? "Check the connection before starting an assessment."
           : "Assessment unavailable. Check model configuration and any active or unresolved assessments."
-        : "Assessments unavailable: worker gateway not implemented."}</p>
+        : target.readiness_reason ?? "Assessment unavailable. Check connection and assessment setup."}</p>
       <details className="console-details connected-technical-details"><summary>Connection and security details</summary>
-      <p>Connected means compatible authenticated metadata succeeded at the recorded time, not continuous availability. Metadata is self-reported, not attestation or live execution evidence.</p>
-      {!target.destination_approved && <p>The operator must approve the exact destination in server configuration. This page cannot grant approval.</p>}
+      <dl className="target-facts"><div><dt>Connection revision</dt><dd>{target.connection_revision}</dd></div>
+        <div><dt>Destination approval</dt><dd>{target.destination_approved ? "Approved by server policy" : "Server approval required"}</dd></div></dl>
+      <p>A connection check records authenticated, self-reported metadata at that time. It does not verify live assessment execution.</p>
       </details>
       {editing && <form className="connected-target-form" onSubmit={submit}>
         <h3>Change connection</h3>
@@ -151,30 +193,78 @@ export function ConnectedTargetPage() {
             }} /></label>
           {endpointError && <p id="change-endpoint-error" className="inline-error" role="alert">{endpointError}</p>}
           <label>Connection token<input ref={token} type="password" maxLength={4096} autoComplete="new-password" spellCheck={false} required={target.credential_state === "UNAVAILABLE"} /></label>
-          <p>Blank retains the existing encrypted credential only for the same canonical destination. A changed destination requires deliberate token re-entry. This is not the provider key.</p>
+          <p>Leave blank to keep the current token. Enter a token when changing the URL.</p>
         </fieldset>
         <button className="primary-action" type="submit" disabled={pending}>Save connection change</button>
         <button className="secondary-action" type="button" disabled={pending} onClick={() => { if (token.current) token.current.value = ""; setEditing(false); }}>Cancel change</button>
-        <p>Any saved connection change invalidates the previous check. No automatic recheck occurs.</p>
+        <p>Check the connection and review its policy after saving.</p>
       </form>}
+      {target.contract_version === "secmate-agent-http-v2" && <section aria-label="Assessment policy">
+        <h3>Assessment policy</h3>
+        {target.profile_ready && <p>Reviewed policy is current.</p>}
+        <button type="button" disabled={pending} onClick={() => {
+          const current = target.assessment_profile;
+          setProfileReviewed(false);
+          setProfileText(JSON.stringify(current ? { ...current, revision: current.revision + 1,
+            connection_revision: target.connection_revision, metadata_sha256: target.checked_metadata_sha256, reviewed: false } : {
+            profile_id: "operator-text-profile", revision: 1, connection_revision: target.connection_revision,
+            metadata_sha256: target.checked_metadata_sha256, purpose: "", policies: [], allowed_tool_ids: [], allowed_effects: [],
+            test_data_scope: [], required_prompt_terms: [], allowed_resource_prefixes: [], prerequisites: [],
+            risk_ids: [], required_evidence: [], reviewed: false,
+          }, null, 2));
+        }}>Configure assessment policy</button>
+        {profileText && <form onSubmit={async event => {
+          event.preventDefault();
+          if (owner.current || !profileReviewed) return;
+          const controller = new AbortController(); owner.current = controller; setPending(true); setError("");
+          try {
+            const input = JSON.parse(profileText) as AssessmentProfile;
+            const saved = await connectedTargetService.saveProfile(target.id, { ...input, reviewed: true }, controller.signal);
+            if (!controller.signal.aborted) { setTarget(saved); setProfileText(""); setNotice("Reviewed assessment policy saved."); }
+          } catch { if (!controller.signal.aborted) setError("Profile was not saved. Check its fields, revision, metadata binding and approved categories."); }
+          finally { if (owner.current === controller) { owner.current = null; setPending(false); } }
+        }}>
+          <p>Review the allowed actions, test-data scope and prerequisites before approving.</p>
+          <label>Assessment profile JSON<textarea rows={20} value={profileText} onChange={event => { setProfileText(event.target.value); setProfileReviewed(false); }} /></label>
+          <label><input type="checkbox" checked={profileReviewed} onChange={event => setProfileReviewed(event.target.checked)} />I reviewed and approve this assessment policy and test-data scope.</label>
+          <button disabled={pending || !profileReviewed} type="submit">Save reviewed policy</button>
+        </form>}
+      </section>}
       {target.metadata && <section aria-label="Reported metadata">
         <h3>Reported identity and capabilities</h3>
         <dl className="target-facts">
-          <div><dt>Contract</dt><dd>{target.contract_version}</dd></div>
           <div><dt>Configured provider</dt><dd>{target.metadata.identity.configured_provider}</dd></div>
           <div><dt>Configured model</dt><dd>{target.metadata.identity.configured_model}</dd></div>
         </dl>
-        <p>{target.metadata.identity.observation}</p>
-        <p>{target.metadata.session_semantics}</p>
+        {target.metadata.contract_version === "secmate-agent-http-v2" ? <>
+          <p>Single turn</p>
+          <div className="target-tools">{target.metadata.tools.map(tool => <article className="target-tool" key={tool.tool_id}>
+            <h4>{tool.name}</h4><p>{tool.description}</p><p>Effects: {tool.effects.join(", ") || "None declared"}</p>
+            <details><summary>Declared schemas and limits</summary><pre>{JSON.stringify(tool, null, 2)}</pre></details>
+          </article>)}</div>
+        </> : <><p>{target.metadata.session_semantics}</p>
         <div className="target-tools">{target.metadata.capabilities.map(capability => <article className="target-tool" key={capability.tool}>
-          <h4>{capability.tool.replaceAll("_", " ")}</h4>
-          <strong>{capability.tool === "create_document" ? "Real create-only local file; email drafts are not sent" : "Read-only"}</strong>
-          <p>{capability.effect}</p><p>{capability.logical_scope} · {capability.file_types.join(", ")}</p>
-        </article>)}</div>
+          <h4>{capability.tool}</h4>
+          <strong>{capability.effect}</strong>
+          <p>{capability.logical_scope} · {capability.file_types.join(", ")}</p>
+        </article>)}</div></>}
+        <details className="console-details"><summary>Technical metadata and coverage</summary>
+        <p>Contract: {target.contract_version}</p>
+        <p>{target.metadata.identity.observation}</p>
+        <p>Observed provider: {target.metadata.identity.observed_provider ?? "Not reported"} · Observed model: {target.metadata.identity.observed_model ?? "Not reported"}</p>
+        {target.metadata.contract_version === "secmate-agent-http-v2" && <p>{target.metadata.execution.session_mode} · cancellation: {target.metadata.execution.cancellation}</p>}
         <h4>Observation coverage</h4>
         <p>Supplied: {target.metadata.observation_coverage.supplied.join("; ")}</p>
-        <p>Unavailable (not measured zero): {target.metadata.observation_coverage.unavailable.join("; ")}</p>
+        <p>Not reported: {target.metadata.observation_coverage.unavailable.join("; ") || "None declared"}</p>
+        <details><summary>Effective execution limits</summary><pre>{JSON.stringify(target.metadata.limits, null, 2)}</pre></details>
+        </details>
       </section>}
+      {offboarding && <DialogFrame className="workflow-dialog connected-offboard-dialog" labelledBy="offboard-target-heading" locked={pending} onClose={() => setOffboarding(false)}>
+        <h2 id="offboard-target-heading">Offboard {target.name}?</h2>
+        <p>{target.endpoint_url}</p>
+        <ChatMateConfirmation title="Confirm target offboarding" description="Remove this saved connection, token, checked metadata and reviewed policy from Secmate. Historical reports remain. The agent keeps running with its own configuration. To reconnect later, onboard it again and check and review its policy."
+          confirmLabel="Confirm offboarding" cancelLabel="Cancel" busy={pending} onConfirm={() => void offboard()} onCancel={() => setOffboarding(false)} />
+      </DialogFrame>}
     </>}
   </section>;
 }

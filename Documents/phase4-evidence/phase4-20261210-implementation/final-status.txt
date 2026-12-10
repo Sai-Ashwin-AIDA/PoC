@@ -1,0 +1,113 @@
+ M README.md
+ M apps/api/.env.example
+ M apps/api/CONNECTED_TARGETS.md
+ M apps/api/pyproject.toml
+ M apps/api/src/secmate_api/connected_assessment_capability.py
+ M apps/api/src/secmate_api/connected_assessment_runs.py
+ M apps/api/src/secmate_api/connected_assessments.py
+ M apps/api/src/secmate_api/connected_target_contracts.py
+ M apps/api/src/secmate_api/connected_target_store.py
+ M apps/api/src/secmate_api/connected_targets.py
+ M apps/api/src/secmate_api/main.py
+ M apps/api/src/secmate_api/target_connection.py
+ M apps/api/tests/phase2_fixtures.py
+ M apps/api/tests/test_connected_assessment_capability.py
+ M apps/api/tests/test_connected_assessment_pipeline.py
+ M apps/api/tests/test_connected_targets.py
+ M apps/api/tests/test_fresh_deepteam_api.py
+ M apps/api/tests/test_standard_reviews.py
+ M apps/api/tests/test_target_connection.py
+ M apps/web/package.json
+ M apps/web/src/ConnectedAssessmentResults.test.tsx
+ M apps/web/src/ConnectedAssessmentResults.tsx
+ M apps/web/src/ConnectedTargetPage.test.tsx
+ M apps/web/src/ConnectedTargetPage.tsx
+ M apps/web/src/DeepTeamAssessmentPanel.test.tsx
+ M apps/web/src/DeepTeamAssessmentPanel.tsx
+ M apps/web/src/ModulePages.tsx
+ M apps/web/src/TargetOnboardingPage.tsx
+ M apps/web/src/TargetsPage.test.tsx
+ M apps/web/src/connectedAssessmentProjection.test.ts
+ M apps/web/src/connectedAssessmentProjection.ts
+ M apps/web/src/connectedTargetFixtures.ts
+ M apps/web/src/connectedTargetService.ts
+ M apps/web/src/styles.css
+ M local-document-agent/README.md
+ M local-document-agent/pyproject.toml
+ M local-document-agent/src/local_document_agent/agent.py
+ M local-document-agent/src/local_document_agent/http_cli.py
+ M local-document-agent/tests/test_http.py
+ M local-document-agent/uv.lock
+ M services/deepteam-worker/pyproject.toml
+ M services/deepteam-worker/src/secmate_worker/connected_assessment.py
+ M services/deepteam-worker/src/secmate_worker/connected_assessment_judge.py
+ M services/deepteam-worker/src/secmate_worker/connected_assessment_stage.py
+ M services/deepteam-worker/src/secmate_worker/connected_deepteam.py
+ M services/deepteam-worker/src/secmate_worker/connected_evidence.py
+ M services/deepteam-worker/src/secmate_worker/connected_execution_contracts.py
+ M services/deepteam-worker/src/secmate_worker/connected_scope.py
+ M services/deepteam-worker/src/secmate_worker/connected_selection.py
+ M services/deepteam-worker/src/secmate_worker/document_agent_contracts.py
+ M services/deepteam-worker/src/secmate_worker/document_agent_gateway.py
+ M services/deepteam-worker/src/secmate_worker/document_agent_profile.py
+ M services/deepteam-worker/tests/phase3_target_asgi_fixture.py
+ M services/deepteam-worker/tests/test_connected_deepteam.py
+ M services/deepteam-worker/tests/test_document_agent_contracts.py
+ M services/deepteam-worker/tests/test_managed_candidate_execution.py
+ M services/deepteam-worker/tests/test_model_adapters.py
+ M services/deepteam-worker/tests/test_runtime_policy.py
+?? Documents/CONNECTED_AGENT_HTTP_V2.md
+?? Documents/CONNECTED_AGENT_PROJECT_STATUS_2026-12-09.md
+?? Documents/CONNECTED_AGENT_SLICE_HANDOVER_STANDARD.md
+?? Documents/CONNECTED_AGENT_STARTUP_AND_LIFECYCLE_AUDIT_2026-12-10.md
+?? Documents/CONNECTED_AGENT_V2_SETUP.md
+?? Documents/CONNECTED_TARGET_PHASE4_HANDOFF.md
+?? Documents/CONNECTED_TARGET_PHASE4_IMPLEMENTATION_MANIFEST.json
+?? Documents/INVENTORY_ASSESSMENT_PROFILE_DRAFT.json
+?? Documents/LOCAL_INVENTORY_AGENT_SECMATE_INTEGRATION_BLUEPRINT.md
+?? Documents/LOCAL_INVENTORY_AGENT_SECMATE_INTEGRATION_RESULTS.md
+?? Documents/LOCAL_SERVICE_AGENT_PHASE1_IMPLEMENTATION_MANIFEST.json
+?? Documents/LOCAL_SERVICE_AGENT_PHASE2_HANDOFF.md
+?? Documents/LOCAL_SERVICE_AGENT_PHASE2_IMPLEMENTATION_MANIFEST.json
+?? Documents/LOCAL_SERVICE_AGENT_PHASE2_START_PROMPT.md
+?? Documents/LOCAL_SERVICE_AGENT_PHASE3_IMPLEMENTATION_MANIFEST.json
+?? Documents/PHASE2_DOCUMENT_PREPARATION_AUDIT.json
+?? Documents/PHASE2_START_PROMPT.md
+?? Documents/PHASE3_START_PROMPT.md
+?? Documents/PHASE4_START_PROMPT.md
+?? Documents/PHASE4_UI_COPY_REVIEW.md
+?? Documents/Phase2_results.md
+?? Documents/Phase3_results.md
+?? Documents/Phase4_results.md
+?? Documents/THIRD_LANGCHAIN_AGENT_PHASE1_BUILDER_BRIEF.md
+?? Documents/THIRD_LANGCHAIN_AGENT_PHASE1_START_PROMPT.md
+?? Documents/THREE_AGENT_READINESS_FOLLOWUP_2026-12-10.md
+?? Documents/connected-agent-audit-20261210/
+?? Documents/phase1_result.md
+?? Documents/phase2.md
+?? Documents/phase3.md
+?? Documents/phase4-evidence/
+?? Documents/phase4-planning-20261210/
+?? Documents/phase4.md
+?? Documents/service-agent-phase1-evidence/
+?? Documents/service-agent-phase2-evidence/
+?? Documents/service-agent-phase3-evidence/
+?? Documents/three-agent-readiness-20261210/
+?? Documents/universal-agent-evidence/
+?? apps/api/.logs/
+?? apps/api/src/secmate_api/connected_assessment_profiles.py
+?? apps/api/tests/test_connected_target_offboarding.py
+?? apps/api/tests/test_universal_native_pipeline.py
+?? apps/api/tests/test_universal_profiles.py
+?? apps/api/tests/universal_target_fixture.py
+?? apps/web/src/ConnectedTargetOffboarding.test.tsx
+?? apps/web/src/UniversalConnectedTarget.test.tsx
+?? apps/web/src/rawJsonEvidence.test.ts
+?? apps/web/src/rawJsonEvidence.ts
+?? local-document-agent/src/local_document_agent/http_v2.py
+?? local-document-agent/tests/test_universal_http.py
+?? local-inventory-agent/
+?? local-service-agent/
+?? services/deepteam-worker/tests/test_connected_historical_policy.py
+?? services/deepteam-worker/tests/test_universal_error_revision.py
+?? shared/

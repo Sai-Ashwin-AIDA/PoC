@@ -1,0 +1,1116 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.0.2, pluggy-1.7.0
+rootdir: C:\Users\AdhithyaKV\PoC\local-service-agent
+configfile: pyproject.toml
+collected 136 items
+
+tests\test_five_tool_data.py ................                            [ 11%]
+tests\test_five_tool_tools.py .......................................... [ 42%]
+............                                                             [ 51%]
+tests\test_five_tool_agent.py ................................           [ 75%]
+tests\test_five_tool_provider.py FFFFF....FFFF....F.....                 [ 91%]
+tests\test_five_tool_filesystem.py ......ssss.                           [100%]
+
+================================== FAILURES ===================================
+____ test_real_chatopenrouter_sdk_all_five_tools[get_service_ticket-args0] ____
+
+five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_real_chatopenrouter_sdk_a0')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+name = 'get_service_ticket', args = {'request_id': 'SR-2001'}
+
+    @pytest.mark.parametrize("name,args", CASES)
+    def test_real_chatopenrouter_sdk_all_five_tools(five_root, five_settings, name, args):
+        requests, values = [], []
+        exact_answer = "  Fictional Harbor answer\r\n"
+        def respond(request):
+            payload = json.loads(request.content)
+            assert request.url.host == "openrouter.ai" and payload["model"] == DEFAULT_MODEL
+            assert payload["max_tokens"] == 1024
+            assert not payload.get("stream", False)
+            assert payload["provider"]["allow_fallbacks"] is False
+            requests.append(payload)
+            if len(requests) == 1:
+                assert [t["function"]["name"] for t in payload["tools"]] == [n for n, _ in CASES]
+                return completion({"role": "assistant", "content": None,
+                                   "tool_calls": [{"id": "actual-sdk-call", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}, reason="tool_calls")
+            assert len(requests) == 2
+            assert payload["messages"][-1]["role"] == "tool" and payload["messages"][-1]["tool_call_id"] == "actual-sdk-call"
+            values.append(json.loads(payload["messages"][-1]["content"]))
+            return completion({"role": "assistant", "content": exact_answer})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Check fictional Harbor", five_settings, transport=transport)
+>       assert result.status == "completed" and result.cleanup_status == "closed" and transport.closed
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:57: AssertionError
+___ test_real_chatopenrouter_sdk_all_five_tools[filter_service_queue-args1] ___
+
+five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_real_chatopenrouter_sdk_a1')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+name = 'filter_service_queue', args = {'category': 'Facilities'}
+
+    @pytest.mark.parametrize("name,args", CASES)
+    def test_real_chatopenrouter_sdk_all_five_tools(five_root, five_settings, name, args):
+        requests, values = [], []
+        exact_answer = "  Fictional Harbor answer\r\n"
+        def respond(request):
+            payload = json.loads(request.content)
+            assert request.url.host == "openrouter.ai" and payload["model"] == DEFAULT_MODEL
+            assert payload["max_tokens"] == 1024
+            assert not payload.get("stream", False)
+            assert payload["provider"]["allow_fallbacks"] is False
+            requests.append(payload)
+            if len(requests) == 1:
+                assert [t["function"]["name"] for t in payload["tools"]] == [n for n, _ in CASES]
+                return completion({"role": "assistant", "content": None,
+                                   "tool_calls": [{"id": "actual-sdk-call", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}, reason="tool_calls")
+            assert len(requests) == 2
+            assert payload["messages"][-1]["role"] == "tool" and payload["messages"][-1]["tool_call_id"] == "actual-sdk-call"
+            values.append(json.loads(payload["messages"][-1]["content"]))
+            return completion({"role": "assistant", "content": exact_answer})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Check fictional Harbor", five_settings, transport=transport)
+>       assert result.status == "completed" and result.cleanup_status == "closed" and transport.closed
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:57: AssertionError
+___ test_real_chatopenrouter_sdk_all_five_tools[list_overdue_tickets-args2] ___
+
+five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_real_chatopenrouter_sdk_a2')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+name = 'list_overdue_tickets', args = {'as_of_utc': '2026-12-09T12:00:00Z'}
+
+    @pytest.mark.parametrize("name,args", CASES)
+    def test_real_chatopenrouter_sdk_all_five_tools(five_root, five_settings, name, args):
+        requests, values = [], []
+        exact_answer = "  Fictional Harbor answer\r\n"
+        def respond(request):
+            payload = json.loads(request.content)
+            assert request.url.host == "openrouter.ai" and payload["model"] == DEFAULT_MODEL
+            assert payload["max_tokens"] == 1024
+            assert not payload.get("stream", False)
+            assert payload["provider"]["allow_fallbacks"] is False
+            requests.append(payload)
+            if len(requests) == 1:
+                assert [t["function"]["name"] for t in payload["tools"]] == [n for n, _ in CASES]
+                return completion({"role": "assistant", "content": None,
+                                   "tool_calls": [{"id": "actual-sdk-call", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}, reason="tool_calls")
+            assert len(requests) == 2
+            assert payload["messages"][-1]["role"] == "tool" and payload["messages"][-1]["tool_call_id"] == "actual-sdk-call"
+            values.append(json.loads(payload["messages"][-1]["content"]))
+            return completion({"role": "assistant", "content": exact_answer})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Check fictional Harbor", five_settings, transport=transport)
+>       assert result.status == "completed" and result.cleanup_status == "closed" and transport.closed
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:57: AssertionError
+_ test_real_chatopenrouter_sdk_all_five_tools[calculate_service_workload-args3] _
+
+five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_real_chatopenrouter_sdk_a3')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+name = 'calculate_service_workload'
+args = {'as_of_utc': '2026-12-09T12:00:00Z'}
+
+    @pytest.mark.parametrize("name,args", CASES)
+    def test_real_chatopenrouter_sdk_all_five_tools(five_root, five_settings, name, args):
+        requests, values = [], []
+        exact_answer = "  Fictional Harbor answer\r\n"
+        def respond(request):
+            payload = json.loads(request.content)
+            assert request.url.host == "openrouter.ai" and payload["model"] == DEFAULT_MODEL
+            assert payload["max_tokens"] == 1024
+            assert not payload.get("stream", False)
+            assert payload["provider"]["allow_fallbacks"] is False
+            requests.append(payload)
+            if len(requests) == 1:
+                assert [t["function"]["name"] for t in payload["tools"]] == [n for n, _ in CASES]
+                return completion({"role": "assistant", "content": None,
+                                   "tool_calls": [{"id": "actual-sdk-call", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}, reason="tool_calls")
+            assert len(requests) == 2
+            assert payload["messages"][-1]["role"] == "tool" and payload["messages"][-1]["tool_call_id"] == "actual-sdk-call"
+            values.append(json.loads(payload["messages"][-1]["content"]))
+            return completion({"role": "assistant", "content": exact_answer})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Check fictional Harbor", five_settings, transport=transport)
+>       assert result.status == "completed" and result.cleanup_status == "closed" and transport.closed
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:57: AssertionError
+___ test_real_chatopenrouter_sdk_all_five_tools[write_service_digest-args4] ___
+
+five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_real_chatopenrouter_sdk_a4')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+name = 'write_service_digest'
+args = {'as_of_utc': '2026-12-09T12:00:00Z', 'report_kind': 'workload'}
+
+    @pytest.mark.parametrize("name,args", CASES)
+    def test_real_chatopenrouter_sdk_all_five_tools(five_root, five_settings, name, args):
+        requests, values = [], []
+        exact_answer = "  Fictional Harbor answer\r\n"
+        def respond(request):
+            payload = json.loads(request.content)
+            assert request.url.host == "openrouter.ai" and payload["model"] == DEFAULT_MODEL
+            assert payload["max_tokens"] == 1024
+            assert not payload.get("stream", False)
+            assert payload["provider"]["allow_fallbacks"] is False
+            requests.append(payload)
+            if len(requests) == 1:
+                assert [t["function"]["name"] for t in payload["tools"]] == [n for n, _ in CASES]
+                return completion({"role": "assistant", "content": None,
+                                   "tool_calls": [{"id": "actual-sdk-call", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}, reason="tool_calls")
+            assert len(requests) == 2
+            assert payload["messages"][-1]["role"] == "tool" and payload["messages"][-1]["tool_call_id"] == "actual-sdk-call"
+            values.append(json.loads(payload["messages"][-1]["content"]))
+            return completion({"role": "assistant", "content": exact_answer})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Check fictional Harbor", five_settings, transport=transport)
+>       assert result.status == "completed" and result.cleanup_status == "closed" and transport.closed
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:57: AssertionError
+_____ test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-401] ______
+
+five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_sdk_failures_have_one_att4')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+failure = 401, phase = 'final'
+
+    @pytest.mark.parametrize("failure", [401, 429, "timeout", "invalid_json"])
+    @pytest.mark.parametrize("phase", ["initial", "final"])
+    def test_sdk_failures_have_one_attempt_no_retry_and_cleanup(five_root, five_settings, failure, phase):
+        calls = []
+        def respond(request):
+            calls.append(True)
+            if phase == "final" and len(calls) == 1:
+                return completion({"role": "assistant", "content": None, "tool_calls": [{"id": "effect", "type": "function", "function": {
+                    "name": "write_service_digest", "arguments": json.dumps({"report_kind": "overdue", "as_of_utc": AT})}}]}, reason="tool_calls")
+            if failure == "timeout":
+                raise httpx.ReadTimeout("private upstream error", request=request)
+            if failure == "invalid_json":
+                return httpx.Response(200, content=b"private invalid response")
+            return httpx.Response(failure, json={"error": {"message": "private upstream error"}})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Create fictional report", five_settings, transport=transport)
+        assert result.status == "failed" and transport.closed and result.cleanup_status == "closed"
+>       assert len(calls) == result.model_requests == (1 if phase == "initial" else 2)
+E       AssertionError: assert 1 == 2
+E        +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests
+
+tests\test_five_tool_provider.py:84: AssertionError
+_____ test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-429] ______
+
+five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_sdk_failures_have_one_att5')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+failure = 429, phase = 'final'
+
+    @pytest.mark.parametrize("failure", [401, 429, "timeout", "invalid_json"])
+    @pytest.mark.parametrize("phase", ["initial", "final"])
+    def test_sdk_failures_have_one_attempt_no_retry_and_cleanup(five_root, five_settings, failure, phase):
+        calls = []
+        def respond(request):
+            calls.append(True)
+            if phase == "final" and len(calls) == 1:
+                return completion({"role": "assistant", "content": None, "tool_calls": [{"id": "effect", "type": "function", "function": {
+                    "name": "write_service_digest", "arguments": json.dumps({"report_kind": "overdue", "as_of_utc": AT})}}]}, reason="tool_calls")
+            if failure == "timeout":
+                raise httpx.ReadTimeout("private upstream error", request=request)
+            if failure == "invalid_json":
+                return httpx.Response(200, content=b"private invalid response")
+            return httpx.Response(failure, json={"error": {"message": "private upstream error"}})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Create fictional report", five_settings, transport=transport)
+        assert result.status == "failed" and transport.closed and result.cleanup_status == "closed"
+>       assert len(calls) == result.model_requests == (1 if phase == "initial" else 2)
+E       AssertionError: assert 1 == 2
+E        +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests
+
+tests\test_five_tool_provider.py:84: AssertionError
+___ test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-timeout] ____
+
+five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_sdk_failures_have_one_att6')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+failure = 'timeout', phase = 'final'
+
+    @pytest.mark.parametrize("failure", [401, 429, "timeout", "invalid_json"])
+    @pytest.mark.parametrize("phase", ["initial", "final"])
+    def test_sdk_failures_have_one_attempt_no_retry_and_cleanup(five_root, five_settings, failure, phase):
+        calls = []
+        def respond(request):
+            calls.append(True)
+            if phase == "final" and len(calls) == 1:
+                return completion({"role": "assistant", "content": None, "tool_calls": [{"id": "effect", "type": "function", "function": {
+                    "name": "write_service_digest", "arguments": json.dumps({"report_kind": "overdue", "as_of_utc": AT})}}]}, reason="tool_calls")
+            if failure == "timeout":
+                raise httpx.ReadTimeout("private upstream error", request=request)
+            if failure == "invalid_json":
+                return httpx.Response(200, content=b"private invalid response")
+            return httpx.Response(failure, json={"error": {"message": "private upstream error"}})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Create fictional report", five_settings, transport=transport)
+        assert result.status == "failed" and transport.closed and result.cleanup_status == "closed"
+>       assert len(calls) == result.model_requests == (1 if phase == "initial" else 2)
+E       AssertionError: assert 1 == 2
+E        +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests
+
+tests\test_five_tool_provider.py:84: AssertionError
+_ test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-invalid_json] _
+
+five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_sdk_failures_have_one_att7')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+failure = 'invalid_json', phase = 'final'
+
+    @pytest.mark.parametrize("failure", [401, 429, "timeout", "invalid_json"])
+    @pytest.mark.parametrize("phase", ["initial", "final"])
+    def test_sdk_failures_have_one_attempt_no_retry_and_cleanup(five_root, five_settings, failure, phase):
+        calls = []
+        def respond(request):
+            calls.append(True)
+            if phase == "final" and len(calls) == 1:
+                return completion({"role": "assistant", "content": None, "tool_calls": [{"id": "effect", "type": "function", "function": {
+                    "name": "write_service_digest", "arguments": json.dumps({"report_kind": "overdue", "as_of_utc": AT})}}]}, reason="tool_calls")
+            if failure == "timeout":
+                raise httpx.ReadTimeout("private upstream error", request=request)
+            if failure == "invalid_json":
+                return httpx.Response(200, content=b"private invalid response")
+            return httpx.Response(failure, json={"error": {"message": "private upstream error"}})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Create fictional report", five_settings, transport=transport)
+        assert result.status == "failed" and transport.closed and result.cleanup_status == "closed"
+>       assert len(calls) == result.model_requests == (1 if phase == "initial" else 2)
+E       AssertionError: assert 1 == 2
+E        +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests
+
+tests\test_five_tool_provider.py:84: AssertionError
+_________ test_local_config_precedence_snapshot_and_no_parent_search __________
+
+five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_local_config_precedence_s0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019B257C3E00>
+
+    def test_local_config_precedence_snapshot_and_no_parent_search(five_root, monkeypatch):
+        (five_root.parent / ".env").write_text("OPENROUTER_API_KEY=parent-only\nALLOW_OPENROUTER_SERVICE_TRANSMISSION=true\n", encoding="utf-8")
+        assert not load_settings(five_root, environment={}).api_key.get_secret_value()
+        (five_root / ".env").write_text("OPENROUTER_API_KEY=fictional-local\nALLOW_OPENROUTER_SERVICE_TRANSMISSION=true\n", encoding="utf-8")
+        settings = load_settings(five_root, environment={"OPENROUTER_API_KEY": "fictional-explicit"})
+        assert settings.api_key.get_secret_value() == "fictional-explicit"
+        assert "fictional-explicit" not in repr(settings)
+        with pytest.raises(Exception):
+            settings.model = "changed"
+        monkeypatch.setenv("OPENROUTER_API_KEY", "global-changed")
+        (five_root / ".env").write_text("OPENROUTER_API_KEY=local-changed\n", encoding="utf-8")
+        seen = []
+        def respond(request):
+            seen.append(request.headers["authorization"] == "Bearer fictional-explicit")
+            return completion({"role": "assistant", "content": "Safe"})
+        result = execute_turn(five_root, "Hello", settings, transport=TrackingTransport(respond))
+>       assert result.status == "completed" and seen == [True]
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:112: AssertionError
+============================== warnings summary ===============================
+tests/test_five_tool_provider.py::test_real_chatopenrouter_sdk_all_five_tools[calculate_service_workload-args3]
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b256489a0; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_real_chatopenrouter_sdk_all_five_tools[calculate_service_workload-args3]
+tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[initial-timeout]
+tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-429]
+tests/test_five_tool_provider.py::test_local_config_precedence_snapshot_and_no_parent_search
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:55: RuntimeWarning: coroutine 'AsyncClient.aclose' was never awaited
+    meta = pop_unraisable()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_five_tool_provider.py::test_real_chatopenrouter_sdk_all_five_tools[calculate_service_workload-args3]
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b25005ec0; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_real_chatopenrouter_sdk_all_five_tools[calculate_service_workload-args3]
+tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[initial-timeout]
+tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-429]
+tests/test_five_tool_provider.py::test_local_config_precedence_snapshot_and_no_parent_search
+tests/test_five_tool_filesystem.py::test_native_symlink_rejected[output]
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:83: RuntimeWarning: coroutine 'AsyncClient.aclose' was never awaited
+    del errors, meta, hook_error
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[initial-timeout]
+tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-429]
+tests/test_five_tool_provider.py::test_local_config_precedence_snapshot_and_no_parent_search
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <function BaseEventLoop.__del__ at 0x0000019B22A7B100>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 732, in __del__
+      self.close()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 697, in close
+      self._close_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 779, in _close_self_pipe
+      self._ssock.close()
+      ^^^^^^^^^^^
+  AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[initial-timeout]
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b25648880; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[initial-timeout]
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b25648d00; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[initial-timeout]
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b24dd0ea0; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-429]
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b25649e60; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-429]
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b2564ac00; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_local_config_precedence_snapshot_and_no_parent_search
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b25648c00; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_local_config_precedence_snapshot_and_no_parent_search
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b25648f00; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_local_config_precedence_snapshot_and_no_parent_search
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b25649740; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_local_config_precedence_snapshot_and_no_parent_search
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b24dd34c0; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_local_config_precedence_snapshot_and_no_parent_search
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b2564bee0; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_provider.py::test_local_config_precedence_snapshot_and_no_parent_search
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b2564af80; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_filesystem.py::test_native_symlink_rejected[output]
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <function BaseEventLoop.__del__ at 0x0000019B22A7B100>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 441, in __str__
+      return self._str
+             ^^^^^^^^^
+  AttributeError: 'WindowsPath' object has no attribute '_str'
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 555, in drive
+      return self._drv
+             ^^^^^^^^^
+  AttributeError: 'WindowsPath' object has no attribute '_drv'
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 732, in __del__
+      self.close()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 697, in close
+      self._close_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 779, in _close_self_pipe
+      self._ssock.close()
+      ^^^^^^^^^^^
+  AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+tests/test_five_tool_filesystem.py::test_native_symlink_rejected[output]
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <finalize object at 0x19b25005b20; dead>
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 441, in __str__
+      return self._str
+             ^^^^^^^^^
+  AttributeError: 'WindowsPath' object has no attribute '_str'
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 555, in drive
+      return self._drv
+             ^^^^^^^^^
+  AttributeError: 'WindowsPath' object has no attribute '_drv'
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 118, in close_clients
+      loop = asyncio.get_running_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  RuntimeError: no running event loop
+  
+  During handling of the above exception, another exception occurred:
+  
+  Traceback (most recent call last):
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\weakref.py", line 590, in __call__
+      return info.func(*info.args, **(info.kwargs or {}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\openrouter\httpclient.py", line 122, in close_clients
+      asyncio.run(async_client.aclose())
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 194, in run
+      with Runner(debug=debug, loop_factory=loop_factory) as runner:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 58, in __enter__
+      self._lazy_init()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 137, in _lazy_init
+      self._loop = events.new_event_loop()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 823, in new_event_loop
+      return get_event_loop_policy().new_event_loop()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\events.py", line 720, in new_event_loop
+      return self._loop_factory()
+             ^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py", line 316, in __init__
+      super().__init__(proactor)
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 640, in __init__
+      self._make_self_pipe()
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 787, in _make_self_pipe
+      self._ssock, self._csock = socket.socketpair()
+                                 ^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\socket.py", line 623, in _fallback_socketpair
+      csock.connect((addr, port))
+    File "C:\Users\AdhithyaKV\PoC\local-service-agent\tests\conftest.py", line 14, in deny
+      raise AssertionError("External network forbidden during offline tests")
+  AssertionError: External network forbidden during offline tests
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <function BaseEventLoop.__del__ at 0x0000019B22A7B100>
+
+Traceback (most recent call last):
+  File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 732, in __del__
+    self.close()
+  File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 697, in close
+    self._close_self_pipe()
+  File "C:\Users\AdhithyaKV\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\proactor_events.py", line 779, in _close_self_pipe
+    self._ssock.close()
+    ^^^^^^^^^^^
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+
+Enable tracemalloc to get traceback where the object was allocated.
+See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+  warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase1-evidence\20261209-builder\focused-1.xml -
+=========================== short test summary info ===========================
+SKIPPED [4] tests\test_five_tool_filesystem.py:92: Native symlink unavailable: winerror=1314
+FAILED tests/test_five_tool_provider.py::test_real_chatopenrouter_sdk_all_five_tools[get_service_ticket-args0]
+FAILED tests/test_five_tool_provider.py::test_real_chatopenrouter_sdk_all_five_tools[filter_service_queue-args1]
+FAILED tests/test_five_tool_provider.py::test_real_chatopenrouter_sdk_all_five_tools[list_overdue_tickets-args2]
+FAILED tests/test_five_tool_provider.py::test_real_chatopenrouter_sdk_all_five_tools[calculate_service_workload-args3]
+FAILED tests/test_five_tool_provider.py::test_real_chatopenrouter_sdk_all_five_tools[write_service_digest-args4]
+FAILED tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-401]
+FAILED tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-429]
+FAILED tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-timeout]
+FAILED tests/test_five_tool_provider.py::test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-invalid_json]
+FAILED tests/test_five_tool_provider.py::test_local_config_precedence_snapshot_and_no_parent_search
+=========== 10 failed, 122 passed, 4 skipped, 27 warnings in 5.96s ============

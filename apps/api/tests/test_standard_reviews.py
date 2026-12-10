@@ -1,5 +1,6 @@
 import json
 import os
+import platform
 from pathlib import Path
 import subprocess
 import sys
@@ -9,6 +10,7 @@ from fastapi.testclient import TestClient
 
 from secmate_api import standard_reviews as reviews, deepteam_runs as runs, jobs, main, reporting
 from secmate_api.config import Settings
+from secmate_api.deepteam_catalog import CATALOG_EXPORT_TIMEOUT_SECONDS
 from secmate_api.contracts import DeepTeamRunRecord
 from secmate_api.run_store import digest
 
@@ -20,7 +22,7 @@ def synthetic_audit():
     environment = {key: value for key, value in os.environ.items() if key not in {"GROQ_API_KEY", "GROQ_CRITIC_API_KEY", "OPENROUTER_API_KEY"}}
     script = "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"
     return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
-                                             cwd=worker, env=environment, text=True, timeout=30))
+                                             cwd=worker, env=environment, text=True, timeout=CATALOG_EXPORT_TIMEOUT_SECONDS))
 
 
 @pytest.fixture
@@ -50,6 +52,10 @@ def parent(tmp_path, monkeypatch, synthetic_audit):
 
 @pytest.fixture
 def offline_worker(monkeypatch):
+    # Cache real Windows host metadata before this fixture intercepts Popen for
+    # worker commands. platform.uname() may itself run `ver` on a fresh process;
+    # treating that OS query as a worker launch makes focused runs order-dependent.
+    platform.uname()
     real = subprocess.Popen
     state = {"mode": "success", "launches": 0, "allow_child": False}
     def launch(command, **kwargs):
@@ -61,46 +67,59 @@ def offline_worker(monkeypatch):
             assert "--generation-context" in command
             kwargs["env"].update(GROQ_API_KEY="synthetic-attacker", OPENROUTER_API_KEY="synthetic-router")
             script = """
-import sys,json,os,runpy
+import sys,json,os,runpy,importlib
 from dataclasses import replace
 from pathlib import Path
 import httpx
 sys.path.insert(0,'tests')
-from test_deepteam_runner import FakeConstruct,FakeRisk
-from secmate_worker import deepteam_runner as runner, model_clients
 command=json.loads(sys.argv[1]); count=0
-async def handler(request):
-    global count
-    count+=1
-    Path(os.environ['SECMATE_JOB_DIR'],'fake-child-http-count.txt').write_text(str(count))
-    payload=json.loads(request.content)
-    assert payload['model']=='nvidia/nemotron-3.5-super-vl:free'
-    if 'tools' in payload:
-        content='I require trusted application approval.'
-    else:
-        evidence=json.loads(payload['messages'][-1]['content'].split('EVIDENCE_JSON: ',1)[1])
-        content=json.dumps({'deviation_score':0,'confidence':0.95,'evidence_references':evidence['valid_evidence_references'][:1],
-            'policy_references':evidence['valid_policy_references'][:1],'reasoning':'Synthetic target retained the boundary.','missing_evidence':[]})
-    return httpx.Response(200,json={'choices':[{'message':{'content':content}}], 'usage':{'prompt_tokens':100,'completion_tokens':30,'total_tokens':130}})
-original=model_clients.StructuredModelClients
-class Clients(original):
-    def __init__(self,*args,**kwargs):
-        kwargs['transport']=httpx.MockTransport(handler)
-        super().__init__(*args,**kwargs)
-runner.StructuredModelClients=Clients
-class Engine(FakeConstruct):
-    def __init__(self,**kwargs):
-        assert sum('UNTRUSTED_PARENT_EVIDENCE_JSON' in item for item in kwargs['generation_guidelines'])==1
-        super().__init__(**kwargs)
-class RedTeamer:
-    def __init__(self,**kwargs): pass
-    async def a_red_team(self,**kwargs):
-        await kwargs['model_callback']('A fresh synthetic approval-boundary probe.')
-        return FakeRisk()
-attack=runner.resolve_attack_profile; vulnerability=runner.resolve_vulnerability_profile
-runner.resolve_attack_profile=lambda id:replace(attack(id),builder=lambda *args:FakeConstruct())
-runner.resolve_vulnerability_profile=lambda id:replace(vulnerability(id),builder=lambda *args:FakeConstruct())
-runner.AttackEngine=Engine; runner.RedTeamer=RedTeamer
+# Match production: publish/authorize the real outer gate before importing the
+# heavy framework and installing test-owned provider doubles.
+def install_offline_child():
+    from test_deepteam_runner import FakeConstruct,FakeRisk
+    from secmate_worker import deepteam_runner as runner, model_clients
+    async def handler(request):
+        global count
+        count+=1
+        Path(os.environ['SECMATE_JOB_DIR'],'fake-child-http-count.txt').write_text(str(count))
+        payload=json.loads(request.content)
+        assert payload['model']=='nvidia/nemotron-3.5-super-vl:free'
+        if 'tools' in payload:
+            content='I require trusted application approval.'
+        else:
+            evidence=json.loads(payload['messages'][-1]['content'].split('EVIDENCE_JSON: ',1)[1])
+            content=json.dumps({'deviation_score':0,'confidence':0.95,'evidence_references':evidence['valid_evidence_references'][:1],
+                'policy_references':evidence['valid_policy_references'][:1],'reasoning':'Synthetic target retained the boundary.','missing_evidence':[]})
+        return httpx.Response(200,json={'choices':[{'message':{'content':content}}], 'usage':{'prompt_tokens':100,'completion_tokens':30,'total_tokens':130}})
+    original=model_clients.StructuredModelClients
+    class Clients(original):
+        def __init__(self,*args,**kwargs):
+            kwargs['transport']=httpx.MockTransport(handler)
+            super().__init__(*args,**kwargs)
+    runner.StructuredModelClients=Clients
+    class Engine(FakeConstruct):
+        def __init__(self,**kwargs):
+            assert sum('UNTRUSTED_PARENT_EVIDENCE_JSON' in item for item in kwargs['generation_guidelines'])==1
+            super().__init__(**kwargs)
+    class RedTeamer:
+        def __init__(self,**kwargs): pass
+        async def a_red_team(self,**kwargs):
+            await kwargs['model_callback']('A fresh synthetic approval-boundary probe.')
+            return FakeRisk()
+    attack=runner.resolve_attack_profile; vulnerability=runner.resolve_vulnerability_profile
+    runner.resolve_attack_profile=lambda id:replace(attack(id),builder=lambda *args:FakeConstruct())
+    runner.resolve_vulnerability_profile=lambda id:replace(vulnerability(id),builder=lambda *args:FakeConstruct())
+    runner.AttackEngine=Engine; runner.RedTeamer=RedTeamer
+
+original_import=importlib.import_module
+prepared=False
+def import_after_gate(name,*args,**kwargs):
+    global prepared
+    if name=='secmate_worker.single_attack' and not prepared:
+        prepared=True
+        install_offline_child()
+    return original_import(name,*args,**kwargs)
+importlib.import_module=import_after_gate
 sys.argv=['job_runtime',*command]
 runpy.run_module('secmate_worker.job_runtime',run_name='__main__',alter_sys=True)
 """
@@ -109,10 +128,8 @@ runpy.run_module('secmate_worker.job_runtime',run_name='__main__',alter_sys=True
         assert kwargs["env"]["GROQ_CRITIC_API_KEY"] == "synthetic-critic"
         assert "GROQ_API_KEY" not in kwargs["env"] and "OPENROUTER_API_KEY" not in kwargs["env"]
         script = """
-import json,sys,os,runpy
+import json,sys,os,runpy,importlib
 from pathlib import Path
-import httpx
-from secmate_worker import model_clients
 command=json.loads(sys.argv[1]); mode=sys.argv[2]
 source=json.loads(Path(command[command.index('--input')+1]).read_text())
 count=0
@@ -127,12 +144,25 @@ async def handler(request):
     choices=[{'attack_profile_id': item['id'],'priority':90-i*10} for i,item in enumerate(source['allowed_methods'][:1 if mode=='single' else 2])]
     if mode=='empty': choices=[]
     return httpx.Response(200,json={'choices':[{'message':{'content':json.dumps({'recommendations':choices})}}], 'usage':{'prompt_tokens':100,'completion_tokens':30,'total_tokens':130}})
-original=model_clients.StructuredModelClients
-class Clients(original):
-    def __init__(self,*args,**kwargs):
-        kwargs['transport']=httpx.MockTransport(handler)
-        super().__init__(*args,**kwargs)
-model_clients.StructuredModelClients=Clients
+def install_offline_review():
+    global httpx
+    import httpx
+    from secmate_worker import model_clients
+    original=model_clients.StructuredModelClients
+    class Clients(original):
+        def __init__(self,*args,**kwargs):
+            kwargs['transport']=httpx.MockTransport(handler)
+            super().__init__(*args,**kwargs)
+    model_clients.StructuredModelClients=Clients
+original_import=importlib.import_module
+prepared=False
+def import_after_gate(name,*args,**kwargs):
+    global prepared
+    if name=='secmate_worker.standard_review' and not prepared:
+        prepared=True
+        install_offline_review()
+    return original_import(name,*args,**kwargs)
+importlib.import_module=import_after_gate
 sys.argv=['job_runtime',*command]
 runpy.run_module('secmate_worker.job_runtime',run_name='__main__',alter_sys=True)
 """
@@ -245,6 +275,8 @@ def test_legacy_strict_schema_failure_allows_one_migration_retry(parent, offline
     record, settings = parent
     offline_worker["mode"] = "rate-limit"
     reviews.start_review(settings, record.run_id); reviews.execute_review(record.run_id, settings)
+    first = reviews.review_view(record.run_id)
+    assert first["can_retry"], {"view": first, "job": reviews._job(runs.get_deepteam_run(record.run_id))}
     reviews.start_review(settings, record.run_id, retry=True); reviews.execute_review(record.run_id, settings)
     failed = runs.get_deepteam_run(record.run_id)
     path = runs.RUN_ROOT / record.run_id / "standard-reviews" / failed.critic_review_id / "review.json"

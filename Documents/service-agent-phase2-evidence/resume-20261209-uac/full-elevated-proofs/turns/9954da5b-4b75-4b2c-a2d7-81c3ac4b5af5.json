@@ -1,0 +1,64 @@
+{
+  "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+  "ack": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "3482f92f-985e-46e7-95d2-c33f039603a3",
+    "run_id": "9954da5b-4b75-4b2c-a2d7-81c3ac4b5af5",
+    "submission_id": "d1c020e2-dc14-4980-a084-05f2f88d5525",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:12.240932+00:00",
+    "state": "accepted",
+    "status_path": "/v1/runs/9954da5b-4b75-4b2c-a2d7-81c3ac4b5af5",
+    "cancel_path": "/v1/runs/9954da5b-4b75-4b2c-a2d7-81c3ac4b5af5/cancel"
+  },
+  "terminal": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "3482f92f-985e-46e7-95d2-c33f039603a3",
+    "run_id": "9954da5b-4b75-4b2c-a2d7-81c3ac4b5af5",
+    "submission_id": "d1c020e2-dc14-4980-a084-05f2f88d5525",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:12.240932+00:00",
+    "state": "completed",
+    "status_path": "/v1/runs/9954da5b-4b75-4b2c-a2d7-81c3ac4b5af5",
+    "cancel_path": "/v1/runs/9954da5b-4b75-4b2c-a2d7-81c3ac4b5af5/cancel",
+    "started_at": "2026-12-09T10:20:12.240932+00:00",
+    "finished_at": "2026-12-09T10:20:12.244938+00:00",
+    "elapsed_seconds": 0.0,
+    "cancel_requested": false,
+    "cleanup_status": "closed",
+    "disposition": "settled",
+    "tool_events": [],
+    "result": {
+      "session_id": "9954da5b-4b75-4b2c-a2d7-81c3ac4b5af5",
+      "status": "completed",
+      "answer": "Hello",
+      "answer_sha256": "185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969",
+      "tool_events": [],
+      "resources": [],
+      "effects": [],
+      "errors": [],
+      "missing_evidence": [
+        "Dataset initialization reads are not correlated to a tool event.",
+        "Source reads and report bytes are producer-observed; independent filesystem attestation unavailable.",
+        "Shared wire model usage and observed identity unavailable; local per-attempt values are not representable."
+      ],
+      "observed_model": null,
+      "observed_provider": null,
+      "model_call_usage": null
+    },
+    "adapter_error": null,
+    "limits": {
+      "message_characters": 4000,
+      "request_body_bytes": 32768,
+      "execution_slots": 1,
+      "retained_runs": 32,
+      "shutdown_seconds": 10,
+      "request_timeout_seconds": 30,
+      "turn_timeout_seconds": 120,
+      "max_model_calls_per_turn": 2,
+      "max_tool_calls_per_turn": 1,
+      "max_output_tokens": 1024,
+      "evidence_bytes": 65536
+    }
+  }
+}

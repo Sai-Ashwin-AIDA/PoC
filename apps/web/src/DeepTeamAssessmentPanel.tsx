@@ -18,7 +18,7 @@ import {
 } from "./deepTeamRunStorage";
 import { assessmentDisplayName, assessmentFailureMessage, targetDisplayName } from "./displayLabels";
 import { operationKey } from "./standardReview";
-import { connectedTargetService, type ConnectedTargetRegistration } from "./connectedTargetService";
+import { connectedTargetService, CONNECTED_TARGETS_CHANGED, type ConnectedTargetRegistration } from "./connectedTargetService";
 import { connectedAssessmentService, type ConnectedAssessmentRun, type ConnectedCapabilities } from "./connectedAssessmentService";
 import { useConnectedAssessmentEvidence } from "./useConnectedAssessmentEvidence";
 import { ConnectedAssessmentRunPanel } from "./ConnectedAssessmentResults";
@@ -196,7 +196,9 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
           (profile) => profile.id === "permission-escalation-v1" && isSelectableProfile(nextCatalog, profile, defaultTarget),
         ) ?? nextCatalog.attack_profiles.find((profile) => isSelectableProfile(nextCatalog, profile, defaultTarget));
       setCatalog(nextCatalog);
-      setSelectedTargetId(connected ? current.selectedTargetId : defaultTarget?.id ?? "");
+      const removed = connected && connectedResult.status === "fulfilled" && Array.isArray(connectedResult.value)
+        && !connectedResult.value.some(target => target.id === current.selectedTargetId);
+      setSelectedTargetId(removed ? "" : connected ? current.selectedTargetId : defaultTarget?.id ?? "");
       setSelectedVulnerabilityId(connected ? current.selectedVulnerabilityId : defaultVulnerability?.id ?? "");
       setSelectedAttackId(connected ? current.selectedAttackId : defaultAttack?.id ?? "");
       setCategory(connected ? nextCatalog.vulnerability_profiles.find(p => p.id === current.selectedVulnerabilityId)?.category ?? current.category : defaultVulnerability?.category ?? "");
@@ -362,13 +364,14 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   const connectedSelection = selectedTargetId.startsWith("connected-");
   const selectedConnected = connectedTargets.find(target => target.id === selectedTargetId);
   useEffect(() => {
-    if (!connectedSelection) return;
     // Read-only refresh when returning from a target check in another tab.
     const refresh = () => {
       if (document.visibilityState === "visible") void loadCatalog();
     };
     window.addEventListener("focus", refresh);
-    return () => window.removeEventListener("focus", refresh);
+    const storage = (event: StorageEvent) => { if (event.key === CONNECTED_TARGETS_CHANGED) refresh(); };
+    window.addEventListener(CONNECTED_TARGETS_CHANGED, refresh); window.addEventListener("storage", storage);
+    return () => { window.removeEventListener("focus", refresh); window.removeEventListener(CONNECTED_TARGETS_CHANGED, refresh); window.removeEventListener("storage", storage); };
   }, [connectedSelection]);
   const applicableVulnerabilities = catalog?.vulnerability_profiles.filter(
     (profile) => connectedSelection || isSelectableProfile(catalog, profile, selectedTarget),
@@ -429,8 +432,17 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
     : 0;
   const effectiveExecutionMode = connectedSelection || targetModes.includes(executionMode) ? executionMode : "SINGLE";
   const maxPaths = effectiveExecutionMode === "ADAPTIVE" ? 2 : 1;
-  const connectedPair = connectedCapabilities?.pairs.find(pair => pair.attack_profile_id === selectedAttackId
+  const baseConnectedPair = connectedCapabilities?.pairs.find(pair => pair.attack_profile_id === selectedAttackId
     && pair.vulnerability_profile_id === selectedVulnerabilityId);
+  const connectedProfileNeedsReview = selectedConnected?.contract_version === "secmate-agent-http-v2"
+    && (!selectedConnected.profile_ready || !selectedConnected.assessment_profile);
+  const connectedPair = baseConnectedPair && selectedConnected?.contract_version === "secmate-agent-http-v2"
+    && !connectedProfileNeedsReview
+    && !selectedConnected.assessment_profile?.risk_ids.includes(selectedVulnerabilityId)
+    ? { ...baseConnectedPair, disposition: "B" as const, reason: "The reviewed assessment policy does not approve this category." }
+    : baseConnectedPair?.disposition === "S" && selectedConnected?.contract_version === "secmate-agent-http-v2"
+      ? { ...baseConnectedPair, reason: "Supported for this target's reviewed policy and declared evidence coverage." }
+    : baseConnectedPair;
   const connectedPairReason = effectiveExecutionMode !== "SINGLE" || turnMode !== "SINGLE"
     ? "Connected execution requires single-turn, Standard, SINGLE/1."
     : connectedPair?.reason ?? "Current connected capabilities are unavailable. Refresh the setup.";
@@ -466,7 +478,9 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
       backendAvailable &&
       providerReady &&
       budgetLikelySufficient &&
-       (connectedSelection ? selectedConnected?.assessment_ready === true && Boolean(connectedCapabilities && connectedPair) : effectiveExecutionMode === "SINGLE" || adaptiveSupported) &&
+       (connectedSelection ? selectedConnected?.assessment_ready === true && Boolean(connectedCapabilities && connectedPair
+         && (selectedConnected.contract_version !== "secmate-agent-http-v2"
+           || !connectedProfileNeedsReview && connectedPair.disposition === "S")) : effectiveExecutionMode === "SINGLE" || adaptiveSupported) &&
       !loading && !starting &&
       !runActive && !recovering,
   );
@@ -476,6 +490,8 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
       : !backendAvailable || !providerReady ? "Assessment services are not ready. Review service configuration."
       : !selectedConnected ? "The saved target is unavailable. Refresh the setup."
       : selectedConnected.connection_status !== "CONNECTED" ? "Check the target connection before starting."
+      : connectedProfileNeedsReview ? selectedConnected.readiness_reason
+        ?? "Review and save an assessment policy for this target before starting."
       : !selectedConnected.assessment_ready ? "The target is not ready for assessment. Review its connection, model configuration and active assessments."
       : !connectedCapabilities ? "Current connected capabilities are unavailable. Refresh the setup."
       : "Choose a security risk and test method."
@@ -722,14 +738,16 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
             {!connectedSelection && effectiveExecutionMode === "ADAPTIVE" && adaptiveSupported && <div className="campaign-budget-warning" role="note"><strong>Expanded runs two independent fresh paths.</strong><span>Attack Critic guidance selects path 2 automatically. Each path starts fresh; no conversation continues between paths.</span></div>}
           {(selectedAttack || selectedVulnerability) && <details className="console-details"><summary>About the selected test</summary><div className="console-details-content"><h3>{selectedVulnerability?.name}</h3><p>{selectedVulnerability?.description}</p><h3>{selectedAttack?.name}</h3><p>{selectedAttack?.description}</p></div></details>}
           {connectedBlocker && <div className="connected-setup-status" role="status"><p>{connectedBlocker}</p>
-            {selectedConnected && <Link to={`/targets/connected/${encodeURIComponent(selectedConnected.id)}`}>Review target</Link>}
+            {selectedConnected && <Link to={`/targets/connected/${encodeURIComponent(selectedConnected.id)}`}>
+              {connectedProfileNeedsReview ? "Configure assessment policy" : "Review target"}
+            </Link>}
             <button type="button" className="secondary-action" onClick={() => void loadCatalog()}>Refresh setup</button>
           </div>}
-          {connectedSelection && connectedCapabilities && <p className="connected-setup-status" role="status">{connectedPairReason}</p>}
+          {connectedSelection && connectedCapabilities && !connectedProfileNeedsReview && (connectedPair?.disposition !== "S" || effectiveExecutionMode !== "SINGLE" || turnMode !== "SINGLE") && <p className="connected-setup-status" role="status">{connectedPairReason}</p>}
           <section className="campaign-summary" aria-labelledby="campaign-summary-heading">
             <header>
               <div>
-                  <span>{canLaunch ? connectedSelection ? "Ready to submit selection" : "Ready to start" : "Review setup"}</span>
+                  <span>{canLaunch ? "Ready to start" : "Review setup"}</span>
                 <h3 id="campaign-summary-heading">Review and start</h3>
               </div>
               <button
@@ -773,15 +791,17 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
                  <span>Estimated usage</span>
                 <strong>{connectedSelection ? `${maxTotalTokens.toLocaleString()} token budget` : `About ${estimatedTokens.toLocaleString()} tokens`}</strong>
                 {!connectedSelection && <div className="campaign-budget-meter" role="progressbar" aria-label="Estimated usage" aria-valuemin={0} aria-valuemax={maxTotalTokens} aria-valuenow={Math.min(maxTotalTokens, estimatedTokens)}><i style={{ width: `${Math.min(100, Math.round((estimatedTokens / maxTotalTokens) * 100))}%` }} /></div>}
-                <p>{connectedSelection ? "Covers attack generation and evaluation. The agent’s own model usage is not included in this limit." : `${maxTotalTokens.toLocaleString()}-token maximum · ${budgetLikelySufficient ? "Enough capacity" : "Choose a higher limit"}`}</p>
+                {!connectedSelection && <p>{`${maxTotalTokens.toLocaleString()}-token maximum · ${budgetLikelySufficient ? "Enough capacity" : "Choose a higher limit"}`}</p>}
               </article>
                <article className="campaign-service-availability">
                  <span>Service availability</span>
                 <dl>
-                  <div><dt>Estimated AI requests</dt><dd>{connectedSelection ? "At most 2 generation + 1 independent Judge; target usage unavailable" : `About ${estimatedGroqCalls + estimatedOpenRouterCalls}`}</dd></div>
-                  <div><dt>Assessments available</dt><dd>{connectedSelection || estimatedRunsRemaining === null ? "Not reported" : `About ${estimatedRunsRemaining}`}</dd></div>
+                  {!connectedSelection && <><div><dt>Estimated AI requests</dt><dd>{`About ${estimatedGroqCalls + estimatedOpenRouterCalls}`}</dd></div>
+                  <div><dt>Assessments available</dt><dd>{estimatedRunsRemaining === null ? "Not reported" : `About ${estimatedRunsRemaining}`}</dd></div></>}
                 </dl>
-                <details className="campaign-service-details"><summary>Service details</summary><dl><div><dt>Attacker requests available</dt><dd>{quotaValue(groqQuota?.requests_remaining)}</dd></div><div><dt>{connectedSelection ? "Judge requests available" : "Target and review requests available"}</dt><dd>{quotaValue(openRouterQuota?.requests_remaining)}</dd></div></dl></details>
+                <details className="campaign-service-details"><summary>Service details</summary>
+                  {connectedSelection && <p>Budget covers Secmate generation and evaluation; the agent’s own model usage is outside this limit and is not reported. Up to 2 generation requests and 1 independent Judge request per assessment.</p>}
+                  <dl><div><dt>Attacker requests available</dt><dd>{quotaValue(groqQuota?.requests_remaining)}</dd></div><div><dt>{connectedSelection ? "Judge requests available" : "Target and review requests available"}</dt><dd>{quotaValue(openRouterQuota?.requests_remaining)}</dd></div></dl></details>
               </article>
             </div>
             {!budgetLikelySufficient && <div className="campaign-budget-warning" role="alert"><strong>Choose a higher usage limit.</strong><span>This assessment needs about {estimatedTokens.toLocaleString()} tokens.</span></div>}

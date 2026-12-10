@@ -1,0 +1,7 @@
+Browser tab: 3, Title: "SecMate", URL: "http://localhost:5173/targets/connected/connected-34e941cd-f879-4aa1-ab51-5afc925fd61d".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 29
++			66 text Updating connection… CONNECTED AGENT
+~			33 button (disabled) Checking…
+~			34 button (disabled) Change connection
+The focused UI element is 0 AXWebArea SecMate, URL: localhost:5173/targets/connected/connected-34e941cd-f879-4aa1-ab51-5afc925fd61d

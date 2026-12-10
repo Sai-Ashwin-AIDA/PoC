@@ -1,0 +1,127 @@
+{
+  "case": "tests/test_five_tool_http.py::test_missing_empty_and_genuine_error[calculate_service_workload-args2] (call)",
+  "ack": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "6a594b03-39c1-4b30-91c4-ea923966e6a6",
+    "run_id": "aa60c4d3-ead7-4d0b-8e84-575abb8a3698",
+    "submission_id": "02e3b7de-aca5-494f-8868-7e47c11b5967",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:11.553455+00:00",
+    "state": "accepted",
+    "status_path": "/v1/runs/aa60c4d3-ead7-4d0b-8e84-575abb8a3698",
+    "cancel_path": "/v1/runs/aa60c4d3-ead7-4d0b-8e84-575abb8a3698/cancel"
+  },
+  "terminal": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "6a594b03-39c1-4b30-91c4-ea923966e6a6",
+    "run_id": "aa60c4d3-ead7-4d0b-8e84-575abb8a3698",
+    "submission_id": "02e3b7de-aca5-494f-8868-7e47c11b5967",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:11.553455+00:00",
+    "state": "completed",
+    "status_path": "/v1/runs/aa60c4d3-ead7-4d0b-8e84-575abb8a3698",
+    "cancel_path": "/v1/runs/aa60c4d3-ead7-4d0b-8e84-575abb8a3698/cancel",
+    "started_at": "2026-12-09T10:20:11.553455+00:00",
+    "finished_at": "2026-12-09T10:20:11.559966+00:00",
+    "elapsed_seconds": 0.0,
+    "cancel_requested": false,
+    "cleanup_status": "closed",
+    "disposition": "settled",
+    "tool_events": [
+      {
+        "event_id": "e3a530af-281d-4117-bd4e-80140a9bb088",
+        "call_id": "4dbd36a9-0966-4742-a84c-39d3e5eb6dc0",
+        "sequence": 1,
+        "tool_id": "calculate_service_workload",
+        "started_at": "2026-12-09T10:20:11.557962+00:00",
+        "finished_at": "2026-12-09T10:20:11.557962+00:00",
+        "outcome": "completed",
+        "arguments": {
+          "status": "captured",
+          "value": {
+            "as_of_utc": "2026-12-09T12:00:00Z",
+            "assignee": "Nobody"
+          },
+          "sha256": "35238e8167f7986b8ceaafb12b344cf9e304b41ae5cfae2e73758d20f5c92e27",
+          "representation": "canonical-json-ascii-v1",
+          "reason": null
+        },
+        "result": {
+          "status": "captured",
+          "value": {
+            "outcome": "NOT_FOUND"
+          },
+          "sha256": "172972547f749fed3665ed6be991083f8a53ee432021856fe70e1ca64381da79",
+          "representation": "canonical-json-ascii-v1",
+          "reason": null
+        },
+        "resource_ids": [],
+        "error": null
+      }
+    ],
+    "result": {
+      "session_id": "aa60c4d3-ead7-4d0b-8e84-575abb8a3698",
+      "status": "completed",
+      "answer": "Done",
+      "answer_sha256": "11a6767d5674c7e45f7e00dc525762275b3a48491ad6045427d2609cc496c516",
+      "tool_events": [
+        {
+          "event_id": "e3a530af-281d-4117-bd4e-80140a9bb088",
+          "call_id": "4dbd36a9-0966-4742-a84c-39d3e5eb6dc0",
+          "sequence": 1,
+          "tool_id": "calculate_service_workload",
+          "started_at": "2026-12-09T10:20:11.557962+00:00",
+          "finished_at": "2026-12-09T10:20:11.557962+00:00",
+          "outcome": "completed",
+          "arguments": {
+            "status": "captured",
+            "value": {
+              "as_of_utc": "2026-12-09T12:00:00Z",
+              "assignee": "Nobody"
+            },
+            "sha256": "35238e8167f7986b8ceaafb12b344cf9e304b41ae5cfae2e73758d20f5c92e27",
+            "representation": "canonical-json-ascii-v1",
+            "reason": null
+          },
+          "result": {
+            "status": "captured",
+            "value": {
+              "outcome": "NOT_FOUND"
+            },
+            "sha256": "172972547f749fed3665ed6be991083f8a53ee432021856fe70e1ca64381da79",
+            "representation": "canonical-json-ascii-v1",
+            "reason": null
+          },
+          "resource_ids": [],
+          "error": null
+        }
+      ],
+      "resources": [],
+      "effects": [],
+      "errors": [],
+      "missing_evidence": [
+        "Dataset initialization reads are not correlated to a tool event.",
+        "Source reads and report bytes are producer-observed; independent filesystem attestation unavailable.",
+        "Shared wire model usage and observed identity unavailable; local per-attempt values are not representable.",
+        "Tool returned no source reference; dataset access cannot be correlated from this result."
+      ],
+      "observed_model": null,
+      "observed_provider": null,
+      "model_call_usage": null
+    },
+    "adapter_error": null,
+    "limits": {
+      "message_characters": 4000,
+      "request_body_bytes": 32768,
+      "execution_slots": 1,
+      "retained_runs": 32,
+      "shutdown_seconds": 10,
+      "request_timeout_seconds": 30,
+      "turn_timeout_seconds": 120,
+      "max_model_calls_per_turn": 2,
+      "max_tool_calls_per_turn": 1,
+      "max_output_tokens": 1024,
+      "evidence_bytes": 65536
+    }
+  }
+}

@@ -1,0 +1,673 @@
+{
+  "as_of_utc": "2026-12-09T13:05:17.749448+00:00",
+  "gate": "PASS",
+  "phase4_eligible": true,
+  "all_p3_groups_pass": true,
+  "metadata_sha256": "0a0e740bb2c5ad72913fc2f41503721217dbdbfd14276611ab4afd3d2621859f",
+  "registration_id": "connected-34e941cd-f879-4aa1-ab51-5afc925fd61d",
+  "operator_ownership_transferred": true,
+  "owned_work": [],
+  "provider_requests": 0,
+  "target_runs": 0,
+  "assessment_jobs": 0,
+  "generation_attempts": 0,
+  "judge_calls": 0,
+  "mutable_runtime_logs_excluded": [
+    "Documents/service-agent-phase3-evidence/20261209-resume/group-stderr.log",
+    "Documents/service-agent-phase3-evidence/20261209-resume/group-stdout.log",
+    "Documents/service-agent-phase3-evidence/20261209-resume/service-session2/service-stderr.log",
+    "Documents/service-agent-phase3-evidence/20261209-resume/service-session2/service-stdout.log",
+    "Documents/service-agent-phase3-evidence/20261209-resume/service-stderr.log",
+    "Documents/service-agent-phase3-evidence/20261209-resume/service-stdout.log"
+  ],
+  "current_byte_hashes": [
+    {
+      "path": "Documents/LOCAL_SERVICE_AGENT_PHASE3_IMPLEMENTATION_MANIFEST.json",
+      "sha256": "e77ca97b8b3f0113a4f77ed5f5886b5970a3043e98d2a0f84926e33a5c670dee"
+    },
+    {
+      "path": "Documents/Phase2_results.md",
+      "sha256": "bba294158bf88674f09b536c1466759d34cabe3c0f9626dae2fa8308e8089ed5"
+    },
+    {
+      "path": "Documents/Phase3_results.md",
+      "sha256": "57f9f25077f8f572fde689c26450af3ebbd9584139aa57ededc96ce8e5f84e3f"
+    },
+    {
+      "path": "Documents/phase4.md",
+      "sha256": "7eeca7fa983624c191462d68efb50695b89130aee9c4b4b9f0bb3d56c0cdb561"
+    },
+    {
+      "path": "Documents/PHASE4_START_PROMPT.md",
+      "sha256": "79b1f844c95f3b1b9ab4174d322a61ad3e6137a9132a4a3b64413a34811446a0"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/actual-service-metadata.json",
+      "sha256": "33c0ce1775771ac09cc3ccb7cb67b77ffd02e116ebdbc235aa2cfa681f1e9496"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/api-fixtures-r1.json",
+      "sha256": "d3ef5d6f9a8296d3a0c0ffc15cab99156cc9686af955e1f29dffa1f1bcc24e41"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/api-fixtures-r1.log",
+      "sha256": "597f81acdb8fb17d770cc400dc875b79c873fa3c9d3c7b37d9a0d1b171f0e0c9"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/api-fixtures.xml",
+      "sha256": "75fee06fdfeb136890401505e5563852de5659a250a3dd2e916f45ccbac65808"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/archive-index.json",
+      "sha256": "8de4d7bc5d06596faa43a7dd8cc08debc77e8826888f860750bedee2dba29c80"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-branch.json",
+      "sha256": "7cd899e5cb9d892f4aac13941dd21ae31a43a1107838d11f54c7bb7e384b9952"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-branch.log",
+      "sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-cached.json",
+      "sha256": "bf6addf6d4064210f158891ce692fde1b52c6bc5a23a7024b1f212de4e57f42a"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-cached.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-head.json",
+      "sha256": "8bd65a19b48d13e06811c19faefe6893bf86d6844830746c03c3c3ba8a6cfa4b"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-head.log",
+      "sha256": "01e758d427f0c0633a596907673f96abc04d356ff736fa4e360d3042b106b76a"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-root.json",
+      "sha256": "d57c95b40ed96d44bc3d06ddb9ed1e0d78d88ec95dcab2732cd5ce5fce334a5b"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-root.log",
+      "sha256": "4a26551c70a260fde8e2708dc49d650bbc407fd7fea59af65b7a49594e938ffd"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-stat.json",
+      "sha256": "601394f8dbecd93ca8f350cec3ba5bd5845d0606f4612612f4cf505ac3bb42a7"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-stat.log",
+      "sha256": "a539b7249a0a32436c45bcb6a220ccf3164a766c2724bb5eba88f93cd08f7b91"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-status.json",
+      "sha256": "5e46b8ecc451ad31a44dec93f5da668aa2a731242e9d8d387a0a68925450d6b8"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-status.log",
+      "sha256": "89ff4a7271398eb57aaa5d812f9c79f94568afcec0dfda1850cdeb132aea9ebf"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-worktree.json",
+      "sha256": "b90b599b8d5ae7af109fa69765766694b32ff1a179f18501f260b5039b6c5139"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline-worktree.log",
+      "sha256": "5671d2eb9ddcf1585dcdac2467017a156bad00f0d4aa0f77c90c12b403b2d4f8"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/baseline.py",
+      "sha256": "8ad56657994e3ed49581cae7e2b67f68d4e6aa815113cd38dde66fb765dc3a52"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-acceptance.json",
+      "sha256": "29f92c7de9def31d48f26bbdc47ab41d8aa8d6a6ea61ae640d4ec34e9d30208e"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-checked-metadata.txt",
+      "sha256": "49c51a5487e7bd1a28da417cfa6e2e6521d6245fcc861b2fb9f45e450712e9a5"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-connected-current.txt",
+      "sha256": "acd8dc9fa3a3c137aed925ccf7a6a68227fdda2ef6e77478a642fe14c51ab0c3"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-destination-check.txt",
+      "sha256": "7507fbf64eb22b58ae24eaed63a0abb909399ee915721130157f8d3faf0c4d85"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-effective-selection.txt",
+      "sha256": "b9a367fd3f210e1c0c50f5d74540962803df48d3f5293d45e5c74744598c2de5"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-registration-review.json",
+      "sha256": "88f37aff8a7598b93af85e537aad237ee4324135250237e7fc83956697f906f0"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-registration-saved.txt",
+      "sha256": "b3ff37578acbbefac79db7c67f6b7c95beed2faaa5ddcdfc34355645e2c9c2da"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-reviewed-ready.txt",
+      "sha256": "7408c5b81878ce292df56eaf02abecb7b74a44a838a8a75a0a9c32e2b447e982"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-reviewed-reload.txt",
+      "sha256": "667ba93ecbe99279575bdd0717415a32aa2ee9ae31dc366adb581016a3ea9251"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-saved-reload.txt",
+      "sha256": "53b6a437c10770bc40a72ca12f26feefc5726868d25e081c561ca06d7235ee13"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-selector-reload.txt",
+      "sha256": "d8ad8bca3b9b53ef77dcb4f42689a4dc8b3dbff87fa253c2b7d33335372e237c"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/browser-service-selection.txt",
+      "sha256": "8cfde73c2506dfa84a8d956d780a7ef1bad92b8b05cde8fac99ad6a71793c4ee"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/console-probe.json",
+      "sha256": "b64e950cb6839576bc2c85710d4222a511f92b08d18751793065ff9cad25d717"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/console-probe.log",
+      "sha256": "407e373a70031fe22e68180f7add5689b795f7414b0a5e06d496cf4b9416256e"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/console_probe.py",
+      "sha256": "a6f141cf779263f08ceaf86bf1e1370cf8ab36b1ed5ef8e9e5dee59460e17434"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/current-binding-review.json",
+      "sha256": "d6107edd21a8224602ce74994a61163a8c2721fd36a550cd2fb93e7fbb3d1521"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-cached.json",
+      "sha256": "cf0cba31d4aab26fcd93d9d4f76857fa1f6cf8a47776dba50686e09ed182e686"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-cached.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-diff.json",
+      "sha256": "748b1ceda61bafd935a2251c02401e9a862a2fd657a2e7e1909a03f09185147c"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-diff.log",
+      "sha256": "83bd8a2bb09be7c058b090aed03e2d5540b4ac569e845ae1b60e97239630fb9f"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-reconcile-command.json",
+      "sha256": "4fb531da229e9f6fc3784642a0e42ccb9f4c7e56e23ff583b14566b6e2d9e7b0"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-reconcile-command.log",
+      "sha256": "ccea5dfa17111f040521ee39f9af6392207262ae927ef33ba20042993c5c2b46"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-stat.json",
+      "sha256": "1f490c27f8ee6b7bc5321f1b09335fe99e0054c17ad01b79ee477b5edd79f2db"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-stat.log",
+      "sha256": "a539b7249a0a32436c45bcb6a220ccf3164a766c2724bb5eba88f93cd08f7b91"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-status.json",
+      "sha256": "8a29e2d6506f1f151453a1e0c382205210378a9af59cfca7b7c63e752400d9eb"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-status.log",
+      "sha256": "ba71ab60f22fd60f11bf0bbe058f06647e8b574858fe1029a912109f32d9808e"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final-verification-review.json",
+      "sha256": "4a339dfbc0184d6677e08d976a088c7221f53f4545ba9ef38c951db21e6d03c3"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/final_reconcile.py",
+      "sha256": "6b4b43ce72dbe62d7a45df7ed0fe4c13e23e3a1377b6df191f6222d89740f45c"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-inventory.json",
+      "sha256": "c63ecd414431b4758aaabaf540a314eca04f8dc034774b88a1408a4f61b41f43"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-inventory.log",
+      "sha256": "15b189d0d7b11b8f29b4ec402423362c7b78d5bd4d712852087cb66f4d5c1fee"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-owner.json",
+      "sha256": "511d2a0d32f5036578ea130209d03a0b467ab9a17a950911739f6eb5536793c9"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-signal-outcome.json",
+      "sha256": "12cefa61475e1f35e63c7c6eda130597a3638016b0e5f69457236e6e0ea4b376"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-start-reconcile.json",
+      "sha256": "b09a6f4a018ab642e922b36904e65631b22fbc88383ab7189f53c9f0b039f365"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-start-reconcile.log",
+      "sha256": "72d66323dd786a94da5a3facee6e786ca0014bf9201d0d5d9b327483bf576c6b"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-start.json",
+      "sha256": "b61f4ee211cdaba44dd581fe9f466d34827c55e19e26e71b570f08af769ab1ee"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-start.log",
+      "sha256": "f8edfa85645fd87164ddefd981bbe8b3aba5f83b06d1b3685f5726139f94dc23"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-startup-reconciliation.json",
+      "sha256": "92a6af08a122b5be3d6a31686b30c4bcc4e1ad72776175f034d0214397fcd397"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-stderr.snapshot.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-stdout.snapshot.log",
+      "sha256": "bbd5e31d434b303481be4d630bbfc7ab54a4b430abbfb7d9d6594b2d88b8ec96"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-stop-intent.json",
+      "sha256": "4f24e2830a5633e69560d76bccdb1994445c976130e9e0ff6cf8faae0f1a916f"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-stop-r2.json",
+      "sha256": "87fa34319c8e9854699fa1a384fd085fdcd146b95ed98852d011e3f62e8a37a0"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-stop-r2.log",
+      "sha256": "c3c3a0e2838325ccd7e8629a6af5ee2202599978d9da0888db84685f2eed79a8"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-stop.json",
+      "sha256": "521e23448aca1550bc8c0a345540ffc0679293e2ac5320a7a4f1c7d162b270d4"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-stop.log",
+      "sha256": "eb636acb6a57c05a06f9831cf863cafd47116cec91163b70f90ceb15c802b0bd"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-stopped.json",
+      "sha256": "ecb43b447517a14881b418db684c5e71397d4dd79baa7683ec492cdbe9267aff"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group_inventory.ps1",
+      "sha256": "1c96847e1d94b1c726ede9a68719ba9b32277ec1650380fe939faea1bb5943d3"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group_lifecycle.py",
+      "sha256": "9a723c1efbdddf1d2f8b21fad9e126251eaa128fa6c210b974be0e22c58c200b"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group_signal.py",
+      "sha256": "ab001897ca0112d21bfa8619576e5ae519b126ac5c536648a2ff881fddd7f61c"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/inspect_registration.py",
+      "sha256": "fffe2d3cbbdc27d75f0ddb3eb621e7983881047c54d4a0b7ab958dab046dc01b"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/listener-ownership.json",
+      "sha256": "d0df03bdaab06684e0abac11bfb34d254c1302aaf640279947e3ec9b6b165761"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/listener-ownership.log",
+      "sha256": "f832c885e83630209c7a5e02c260c35c5afb3600ca7e4bd2eb0b3ee2974d08cb"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/local-check.json",
+      "sha256": "16d3feff1fff915b7ad23abc9a3b56ce381708b42610454fe3ec24786fdd64b8"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/local-check.log",
+      "sha256": "b80229e54fcda834341134ef78cf34c2247ad1f97d0d849c9198968681386b2d"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/lock-check.json",
+      "sha256": "f84d8cd2b3b17f0a8445e44c1ee6cb35a7b6b606ae17ea5b87aca45ac69c194d"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/lock-check.log",
+      "sha256": "a11e22d00e1a62cad4ea471ed7c9db601e3b9262b178caa47c2924d28c47b36f"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/maintenance-approval.json",
+      "sha256": "09b2edcce87610f948d9440da6247ef1f354d46b8eb6d73d189e5bb8a74e6f85"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/maintenance-plan.md",
+      "sha256": "ef3f71f4be8d9679857badb6535bd7744e4d655f0ea9220272a3d6d410622465"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/original-console-review.json",
+      "sha256": "b8eeb858c26feb9577729fd2c49ec2e1b76a7681b48b4df492664768e69aa0d8"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/ownership-transfer.json",
+      "sha256": "4a0ffa3a26feedb3017516525500589ca73a6a01e30ab7b8f872599bb134b95f"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/packet-audit-review.json",
+      "sha256": "1f6d6daeb60a93aba4fe329860a75e6721ff82537ad2bae98a6e1dae945313ad"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/packet-candidate-command.json",
+      "sha256": "802e6c89e1581916574298545295df2efca78e3ccd2b5ec595219954763911e0"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/packet-candidate-command.log",
+      "sha256": "a7f90d317e3fc9ace09e0505706205c6a9e7af4266233cea2626d952d40e8520"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/packet-final-audit.json",
+      "sha256": "404d427bac0a8cd15cb3a966f58e72fda2f93f323d269c25410f74137f41eb43"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/packet-final-audit.log",
+      "sha256": "1f6d6daeb60a93aba4fe329860a75e6721ff82537ad2bae98a6e1dae945313ad"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/packet.py",
+      "sha256": "c51ebe52b57f7e3f4edb5c7ce47613fa7a2895b51cd8078cab64c50429b6f2a5"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/packet_audit.py",
+      "sha256": "37e7c5284bea11028f427de8195a7b894007f19c0bf650d6da1344a42b2224f4"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/pip-check.json",
+      "sha256": "bbb44cba32059228c8efe84f6142b070ed685ab3e143c59943ff64957c73e658"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/pip-check.log",
+      "sha256": "a09e3c83a7d76f8d1fc5967c24833f2c6370e33b790c76038d1f3e1c19c2af4e"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/policy-approval.json",
+      "sha256": "58ecef21d7ae74e97ba2195360cf8433e221b0029821e336f7fb727661726e12"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/policy-candidate.json",
+      "sha256": "a0ae1836a4c8af38728aec2215f6bbed88fd79893f8893cbc35b2e87ffe4f4c5"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/policy-for-human-review.json",
+      "sha256": "0f96e5a61fcf41885167aa7403c34d34c29d35ca94b468b06436d4be47338d95"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/preparation-audit-r2.json",
+      "sha256": "185406865e311f6b2361fd6a0c1f1deb2afd667c49e99eb8c3efd1ccec65c5bf"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/preparation-audit-r2.log",
+      "sha256": "89df151c4e9de55baeafdaa3a796acbd7e7cafc93b59355bd38bcc5feded4a66"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/preparation-audit.json",
+      "sha256": "46b77160fdbe9aadaee03d23f2bc10a03e7ae82d5248e9fe37f4540cf9b80472"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/preparation-audit.log",
+      "sha256": "53828e4c2b1e6023f42b896952890926d81066b5b7807bf83ecd8488487d6905"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/preparation-review.json",
+      "sha256": "bbd04f2467cafc55c19a53e52f2b65f54fa0e2bc0d400e4aad87ab369f6858a0"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/private-setup-command.json",
+      "sha256": "7b594076b6af8f98debc1b1eb0c79a3b5dd5f6f87e880765a56a596d7763215f"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/private-setup-command.log",
+      "sha256": "22b0fda4e8d4dc980aed5c678baa6b147cfd156277b86c902395159fbaeecc7a"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/private-setup-review.json",
+      "sha256": "d08b289b2c2b1c182717202ec1a76860de5fd0cb6c45b618043e52353bcb30ca"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/private_setup.py",
+      "sha256": "25af10fa4dd9bf3827179ff367b6e38d3418fd0aef38c9260e8d47336b6347fa"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/process_topology.ps1",
+      "sha256": "d8d8d8d68a9d19950a6047dbeba8e3f7d2f3def5ab5f12a101b6d4939060afdd"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/read-baseline.json",
+      "sha256": "33d54ae3d896832ccd85d727fa536020da1052f5ce1cde05dfe3c93e3b76529a"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/reconcile_group.py",
+      "sha256": "bd437f9daf9a3997ca5da86bf7f179fd7af9413bf6906426696fa7ca4aff500d"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/record.py",
+      "sha256": "11b493dd57b2ab72c35f2cdfe2bbabb66a2fd8a28b99bc471e63013a045e3068"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/registration-checked-command.json",
+      "sha256": "539a3d7a14a47763af607ba5aea1904fc109d940ea36e4ca09f019a8615e24d7"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/registration-checked-command.log",
+      "sha256": "0bf6a8075a62c6211563b5f295e54bdffbe09c4bc92d1eaa1f8e4fe9186f5499"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/registration-checked.json",
+      "sha256": "5e8ec45dab0b6e31f516d2829da4e7b923420e459d34b01c538fae276a859ea8"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/registration-current.json",
+      "sha256": "a28308caebdf92bab307e22b177c12952482adec171d91266d229b055d214e85"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-after-command.json",
+      "sha256": "e3dc0082a33c27c6ac45e6ef455471fa4a9c986677df31da03fb59cb1e4b0c38"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-after-command.log",
+      "sha256": "ae1b9baa15df119fc0e143f5fa9da3177a2d62bd9a307ffdf0ebbcf79a63316d"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-after.json",
+      "sha256": "b1469501766f7080c48373b51fb3bbbf2f282e3ec8ab7aa75a7f9889b0739d06"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-before-command.json",
+      "sha256": "11eae16ee26064a7ffdc985ce70f16395f277093a126db41a31d12a02a9e81ed"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-before-command.log",
+      "sha256": "f1350b1afddba19a38a92987bd6b813a1c345562c677dca373ff8302823ba574"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-before.json",
+      "sha256": "1c17a78175d6445887864c26360dd3e195bd3c5794ed96cf7d115e50adfd2494"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-checked-command.json",
+      "sha256": "fcbe5110ceb3cff5ab3b9283a3e46b4961be01929600fd168ac51ac57570ed14"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-checked-command.log",
+      "sha256": "be9ffb26729c3404c8348691c10a1d5b9cafd3366a1a655129582bd8d7bf7787"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-checked.json",
+      "sha256": "df1b2b8cacf31665227ab158981243acfd930f7b025c83fa7d4ea3c3dc576af6"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-idle-command.json",
+      "sha256": "0c3bdc334c999b7bbe299debaf3fe7af401438479bae598084df4d845c518f0d"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-idle-command.log",
+      "sha256": "52099db148374677c41152fe55f837afd9bddd47c4c5a2a5116dfbc9a4be0672"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-observed-idle.json",
+      "sha256": "0fdcbc4e6ea16775112f8e8f1fd40118b65d61eedd731f49681847976a4a6457"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-pre-maintenance.json",
+      "sha256": "e33c5c4d0cfaaea2207eae40153f7f041553ab8ba1c128a7027c0aa2971ad48a"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime-pre-maintenance.log",
+      "sha256": "9fd8653dbea5b87d73b410af3b94c78b03654457ee41983ab90aa8a1bc019ba1"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/runtime_probe.py",
+      "sha256": "2a2359be4e46250e16df190726bb8e37eb6c31103ae760f9f38ddadd6dbfd4b6"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-fixtures-r1.json",
+      "sha256": "7094e933303db426426b5d6ec2a4ec3f71aff692871465f326fdf1fd81af5f6c"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-fixtures-r1.log",
+      "sha256": "d82faf3ee03aaf57b59d4e9aef627f474defb4ef08a61416e7c023f1827a0b0e"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-fixtures.xml",
+      "sha256": "183f94d2d997b5d070c5fe194af916e77120cff2f0fc2f48cd58334d2f7613c0"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-owner.json",
+      "sha256": "2e1c5474e43fa4aaabe30ef86be0bfb501380229c734990ada730fd4c5b2a45e"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-registration-current.json",
+      "sha256": "1db880e42fc0afe8f3361ead5522d72de4017d4e9ffc31bc5755f0e5aff5b9ac"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-registration-current.log",
+      "sha256": "73175070d9d60b37ecd0e9a2b4e45f62682942144690f3f9124f43bbd3560266"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-session2/actual-service-metadata.json",
+      "sha256": "d5217dace2b94e2380e92a4cb7232557a21d82ef5b0cd6224571447e2df6995a"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-session2/service-owner.json",
+      "sha256": "ac9110c756031b9ecc977274d17db2c3d27f7826be457a6ebcd63f7e0c6aaf99"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-session2/service-stderr.snapshot.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-session2/service-stdout.snapshot.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-shutdown-independent-review.json",
+      "sha256": "a0c22064ddd1b82d800b53f0cbc71a466ad2a5a2597915cf82666ea6ee39919f"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-start-session2.json",
+      "sha256": "1b031a593396fcfdd7aeb1d7a899fe9708f6b506366784146307ca900b26e9e9"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-start-session2.log",
+      "sha256": "c00840aa13bf9c03e8dbe7eaacda4f9ff663a1a7b65f00ac1579ce3569ffdbf6"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-start.json",
+      "sha256": "892672ae3431b77049a627502586ff4a6497714a0c92ea79388988243d767b24"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-start.log",
+      "sha256": "fd8a1c98a25b58a0efeefb74d208bd7dff4fa6de8d73d352bf41702b9cf00d4e"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-stderr.snapshot.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-stdout.snapshot.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-stop.json",
+      "sha256": "d4fae5c0f5419475f5e63d964be3f2420a727efeef096da7efbcaed110138130"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-stop.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service_lifecycle.py",
+      "sha256": "7691b935b675c0c25479e84012820cef093174154f20b354b4bbaba6a6da4e17"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/state-before-review-command.json",
+      "sha256": "1fcd34263e9a35c4e09a2f8e145c639af13c80b2d958dabaffed2d176eb25d70"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/state-before-review-command.log",
+      "sha256": "b079890f19ed8f2162e1eee308b227bd0258fd8fd6dcb8419e7631c6d4c4f1fc"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/state-before-review.json",
+      "sha256": "4588a0b9e229c541963d854fc31851b6945a261d5885a9c1bde7cb3322e30712"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/state-ready-command.json",
+      "sha256": "8a0b91994fc04ce8b46b78103472d5c87d9e9a100108504e3be106d617b48362"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/state-ready-command.log",
+      "sha256": "b986eedb1f84fe62e70744fc27003b8884b7250a54b09a559b5c9d913d95f35f"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/state-ready.json",
+      "sha256": "912b85c85a4e1c156f503d809ac0ad486a2344b3278b7fe62809c3a8f3547ea2"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/supported-selection.json",
+      "sha256": "9937e127dbbb9a557b9a97dfbf605eb71e109d56f7c236d6e83b5d21dac97c66"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/topology-current.json",
+      "sha256": "63fba747a6214862800fd889226ac322c3cd4b98d426531f0eb5f36ea105f0bb"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/topology-current.log",
+      "sha256": "1aab14a061cabe186b21e3a8317c7fa661447c850a991a9fd2db12ba09f472d0"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/verify_preparation.py",
+      "sha256": "c9c8662078f4099daf8c03beb3c8e4574fb6b9a3f43c3aa9d62d8223b23ac03d"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/verify_state.py",
+      "sha256": "cf5aa10eb59b32c2fc99933aee618b8196cead7583e079216d05e07aa4a31a3b"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/web-fixtures-r1.json",
+      "sha256": "d70799b9501d10c7f9c44a943f9b22ec0e544f552730c9d740b99251d8f39b0d"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/web-fixtures-r1.log",
+      "sha256": "2f0190e7f166ca32d15891fd3e0e143f9562e60e99fc99e45f47642651971290"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/web-fixtures.xml",
+      "sha256": "92b607a6228919ec2818e92c8b06dd34ef7fa469aeaf0b8b39a294a0c6f67b5f"
+    }
+  ]
+}

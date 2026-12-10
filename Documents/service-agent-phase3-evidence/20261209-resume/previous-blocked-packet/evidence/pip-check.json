@@ -1,0 +1,24 @@
+{
+  "id": "pip-check",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    "C:/Users/AdhithyaKV/.local/bin/uv.exe",
+    "pip",
+    "check",
+    "--python",
+    "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe"
+  ],
+  "start_utc": "2026-12-09T11:18:55.439725+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 1.5619999999180436,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-builder\\pip-check.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

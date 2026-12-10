@@ -1,0 +1,591 @@
+{
+  "schema_version": "connected-target-phase4-implementation-v1",
+  "as_of_utc": "2026-12-10T07:37:14.895071+00:00",
+  "timezone": "Asia/Calcutta",
+  "project": "Secmate connected targets",
+  "completed_slice": "Phase 4 generic offboarding and approved UI cleanup",
+  "gate_decision": "PASS",
+  "mandatory_blockers": [],
+  "next_phase_authorized": false,
+  "phase3": "CLOSED on operator acceptance; not replayed or newly independently attested",
+  "branch": "main",
+  "head": "465a14899dbc88ca7b2c03ea60cac793837f1b00",
+  "changes_committed": false,
+  "working_tree_baseline": "Documents\\phase4-evidence\\phase4-20261210-implementation\\baseline-status.txt",
+  "implementation_files": [
+    {
+      "path": "apps/api/src/secmate_api/connected_target_contracts.py",
+      "sha256": "c330fff1bba1f6b3d95f2c7aa81d8c21c67bc101a3d6bb16946ea59e0199e429"
+    },
+    {
+      "path": "apps/api/src/secmate_api/connected_target_store.py",
+      "sha256": "e89e485bc6401413ffc23be551e893e08dea9abdb6db291050c04353634b67ad"
+    },
+    {
+      "path": "apps/api/src/secmate_api/connected_assessment_profiles.py",
+      "sha256": "7bcada157b07b95107e1e6d141069cc8b2449d558572ddc60822c7989279b77a"
+    },
+    {
+      "path": "apps/api/src/secmate_api/connected_targets.py",
+      "sha256": "a845fe7fb5a4d85b948596e354aacfee94239460d1971f3d29be6bd2ec0fc9aa"
+    },
+    {
+      "path": "apps/api/src/secmate_api/connected_assessment_capability.py",
+      "sha256": "46c7036765b4ff1c624c7bcccf08795d0b4a3ff28d6e9b2752c8f52838a885e3"
+    },
+    {
+      "path": "apps/api/src/secmate_api/connected_assessments.py",
+      "sha256": "facfd6d084488287f646f69c7b2c11d3c941c930cfd4ec63de00ec77556c1276"
+    },
+    {
+      "path": "apps/api/src/secmate_api/main.py",
+      "sha256": "10ec538c10f4663b78e43b31e5f8e5a32410fb0a2e56453a14d17af41605a206"
+    },
+    {
+      "path": "apps/web/src/connectedTargetService.ts",
+      "sha256": "dfb654e77b47d620a7d0fe365622d7d9ef2a35f6c2e1bd70b2f812a5a6da96df"
+    },
+    {
+      "path": "apps/web/src/ConnectedTargetPage.tsx",
+      "sha256": "828381942179729f35a60e1d00b493836ab7652bdc400d93f33e38ce0b273e21"
+    },
+    {
+      "path": "apps/web/src/TargetOnboardingPage.tsx",
+      "sha256": "c05fa1294840e1aba57bbeaf127157cbe245daf80f2ad80a3b7388d98dc1428a"
+    },
+    {
+      "path": "apps/web/src/ModulePages.tsx",
+      "sha256": "b1b3795d1fddae4c5b1b8b37da7cfc1b11c4754cb6308b09587c9a1f7ebbf4de"
+    },
+    {
+      "path": "apps/web/src/DeepTeamAssessmentPanel.tsx",
+      "sha256": "13c6eafe56df76e9dcbcd3bd0a0039ba6a782d1105ce1505ac79dffdf4b546a2"
+    },
+    {
+      "path": "apps/web/src/ConnectedAssessmentResults.tsx",
+      "sha256": "ce6b70396f61ab5bcac7986213de2a8458d4262bc9369cd0a27bc702a7f45c06"
+    },
+    {
+      "path": "apps/web/src/connectedAssessmentProjection.ts",
+      "sha256": "ce8b529a33c6a0f255a93bccb442fd55b7d452fefd425feb0ac992b6d9078ec3"
+    },
+    {
+      "path": "apps/web/src/styles.css",
+      "sha256": "5bd307839a9beb9ea9c323a19a2f5d6db2fd9387d84f6919f84b66877f8b8da7"
+    }
+  ],
+  "test_files": [
+    {
+      "path": "apps/api/tests/test_connected_target_offboarding.py",
+      "sha256": "18783849c1ce689123f2f856b6037c8bcfd595dc4e8d9739d9a97dd536c1fce2"
+    },
+    {
+      "path": "apps/web/src/ConnectedTargetOffboarding.test.tsx",
+      "sha256": "af2696d06f550676d64e14f14541bb15867fcaa25895d57e3296a9b19fe3e27b"
+    },
+    {
+      "path": "apps/web/src/ConnectedTargetPage.test.tsx",
+      "sha256": "1071e2f201bc7f9ea97dcda9a53d87827090dd5d921ea87738dd472c97cd645d"
+    },
+    {
+      "path": "apps/web/src/ConnectedAssessmentResults.test.tsx",
+      "sha256": "49a3019829a9835d5f2bae80996e13a652828cb4e4b4cc3ee4f71650e437ee3a"
+    },
+    {
+      "path": "apps/web/src/DeepTeamAssessmentPanel.test.tsx",
+      "sha256": "3506956e6904c143eb141c0098757934aa5ce24e524ba7aa111e752bb4df0789"
+    }
+  ],
+  "handoff_files": [
+    {
+      "path": "Documents/Phase4_results.md",
+      "sha256": "9984eaa673bcd375b5eac1ea6fd831f8adf1cc57a2f593afaf7c302c2742238b"
+    },
+    {
+      "path": "Documents/CONNECTED_TARGET_PHASE4_HANDOFF.md",
+      "sha256": "a271b7ad05d83a9d8e25e93a848d677fd7a33b709d12b38c8194110ce885b925"
+    },
+    {
+      "path": "Documents/PHASE4_START_PROMPT.md",
+      "sha256": "c7fe95b696c49ceabaa9153c150c8170405ad8b68e28c58fa5ea6d1a376150e4"
+    }
+  ],
+  "unchanged_reference_files": [
+    {
+      "path": "apps/api/src/secmate_api/jobs.py",
+      "sha256": "6217737dc2bfb8fc93d3761532ac36dddd2a415f0842c7edaf903e79a57383d1"
+    },
+    {
+      "path": "apps/api/src/secmate_api/connection_secrets.py",
+      "sha256": "6981c2d37b272e147427377a2af6fe04ac76662d4a8b76e8cfdcd4aa13924c6c"
+    },
+    {
+      "path": "apps/api/src/secmate_api/config.py",
+      "sha256": "8a0d9b6e8c766973f31c831ed97cad8403701d2126c69a365cc8185a4b67a739"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "d6e8219572f26601cfb909dab3e259818075f31ade53696234fcf9a012680fd7"
+    },
+    {
+      "path": "apps/api/tests/phase2_driver.py",
+      "sha256": "081936dc091b159b09ad34fd73fae160ee9c3bc3022e22050b871849a065388d"
+    }
+  ],
+  "interfaces": {
+    "method": "DELETE",
+    "path": "/api/v1/connected-targets/{target_id}",
+    "request": {
+      "expected_connection_revision": "strict positive integer"
+    },
+    "guards": [
+      "existing local-confirmation header",
+      "existing trusted browser origins",
+      "expected revision",
+      "shared lifecycle mutex",
+      "lifetime OS controller ownership",
+      "durable jobs and unresolved history"
+    ],
+    "success": "204 empty body after durable cleanup; repeated completed ID/revision safe",
+    "errors": {
+      "403": [
+        "LOCAL_CONFIRMATION_REQUIRED"
+      ],
+      "404": [
+        "TARGET_NOT_FOUND"
+      ],
+      "409": [
+        "REVISION_CONFLICT",
+        "CONNECTION_CHECK_BUSY",
+        "CONNECTION_EXECUTION_ACTIVE"
+      ],
+      "422": [
+        "INVALID_REQUEST"
+      ],
+      "503": [
+        "OFFBOARDING_INCOMPLETE",
+        "REGISTRY_UNAVAILABLE"
+      ]
+    }
+  },
+  "migration_recovery": [
+    "v1 read compatibility; transactional v2 migration on next write",
+    "ID/revision/state-only durable PENDING/COMPLETE intents",
+    "pending ID unusable; creation blocked until cleanup settles",
+    "profile deletion then registry rows, secure_delete/VACUUM/WAL TRUNCATE before COMPLETE",
+    "idempotent same-revision retry or next controlled startup under ControllerGuard; no backup/token recovery",
+    "old v1-only binaries fail closed after v2 migration"
+  ],
+  "deletion_guarantee": "Active registry URL, protected ciphertext, checked metadata and reviewed profile removed from owned SQL stores; owned free/deleted pages compacted and WAL truncated before success; capability/browser inventory/selection invalidation",
+  "retained_history": [
+    "stable names/IDs",
+    "sealed reports/captures/profiles/metadata",
+    "historical capture binding.base_url",
+    "frozen target-input.json base_url/policy_entries",
+    "stage/RunStore artifacts",
+    "independently owned destination allowlist"
+  ],
+  "deletion_limits": [
+    "No forensic SSD/NTFS/paging/backup/snapshot/allocator-memory erasure claim",
+    "prior filesystem-deleted journal remnants not guaranteed erased",
+    "busy SQLite readers keep cleanup incomplete",
+    "existing operator API remains loaded old process until operator-controlled restart"
+  ],
+  "credential_handling": "Never decrypt for deletion, no browser secret storage/echo; test markers only in isolated tests; no private values/ciphertext inspected or hashed for evidence",
+  "acceptance": {
+    "P4-01": {
+      "status": "PASS",
+      "proof": [
+        "API guard/body/revision rejection tests; fixed public errors; no byte mutation on rejection"
+      ]
+    },
+    "P4-02": {
+      "status": "PASS",
+      "proof": [
+        "Generic removal/repetition/old-ID rejection/SQL row and profile absence tests"
+      ]
+    },
+    "P4-03": {
+      "status": "PASS",
+      "proof": [
+        "Durable active/uncertain/terminal private-writer and publication flags; check/DNS exclusion; delete-vs-launch and delete-vs-edit barriers"
+      ]
+    },
+    "P4-04": {
+      "status": "PASS",
+      "proof": [
+        "Four interrupted cleanup stages recover with a reconstructed service; actual pinned SQLite reader blocks success until released"
+      ]
+    },
+    "P4-05": {
+      "status": "PASS",
+      "proof": [
+        "Fake opaque ciphertext/URL marker scans; no decrypt; fixed error/log tests; secure_delete/VACUUM/WAL TRUNCATE"
+      ]
+    },
+    "P4-06": {
+      "status": "PASS",
+      "proof": [
+        "Same URL/token/new ID/no request on save/fresh check and reviewed policy; API fixtures and native isolated browser"
+      ]
+    },
+    "P4-07": {
+      "status": "PASS",
+      "proof": [
+        "Immutable RunStore/audit/report reload byte preservation; original labels; isolated browser exact captured exchange"
+      ]
+    },
+    "P4-08": {
+      "status": "PASS",
+      "proof": [
+        "Dialog cancel/focus/keyboard/one owned DELETE; stale detail and cross-tab assessment selection clearing; refreshed inventory"
+      ]
+    },
+    "P4-09": {
+      "status": "PASS",
+      "proof": [
+        "All three actual public descriptor samples and unfamiliar renamed identity/tool fixture through identical lifecycle"
+      ]
+    },
+    "P4-10": {
+      "status": "PASS",
+      "proof": [
+        "Existing package.json dev launcher preserved, starts all-three adapters and has no registration command; construction/startup never seeds targets; operator group not restarted"
+      ]
+    },
+    "P4-11": {
+      "status": "PASS",
+      "proof": [
+        "Approved UI-01\u2013UI-10 source treatments, frontend regressions and build; desktop/narrow browser observations"
+      ]
+    },
+    "P4-12": {
+      "status": "PASS",
+      "proof": [
+        "No production mutation/restart; public operator projections preserved; all five listener PIDs equal; tests and browser use disposable roots"
+      ]
+    }
+  },
+  "approved_ui": {
+    "UI-01": {
+      "status": "PASS",
+      "path": "apps/web/src/TargetOnboardingPage.tsx",
+      "treatment": "Concise approved introduction"
+    },
+    "UI-02": {
+      "status": "PASS",
+      "path": "apps/web/src/TargetOnboardingPage.tsx",
+      "treatment": "Short URL/token hints; destination blocker on detail"
+    },
+    "UI-03": {
+      "status": "PASS",
+      "path": "apps/web/src/ConnectedTargetPage.tsx",
+      "treatment": "Token saved / Token unavailable"
+    },
+    "UI-04": {
+      "status": "PASS",
+      "path": "apps/web/src/ConnectedTargetPage.tsx",
+      "treatment": "Removed fixed Live execution row"
+    },
+    "UI-05": {
+      "status": "PASS",
+      "path": "apps/web/src/ConnectedTargetPage.tsx",
+      "treatment": "Compact facts; collapsed revision/approval; Model configured"
+    },
+    "UI-06": {
+      "status": "PASS",
+      "path": "apps/web/src/ConnectedTargetPage.tsx",
+      "treatment": "Short editing/check/review guidance; explicit consent retained"
+    },
+    "UI-07": {
+      "status": "PASS",
+      "path": "apps/web/src/ConnectedTargetPage.tsx",
+      "treatment": "Plain Single turn and collapsed protocol/identity/coverage; unknown remains unknown"
+    },
+    "UI-08": {
+      "status": "PASS",
+      "path": "apps/web/src/DeepTeamAssessmentPanel.tsx",
+      "treatment": "Ready to start; conditional compatibility; service details consolidate budget/call ceilings"
+    },
+    "UI-09": {
+      "status": "PASS",
+      "path": "apps/web/src/ConnectedAssessmentResults.tsx",
+      "treatment": "Recorded execution_mode/max_paths coverage; consolidated usage and state-specific findings"
+    },
+    "UI-10": {
+      "status": "PASS",
+      "path": "apps/web/src/ConnectedTargetPage.tsx",
+      "treatment": "Backend reason/neutral setup state instead of inferred gateway implementation diagnosis"
+    }
+  },
+  "fresh_gates": [
+    {
+      "name": "api-final",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\apps\\api\\.venv\\Scripts\\python.exe",
+        "tests/phase2_driver.py",
+        "tests/test_connected_targets.py",
+        "tests/test_connected_target_store.py",
+        "tests/test_universal_profiles.py",
+        "tests/test_connected_assessment_capability.py",
+        "tests/test_connected_assessment_recovery.py",
+        "tests/test_connected_assessment_runs.py",
+        "tests/test_connection_secrets.py",
+        "tests/test_connected_target_offboarding.py",
+        "tests/test_connected_assessments.py",
+        "tests/test_connected_assessment_artifacts.py",
+        "tests/test_connected_target_contracts.py",
+        "-p",
+        "pytest_asyncio.plugin",
+        "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/api-final-temp",
+        "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/api-final.xml",
+        "-ra"
+      ],
+      "start_utc": "2026-12-10T07:21:33.156335+00:00",
+      "exit": 0,
+      "seconds": 110.9226301999297,
+      "counts": {
+        "tests": 186,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 186
+      },
+      "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\api-final.log",
+      "junit": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\api-final.xml"
+    },
+    {
+      "name": "api-maintenance-final",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\apps\\api\\.venv\\Scripts\\python.exe",
+        "tests/phase2_driver.py",
+        "tests/test_connected_target_offboarding.py",
+        "-p",
+        "pytest_asyncio.plugin",
+        "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/api-maintenance-final-temp",
+        "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/api-maintenance-final.xml",
+        "-ra"
+      ],
+      "start_utc": "2026-12-10T07:28:24.238581+00:00",
+      "exit": 0,
+      "seconds": 45.009051099885255,
+      "counts": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 32
+      },
+      "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\api-maintenance-final.log",
+      "junit": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\api-maintenance-final.xml"
+    },
+    {
+      "name": "web-final",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+      "argv": [
+        "npm.cmd",
+        "test",
+        "--",
+        "--run",
+        "--maxWorkers=4",
+        "src/ConnectedTargetOffboarding.test.tsx",
+        "src/ConnectedTargetPage.test.tsx",
+        "src/connectedTargetService.test.ts",
+        "src/TargetsPage.test.tsx",
+        "src/TargetOnboardingPage.test.tsx",
+        "src/UniversalConnectedTarget.test.tsx",
+        "src/ConnectedTargets.routing.test.tsx",
+        "src/DeepTeamAssessmentPanel.test.tsx",
+        "src/ConnectedAssessmentResults.test.tsx",
+        "src/ModulePages.test.tsx",
+        "src/connectedAssessmentProjection.test.ts",
+        "--reporter=default",
+        "--reporter=junit",
+        "--outputFile=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/web-final.xml"
+      ],
+      "start_utc": "2026-12-10T07:21:43.387008+00:00",
+      "exit": 0,
+      "seconds": 37.15934129990637,
+      "counts": {
+        "tests": 115,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 115
+      },
+      "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\web-final.log",
+      "junit": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\web-final.xml"
+    },
+    {
+      "name": "web-progress-final",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+      "argv": [
+        "npm.cmd",
+        "test",
+        "--",
+        "--run",
+        "--maxWorkers=4",
+        "src/ConnectedTargetOffboarding.test.tsx",
+        "src/ConnectedTargetPage.test.tsx",
+        "--reporter=default",
+        "--reporter=junit",
+        "--outputFile=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/web-progress-final.xml"
+      ],
+      "start_utc": "2026-12-10T07:33:24.690370+00:00",
+      "exit": 0,
+      "seconds": 16.801175199914724,
+      "counts": {
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 29
+      },
+      "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\web-progress-final.log",
+      "junit": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\web-progress-final.xml"
+    },
+    {
+      "name": "web-build-delivery",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+      "argv": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "start_utc": "2026-12-10T07:33:34.861064+00:00",
+      "exit": 0,
+      "seconds": 3.5072015998885036,
+      "counts": null,
+      "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\web-build-delivery.log",
+      "junit": null
+    },
+    {
+      "name": "packet-check",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\apps\\api\\.venv\\Scripts\\python.exe",
+        "Documents/phase4-evidence/phase4-20261210-implementation/check_packet.py"
+      ],
+      "start_utc": "2026-12-10T07:35:49.031739+00:00",
+      "exit": 0,
+      "seconds": 0.31084339995868504,
+      "counts": null,
+      "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\packet-check.log",
+      "junit": null
+    },
+    {
+      "name": "packet-delivery",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\apps\\api\\.venv\\Scripts\\python.exe",
+        "Documents/phase4-evidence/phase4-20261210-implementation/check_packet.py"
+      ],
+      "start_utc": "2026-12-10T07:36:39.414563+00:00",
+      "exit": 0,
+      "seconds": 0.8329646000638604,
+      "counts": null,
+      "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\packet-delivery.log",
+      "junit": null
+    },
+    {
+      "name": "diff-delivery",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start_utc": "2026-12-10T07:35:50.440451+00:00",
+      "exit": 0,
+      "seconds": 0.19397959997877479,
+      "counts": null,
+      "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\diff-delivery.log",
+      "junit": null
+    }
+  ],
+  "counts_warning": "api-maintenance-final and web-progress-final overlap the broader regression gates; do not sum as distinct tests",
+  "browser": {
+    "evidence_class": "native isolated loopback with inert metadata and stored offline history; no provider/Judge execution",
+    "notes": "Documents\\phase4-evidence\\phase4-20261210-implementation\\browser-verification.md",
+    "final": {
+      "test_owned": true,
+      "data_root": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\browser3-data-disposable",
+      "api_port": 8174,
+      "frontend_port": 5175,
+      "initial_id": "connected-f66d456c-26c0-428a-9d32-da6fb74640d5",
+      "other_id": "connected-07c017ed-a96d-4d66-8675-91d5a66842b0",
+      "history_run_id": "connected-assessment-11111111-1111-4111-8111-111111111111",
+      "metadata_requests": 1,
+      "registrations": [
+        "connected-07c017ed-a96d-4d66-8675-91d5a66842b0",
+        "connected-ff5e378f-2d1b-4925-a570-903395bab671"
+      ],
+      "history_unchanged": true
+    },
+    "temporary_processes_stopped": true
+  },
+  "preservation": {
+    "public_before": "Documents\\phase4-evidence\\phase4-20261210-implementation\\operator-public-before-final.json",
+    "public_after": "Documents\\phase4-evidence\\phase4-20261210-implementation\\operator-public-final.json",
+    "baseline_listeners": [
+      {
+        "LocalAddress": "::1",
+        "LocalPort": 5173,
+        "OwningProcess": 16304
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 8000,
+        "OwningProcess": 5064
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 7312,
+        "OwningProcess": 12280
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 7311,
+        "OwningProcess": 4640
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 7310,
+        "OwningProcess": 4196
+      }
+    ],
+    "final_listeners": [
+      {
+        "LocalAddress": "::1",
+        "LocalPort": 5173,
+        "OwningProcess": 16304
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 8000,
+        "OwningProcess": 5064
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 7312,
+        "OwningProcess": 12280
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 7311,
+        "OwningProcess": 4640
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 7310,
+        "OwningProcess": 4196
+      }
+    ],
+    "scope": "No existing target/credential/profile/report/provider setting/listener removed/replaced/restarted. Public projection and PID comparison, restricted writes; no forensic private-file hashing."
+  },
+  "results_path": "Documents/Phase4_results.md",
+  "handoff_path": "Documents/CONNECTED_TARGET_PHASE4_HANDOFF.md",
+  "start_prompt_path": "Documents/PHASE4_START_PROMPT.md"
+}

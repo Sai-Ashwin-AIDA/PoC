@@ -6,7 +6,7 @@ from secmate_api.connected_assessment_capability import CapabilitySnapshot, Conn
 from secmate_api.connected_target_contracts import Metadata, RegistryError, ReplaceConnection
 from secmate_api.connected_targets import ConnectedTargets
 from secmate_api.target_connection import DestinationPolicy
-from phase2_fixtures import metadata
+from phase2_fixtures import inventory_metadata, metadata, service_metadata
 
 
 pytest_plugins = ["phase2_fixtures"]
@@ -38,6 +38,20 @@ def test_projection_never_connects_ledger_or_initializes_storage(tmp_path, monke
         guard.require_network_idle()
     assert error.value.code == "CONNECTION_CHECK_BUSY"
     assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("fixture", [inventory_metadata, service_metadata])
+def test_legacy_read_only_results_cannot_claim_document_execution_compatibility(tmp_path, fixture):
+    guard = ConnectedExecutionGuard(tmp_path / "worker/active.lock")
+    row = SimpleNamespace(id="connected-fictional", credential_state="STORED")
+    observed = Metadata.model_validate(fixture())
+    guard.set_snapshot(CapabilitySnapshot(
+        gateway_available=True, worker_available=True, models_configured=True,
+    ))
+    projected = guard.projection(row, approved=True, metadata=observed)
+    assert projected["selectable"] is False
+    assert projected["assessment_ready"] is False
+    assert projected["execution_support"] == "WORKER_GATEWAY_NOT_IMPLEMENTED"
 
 
 def test_connection_edit_rejects_durably_owned_registration_before_protection(tmp_path, monkeypatch):

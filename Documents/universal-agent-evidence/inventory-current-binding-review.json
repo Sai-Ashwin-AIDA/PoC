@@ -1,0 +1,8 @@
+{
+  "metadata_http_status": 200,
+  "checked_metadata_matches_current": false,
+  "frozen_profile_matches_current": false,
+  "changed_metadata_fields": [
+    "adapter_instance_id"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "packet-final-audit",
+  "evidence_class": "current-byte-packet-and-live-readonly-verification",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\packet_audit.py"
+  ],
+  "start_utc": "2026-12-09T13:05:02.755502+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 13.281999999890104,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\packet-final-audit.log",
+  "junit_path": null,
+  "duration_scope": "Verification and persistence before final seal serialization"
+}

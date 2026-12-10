@@ -1,0 +1,44 @@
+
+> secmate-web@0.1.0 test
+> vitest run --run --maxWorkers=4 src/TargetsPage.test.tsx src/TargetOnboardingPage.test.tsx src/ConnectedTargetPage.test.tsx src/UniversalConnectedTarget.test.tsx --reporter=default --reporter=junit --outputFile=C:/Users/AdhithyaKV/PoC/Documents/three-agent-readiness-20261210/web-readiness.xml
+
+
+ RUN  v5.0.2 C:/Users/AdhithyaKV/PoC/apps/web
+
+ ✓ src/UniversalConnectedTarget.test.tsx (1 test) 330ms
+   ✓ renders arbitrary v2 tools and requires operator policy review before a save 328ms
+ ✓ src/TargetsPage.test.tsx (15 tests) 2215ms
+   ✓ TargetsPage projection (15)
+     ✓ renders exactly one shared card per API summary and filters the combined list without a false empty state 670ms
+     ✓ combines connected cards with both synthetics, one search/count and separate routing 308ms
+ ✓ src/ConnectedTargetPage.test.tsx (22 tests) 4541ms
+   ✓ saved connected-target detail (22)
+     ✓ shows checking feedback then replaces a failed status and clears its old error 413ms
+     ✓ refetches safe detail on revision conflict and requires deliberate resubmission 593ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 345ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 345ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 346ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 345ms
+     ✓ sends replacement-token bytes unchanged while trimming only the endpoint 534ms
+ ✓ src/TargetOnboardingPage.test.tsx (13 tests) 11546ms
+   ✓ save-first onboarding (13)
+     ✓ has only four fields; saves once, clears token, navigates without storage or target contact 1547ms
+     ✓ shows sanitized duplicate error and never retries automatically 1006ms
+     ✓ aborts pending ownership and clears the input on unmount 1162ms
+     ✓ accepts a pasted URL with boundary whitespace " " without altering the token 603ms
+     ✓ accepts a pasted URL with boundary whitespace "\r\n" without altering the token 596ms
+     ✓ accepts a pasted URL with boundary whitespace " " without altering the token 609ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 990ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1059ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1029ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 946ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1048ms
+     ✓ does not trim a token with boundary whitespace into a valid credential 536ms
+     ✓ preserves URL case and base path when pasting at the cursor 412ms
+
+ Test Files  4 passed (4)
+      Tests  51 passed (51)
+   Start at  11:32:05
+   Duration  20.08s (environment 45%, tests 38%, setup 11%, transform 3%, import 3%)
+
+JUNIT report written to C:/Users/AdhithyaKV/PoC/Documents/three-agent-readiness-20261210/web-readiness.xml

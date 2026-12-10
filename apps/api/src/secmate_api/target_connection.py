@@ -18,7 +18,7 @@ import zlib
 import httpcore
 import httpx
 
-from .connected_target_contracts import Metadata, token_bytes
+from .connected_target_contracts import Metadata, token_bytes, parse_metadata
 
 
 _CONNECTOR_LOG_CONTEXT = ContextVar("connected_target_transport_logging", default=False)
@@ -291,9 +291,9 @@ def parse_json(raw: bytes):
 def validate_metadata(raw, token):
     try:
         value = parse_json(raw)
-        if value.get("contract_version") != "secmate-agent-http-v1":
+        if value.get("contract_version") not in {"secmate-agent-http-v1", "secmate-agent-http-v2"}:
             raise CheckFailure("CONTRACT_INCOMPATIBLE")
-        metadata = Metadata.model_validate(value)
+        metadata = parse_metadata(value)
         # Include keys as well as values; no raw body is persisted.
         if token in metadata.model_dump_json():
             raise ValueError()

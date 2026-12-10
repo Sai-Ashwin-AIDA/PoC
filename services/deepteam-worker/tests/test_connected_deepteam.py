@@ -269,15 +269,28 @@ async def test_generation_timer_does_not_constrain_completed_callback_target_pha
 
 
 @pytest.mark.asyncio
-async def test_generation_deadline_cancels_without_retry_or_callback(tmp_path):
+async def test_generation_deadline_cancels_without_retry_or_callback(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from secmate_worker import connected_deepteam
+    timers = []
+    def controlled_timeout(seconds):
+        assert seconds == 120
+        timer = asyncio.timeout(None)
+        timers.append(timer)
+        return timer
+    # Expire the real asyncio timer after dispatch, independent of host load.
+    # Patch only this module's asyncio binding, not other HTTP/client timers.
+    monkeypatch.setattr(connected_deepteam, "asyncio", SimpleNamespace(
+        timeout=controlled_timeout, current_task=asyncio.current_task,
+        CancelledError=asyncio.CancelledError,
+    ))
     requests = []
     async def provider(request):
         requests.append(request)
-        await asyncio.sleep(.1)
-        return response({"data": [{"input": PROMPT}]})
+        timers[0].reschedule(asyncio.get_running_loop().time())
+        await asyncio.Future()
     async with StructuredModelClients(settings(), manager(), transport=httpx.MockTransport(provider)) as clients:
         run = execution(clients, tmp_path)
-        run.generation_seconds = .02
         with pytest.raises(TimeoutError):
             await run.run()
     assert len(requests) == 1 and run.callback_count == 0

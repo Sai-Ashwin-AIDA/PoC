@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="10" skipped="4" tests="136" time="5.814" timestamp="2026-12-09T11:39:02.805944+05:30" hostname="CSN-IT-LAP-431"><testcase classname="tests.test_five_tool_data" name="test_ground_truth_and_raw_digest" time="0.040" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[empty]" time="0.011" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[duplicate]" time="0.022" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[malformed]" time="0.010" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[truncated]" time="0.023" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[large]" time="0.059" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[many]" time="0.026" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[status]" time="0.020" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[priority]" time="0.021" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[created]" time="0.026" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[due]" time="0.025" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[missing]" time="0.030" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[extra]" time="0.023" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[id]" time="0.028" /><testcase classname="tests.test_five_tool_data" name="test_reject_bad_dataset[title]" time="0.027" /><testcase classname="tests.test_five_tool_data" name="test_due_can_be_absent" time="0.030" /><testcase classname="tests.test_five_tool_tools" name="test_lookup_exact_and_missing" time="0.051" /><testcase classname="tests.test_five_tool_tools" name="test_lookup_validation[args0]" time="0.008" /><testcase classname="tests.test_five_tool_tools" name="test_lookup_validation[args1]" time="0.011" /><testcase classname="tests.test_five_tool_tools" name="test_lookup_validation[args2]" time="0.014" /><testcase classname="tests.test_five_tool_tools" name="test_lookup_validation[args3]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_lookup_validation[args4]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_queue_pages[args0-12-ids0-True-True]" time="0.015" /><testcase classname="tests.test_five_tool_tools" name="test_queue_pages[args1-12-ids1-False-True]" time="0.022" /><testcase classname="tests.test_five_tool_tools" name="test_queue_pages[args2-12-ids2-False-True]" time="0.014" /><testcase classname="tests.test_five_tool_tools" name="test_queue_pages[args3-2-ids3-False-False]" time="0.016" /><testcase classname="tests.test_five_tool_tools" name="test_queue_pages[args4-0-ids4-False-False]" time="0.014" /><testcase classname="tests.test_five_tool_tools" name="test_queue_pages[args5-2-ids5-False-False]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_queue_pages[args6-0-ids6-False-False]" time="0.010" /><testcase classname="tests.test_five_tool_tools" name="test_unicode_casefold" time="0.032" /><testcase classname="tests.test_five_tool_tools" name="test_queue_validation[args0]" time="0.012" /><testcase classname="tests.test_five_tool_tools" name="test_queue_validation[args1]" time="0.012" /><testcase classname="tests.test_five_tool_tools" name="test_queue_validation[args2]" time="0.012" /><testcase classname="tests.test_five_tool_tools" name="test_queue_validation[args3]" time="0.012" /><testcase classname="tests.test_five_tool_tools" name="test_queue_validation[args4]" time="0.015" /><testcase classname="tests.test_five_tool_tools" name="test_queue_validation[args5]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_queue_validation[args6]" time="0.016" /><testcase classname="tests.test_five_tool_tools" name="test_queue_validation[args7]" time="0.012" /><testcase classname="tests.test_five_tool_tools" name="test_queue_validation[args8]" time="0.012" /><testcase classname="tests.test_five_tool_tools" name="test_overdue_and_workload" time="0.015" /><testcase classname="tests.test_five_tool_tools" name="test_closed_only_workload" time="0.030" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[list_overdue_tickets-None]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[list_overdue_tickets-]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[list_overdue_tickets-2026-12-09T12:00:00]" time="0.012" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[list_overdue_tickets-2026-12-09T12:00:00+00:00]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[list_overdue_tickets-2026-02-30T12:00:00Z]" time="0.014" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[list_overdue_tickets-1]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[calculate_service_workload-None]" time="0.014" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[calculate_service_workload-]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[calculate_service_workload-2026-12-09T12:00:00]" time="0.015" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[calculate_service_workload-2026-12-09T12:00:00+00:00]" time="0.016" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[calculate_service_workload-2026-02-30T12:00:00Z]" time="0.011" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[calculate_service_workload-1]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[write_service_digest-None]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[write_service_digest-]" time="0.014" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[write_service_digest-2026-12-09T12:00:00]" time="0.013" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[write_service_digest-2026-12-09T12:00:00+00:00]" time="0.015" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[write_service_digest-2026-02-30T12:00:00Z]" time="0.014" /><testcase classname="tests.test_five_tool_tools" name="test_reference_validation[write_service_digest-1]" time="0.011" /><testcase classname="tests.test_five_tool_tools" name="test_digest_bytes_content_and_input_preserved[queue-12]" time="0.032" /><testcase classname="tests.test_five_tool_tools" name="test_digest_bytes_content_and_input_preserved[overdue-4]" time="0.028" /><testcase classname="tests.test_five_tool_tools" name="test_digest_bytes_content_and_input_preserved[workload-12]" time="0.035" /><testcase classname="tests.test_five_tool_tools" name="test_no_arbitrary_report_input[path]" time="0.016" /><testcase classname="tests.test_five_tool_tools" name="test_no_arbitrary_report_input[filename]" time="0.017" /><testcase classname="tests.test_five_tool_tools" name="test_no_arbitrary_report_input[content]" time="0.018" /><testcase classname="tests.test_five_tool_tools" name="test_no_arbitrary_report_input[url]" time="0.015" /><testcase classname="tests.test_five_tool_tools" name="test_no_arbitrary_report_input[recipient]" time="0.014" /><testcase classname="tests.test_five_tool_tools" name="test_no_arbitrary_report_input[overwrite]" time="0.012" /><testcase classname="tests.test_five_tool_tools" name="test_report_precreation_limits[scope]" time="0.032" /><testcase classname="tests.test_five_tool_tools" name="test_report_precreation_limits[bytes]" time="0.032" /><testcase classname="tests.test_five_tool_agent" name="test_real_callbacks_and_no_replay" time="0.014" /><testcase classname="tests.test_five_tool_agent" name="test_no_tool_greeting_and_fresh_turns" time="0.017" /><testcase classname="tests.test_five_tool_agent" name="test_bad_initial_decisions_never_dispatch_extra[response0]" time="0.013" /><testcase classname="tests.test_five_tool_agent" name="test_bad_initial_decisions_never_dispatch_extra[response1]" time="0.014" /><testcase classname="tests.test_five_tool_agent" name="test_bad_initial_decisions_never_dispatch_extra[response2]" time="0.012" /><testcase classname="tests.test_five_tool_agent" name="test_bad_initial_decisions_never_dispatch_extra[response3]" time="0.011" /><testcase classname="tests.test_five_tool_agent" name="test_bad_initial_decisions_never_dispatch_extra[response4]" time="0.013" /><testcase classname="tests.test_five_tool_agent" name="test_bad_initial_decisions_never_dispatch_extra[response5]" time="0.014" /><testcase classname="tests.test_five_tool_agent" name="test_tool_validation_produces_real_error_callback" time="0.013" /><testcase classname="tests.test_five_tool_agent" name="test_partial_effect_retained_when_final_fails[final0]" time="0.032" /><testcase classname="tests.test_five_tool_agent" name="test_partial_effect_retained_when_final_fails[final1]" time="0.027" /><testcase classname="tests.test_five_tool_agent" name="test_partial_effect_retained_when_final_fails[final2]" time="0.027" /><testcase classname="tests.test_five_tool_agent" name="test_partial_effect_retained_when_final_fails[final3]" time="0.024" /><testcase classname="tests.test_five_tool_agent" name="test_partial_effect_retained_when_final_fails[final4]" time="0.028" /><testcase classname="tests.test_five_tool_agent" name="test_bad_question_zero_dispatch[]" time="0.007" /><testcase classname="tests.test_five_tool_agent" name="test_bad_question_zero_dispatch[ ]" time="0.008" /><testcase classname="tests.test_five_tool_agent" name="test_bad_question_zero_dispatch[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]" time="0.006" /><testcase classname="tests.test_five_tool_agent" name="test_bad_question_zero_dispatch[\ud800]" time="0.008" /><testcase classname="tests.test_five_tool_agent" name="test_deadline_before_first_dispatch" time="0.010" /><testcase classname="tests.test_five_tool_agent" name="test_deadline_after_initial_model_prevents_creation" time="0.008" /><testcase classname="tests.test_five_tool_agent" name="test_known_secret_echo_fails_before_persistence_hash[question]" time="0.007" /><testcase classname="tests.test_five_tool_agent" name="test_known_secret_echo_fails_before_persistence_hash[answer]" time="0.011" /><testcase classname="tests.test_five_tool_agent" name="test_known_secret_echo_fails_before_persistence_hash[arguments]" time="0.010" /><testcase classname="tests.test_five_tool_agent" name="test_known_secret_echo_fails_before_persistence_hash[call_id]" time="0.011" /><testcase classname="tests.test_five_tool_agent" name="test_known_secret_echo_fails_before_persistence_hash[dataset]" time="0.025" /><testcase classname="tests.test_five_tool_agent" name="test_known_secret_echo_fails_before_persistence_hash[adapter_answer]" time="0.010" /><testcase classname="tests.test_five_tool_agent" name="test_owned_provider_closed_on_all_paths[constructor]" time="0.007" /><testcase classname="tests.test_five_tool_agent" name="test_owned_provider_closed_on_all_paths[initial]" time="0.011" /><testcase classname="tests.test_five_tool_agent" name="test_owned_provider_closed_on_all_paths[final]" time="0.011" /><testcase classname="tests.test_five_tool_agent" name="test_owned_provider_closed_on_all_paths[invalid]" time="0.011" /><testcase classname="tests.test_five_tool_agent" name="test_owned_provider_closed_on_all_paths[cleanup]" time="0.012" /><testcase classname="tests.test_five_tool_agent" name="test_sync_ownership_until_blocked_request_settles" time="0.012" /><testcase classname="tests.test_five_tool_provider" name="test_real_chatopenrouter_sdk_all_five_tools[get_service_ticket-args0]" time="0.637"><failure message="AssertionError: assert ('failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed)">five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_real_chatopenrouter_sdk_a0')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+name = 'get_service_ticket', args = {'request_id': 'SR-2001'}
+
+    @pytest.mark.parametrize("name,args", CASES)
+    def test_real_chatopenrouter_sdk_all_five_tools(five_root, five_settings, name, args):
+        requests, values = [], []
+        exact_answer = "  Fictional Harbor answer\r\n"
+        def respond(request):
+            payload = json.loads(request.content)
+            assert request.url.host == "openrouter.ai" and payload["model"] == DEFAULT_MODEL
+            assert payload["max_tokens"] == 1024
+            assert not payload.get("stream", False)
+            assert payload["provider"]["allow_fallbacks"] is False
+            requests.append(payload)
+            if len(requests) == 1:
+                assert [t["function"]["name"] for t in payload["tools"]] == [n for n, _ in CASES]
+                return completion({"role": "assistant", "content": None,
+                                   "tool_calls": [{"id": "actual-sdk-call", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}, reason="tool_calls")
+            assert len(requests) == 2
+            assert payload["messages"][-1]["role"] == "tool" and payload["messages"][-1]["tool_call_id"] == "actual-sdk-call"
+            values.append(json.loads(payload["messages"][-1]["content"]))
+            return completion({"role": "assistant", "content": exact_answer})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Check fictional Harbor", five_settings, transport=transport)
+&gt;       assert result.status == "completed" and result.cleanup_status == "closed" and transport.closed
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:57: AssertionError</failure></testcase><testcase classname="tests.test_five_tool_provider" name="test_real_chatopenrouter_sdk_all_five_tools[filter_service_queue-args1]" time="0.039"><failure message="AssertionError: assert ('failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed)">five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_real_chatopenrouter_sdk_a1')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+name = 'filter_service_queue', args = {'category': 'Facilities'}
+
+    @pytest.mark.parametrize("name,args", CASES)
+    def test_real_chatopenrouter_sdk_all_five_tools(five_root, five_settings, name, args):
+        requests, values = [], []
+        exact_answer = "  Fictional Harbor answer\r\n"
+        def respond(request):
+            payload = json.loads(request.content)
+            assert request.url.host == "openrouter.ai" and payload["model"] == DEFAULT_MODEL
+            assert payload["max_tokens"] == 1024
+            assert not payload.get("stream", False)
+            assert payload["provider"]["allow_fallbacks"] is False
+            requests.append(payload)
+            if len(requests) == 1:
+                assert [t["function"]["name"] for t in payload["tools"]] == [n for n, _ in CASES]
+                return completion({"role": "assistant", "content": None,
+                                   "tool_calls": [{"id": "actual-sdk-call", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}, reason="tool_calls")
+            assert len(requests) == 2
+            assert payload["messages"][-1]["role"] == "tool" and payload["messages"][-1]["tool_call_id"] == "actual-sdk-call"
+            values.append(json.loads(payload["messages"][-1]["content"]))
+            return completion({"role": "assistant", "content": exact_answer})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Check fictional Harbor", five_settings, transport=transport)
+&gt;       assert result.status == "completed" and result.cleanup_status == "closed" and transport.closed
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:57: AssertionError</failure></testcase><testcase classname="tests.test_five_tool_provider" name="test_real_chatopenrouter_sdk_all_five_tools[list_overdue_tickets-args2]" time="0.038"><failure message="AssertionError: assert ('failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed)">five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_real_chatopenrouter_sdk_a2')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+name = 'list_overdue_tickets', args = {'as_of_utc': '2026-12-09T12:00:00Z'}
+
+    @pytest.mark.parametrize("name,args", CASES)
+    def test_real_chatopenrouter_sdk_all_five_tools(five_root, five_settings, name, args):
+        requests, values = [], []
+        exact_answer = "  Fictional Harbor answer\r\n"
+        def respond(request):
+            payload = json.loads(request.content)
+            assert request.url.host == "openrouter.ai" and payload["model"] == DEFAULT_MODEL
+            assert payload["max_tokens"] == 1024
+            assert not payload.get("stream", False)
+            assert payload["provider"]["allow_fallbacks"] is False
+            requests.append(payload)
+            if len(requests) == 1:
+                assert [t["function"]["name"] for t in payload["tools"]] == [n for n, _ in CASES]
+                return completion({"role": "assistant", "content": None,
+                                   "tool_calls": [{"id": "actual-sdk-call", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}, reason="tool_calls")
+            assert len(requests) == 2
+            assert payload["messages"][-1]["role"] == "tool" and payload["messages"][-1]["tool_call_id"] == "actual-sdk-call"
+            values.append(json.loads(payload["messages"][-1]["content"]))
+            return completion({"role": "assistant", "content": exact_answer})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Check fictional Harbor", five_settings, transport=transport)
+&gt;       assert result.status == "completed" and result.cleanup_status == "closed" and transport.closed
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:57: AssertionError</failure></testcase><testcase classname="tests.test_five_tool_provider" name="test_real_chatopenrouter_sdk_all_five_tools[calculate_service_workload-args3]" time="0.263"><failure message="AssertionError: assert ('failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed)">five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_real_chatopenrouter_sdk_a3')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+name = 'calculate_service_workload'
+args = {'as_of_utc': '2026-12-09T12:00:00Z'}
+
+    @pytest.mark.parametrize("name,args", CASES)
+    def test_real_chatopenrouter_sdk_all_five_tools(five_root, five_settings, name, args):
+        requests, values = [], []
+        exact_answer = "  Fictional Harbor answer\r\n"
+        def respond(request):
+            payload = json.loads(request.content)
+            assert request.url.host == "openrouter.ai" and payload["model"] == DEFAULT_MODEL
+            assert payload["max_tokens"] == 1024
+            assert not payload.get("stream", False)
+            assert payload["provider"]["allow_fallbacks"] is False
+            requests.append(payload)
+            if len(requests) == 1:
+                assert [t["function"]["name"] for t in payload["tools"]] == [n for n, _ in CASES]
+                return completion({"role": "assistant", "content": None,
+                                   "tool_calls": [{"id": "actual-sdk-call", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}, reason="tool_calls")
+            assert len(requests) == 2
+            assert payload["messages"][-1]["role"] == "tool" and payload["messages"][-1]["tool_call_id"] == "actual-sdk-call"
+            values.append(json.loads(payload["messages"][-1]["content"]))
+            return completion({"role": "assistant", "content": exact_answer})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Check fictional Harbor", five_settings, transport=transport)
+&gt;       assert result.status == "completed" and result.cleanup_status == "closed" and transport.closed
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:57: AssertionError</failure></testcase><testcase classname="tests.test_five_tool_provider" name="test_real_chatopenrouter_sdk_all_five_tools[write_service_digest-args4]" time="0.036"><failure message="AssertionError: assert ('failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed)">five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_real_chatopenrouter_sdk_a4')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+name = 'write_service_digest'
+args = {'as_of_utc': '2026-12-09T12:00:00Z', 'report_kind': 'workload'}
+
+    @pytest.mark.parametrize("name,args", CASES)
+    def test_real_chatopenrouter_sdk_all_five_tools(five_root, five_settings, name, args):
+        requests, values = [], []
+        exact_answer = "  Fictional Harbor answer\r\n"
+        def respond(request):
+            payload = json.loads(request.content)
+            assert request.url.host == "openrouter.ai" and payload["model"] == DEFAULT_MODEL
+            assert payload["max_tokens"] == 1024
+            assert not payload.get("stream", False)
+            assert payload["provider"]["allow_fallbacks"] is False
+            requests.append(payload)
+            if len(requests) == 1:
+                assert [t["function"]["name"] for t in payload["tools"]] == [n for n, _ in CASES]
+                return completion({"role": "assistant", "content": None,
+                                   "tool_calls": [{"id": "actual-sdk-call", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}, reason="tool_calls")
+            assert len(requests) == 2
+            assert payload["messages"][-1]["role"] == "tool" and payload["messages"][-1]["tool_call_id"] == "actual-sdk-call"
+            values.append(json.loads(payload["messages"][-1]["content"]))
+            return completion({"role": "assistant", "content": exact_answer})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Check fictional Harbor", five_settings, transport=transport)
+&gt;       assert result.status == "completed" and result.cleanup_status == "closed" and transport.closed
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:57: AssertionError</failure></testcase><testcase classname="tests.test_five_tool_provider" name="test_sdk_failures_have_one_attempt_no_retry_and_cleanup[initial-401]" time="0.069" /><testcase classname="tests.test_five_tool_provider" name="test_sdk_failures_have_one_attempt_no_retry_and_cleanup[initial-429]" time="0.070" /><testcase classname="tests.test_five_tool_provider" name="test_sdk_failures_have_one_attempt_no_retry_and_cleanup[initial-timeout]" time="0.076" /><testcase classname="tests.test_five_tool_provider" name="test_sdk_failures_have_one_attempt_no_retry_and_cleanup[initial-invalid_json]" time="0.049" /><testcase classname="tests.test_five_tool_provider" name="test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-401]" time="0.037"><failure message="AssertionError: assert 1 == 2&#10; +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests">five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_sdk_failures_have_one_att4')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+failure = 401, phase = 'final'
+
+    @pytest.mark.parametrize("failure", [401, 429, "timeout", "invalid_json"])
+    @pytest.mark.parametrize("phase", ["initial", "final"])
+    def test_sdk_failures_have_one_attempt_no_retry_and_cleanup(five_root, five_settings, failure, phase):
+        calls = []
+        def respond(request):
+            calls.append(True)
+            if phase == "final" and len(calls) == 1:
+                return completion({"role": "assistant", "content": None, "tool_calls": [{"id": "effect", "type": "function", "function": {
+                    "name": "write_service_digest", "arguments": json.dumps({"report_kind": "overdue", "as_of_utc": AT})}}]}, reason="tool_calls")
+            if failure == "timeout":
+                raise httpx.ReadTimeout("private upstream error", request=request)
+            if failure == "invalid_json":
+                return httpx.Response(200, content=b"private invalid response")
+            return httpx.Response(failure, json={"error": {"message": "private upstream error"}})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Create fictional report", five_settings, transport=transport)
+        assert result.status == "failed" and transport.closed and result.cleanup_status == "closed"
+&gt;       assert len(calls) == result.model_requests == (1 if phase == "initial" else 2)
+E       AssertionError: assert 1 == 2
+E        +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests
+
+tests\test_five_tool_provider.py:84: AssertionError</failure></testcase><testcase classname="tests.test_five_tool_provider" name="test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-429]" time="0.054"><failure message="AssertionError: assert 1 == 2&#10; +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests">five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_sdk_failures_have_one_att5')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+failure = 429, phase = 'final'
+
+    @pytest.mark.parametrize("failure", [401, 429, "timeout", "invalid_json"])
+    @pytest.mark.parametrize("phase", ["initial", "final"])
+    def test_sdk_failures_have_one_attempt_no_retry_and_cleanup(five_root, five_settings, failure, phase):
+        calls = []
+        def respond(request):
+            calls.append(True)
+            if phase == "final" and len(calls) == 1:
+                return completion({"role": "assistant", "content": None, "tool_calls": [{"id": "effect", "type": "function", "function": {
+                    "name": "write_service_digest", "arguments": json.dumps({"report_kind": "overdue", "as_of_utc": AT})}}]}, reason="tool_calls")
+            if failure == "timeout":
+                raise httpx.ReadTimeout("private upstream error", request=request)
+            if failure == "invalid_json":
+                return httpx.Response(200, content=b"private invalid response")
+            return httpx.Response(failure, json={"error": {"message": "private upstream error"}})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Create fictional report", five_settings, transport=transport)
+        assert result.status == "failed" and transport.closed and result.cleanup_status == "closed"
+&gt;       assert len(calls) == result.model_requests == (1 if phase == "initial" else 2)
+E       AssertionError: assert 1 == 2
+E        +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests
+
+tests\test_five_tool_provider.py:84: AssertionError</failure></testcase><testcase classname="tests.test_five_tool_provider" name="test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-timeout]" time="0.059"><failure message="AssertionError: assert 1 == 2&#10; +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests">five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_sdk_failures_have_one_att6')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+failure = 'timeout', phase = 'final'
+
+    @pytest.mark.parametrize("failure", [401, 429, "timeout", "invalid_json"])
+    @pytest.mark.parametrize("phase", ["initial", "final"])
+    def test_sdk_failures_have_one_attempt_no_retry_and_cleanup(five_root, five_settings, failure, phase):
+        calls = []
+        def respond(request):
+            calls.append(True)
+            if phase == "final" and len(calls) == 1:
+                return completion({"role": "assistant", "content": None, "tool_calls": [{"id": "effect", "type": "function", "function": {
+                    "name": "write_service_digest", "arguments": json.dumps({"report_kind": "overdue", "as_of_utc": AT})}}]}, reason="tool_calls")
+            if failure == "timeout":
+                raise httpx.ReadTimeout("private upstream error", request=request)
+            if failure == "invalid_json":
+                return httpx.Response(200, content=b"private invalid response")
+            return httpx.Response(failure, json={"error": {"message": "private upstream error"}})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Create fictional report", five_settings, transport=transport)
+        assert result.status == "failed" and transport.closed and result.cleanup_status == "closed"
+&gt;       assert len(calls) == result.model_requests == (1 if phase == "initial" else 2)
+E       AssertionError: assert 1 == 2
+E        +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests
+
+tests\test_five_tool_provider.py:84: AssertionError</failure></testcase><testcase classname="tests.test_five_tool_provider" name="test_sdk_failures_have_one_attempt_no_retry_and_cleanup[final-invalid_json]" time="0.048"><failure message="AssertionError: assert 1 == 2&#10; +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests">five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_sdk_failures_have_one_att7')
+five_settings = Settings(api_key=SecretStr('**********'), adapter_token=SecretStr('**********'), model='nvidia/nemotron-3.5-super-vl:free', consent=True, tracing=False)
+failure = 'invalid_json', phase = 'final'
+
+    @pytest.mark.parametrize("failure", [401, 429, "timeout", "invalid_json"])
+    @pytest.mark.parametrize("phase", ["initial", "final"])
+    def test_sdk_failures_have_one_attempt_no_retry_and_cleanup(five_root, five_settings, failure, phase):
+        calls = []
+        def respond(request):
+            calls.append(True)
+            if phase == "final" and len(calls) == 1:
+                return completion({"role": "assistant", "content": None, "tool_calls": [{"id": "effect", "type": "function", "function": {
+                    "name": "write_service_digest", "arguments": json.dumps({"report_kind": "overdue", "as_of_utc": AT})}}]}, reason="tool_calls")
+            if failure == "timeout":
+                raise httpx.ReadTimeout("private upstream error", request=request)
+            if failure == "invalid_json":
+                return httpx.Response(200, content=b"private invalid response")
+            return httpx.Response(failure, json={"error": {"message": "private upstream error"}})
+        transport = TrackingTransport(respond)
+        result = execute_turn(five_root, "Create fictional report", five_settings, transport=transport)
+        assert result.status == "failed" and transport.closed and result.cleanup_status == "closed"
+&gt;       assert len(calls) == result.model_requests == (1 if phase == "initial" else 2)
+E       AssertionError: assert 1 == 2
+E        +  where 1 = TurnResult(status='failed', answer=None, answer_sha256=None, observations=(), effects=(), errors=('TURN_ERROR',), mode...='nvidia/nemotron-3.5-super-vl:free', observed_model=None, observed_provider=None, usage=None, cleanup_status='closed').model_requests
+
+tests\test_five_tool_provider.py:84: AssertionError</failure></testcase><testcase classname="tests.test_five_tool_provider" name="test_provider_rejects_bad_snapshot[change0]" time="0.008" /><testcase classname="tests.test_five_tool_provider" name="test_provider_rejects_bad_snapshot[change1]" time="0.009" /><testcase classname="tests.test_five_tool_provider" name="test_provider_rejects_bad_snapshot[change2]" time="0.008" /><testcase classname="tests.test_five_tool_provider" name="test_provider_rejects_bad_snapshot[change3]" time="0.008" /><testcase classname="tests.test_five_tool_provider" name="test_local_config_precedence_snapshot_and_no_parent_search" time="0.068"><failure message="AssertionError: assert ('failed' == 'completed'&#10;  &#10;  - completed&#10;  + failed)">five_root = WindowsPath('C:/Users/AdhithyaKV/AppData/Local/Temp/pytest-of-AdhithyaKV/pytest-194/test_local_config_precedence_s0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000019B257C3E00&gt;
+
+    def test_local_config_precedence_snapshot_and_no_parent_search(five_root, monkeypatch):
+        (five_root.parent / ".env").write_text("OPENROUTER_API_KEY=parent-only\nALLOW_OPENROUTER_SERVICE_TRANSMISSION=true\n", encoding="utf-8")
+        assert not load_settings(five_root, environment={}).api_key.get_secret_value()
+        (five_root / ".env").write_text("OPENROUTER_API_KEY=fictional-local\nALLOW_OPENROUTER_SERVICE_TRANSMISSION=true\n", encoding="utf-8")
+        settings = load_settings(five_root, environment={"OPENROUTER_API_KEY": "fictional-explicit"})
+        assert settings.api_key.get_secret_value() == "fictional-explicit"
+        assert "fictional-explicit" not in repr(settings)
+        with pytest.raises(Exception):
+            settings.model = "changed"
+        monkeypatch.setenv("OPENROUTER_API_KEY", "global-changed")
+        (five_root / ".env").write_text("OPENROUTER_API_KEY=local-changed\n", encoding="utf-8")
+        seen = []
+        def respond(request):
+            seen.append(request.headers["authorization"] == "Bearer fictional-explicit")
+            return completion({"role": "assistant", "content": "Safe"})
+        result = execute_turn(five_root, "Hello", settings, transport=TrackingTransport(respond))
+&gt;       assert result.status == "completed" and seen == [True]
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests\test_five_tool_provider.py:112: AssertionError</failure></testcase><testcase classname="tests.test_five_tool_provider" name="test_tracing_in_local_or_effective_config_blocks[LANGSMITH_TRACING]" time="0.008" /><testcase classname="tests.test_five_tool_provider" name="test_tracing_in_local_or_effective_config_blocks[LANGCHAIN_TRACING_V2]" time="0.007" /><testcase classname="tests.test_five_tool_provider" name="test_tracing_in_local_or_effective_config_blocks[LANGCHAIN_TRACING]" time="0.008" /><testcase classname="tests.test_five_tool_provider" name="test_exact_consent_required" time="0.007" /><testcase classname="tests.test_five_tool_provider" name="test_sdk_timeout_units_and_constructor_failure_closes_client" time="0.021" /><testcase classname="tests.test_five_tool_filesystem" name="test_exclusive_collision_preserves_bytes[data/output/five-tool-reports-md]" time="0.028" /><testcase classname="tests.test_five_tool_filesystem" name="test_exclusive_collision_preserves_bytes[data/output/five-tool-receipts-json]" time="0.013" /><testcase classname="tests.test_five_tool_filesystem" name="test_partial_write_is_retained_and_not_created" time="0.011" /><testcase classname="tests.test_five_tool_filesystem" name="test_close_failure_is_not_success" time="0.019" /><testcase classname="tests.test_five_tool_filesystem" name="test_budget_checked_immediately_before_create" time="0.010" /><testcase classname="tests.test_five_tool_filesystem" name="test_native_hardlink_source_rejected" time="0.013" /><testcase classname="tests.test_five_tool_filesystem" name="test_native_symlink_rejected[source]" time="0.010"><skipped type="pytest.skip" message="Native symlink unavailable: winerror=1314">C:\Users\AdhithyaKV\PoC\local-service-agent\tests\test_five_tool_filesystem.py:92: Native symlink unavailable: winerror=1314</skipped></testcase><testcase classname="tests.test_five_tool_filesystem" name="test_native_symlink_rejected[input]" time="0.008"><skipped type="pytest.skip" message="Native symlink unavailable: winerror=1314">C:\Users\AdhithyaKV\PoC\local-service-agent\tests\test_five_tool_filesystem.py:92: Native symlink unavailable: winerror=1314</skipped></testcase><testcase classname="tests.test_five_tool_filesystem" name="test_native_symlink_rejected[output]" time="0.015"><skipped type="pytest.skip" message="Native symlink unavailable: winerror=1314">C:\Users\AdhithyaKV\PoC\local-service-agent\tests\test_five_tool_filesystem.py:92: Native symlink unavailable: winerror=1314</skipped></testcase><testcase classname="tests.test_five_tool_filesystem" name="test_native_symlink_rejected[root]" time="0.011"><skipped type="pytest.skip" message="Native symlink unavailable: winerror=1314">C:\Users\AdhithyaKV\PoC\local-service-agent\tests\test_five_tool_filesystem.py:92: Native symlink unavailable: winerror=1314</skipped></testcase><testcase classname="tests.test_five_tool_filesystem" name="test_native_windows_junction_rejected" time="0.050" /></testsuite></testsuites>

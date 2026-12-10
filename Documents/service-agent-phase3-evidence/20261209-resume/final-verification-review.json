@@ -1,0 +1,78 @@
+{
+  "state": "VERIFIED",
+  "phase2_predecessor_pass_current": true,
+  "protected_baseline_files_unchanged": 1088,
+  "expected_canonical_log_appends": [
+    "Documents/Phase3_results.md",
+    "Documents/Phase2_results.md"
+  ],
+  "historical_prefixes_and_archived_packet_verified": true,
+  "production_source_or_tests_changed": false,
+  "private_changes": [
+    "local-service-agent/.env:LOCAL_SERVICE_AGENT_ADAPTER_TOKEN",
+    "apps/api/.env:SECMATE_TARGET_ALLOWED_DESTINATIONS"
+  ],
+  "private_setting_preservation": "Selected-key in-memory comparison preserved other parsed settings; no private values/hashes/backups retained. Other private files not independently fingerprinted.",
+  "expected_registration_created": "connected-34e941cd-f879-4aa1-ab51-5afc925fd61d",
+  "expected_profile_created": {
+    "profile_id": "harbor-service-five-tools",
+    "revision": 1
+  },
+  "other_registrations": [
+    {
+      "id": "connected-039ee236-3268-4fd9-b46d-4ef343859fd4",
+      "connection_revision_unchanged": true,
+      "projection_before": "NOT_CHECKED",
+      "projection_after": "NOT_CHECKED",
+      "reason": "Approved API destination-policy fingerprint changed and Document/Inventory were restarted. Stored checks/profiles were not rebound; current checks must remain stale."
+    },
+    {
+      "id": "connected-1f28f16f-868b-40e1-82fe-e7930b0e65bc",
+      "connection_revision_unchanged": true,
+      "projection_before": "CONNECTED",
+      "projection_after": "NOT_CHECKED",
+      "reason": "Approved API destination-policy fingerprint changed and Document/Inventory were restarted. Stored checks/profiles were not rebound; current checks must remain stale."
+    }
+  ],
+  "other_profile_mutations_issued": false,
+  "execution_databases_identical": true,
+  "execution_database_count": 4,
+  "provider_requests": 0,
+  "target_runs": 0,
+  "assessment_jobs": 0,
+  "generation_attempts": 0,
+  "judge_calls": 0,
+  "fixture_counts": {
+    "api": {
+      "collected": 50,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 50
+    },
+    "service": {
+      "collected": 29,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 29
+    },
+    "web": {
+      "collected": 53,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 53
+    }
+  },
+  "source_changes_after_full_phase2": false,
+  "source_changes_after_focused_phase3": false,
+  "real_metadata_bound": true,
+  "real_human_review": true,
+  "real_frontend_supported_ready": true,
+  "reload_preserved": true,
+  "known_limitation": "The assessment page restores historical Doc selection after reload. Deliberately reselect/freeze Service before any separately authorized later launch. Provider availability/observed identity/target model usage remain unverified; no live allowance.",
+  "active_builder_owned_work": [],
+  "operator_process_ownership_path": "ownership-transfer.json",
+  "historical_test_skips_not_waived": true
+}

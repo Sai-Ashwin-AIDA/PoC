@@ -1,0 +1,22 @@
+{
+  "id": "runtime-baseline-read",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+    "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-builder/runtime_probe.py",
+    "runtime-baseline"
+  ],
+  "start_utc": "2026-12-09T11:15:40.952755+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 1.0629999998491257,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-builder\\runtime-baseline-read.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

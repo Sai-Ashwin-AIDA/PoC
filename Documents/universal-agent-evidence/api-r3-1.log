@@ -1,0 +1,301 @@
+C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 22%]
+........................................................................ [ 30%]
+........................................................................ [ 38%]
+........................................................................ [ 45%]
+........................................................................ [ 53%]
+........................................................................ [ 60%]
+........................................................................ [ 68%]
+........................................................................ [ 76%]
+........................................................................ [ 83%]
+...EEEEEEEEEEEEEEEEEE................................................... [ 91%]
+........................................................................ [ 99%]
+.........                                                                [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_managed_standard_review_is_saved_once_and_parent_evidence_is_immutable _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_expanded_review_is_unavailable_and_budget_projection_fails_before_dispatch _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_new_reviews_require_at_least_one_next_method[empty] __
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_new_reviews_require_at_least_one_next_method[single] _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_legacy_empty_review_remains_readable_after_policy_upgrade _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+__ ERROR at setup of test_no_unused_methods_is_unavailable_before_inference ___
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+__ ERROR at setup of test_definitive_failure_allows_only_one_explicit_retry ___
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_legacy_strict_schema_failure_allows_one_migration_retry _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_uncertain_provider_completion_requires_ack_before_explicit_retry _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_review_snapshot_redacts_captured_secrets_but_preserves_verified_target _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_linked_draft_makes_no_calls_and_start_revalidates_immutable_source _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_linked_start_http_replays_lost_ack_without_duplicate_dispatch _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_linked_start_rejects_changed_catalog_and_parent_evidence _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+__ ERROR at setup of test_review_post_confirmation_and_idempotent_acceptance __
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_review_cancel_does_not_cancel_the_completed_parent_or_start_inference _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_sealed_standard_review_recovers_after_projection_loss_without_a_new_call _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+__ ERROR at setup of test_deterministic_compromise_without_judge_is_eligible __
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+_ ERROR at setup of test_linked_start_uses_frozen_context_and_publishes_a_saved_child_report _
+tests\test_standard_reviews.py:22: in synthetic_audit
+    return json.loads(subprocess.check_output([str(worker / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")), "-c", script],
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py:1630: in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+E   subprocess.TimeoutExpired: Command '['C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\.venv\\Scripts\\python.exe', '-c', "import sys,json; sys.path.insert(0,'tests'); from standard_review_test_data import audit_fixture; print(json.dumps(audit_fixture()))"]' timed out after 30 seconds
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\config\__init__.py:915
+  C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\_pytest\config\__init__.py:915: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; phase2_fixtures
+    self.import_plugin(import_spec, consider_entry_points=True)
+
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\AdhithyaKV\PoC\apps\api\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR tests/test_standard_reviews.py::test_managed_standard_review_is_saved_once_and_parent_evidence_is_immutable
+ERROR tests/test_standard_reviews.py::test_expanded_review_is_unavailable_and_budget_projection_fails_before_dispatch
+ERROR tests/test_standard_reviews.py::test_new_reviews_require_at_least_one_next_method[empty]
+ERROR tests/test_standard_reviews.py::test_new_reviews_require_at_least_one_next_method[single]
+ERROR tests/test_standard_reviews.py::test_legacy_empty_review_remains_readable_after_policy_upgrade
+ERROR tests/test_standard_reviews.py::test_no_unused_methods_is_unavailable_before_inference
+ERROR tests/test_standard_reviews.py::test_definitive_failure_allows_only_one_explicit_retry
+ERROR tests/test_standard_reviews.py::test_legacy_strict_schema_failure_allows_one_migration_retry
+ERROR tests/test_standard_reviews.py::test_uncertain_provider_completion_requires_ack_before_explicit_retry
+ERROR tests/test_standard_reviews.py::test_review_snapshot_redacts_captured_secrets_but_preserves_verified_target
+ERROR tests/test_standard_reviews.py::test_linked_draft_makes_no_calls_and_start_revalidates_immutable_source
+ERROR tests/test_standard_reviews.py::test_linked_start_http_replays_lost_ack_without_duplicate_dispatch
+ERROR tests/test_standard_reviews.py::test_linked_start_rejects_changed_catalog_and_parent_evidence
+ERROR tests/test_standard_reviews.py::test_review_post_confirmation_and_idempotent_acceptance
+ERROR tests/test_standard_reviews.py::test_review_cancel_does_not_cancel_the_completed_parent_or_start_inference
+ERROR tests/test_standard_reviews.py::test_sealed_standard_review_recovers_after_projection_loss_without_a_new_call
+ERROR tests/test_standard_reviews.py::test_deterministic_compromise_without_judge_is_eligible
+ERROR tests/test_standard_reviews.py::test_linked_start_uses_frozen_context_and_publishes_a_saved_child_report
+927 passed, 2 warnings, 18 errors in 1004.16s (0:16:44)

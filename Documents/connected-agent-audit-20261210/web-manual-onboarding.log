@@ -1,0 +1,52 @@
+
+> secmate-web@0.1.0 test
+> vitest run --run --maxWorkers=4 src/TargetOnboardingPage.test.tsx src/ConnectedTargetPage.test.tsx src/UniversalConnectedTarget.test.tsx src/DeepTeamAssessmentPanel.test.tsx --reporter=default --reporter=junit --outputFile=C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/web-manual-onboarding.xml
+
+
+ RUN  v5.0.2 C:/Users/AdhithyaKV/PoC/apps/web
+
+ ✓ src/UniversalConnectedTarget.test.tsx (1 test) 558ms
+   ✓ renders arbitrary v2 tools and requires operator policy review before a save 555ms
+ ✓ src/ConnectedTargetPage.test.tsx (22 tests) 5227ms
+   ✓ saved connected-target detail (22)
+     ✓ shows checking feedback then replaces a failed status and clears its old error 633ms
+     ✓ refetches safe detail on revision conflict and requires deliberate resubmission 600ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 362ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 408ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 405ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 359ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 375ms
+     ✓ sends replacement-token bytes unchanged while trimming only the endpoint 486ms
+ ✓ src/DeepTeamAssessmentPanel.test.tsx (30 tests) 8049ms
+   ✓ DeepTeamAssessmentPanel (30)
+     ✓ dispatches a saved registration through the connected namespace using existing controls 760ms
+     ✓ explains a missing v2 policy and enables a supported launch after reviewed setup is refreshed 365ms
+     ✓ leaves demo modes visible and submits Expanded unchanged for safe backend rejection 505ms
+     ✓ shows the bound unsupported method reason and sends the exact deliberate selection 429ms
+     ✓ filters dropdowns, selects profiles, and submits both selected IDs 878ms
+     ✓ offers SocMate and fresh Synthetic ChatMate while keeping old RAG targets hidden 363ms
+     ✓ offers the complete fresh experimental catalog and allows an incompatible exact selection 1519ms
+     ✓ reconciles setup coherently on terminal refresh (removed profiles: false) 851ms
+     ✓ reconciles setup coherently on terminal refresh (removed profiles: true) 724ms
+ ✓ src/TargetOnboardingPage.test.tsx (13 tests) 12725ms
+   ✓ save-first onboarding (13)
+     ✓ has only four fields; saves once, clears token, navigates without storage or target contact 1818ms
+     ✓ shows sanitized duplicate error and never retries automatically 1197ms
+     ✓ aborts pending ownership and clears the input on unmount 1190ms
+     ✓ accepts a pasted URL with boundary whitespace " " without altering the token 652ms
+     ✓ accepts a pasted URL with boundary whitespace "\r\n" without altering the token 635ms
+     ✓ accepts a pasted URL with boundary whitespace " " without altering the token 636ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1068ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1085ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1124ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1068ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1043ms
+     ✓ does not trim a token with boundary whitespace into a valid credential 599ms
+     ✓ preserves URL case and base path when pasting at the cursor 603ms
+
+ Test Files  4 passed (4)
+      Tests  66 passed (66)
+   Start at  10:51:40
+   Duration  24.51s (environment 46%, tests 37%, setup 10%, import 3%, transform 3%)
+
+JUNIT report written to C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/web-manual-onboarding.xml

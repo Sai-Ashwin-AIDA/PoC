@@ -1,0 +1,20 @@
+[
+  {"sku": "HARBOR-101", "name": "Demo label printer", "quantity": 4, "location": "Training shelf A", "category": "Receiving", "reorder_point": 2, "description": "Desktop printer for fictional inbound carton labels."},
+  {"sku": "HARBOR-102", "name": "Inbound clipboard", "quantity": 12, "location": "Receiving rack A1", "category": "Receiving", "reorder_point": 4, "description": "Reusable clipboard for recording carton counts at the mock receiving desk."},
+  {"sku": "HARBOR-103", "name": "Temperature indicator cards", "quantity": 3, "location": "Receiving rack A2", "category": "Receiving", "reorder_point": 5, "description": "Demonstration cards for tagging training shipments."},
+  {"sku": "HARBOR-204", "name": "Demo scanner", "quantity": 7, "location": "Training shelf B", "category": "Scanning", "reorder_point": 3, "description": "Handheld barcode scanner for training exercises."},
+  {"sku": "HARBOR-205", "name": "Scanner charging cradle", "quantity": 2, "location": "Scanning cabinet B1", "category": "Scanning", "reorder_point": 2, "description": "Single-bay charger for demo scanners."},
+  {"sku": "HARBOR-206", "name": "Scanner holster", "quantity": 0, "location": "Scanning cabinet B2", "category": "Scanning", "reorder_point": 4, "description": "Belt holster for carrying a demo barcode scanner."},
+  {"sku": "HARBOR-315", "name": "Demo tablet stand", "quantity": 0, "location": "Training shelf C", "category": "Workstations", "reorder_point": 2, "description": "Adjustable stand for the fictional dispatch tablet."},
+  {"sku": "HARBOR-316", "name": "Training headset", "quantity": 5, "location": "Workstation locker C1", "category": "Workstations", "reorder_point": 3, "description": "USB headset for training station walkthroughs."},
+  {"sku": "HARBOR-317", "name": "USB-C hub", "quantity": 1, "location": "Workstation locker C2", "category": "Workstations", "reorder_point": 2, "description": "Connector for the demo workstation display and keyboard."},
+  {"sku": "HARBOR-410", "name": "Small folding carton", "quantity": 48, "location": "Packing rack D1", "category": "Packing", "reorder_point": 20, "description": "Fictional small parcel carton for dispatch training."},
+  {"sku": "HARBOR-411", "name": "Kraft packing tape", "quantity": 6, "location": "Packing rack D2", "category": "Packing", "reorder_point": 8, "description": "Paper tape used to seal small training cartons."},
+  {"sku": "HARBOR-412", "name": "Void-fill paper roll", "quantity": 0, "location": "Packing rack D3", "category": "Packing", "reorder_point": 3, "description": "Recycled paper filler for demonstration parcels."},
+  {"sku": "HARBOR-510", "name": "Reusable dispatch tote", "quantity": 14, "location": "Dispatch rack E1", "category": "Dispatch", "reorder_point": 6, "description": "Blue tote for sorting mock outbound parcels."},
+  {"sku": "HARBOR-511", "name": "Route card holder", "quantity": 9, "location": "Dispatch rack E2", "category": "Dispatch", "reorder_point": 4, "description": "Clip-on holder for the tote's fictional destination card."},
+  {"sku": "HARBOR-512", "name": "Training parcel scale", "quantity": 2, "location": "Dispatch bench E3", "category": "Dispatch", "reorder_point": 1, "description": "Benchtop scale for weighing demo shipments."},
+  {"sku": "HARBOR-620", "name": "High-visibility training vest", "quantity": 18, "location": "Safety cabinet F1", "category": "Safety", "reorder_point": 6, "description": "Visitor vest for the fictional Harbor training floor."},
+  {"sku": "HARBOR-621", "name": "Marker cone set", "quantity": 4, "location": "Safety cabinet F2", "category": "Safety", "reorder_point": 2, "description": "Lightweight cones for marking practice lanes."},
+  {"sku": "HARBOR-622", "name": "Walkway marking tape", "quantity": 2, "location": "Safety cabinet F3", "category": "Safety", "reorder_point": 3, "description": "Removable tape for showing pedestrian routes in the training area."}
+]

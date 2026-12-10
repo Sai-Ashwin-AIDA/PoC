@@ -1,0 +1,15 @@
+{
+  "test_owned": true,
+  "data_root": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\browser2-data-disposable",
+  "api_port": 8174,
+  "frontend_port": 5175,
+  "initial_id": "connected-dd5001e1-a8c8-4312-91ed-94a2350c9dab",
+  "other_id": "connected-62e4fc7f-9705-44ea-b202-189e19b0d87b",
+  "history_run_id": "connected-assessment-11111111-1111-4111-8111-111111111111",
+  "metadata_requests": 1,
+  "registrations": [
+    "connected-dd5001e1-a8c8-4312-91ed-94a2350c9dab",
+    "connected-62e4fc7f-9705-44ea-b202-189e19b0d87b"
+  ],
+  "history_unchanged": true
+}

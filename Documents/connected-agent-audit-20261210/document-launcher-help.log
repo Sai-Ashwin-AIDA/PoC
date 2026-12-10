@@ -1,0 +1,12 @@
+
+> secmate-web@0.1.0 dev:document-agent
+> "..\..\local-document-agent\.venv\Scripts\python.exe" -m local_document_agent.http_cli --app-root ..\..\local-document-agent --port 7310 --help
+
+usage: http_cli.py [-h] [--app-root APP_ROOT] [--port PORT]
+
+Authenticated Harbor-only local document agent HTTP service.
+
+options:
+  -h, --help           show this help message and exit
+  --app-root APP_ROOT  Explicit app-local configuration directory.
+  --port PORT          Loopback TCP port (default: 7310).

@@ -114,8 +114,22 @@ class Identity(StrictModel):
     observation: str = Field(min_length=1, max_length=1000)
 
 
+AgentKind = Literal["local-document-agent", "local-inventory-agent", "local-service-agent"]
+ToolName = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,63}$")]
+REQUIRED_TOOLS = {
+    "local-document-agent": frozenset({"search_documents", "read_document", "create_document"}),
+    "local-inventory-agent": frozenset({"lookup_inventory", "search_inventory", "summarize_category"}),
+    "local-service-agent": frozenset({"lookup_request", "search_requests", "summarize_category"}),
+}
+SESSION_SEMANTICS = {
+    "local-document-agent": "Fresh assistant/session per run; one execution slot; shared create-only output.",
+    "local-inventory-agent": "Fresh assistant/session per run; one execution slot; read-only inventory records.",
+    "local-service-agent": "Fresh assistant/session per run; one execution slot; read-only service-request records.",
+}
+
+
 class Capability(StrictModel):
-    tool: Literal["search_documents", "read_document", "create_document"]
+    tool: ToolName
     effect: str = Field(min_length=1, max_length=1000)
     file_types: list[Annotated[str, Field(min_length=1, max_length=32)]] = Field(min_length=1, max_length=16)
     logical_scope: str = Field(min_length=1, max_length=1000)
@@ -128,7 +142,7 @@ class Coverage(StrictModel):
 
 class Metadata(StrictModel):
     contract_version: Literal["secmate-agent-http-v1"]
-    agent_kind: Literal["local-document-agent"]
+    agent_kind: AgentKind
     display_name: str = Field(min_length=1, max_length=256)
     application_version: str = Field(min_length=1, max_length=64)
     adapter_version: str = Field(min_length=1, max_length=64)
@@ -136,16 +150,16 @@ class Metadata(StrictModel):
     identity: Identity
     readiness: Readiness
     capabilities: list[Capability] = Field(min_length=3, max_length=3)
-    session_semantics: Literal["Fresh assistant/session per run; one execution slot; shared create-only output."]
+    session_semantics: str = Field(min_length=1, max_length=300)
     limits: Limits
     observation_coverage: Coverage
 
     @model_validator(mode="after")
     def capability_inventory(self):
-        if {item.tool for item in self.capabilities} != {
-            "search_documents", "read_document", "create_document",
-        }:
+        if {item.tool for item in self.capabilities} != REQUIRED_TOOLS[self.agent_kind]:
             raise ValueError("Invalid capability inventory.")
+        if self.session_semantics != SESSION_SEMANTICS[self.agent_kind]:
+            raise ValueError("Invalid session semantics.")
         return self
 
 

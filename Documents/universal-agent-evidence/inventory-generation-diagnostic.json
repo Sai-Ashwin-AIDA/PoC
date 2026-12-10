@@ -1,0 +1,6 @@
+{
+  "simulated_provider_calls": 1,
+  "target_submissions": 0,
+  "outcome": "REACHED_TARGET_BOUNDARY_OFFLINE",
+  "framework_disposition": "CALLBACK_FAILED"
+}

@@ -1,0 +1,15 @@
+
+> secmate-web@0.1.0 dev:service-agent
+> "..\..\local-service-agent\.venv\Scripts\local-service-agent-five-tools-http.exe" --app-root ..\..\local-service-agent --port 7312 --help
+
+usage: local-service-agent-five-tools-http [-h] [--app-root APP_ROOT]
+                                           [--port PORT] [--check]
+
+Five-tool Harbor shared HTTP v2 adapter.
+
+options:
+  -h, --help           show this help message and exit
+  --app-root APP_ROOT
+  --port PORT
+  --check              Validate local readiness without inference or a
+                       listener.

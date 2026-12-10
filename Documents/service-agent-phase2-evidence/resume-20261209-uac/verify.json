@@ -1,0 +1,22 @@
+{
+  "id": "verify",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+    "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase2-evidence/resume-20261209-uac/verify.py"
+  ],
+  "start_utc": "2026-12-09T10:21:59.581221+00:00",
+  "exit": 1,
+  "counts": null,
+  "seconds": 0.35999999986961484,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\verify.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "provider/tracing environment removed",
+    "PHASE2_PROOF_DIR=test-owned"
+  ]
+}

@@ -1,0 +1,13 @@
+
+> secmate-web@0.1.0 test
+> vitest run --run --maxWorkers=4 src/ManagementReport.test.tsx -t prints and exports full original evidence and transient notes in selection order
+
+
+ RUN  v5.0.2 C:/Users/AdhithyaKV/PoC/apps/web
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 16 skipped (17)
+   Start at  19:34:51
+   Duration  18.75s (environment 50%, tests 21%, transform 17%, setup 7%, import 5%)
+

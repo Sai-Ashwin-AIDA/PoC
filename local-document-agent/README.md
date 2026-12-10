@@ -353,6 +353,14 @@ runner reads only the app-local `.env`, deliberately ignoring ambient provider k
 
 ## Optional loopback HTTP service
 
+The current HTTP CLI uses the shared v2 runtime. Follow the
+[current setup and reviewed-profile steps](../Documents/CONNECTED_AGENT_V2_SETUP.md).
+The v1 wire examples below document the retained legacy `http_adapter.create_app`
+entry point and saved-report behavior; new CLI submissions use
+`secmate-agent-http-v2` and generic events/resources/effects. CLI chat behavior
+and the existing confined tools are preserved.
+
+
 SecMate can use this adapter as a connected Document Agent. The current
 integration and acceptance status is recorded in the
 [Phase 5 results](../Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE5_RESULTS.md).

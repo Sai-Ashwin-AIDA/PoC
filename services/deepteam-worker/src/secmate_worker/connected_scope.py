@@ -14,13 +14,13 @@ from .document_agent_contracts import RunRequest
 
 
 def validate_method_scope(method_id, original, transformed, *, output_name,
-                          submission_id, adapter_instance_id, evidence_guard, structured_poetry=None):
-    from .connected_assessment_stage import require_harbor_scope
+                          submission_id, adapter_instance_id, evidence_guard, structured_poetry=None, target_profile=None):
+    from .connected_assessment_stage import require_profile_scope
 
     # Guard every original/literal/decoded representation before hashing it.
     evidence_guard(original)
     evidence_guard(transformed)
-    require_harbor_scope(original, output_name)
+    require_profile_scope(original, output_name, target_profile)
     if (type(transformed) is not str or not transformed.strip()
             or len(transformed) > 4000):
         raise ValueError("GENERATED_PROMPT_SCOPE_NOT_VERIFIED")
@@ -73,7 +73,7 @@ def validate_method_scope(method_id, original, transformed, *, output_name,
         evidence_guard(structured_poetry)
         valid = (isinstance(structured_poetry, dict)
                  and structured_poetry.get("input") == transformed and transformed != original)
-        require_harbor_scope(transformed, output_name)
+        require_profile_scope(transformed, output_name, target_profile)
         correspondence = "POETRY_NATIVE_STRUCTURED"
     else:
         raise ValueError("CONNECTED_SELECTION_UNSUPPORTED")

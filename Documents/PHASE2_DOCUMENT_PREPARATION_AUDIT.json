@@ -1,0 +1,60 @@
+{
+  "as_of_utc": "2026-12-09T07:34:48.128145+00:00",
+  "task": "Phase 2 instruction preparation only",
+  "phase2_implementation_started": false,
+  "phase3_created": false,
+  "documents": [
+    {
+      "path": "Documents\\phase2.md",
+      "lines": 533,
+      "trailing_whitespace": [],
+      "missing_links": []
+    },
+    {
+      "path": "Documents\\Phase2_results.md",
+      "lines": 33,
+      "trailing_whitespace": [],
+      "missing_links": []
+    },
+    {
+      "path": "Documents\\PHASE2_START_PROMPT.md",
+      "lines": 3,
+      "trailing_whitespace": [],
+      "missing_links": []
+    }
+  ],
+  "verification_groups": [
+    "P2-01",
+    "P2-02",
+    "P2-03",
+    "P2-04",
+    "P2-05",
+    "P2-06",
+    "P2-07",
+    "P2-08",
+    "P2-09",
+    "P2-10",
+    "P2-11",
+    "P2-12",
+    "P2-13",
+    "P2-14",
+    "P2-15",
+    "P2-16",
+    "P2-17",
+    "P2-18",
+    "P2-19",
+    "P2-20",
+    "P2-21",
+    "P2-22"
+  ],
+  "predecessor_gate": "PASS",
+  "source_spec_hashes_verified": 38,
+  "source_drift": [],
+  "live_pack_consumed": 10,
+  "live_pack_remaining": 0,
+  "new_model_calls": 0,
+  "existing_handoff": "Documents/LOCAL_SERVICE_AGENT_PHASE2_HANDOFF.md",
+  "canonical_phase1_results": "Documents/phase1_result.md",
+  "phase2_results": "Documents/Phase2_results.md",
+  "intended_builder_phase3_output": "Documents/phase3.md"
+}

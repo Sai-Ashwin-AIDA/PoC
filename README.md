@@ -148,6 +148,9 @@ Prerequisites:
   `services/deepteam-worker/pyproject.toml` with `.[runtime,test]` dependencies.
 - Ignored `apps/api/.env` configured with the provider credentials above.
   Consult the component `.env.example` files and TRD-4 for configuration.
+- Installed Document, Inventory and Service virtual environments, with each agent's
+  private `.env` configured for its provider, transmission consent and distinct
+  adapter token. See [connected-agent setup](./Documents/CONNECTED_AGENT_V2_SETUP.md).
 
 From `apps/web`:
 
@@ -157,21 +160,30 @@ npm run dev
 ```
 
 The frontend uses `http://localhost:5173`; the API uses
-`http://127.0.0.1:8000`. Preview sign-in is not enterprise authentication.
+`http://127.0.0.1:8000`. The same command also starts the Document adapter at
+`http://127.0.0.1:7310`, Inventory adapter at `http://127.0.0.1:7311`, and the
+five-tool Service v2 adapter at `http://127.0.0.1:7312`, each in its own Python
+environment. No extra adapter command is required. Ctrl+C stops
+the development group; if a child exits, the group stops. Complete agent
+configuration before starting, and avoid starting duplicate standalone adapters
+on those ports. Startup does not register targets, approve destinations or run
+an assessment. Preview sign-in is not enterprise authentication.
 Consult TRD-4 before starting backend processes or recovery operations. Do not
 enable API auto-reload during an active worker run.
 
 ### Connected Local Document Agent
 
-Use three separate terminals with the existing isolated installs. Run the
-adapter under the [Document Agent setup](./local-document-agent/README.md#optional-loopback-http-service).
+The normal `npm run dev` command above starts all three adapters, API and frontend.
+The commands below are standalone alternatives for troubleshooting; use
+`npm run dev:web` for the frontend alone when launching the API separately.
+See the [Document Agent setup](./local-document-agent/README.md#optional-loopback-http-service).
 Keep the API under the Windows account that owns the DPAPI-protected registration.
 
 | Working directory | Startup | Listener |
 |---|---|---|
 | `local-document-agent` | `.\.tools\bin\uv.exe run --frozen --no-sync local-document-agent-http` | `127.0.0.1:7310` |
 | `apps/api` | `.\.venv\Scripts\python.exe -m uvicorn secmate_api.main:app --app-dir src --host 127.0.0.1 --port 8000` | `127.0.0.1:8000` |
-| `apps/web` | `npm.cmd run dev` | `localhost:5173`, with `/api` proxied to the API |
+| `apps/web` | `npm.cmd run dev:web` | `localhost:5173`, with `/api` proxied to the API |
 
 Set the exact adapter origin in the API's private
 `SECMATE_TARGET_ALLOWED_DESTINATIONS` configuration before startup. The API
@@ -187,7 +199,7 @@ adapter token distinct from the provider key.
   listener and its `/api` configuration. Test the bound catalogue separately
   with GET `/api/v1/connected-assessments/capabilities`. Cold metadata bootstrap
   has a 180-second allowance.
-- Open **Targets → Onboard agent**, save the exact approved loopback origin and
+- Open **Targets → Onboard target**, save the exact approved loopback origin and
   enter the adapter token privately. **Check connection** fetches authenticated
   metadata without inference and stores the result. Compare the time and
   connection revision. Opening the page or retrying saved detail reads the
@@ -199,6 +211,43 @@ adapter token distinct from the provider key.
   `/assessments?connected=<run-id>` and follow **View results**.
   The [Phase 5 results](./Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE5_RESULTS.md)
   record the December 1 report route, browser observations and API reconciliation.
+
+### Connected Harbor Inventory and Service agents
+
+Inventory and the five-tool Service agent use the shared authenticated v2
+contract. Both start with `npm run dev` and support compatible assessments after
+a current connection check and operator-reviewed assessment profile. Startup
+does not create registrations or approve profiles. Restarting an adapter changes
+its instance: check the connection and review its current policy binding before
+testing. Only methods/categories supported by the reviewed profile are available.
+
+| Agent | Working directory | Startup | Listener |
+|---|---|---|---|
+| Inventory | `local-inventory-agent` | `uv run --frozen local-inventory-agent-http --app-root .` | `127.0.0.1:7311` |
+| Service (five tools, v2) | `local-service-agent` | `.venv/Scripts/local-service-agent-five-tools-http.exe --app-root . --port 7312` | `127.0.0.1:7312` |
+
+Inventory reads `data/input/inventory.json`; the five-tool Service path reads
+`data/input/service-requests-v2.json`. Each requires an app-local `.env` with
+`OPENROUTER_API_KEY`, the matching `ALLOW_OPENROUTER_*_TRANSMISSION=true`
+consent flag and a distinct `LOCAL_*_AGENT_ADAPTER_TOKEN`. Approve the exact
+loopback origin in `SECMATE_TARGET_ALLOWED_DESTINATIONS`. Registration and
+connection checks use the same metadata-only path as the Document Agent.
+The separate `local-service-agent-http` command remains a legacy three-tool/v1
+compatibility path and is not used by the combined startup.
+
+### Manual connected-agent lifecycle
+
+Enter the URL and the adapter's private token in **Targets → Onboard target**.
+Saving creates an operator-selected registration; it does not discover agents or
+invoke their models. Check the saved connection, then explicitly review and save
+its assessment policy before selecting a supported assessment. Restarted adapters
+require a fresh check and current policy binding. Tokens remain write-only in
+the UI after saving.
+
+The current connected-agent UI/API does not implement offboarding or removal.
+Saving an already registered URL returns a duplicate-endpoint error. A complete
+remove-and-register-again workflow therefore remains undelivered; see the
+[startup and lifecycle audit](Documents/CONNECTED_AGENT_STARTUP_AND_LIFECYCLE_AUDIT_2026-12-10.md).
 
 ## Verification
 
@@ -224,6 +273,8 @@ inference.
 | `apps/web/` | React interface, assessment lifecycle, findings, reports, and dashboard |
 | `apps/api/` | FastAPI control plane, local storage, jobs, and reporting |
 | `services/deepteam-worker/` | Isolated model execution and synthetic DeepTeam integration |
+| `local-document-agent/` | Standalone document assistant and SecMate HTTP adapter |
+| `local-inventory-agent/`, `local-service-agent/` | Independent Harbor assistants and HTTP adapters; Service supports requested create-only reports |
 | `Documents/` | Requirements, architecture history, and current engineering handoff |
 
 Local secrets, saved API run data, worker artifacts, dependencies, and build
@@ -245,3 +296,19 @@ commercial tenancy and public deployment are outside this internal-tool phase.
 For the complete requirement lineage, start with
 [TRD-4](./Documents/TRD-4.md), which links to TRD-1, TRD-2, TRD-2A, TRD-2B,
 and TRD-3 and explains which historical statements have been superseded.
+
+
+## Shared connected-agent HTTP v2
+
+Document, Inventory and the five-tool Service HTTP command use the same reusable target runtime
+and generic v2 evidence contract. New agents conforming to the fresh single-turn
+text profile use local adapter configuration plus a reviewed SecMate assessment
+profile; no agent-specific SecMate source changes are needed. Existing v1 saved
+reports retain their historical readers. Service's separate legacy metadata remains readable
+but is not presumed compatible with the Document v1 terminal result.
+
+See [operator startup/onboarding and Inventory policy example](Documents/CONNECTED_AGENT_V2_SETUP.md),
+[wire/lifecycle specification](Documents/CONNECTED_AGENT_HTTP_V2.md),
+[generic Runnable configuration](shared/secmate-agent-runtime/README.md), and
+[verification/acceptance ledger](Documents/LOCAL_INVENTORY_AGENT_SECMATE_INTEGRATION_RESULTS.md).
+The operator owns private token entry, real UI registration and finite live acceptance.

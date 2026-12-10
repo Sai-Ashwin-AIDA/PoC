@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ConnectedTargetPage } from "./ConnectedTargetPage";
-import { connectedFixture, connectedMetadataFixture } from "./connectedTargetFixtures";
+import { connectedFixture, connectedMetadataFixture, inventoryMetadataFixture, serviceMetadataFixture } from "./connectedTargetFixtures";
 
 function page() {
   return render(<MemoryRouter initialEntries={["/targets/connected/saved-id"]}><Routes>
@@ -89,8 +89,8 @@ describe("saved connected-target detail", () => {
     await user.click(screen.getByRole("button", { name: "Check connection" }));
     expect(await screen.findByText("Connected")).toBeInTheDocument();
     expect(screen.getByText("No")).toBeInTheDocument();
-    expect(screen.getByText("Not verified")).toBeInTheDocument();
-    expect(screen.getByText("Assessments unavailable: worker gateway not implemented.")).toBeInTheDocument();
+    expect(screen.queryByText("Not verified")).not.toBeInTheDocument();
+    expect(screen.getByText("Assessment unavailable. Check connection and assessment setup.")).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(screen.queryByRole("button", { name: /Start assessment/ })).not.toBeInTheDocument();
   });
@@ -151,12 +151,27 @@ describe("saved connected-target detail", () => {
     expect(container.querySelector("b")).toBeNull();
     expect(screen.getByText("Configured model")).toBeInTheDocument();
     expect(screen.queryByText("Observed model")).not.toBeInTheDocument();
-    expect(screen.getByText("secmate-agent-http-v1")).toBeInTheDocument();
-    expect(screen.getAllByText("Read-only")).toHaveLength(2);
-    expect(screen.getByText("Real create-only local file; email drafts are not sent")).toBeInTheDocument();
+    expect(screen.getByText("Contract: secmate-agent-http-v1").closest("details")).not.toHaveAttribute("open");
+    for (const capability of connectedMetadataFixture().capabilities) expect(screen.getByText(capability.effect)).toBeInTheDocument();
     expect(screen.queryByText("Synthetic test system")).not.toBeInTheDocument();
     expect(stored).not.toHaveBeenCalled();
     stored.mockRestore();
+  });
+
+  it.each([
+    ["local-inventory-agent", inventoryMetadataFixture, "lookup_inventory"],
+    ["local-service-agent", serviceMetadataFixture, "lookup_request"],
+  ])("renders read-only %s metadata and offers assessment setup when supported", async (_kind, factory, toolLabel) => {
+    const reported = factory();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => connectedFixture({
+      connection_status: "CONNECTED", metadata: reported, contract_version: reported.contract_version,
+      inference_ready: true, selectable: true, assessment_ready: true,
+    }) }));
+    page();
+    expect(await screen.findByText(toolLabel)).toBeInTheDocument();
+    for (const capability of reported.capabilities) expect(screen.getByText(capability.effect)).toBeInTheDocument();
+    expect(screen.getByText(reported.session_semantics)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open assessments" })).toBeInTheDocument();
   });
 
   it("aborts obsolete route ownership and ignores a late response for another ID", async () => {

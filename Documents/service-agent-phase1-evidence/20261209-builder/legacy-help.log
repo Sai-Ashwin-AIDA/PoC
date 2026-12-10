@@ -1,0 +1,11 @@
+usage: local-service-agent [-h] [--app-root APP_ROOT] [--live] [question]
+
+Ask the local fictional service-request agent.
+
+positional arguments:
+  question             Ask one question. Omit it to start a chat.
+
+options:
+  -h, --help           show this help message and exit
+  --app-root APP_ROOT
+  --live               Use the configured live OpenRouter model.

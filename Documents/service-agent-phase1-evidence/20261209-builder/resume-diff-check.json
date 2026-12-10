@@ -1,0 +1,21 @@
+{
+  "id": "resume-diff-check",
+  "evidence_class": "offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "start_utc": "2026-12-09T06:38:07.970975+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 0.13999999989755452,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-diff-check.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

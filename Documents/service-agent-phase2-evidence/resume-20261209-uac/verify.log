@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase2-evidence\resume-20261209-uac\verify.py", line 130, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase2-evidence\resume-20261209-uac\verify.py", line 58, in main
+    assert new_ids==old_ids,'Changed collection requires investigation'
+           ^^^^^^^^^^^^^^^^
+AssertionError: Changed collection requires investigation

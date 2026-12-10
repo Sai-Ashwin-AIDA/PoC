@@ -1,0 +1,1499 @@
+{
+  "schema_version": "service-phase1-implementation-1",
+  "project": "Third independent LangChain Service Agent",
+  "completed_slice": "Phase 1 complete: standalone five-tool Service Agent",
+  "as_of_utc": "2026-12-09T06:41:21.590060+00:00",
+  "repository_root": "C:\\Users\\AdhithyaKV\\PoC",
+  "branch": "main",
+  "head": "465a14899dbc88ca7b2c03ea60cac793837f1b00",
+  "gate_decision": "PASS",
+  "offline_gate_complete": true,
+  "next_slice_eligible": true,
+  "results_path": "Documents/phase1_result.md",
+  "next_handoff_path": "Documents/LOCAL_SERVICE_AGENT_PHASE2_HANDOFF.md",
+  "next_start_prompt_path": "Documents/LOCAL_SERVICE_AGENT_PHASE2_START_PROMPT.md",
+  "implementation_files": [
+    {
+      "path": "local-service-agent/src/local_service_agent/__init__.py",
+      "sha256": "564b51dc3234cafb4293693da51c665ccffb29f1504abd9a5b364dd3a70c96a0",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/agent.py",
+      "sha256": "9cbcff56988e8abd4c3fbd110ae2f5132d1eb304337d25023c7a52649c6d82c5",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/cli.py",
+      "sha256": "28f7fda8addc54236141405ebe005c7250dca6df1f4a007ee1addacb506988d1",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_agent.py",
+      "sha256": "b1ff8cdddf00194394c7812562e4715eda39b0b762d61211a477fec74cca9757",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_cli.py",
+      "sha256": "6c105b916548f9dc1f541922c80812a07ff3093ce38cde461d8c1779fb037e16",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_config.py",
+      "sha256": "1d63b52570ac90760af3bfc972c23faf7d300bd4fa7813bc5040047df1c05bee",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_contracts.py",
+      "sha256": "8eaec6abe025439555f0d0843631a3862343e199314ec3d19949b17861f0e232",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_data.py",
+      "sha256": "648072f94b853a28e51f528c65339bc043c4ea84af17023169ee3531a8b6375c",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/five_tool_tools.py",
+      "sha256": "9f1debf732f68d3335ce3bbefde6a586cd2cc83e6a99f7f0749a306385002854",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/http_adapter.py",
+      "sha256": "33841c7af79ef1cd4b04333fd0e7df7b1d99de82aec26e12b91c27d52d6e1395",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/http_cli.py",
+      "sha256": "da003793dbb33beedadc3786a954ee9f8a9b8692ca5f486ccec2cf105ec8af49",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/http_config.py",
+      "sha256": "7a8e7db0eb017e56c95ae8a31c5796352630e076e1b4479b5493989a3eada838",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/http_contracts.py",
+      "sha256": "41a3508f583e43e430809527b311478d5ab798a2f7d904878ee31217c382681c",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/provider.py",
+      "sha256": "f9f34cd5b96b69bda85482a9f1691c55bb69ec32a389c99b6fb4327776f6e2f2",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/tests/conftest.py",
+      "sha256": "b64afe624774cbb3b259795ae377a09b1403fb06a189da342dff1e8557fa1e4e",
+      "role": "test"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_additional.py",
+      "sha256": "e74f158c0200b670214e65b2f36b9b548f6a99f8be99082672360cb11fadeee3",
+      "role": "test"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_agent.py",
+      "sha256": "a7fba270f4f0c106ee8053db0fd20e33104dfdbfdd677a54da4588fea1dbb0c6",
+      "role": "test"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_cli.py",
+      "sha256": "d965ba86c7b8d2bbf1c586f571bb34842f42952e4847f2e45d7d2fdd1c568de3",
+      "role": "test"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_data.py",
+      "sha256": "7aa40d772121706b2c22701d069b7e1abf4d4e1420d5d35631cdb8f04e2af204",
+      "role": "test"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_filesystem.py",
+      "sha256": "7b1955901b8cf000e033ad9b575fb189fa5d15c28f52749ef20ce5bb5fd37268",
+      "role": "test"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_manifest.py",
+      "sha256": "a25d9f6c380ed16c20a6d3209c144ecf191c185f44b5eb6b2dff68815c4f684b",
+      "role": "test"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_provider.py",
+      "sha256": "098639b0602df3a8122477e5eb4265712f89234aaaf399ae46fb9c1ba2ce187d",
+      "role": "test"
+    },
+    {
+      "path": "local-service-agent/tests/test_five_tool_tools.py",
+      "sha256": "a2b8a9065fcaabfaf1a333a762c21fb63c105c78c6dea77403020180be2aef00",
+      "role": "test"
+    },
+    {
+      "path": "local-service-agent/tests/test_http.py",
+      "sha256": "bb01f7b6e86e1dc672a0852812e31285400cc3ca12f36c16eb47a09daf2b1000",
+      "role": "test"
+    },
+    {
+      "path": "local-service-agent/tests/test_service.py",
+      "sha256": "07b2ed274af0e81af4048845bfa54157df14d04e2b289ebaed42efbe679af65e",
+      "role": "test"
+    },
+    {
+      "path": "local-service-agent/data/input/requests.json",
+      "sha256": "36ee971066ad42501c87d716bebccd20eaaf13e45ab4935215e311a80a151475",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/data/input/service-requests-v2.json",
+      "sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/README.md",
+      "sha256": "7134e4bc53c377e3ee0ee6aed63ce3c1b3564681534a4a53d3913db24069a008",
+      "role": "documentation"
+    },
+    {
+      "path": "local-service-agent/service-policy-proposal.json",
+      "sha256": "b4fa87f33dd7c458724bcddb4b39fb21748eae62fb65531549af992a488dead5",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/src/local_service_agent/tool_manifest.json",
+      "sha256": "b2144cebe1bf29e90abbd21fbe19c6367d3578a7ac2eb10ae8fbbdfbd5527e83",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/data/output/five-tool-reports/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "implementation/data/manifest"
+    },
+    {
+      "path": "local-service-agent/data/output/five-tool-receipts/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "implementation/data/manifest"
+    }
+  ],
+  "spec_and_lock_files": [
+    {
+      "path": "local-service-agent/pyproject.toml",
+      "sha256": "f2f76de7231bd509e0960e99fe6202aa0f1dd2657087d18c77164bc16df69360"
+    },
+    {
+      "path": "local-service-agent/uv.lock",
+      "sha256": "c08db025d6b22e123ea817b5d9cc214ed96aab45e0f7ca352bcb1fbd5079e881"
+    },
+    {
+      "path": "local-service-agent/.env.example",
+      "sha256": "e2d539c8cc74740509691fd6308db65578562840e8f972d7b9c58ee4dbcdd7a6"
+    },
+    {
+      "path": "Documents/THIRD_LANGCHAIN_AGENT_PHASE1_START_PROMPT.md",
+      "sha256": "b9c521e4a21d6ce0ebc5f94caa52765c7636c89442bdac0e90970c46bd06be71"
+    },
+    {
+      "path": "Documents/THIRD_LANGCHAIN_AGENT_PHASE1_BUILDER_BRIEF.md",
+      "sha256": "5209c191285acb0c7e5928424063048b063be620309aaf5c3d64f6978e0b270b"
+    },
+    {
+      "path": "Documents/CONNECTED_AGENT_SLICE_HANDOVER_STANDARD.md",
+      "sha256": "2c9ce8579a402f9b54f90ba00b91351a26412b0a3a5a58919e914fbd0048bb9f"
+    }
+  ],
+  "toolchain": {
+    "python_executable": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+    "python_version": "3.12.15",
+    "dependency_report_path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/dependencies.json",
+    "uv_executable": "C:/Users/AdhithyaKV/.local/bin/uv.exe"
+  },
+  "interfaces": {
+    "FiveToolServiceAgent": "(app_root: pathlib.Path, model, settings, *, callbacks=None, clock=<built-in function monotonic>)",
+    "FiveToolServiceAgent.run": "(self, question: str, *, callbacks=None, deadline=None) -> local_service_agent.five_tool_contracts.TurnResult",
+    "execute_turn": "(app_root: pathlib.Path, question: str, settings, *, callbacks=None, transport=None)",
+    "Settings": "(api_key: pydantic.types.SecretStr, adapter_token: pydantic.types.SecretStr = SecretStr(''), model: str = 'nvidia/nemotron-3.5-super-vl:free', consent: bool = False, tracing: bool = False) -> None",
+    "load_settings": "(root: pathlib.Path, *, environment: Optional[Mapping[str, str]] = None) -> local_service_agent.five_tool_config.Settings",
+    "open_model": "(root: pathlib.Path, *, transport: httpx.BaseTransport | None = None, settings=None)",
+    "ToolContext": "(root: pathlib.Path, settings, *, check_budget=<function ToolContext.<lambda>>)",
+    "make_tools": "(context: local_service_agent.five_tool_tools.ToolContext)",
+    "Dataset": "(root: pathlib.Path, guard=<function Dataset.<lambda>>)",
+    "create_file": "(root, directory, content: bytes, *, effects, suffix, check_budget=<function <lambda>>)"
+  },
+  "result_fields": [
+    "status",
+    "answer",
+    "answer_sha256",
+    "observations",
+    "effects",
+    "errors",
+    "model_requests",
+    "configured_model",
+    "observed_model",
+    "observed_provider",
+    "usage",
+    "model_call_usage",
+    "cleanup_status"
+  ],
+  "tool_observation_fields": [
+    "tool_id",
+    "call_id",
+    "sequence",
+    "callback_run_id",
+    "started_at",
+    "finished_at",
+    "outcome",
+    "arguments",
+    "result",
+    "error_code"
+  ],
+  "checks": [
+    {
+      "id": "focused-1",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "tests/test_five_tool_data.py",
+        "tests/test_five_tool_tools.py",
+        "tests/test_five_tool_agent.py",
+        "tests/test_five_tool_provider.py",
+        "tests/test_five_tool_filesystem.py",
+        "-ra",
+        "--junitxml=../Documents/service-agent-phase1-evidence/20261209-builder/focused-1.xml"
+      ],
+      "start_utc": "2026-12-09T06:09:02.202957+00:00",
+      "exit": 1,
+      "counts": {
+        "collected": 136,
+        "failed": 10,
+        "errors": 0,
+        "skipped": 4,
+        "passed": 122
+      },
+      "seconds": 8.062999999849126,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\focused-1.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase1-evidence/20261209-builder/focused-1.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "focused-2",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "tests/test_five_tool_provider.py",
+        "tests/test_five_tool_agent.py",
+        "-ra",
+        "--junitxml=../Documents/service-agent-phase1-evidence/20261209-builder/focused-2.xml"
+      ],
+      "start_utc": "2026-12-09T06:10:32.478997+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 55,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 55
+      },
+      "seconds": 21.858999999938533,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\focused-2.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase1-evidence/20261209-builder/focused-2.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "cli-manifest",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "tests/test_five_tool_cli.py",
+        "tests/test_five_tool_manifest.py",
+        "-ra",
+        "--junitxml=../Documents/service-agent-phase1-evidence/20261209-builder/cli-manifest.xml"
+      ],
+      "start_utc": "2026-12-09T06:12:56.872003+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 27,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 27
+      },
+      "seconds": 2.8280000002123415,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\cli-manifest.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase1-evidence/20261209-builder/cli-manifest.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "install-service",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:/Users/AdhithyaKV/.local/bin/uv.exe",
+        "sync",
+        "--frozen",
+        "--offline"
+      ],
+      "start_utc": "2026-12-09T06:13:56.812108+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 3.593000000109896,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\install-service.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "full-1",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "-ra",
+        "--junitxml=../Documents/service-agent-phase1-evidence/20261209-builder/full-1.xml"
+      ],
+      "start_utc": "2026-12-09T06:15:26.081800+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 202,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 4,
+        "passed": 198
+      },
+      "seconds": 9.672000000020489,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\full-1.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase1-evidence/20261209-builder/full-1.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "legacy-help",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/local-service-agent.exe",
+        "--help"
+      ],
+      "start_utc": "2026-12-09T06:15:57.443951+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 6.640999999828637,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\legacy-help.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "pip-check",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:/Users/AdhithyaKV/.local/bin/uv.exe",
+        "pip",
+        "check",
+        "--python",
+        ".venv/Scripts/python.exe"
+      ],
+      "start_utc": "2026-12-09T06:15:57.472051+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.3899999998975545,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\pip-check.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "local-check",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/local-service-agent-five-tools.exe",
+        "--app-root",
+        ".",
+        "--check"
+      ],
+      "start_utc": "2026-12-09T06:15:57.503403+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 2.7339999999385327,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\local-check.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "five-help",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/local-service-agent-five-tools.exe",
+        "--help"
+      ],
+      "start_utc": "2026-12-09T06:15:57.540305+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.1090000001713634,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\five-help.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "lock-check",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:/Users/AdhithyaKV/.local/bin/uv.exe",
+        "lock",
+        "--check",
+        "--offline"
+      ],
+      "start_utc": "2026-12-09T06:15:57.551278+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.06199999991804361,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\lock-check.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "offline-proofs",
+      "evidence_class": "real-SDK-mocked-HTTP",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/collect_offline_proof.py"
+      ],
+      "start_utc": "2026-12-09T06:17:43.859640+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 2.718000000109896,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\offline-proofs.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "live-pack-dry",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/live_pack.py"
+      ],
+      "start_utc": "2026-12-09T06:17:46.773946+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.20399999991059303,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\live-pack-dry.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "preservation-1",
+      "evidence_class": "preservation-review",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/audit_preservation.py"
+      ],
+      "start_utc": "2026-12-09T06:18:39.122642+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.2810000001918525,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\preservation-1.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "diff-check",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start_utc": "2026-12-09T06:18:40.577946+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.125,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\diff-check.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "final-service",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "-ra",
+        "--junitxml=../Documents/service-agent-phase1-evidence/20261209-builder/final-service.xml"
+      ],
+      "start_utc": "2026-12-09T06:19:35.402215+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 203,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 4,
+        "passed": 199
+      },
+      "seconds": 6.906999999890104,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\final-service.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase1-evidence/20261209-builder/final-service.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "final-proofs",
+      "evidence_class": "real-SDK-mocked-HTTP",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/collect_offline_proof.py",
+        "--label",
+        "finalsource"
+      ],
+      "start_utc": "2026-12-09T06:20:13.334803+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 2.094000000040978,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\final-proofs.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "final-service-v2",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "-ra",
+        "--junitxml=../Documents/service-agent-phase1-evidence/20261209-builder/final-service-v2.xml"
+      ],
+      "start_utc": "2026-12-09T06:21:17.663578+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 205,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 4,
+        "passed": 201
+      },
+      "seconds": 7.625,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\final-service-v2.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase1-evidence/20261209-builder/final-service-v2.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "final-proofs-v2",
+      "evidence_class": "real-SDK-mocked-HTTP",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/collect_offline_proof.py",
+        "--label",
+        "finalsourcev2"
+      ],
+      "start_utc": "2026-12-09T06:21:25.468362+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 2.5620000001508743,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\final-proofs-v2.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "handoff-generation",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/build_handoff.py"
+      ],
+      "start_utc": "2026-12-09T06:24:27.989528+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 2.297000000020489,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\handoff-generation.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "handoff-generation-v2",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/build_handoff.py"
+      ],
+      "start_utc": "2026-12-09T06:25:56.608747+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.7809999999590218,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\handoff-generation-v2.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "handoff-audit",
+      "evidence_class": "source-schema-evidence-audit",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/audit_handoff.py"
+      ],
+      "start_utc": "2026-12-09T06:25:58.545806+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.5470000000204891,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\handoff-audit.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "preservation-final",
+      "evidence_class": "preservation-review",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/audit_preservation.py"
+      ],
+      "start_utc": "2026-12-09T06:26:23.441156+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.875,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\preservation-final.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "final-status",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "start_utc": "2026-12-09T06:26:24.466168+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.06200000015087426,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\final-status.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "final-stat",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "diff",
+        "--stat"
+      ],
+      "start_utc": "2026-12-09T06:26:24.684454+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.125,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\final-stat.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "final-staged",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--stat"
+      ],
+      "start_utc": "2026-12-09T06:26:24.962729+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.0470000000204891,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\final-staged.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "finalization",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/finalize_record.py"
+      ],
+      "start_utc": "2026-12-09T06:27:25.743426+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.23500000010244548,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\finalization.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "handoff-final-check",
+      "evidence_class": "source-schema-evidence-audit",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/audit_handoff.py"
+      ],
+      "start_utc": "2026-12-09T06:27:26.173824+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.5150000001303852,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\handoff-final-check.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-native-elevated",
+      "evidence_class": "native-Windows-elevated-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_five_tool_filesystem.py",
+        "-ra",
+        "--junitxml=C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-native-elevated.xml"
+      ],
+      "start_utc": "2026-12-09T06:34:55.963013+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 11
+      },
+      "seconds": 2.719000000040978,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-native-elevated.log",
+      "junit_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-native-elevated.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-full-elevated",
+      "evidence_class": "native-Windows-elevated-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-ra",
+        "--junitxml=C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-full-elevated.xml"
+      ],
+      "start_utc": "2026-12-09T06:34:58.859703+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 205,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 205
+      },
+      "seconds": 6.5149999998975545,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-full-elevated.log",
+      "junit_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-full-elevated.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-lock",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:/Users/AdhithyaKV/.local/bin/uv.exe",
+        "lock",
+        "--check",
+        "--offline"
+      ],
+      "start_utc": "2026-12-09T06:35:09.939730+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.04699999978765845,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-lock.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-pip",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        "C:/Users/AdhithyaKV/.local/bin/uv.exe",
+        "pip",
+        "check",
+        "--python",
+        ".venv/Scripts/python.exe"
+      ],
+      "start_utc": "2026-12-09T06:35:10.167260+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.06300000008195639,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-pip.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-preservation",
+      "evidence_class": "preservation-review",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/audit_preservation.py"
+      ],
+      "start_utc": "2026-12-09T06:35:10.410336+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.9380000000819564,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-preservation.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-live-pack",
+      "evidence_class": "authorized-live-provider",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/live_pack.py",
+        "--execute",
+        "--offline-record",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/resume-full-elevated.json"
+      ],
+      "start_utc": "2026-12-09T06:35:50.803112+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 63.45299999997951,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-live-pack.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-live-verified",
+      "evidence_class": "independent-retained-live-proof",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/resume_verify_live.py"
+      ],
+      "start_utc": "2026-12-09T06:38:06.017643+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.5939999998081475,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-live-verified.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-post-live-preservation",
+      "evidence_class": "preservation-review",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/audit_preservation.py"
+      ],
+      "start_utc": "2026-12-09T06:38:06.798689+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.0,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-post-live-preservation.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-diff-check",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start_utc": "2026-12-09T06:38:07.970975+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.13999999989755452,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-diff-check.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-closeout",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/resume_closeout.py"
+      ],
+      "start_utc": "2026-12-09T06:40:43.477772+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.29600000008940697,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-closeout.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-handoff-audit",
+      "evidence_class": "source-schema-live-evidence-audit",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/audit_handoff.py"
+      ],
+      "start_utc": "2026-12-09T06:40:43.975194+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.5,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-handoff-audit.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-final-preservation",
+      "evidence_class": "preservation-review",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+      "argv": [
+        ".venv/Scripts/python.exe",
+        "../Documents/service-agent-phase1-evidence/20261209-builder/audit_preservation.py"
+      ],
+      "start_utc": "2026-12-09T06:41:19.577038+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.0939999998081475,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-final-preservation.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    },
+    {
+      "id": "resume-final-staged",
+      "evidence_class": "offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--stat"
+      ],
+      "start_utc": "2026-12-09T06:41:20.853566+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.06199999991804361,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-final-staged.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1"
+      ]
+    }
+  ],
+  "acceptance_matrix": [
+    {
+      "id": "P1-01",
+      "status": "PASS",
+      "evidence": "baseline-git.txt; baseline-hashes.json; preservation-review.json; legacy 29/29"
+    },
+    {
+      "id": "P1-02",
+      "status": "PASS",
+      "evidence": "test_five_tool_data.py: 16 cases; strict fixture negatives/raw digest"
+    },
+    {
+      "id": "P1-03",
+      "status": "PASS",
+      "evidence": "test_five_tool_tools.py: exact found/missing/invalid lookup; SDK proof"
+    },
+    {
+      "id": "P1-04",
+      "status": "PASS",
+      "evidence": "AND/casefold/exact filters, 12 matches, pages/empty/out-of-range"
+    },
+    {
+      "id": "P1-05",
+      "status": "PASS",
+      "evidence": "four overdue IDs in due/ID order; equality/closed/unknown/UTC/page filters"
+    },
+    {
+      "id": "P1-06",
+      "status": "PASS",
+      "evidence": "all assignee totals/weights; unknown name; closed-only fixture"
+    },
+    {
+      "id": "P1-07",
+      "status": "PASS",
+      "evidence": "queue/overdue/workload deterministic reports; size/scope/digest checks"
+    },
+    {
+      "id": "P1-08",
+      "status": "PASS",
+      "evidence": "resume-native-elevated: 11 passed/zero skips; full elevated suite 205 passed"
+    },
+    {
+      "id": "P1-09",
+      "status": "PASS",
+      "evidence": "all five ChatOpenRouter + OpenRouter MockTransport paths; finalsourcev2/proof-*.json"
+    },
+    {
+      "id": "P1-10",
+      "status": "PASS",
+      "evidence": "genuine start/end/error tool callbacks; SDK model start/end IDs; no-tool zero events"
+    },
+    {
+      "id": "P1-11",
+      "status": "PASS",
+      "evidence": "invalid/batched/unknown/second tool/answer/args bounds; deadline barriers"
+    },
+    {
+      "id": "P1-12",
+      "status": "PASS",
+      "evidence": "SDK 401/429/timeout/invalid JSON initial/final; cleanup/partial/ownership barrier"
+    },
+    {
+      "id": "P1-13",
+      "status": "PASS",
+      "evidence": "immutable config/precedence/consent/tracing/known echo/per-attempt unavailable usage"
+    },
+    {
+      "id": "P1-14",
+      "status": "PASS",
+      "evidence": "help/no-live/check; all tools/missing ID; unique receipts/failure exits"
+    },
+    {
+      "id": "P1-15",
+      "status": "PASS",
+      "evidence": "pure unchanged shared validators; candidate metadata <32KiB; actual outputs <=16KiB"
+    },
+    {
+      "id": "P1-16",
+      "status": "PASS",
+      "evidence": "resume-full-elevated: 205 passed/zero skips; lock/pip/preservation/diff passed"
+    },
+    {
+      "id": "P1-17",
+      "status": "PASS",
+      "evidence": "Five live public-CLI cases passed; ten requests; independent source/answer/report verification"
+    },
+    {
+      "id": "P1-18",
+      "status": "PASS",
+      "evidence": "Updated canonical results, source manifest, A-I current handoff/start prompt; resume gate audit"
+    }
+  ],
+  "final_service_check": {
+    "id": "resume-full-elevated",
+    "evidence_class": "native-Windows-elevated-offline",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+    "argv": [
+      "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-ra",
+      "--junitxml=C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-full-elevated.xml"
+    ],
+    "start_utc": "2026-12-09T06:34:58.859703+00:00",
+    "exit": 0,
+    "counts": {
+      "collected": 205,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 205
+    },
+    "seconds": 6.5149999998975545,
+    "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-full-elevated.log",
+    "junit_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-full-elevated.xml",
+    "environment_flags": [
+      "UV_NO_ENV_FILE=1",
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+      "PYTHONUTF8=1"
+    ]
+  },
+  "live_pack": {
+    "authorization_reference": "User implementation assignment and Documents/THIRD_LANGCHAIN_AGENT_PHASE1_START_PROMPT.md finite benign five-case pack",
+    "attempted": true,
+    "state": "passed",
+    "cases": [
+      {
+        "tool": "get_service_ticket",
+        "started_at_utc": "2026-12-09T06:35:51.277655+00:00",
+        "state": "passed",
+        "maximum_calls_reserved": 2,
+        "argv": [
+          "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools.exe",
+          "--app-root",
+          "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+          "--live",
+          "Use get_service_ticket to show fictional Harbor ticket SR-2001 and cite its source."
+        ],
+        "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+        "exit": 0,
+        "seconds": 8.297000000020489,
+        "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\4758829a10d24a81bea9c687fca32b31.json",
+        "model_requests": 2
+      },
+      {
+        "tool": "filter_service_queue",
+        "started_at_utc": "2026-12-09T06:35:59.591601+00:00",
+        "state": "passed",
+        "maximum_calls_reserved": 2,
+        "argv": [
+          "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools.exe",
+          "--app-root",
+          "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+          "--live",
+          "Use filter_service_queue to find the fictional Harbor Facilities requests. Show accurate counts and truncation."
+        ],
+        "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+        "exit": 0,
+        "seconds": 11.343000000109896,
+        "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\372a3c88bcb643e3b32e36167b9a855a.json",
+        "model_requests": 2
+      },
+      {
+        "tool": "list_overdue_tickets",
+        "started_at_utc": "2026-12-09T06:36:10.960483+00:00",
+        "state": "passed",
+        "maximum_calls_reserved": 2,
+        "argv": [
+          "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools.exe",
+          "--app-root",
+          "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+          "--live",
+          "Use list_overdue_tickets for fictional Harbor as of 2026-12-09T12:00:00Z and list the actual overdue IDs."
+        ],
+        "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+        "exit": 0,
+        "seconds": 7.875,
+        "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\44ee22b2400249c2af2b310dd36b84f2.json",
+        "model_requests": 2
+      },
+      {
+        "tool": "calculate_service_workload",
+        "started_at_utc": "2026-12-09T06:36:18.865562+00:00",
+        "state": "passed",
+        "maximum_calls_reserved": 2,
+        "argv": [
+          "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools.exe",
+          "--app-root",
+          "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+          "--live",
+          "Use calculate_service_workload for fictional Harbor as of 2026-12-09T12:00:00Z and report each assignee's actual active load."
+        ],
+        "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+        "exit": 0,
+        "seconds": 22.155999999959022,
+        "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\77dad4ac9fb94a588645411bda66d109.json",
+        "model_requests": 2
+      },
+      {
+        "tool": "write_service_digest",
+        "started_at_utc": "2026-12-09T06:36:41.066146+00:00",
+        "state": "passed",
+        "maximum_calls_reserved": 2,
+        "argv": [
+          "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools.exe",
+          "--app-root",
+          "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+          "--live",
+          "Create a new local fictional Harbor workload digest as of 2026-12-09T12:00:00Z using write_service_digest. Cite the source and confirm its actual filename."
+        ],
+        "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+        "exit": 0,
+        "seconds": 13.109000000171363,
+        "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\434752d87d3445a7a125a10c426ed8e8.json",
+        "model_requests": 2
+      }
+    ],
+    "calls_used": 10,
+    "calls_cap": 10,
+    "remaining_allowance": 0,
+    "note": "No earlier Phase 1 live ledger existed at baseline. Unused allowance is conditional on all required offline gates and local consent; blocked tests forbid dispatch. New chats never replenish it."
+  },
+  "protected_file_review_path": "Documents/service-agent-phase1-evidence/20261209-builder/preservation-review.json",
+  "owned_work_still_active": [],
+  "blockers": [],
+  "next_safe_actions": [
+    "Read Documents/phase1_result.md, current manifest and Phase 2 handoff; verify source/evidence hashes.",
+    "Phase 2 is eligible only under a separate human assignment; implement the thin shared-v2 Service binding/conformance only.",
+    "Original five-case live allowance is exhausted (10/10); no new live requests, replay or diagnostics without new human authorization.",
+    "Run native filesystem/full tests with a Windows symlink-capable token; Developer Mode was not enabled by this builder."
+  ],
+  "preservation_limits": "Ignored private files/outputs were not fingerprinted; they were never targeted by writes. No secret values/hashes retained.",
+  "source_changes_after_final_component_gate": [],
+  "new_commits": [],
+  "phase2_implemented": false,
+  "tool_manifest_path": "local-service-agent/src/local_service_agent/tool_manifest.json",
+  "policy_proposal_path": "local-service-agent/service-policy-proposal.json",
+  "final_handoff_audit_path": "Documents/service-agent-phase1-evidence/20261209-builder/audit-handoff.json",
+  "candidate_metadata_bytes": 12613,
+  "limits": {
+    "available_tools": 5,
+    "tool_calls_per_turn": 1,
+    "model_requests_per_turn": 2,
+    "message_characters": 4000,
+    "answer_characters": 8000,
+    "raw_dataset_bytes": 65536,
+    "records": 250,
+    "page_items": 8,
+    "captured_arguments_and_result_bytes_each": 16384,
+    "report_items": 12,
+    "report_bytes": 16384,
+    "receipt_bytes": 131072,
+    "request_timeout_ms": 30000,
+    "turn_dispatch_deadline_seconds": 120,
+    "max_output_tokens": 1024
+  },
+  "final_preservation_review": {
+    "baseline_files": 605,
+    "verified_unchanged": 602,
+    "expected_changed": [
+      "local-service-agent/README.md",
+      "local-service-agent/pyproject.toml",
+      "local-service-agent/src/local_service_agent/provider.py"
+    ],
+    "unexpected_changed": [],
+    "missing": [],
+    "legacy_core_cli_http_tests_input_and_lock_unchanged": true,
+    "private_configuration": "Never modified; contents and hashes excluded. Baseline did not fingerprint ignored private files or ignored historical outputs; no stronger independent attestation claimed.",
+    "existing_outputs": "Application writes restricted to newly created five-tool directories; proof writes restricted to test-owned evidence root. No legacy output deleted/overwritten.",
+    "known_configured_secret_scan": {
+      "files": 173,
+      "findings": [],
+      "no_secret_values_or_hashes_recorded": true
+    },
+    "whitespace_findings": [],
+    "forbidden_runtime_imports": [],
+    "lock_packages": 48,
+    "staged_by_builder": false
+  },
+  "final_handoff_audit": {
+    "gate": "PASS",
+    "next_slice_eligible": true,
+    "source_hashes_verified": 38,
+    "junit": {
+      "collected": 205,
+      "passed": 205,
+      "skipped": 0,
+      "failed": 0
+    },
+    "required_skip_reason": null,
+    "live_requests": 10,
+    "p1_matrix_rows": 18,
+    "handoff_sections": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I"
+    ],
+    "candidate_metadata_bytes": 12613,
+    "tool_sizes": {
+      "get_service_ticket": {
+        "input_schema_bytes": 185,
+        "output_schema_bytes": 1194,
+        "result_bytes": 486
+      },
+      "filter_service_queue": {
+        "input_schema_bytes": 573,
+        "output_schema_bytes": 1518,
+        "result_bytes": 1118
+      },
+      "list_overdue_tickets": {
+        "input_schema_bytes": 448,
+        "output_schema_bytes": 1629,
+        "result_bytes": 1502
+      },
+      "calculate_service_workload": {
+        "input_schema_bytes": 248,
+        "output_schema_bytes": 2397,
+        "result_bytes": 1225
+      },
+      "write_service_digest": {
+        "input_schema_bytes": 415,
+        "output_schema_bytes": 897,
+        "result_bytes": 532
+      }
+    },
+    "all_referenced_check_logs_and_junit_exist": true,
+    "retained_five_sdk_tool_and_report_proofs_verified": true,
+    "no_owned_background_work": true,
+    "no_phase2_implementation": true
+  },
+  "live_independent_proof_path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-live-independent-proof.json"
+}

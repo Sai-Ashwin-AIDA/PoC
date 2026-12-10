@@ -1,0 +1,14 @@
+{
+  "name": "packet-check",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "C:\\Users\\AdhithyaKV\\PoC\\apps\\api\\.venv\\Scripts\\python.exe",
+    "Documents/phase4-evidence/phase4-20261210-implementation/check_packet.py"
+  ],
+  "start_utc": "2026-12-10T07:35:49.031739+00:00",
+  "exit": 0,
+  "seconds": 0.31084339995868504,
+  "counts": null,
+  "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\packet-check.log",
+  "junit": null
+}

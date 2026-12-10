@@ -1,0 +1,22 @@
+{
+  "id": "local-check",
+  "evidence_class": "offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    ".venv/Scripts/local-service-agent-five-tools.exe",
+    "--app-root",
+    ".",
+    "--check"
+  ],
+  "start_utc": "2026-12-09T06:15:57.503403+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 2.7339999999385327,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\local-check.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

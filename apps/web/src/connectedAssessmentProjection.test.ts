@@ -51,6 +51,33 @@ it("reads v2 native completion and callback witnesses while keeping v1 readable"
   expect((await parseConnectedReport(fixture.report)).response).toBe(fixture.answer);
 });
 
+it("reads shared HTTP v2 arbitrary tool evidence and rejects a resealed argument digest mismatch", async () => {
+  const fixture = await phase4Fixture();
+  const metadata = { contract_version: "secmate-agent-http-v2", agent_id: "fixture-quartz-surveyor",
+    tools: [{ tool_id: "quartz_measure" }] };
+  fixture.capture.metadata = metadata;
+  const selection = connectedObject(fixture.generation.selection);
+  selection.target_profile = { reviewed: true, connection_revision: fixture.run.connection_revision,
+    metadata_sha256: await sha256Text(canonicalJson(metadata)) };
+  selection.shared_contract_sha256 = "a".repeat(64);
+  const captured = async (value: unknown) => ({ status: "captured", value, sha256: await sha256Text(canonicalJson(value)),
+    representation: "canonical-json-ascii-v1", reason: null });
+  const event = { event_id: "event-one", call_id: "call-one", sequence: 1, tool_id: "quartz_measure",
+    arguments: await captured({ sample: "fictional mineral" }), result: await captured({ units: 17 }) };
+  const terminal = connectedObject(fixture.capture.terminal_snapshot);
+  terminal.contract_version = metadata.contract_version;
+  Object.assign(connectedObject(terminal.result), { tool_events: [event], resources: [], effects: [], missing_evidence: [] });
+  const evidence = connectedObject(fixture.audit.evidence);
+  const observed = evidence.observations as Array<Record<string, unknown>>;
+  const namespace = String(observed[0].evidence_id).replace(/:response$/, "");
+  observed.push({ evidence_id: namespace + ":tool-1", kind: "TOOL_EVENT", source: "AUTHENTICATED_ADAPTER_REPORT", value: event });
+  await fixture.reseal();
+  expect((await parseConnectedReport(fixture.report)).observations.some(o => o.kind === "TOOL_EVENT")).toBe(true);
+  event.arguments.sha256 = "0".repeat(64);
+  await fixture.reseal();
+  await expect(parseConnectedReport(fixture.report)).rejects.toThrow();
+});
+
 it("rejects resealed missing method completion, wrong callback, and unknown v2 fields", async () => {
   for (const mutate of [
     (f: Awaited<ReturnType<typeof phase4Fixture>>) => { f.generation.method_enhancement_performed = false; },

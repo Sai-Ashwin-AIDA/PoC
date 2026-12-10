@@ -42,7 +42,7 @@ it("keeps the run summary compact without advisory labels or invented usage", ()
   expect(screen.getByText("Standard / 1 path")).toBeInTheDocument();
   expect(screen.getByText("Tokens")).toBeInTheDocument();
   expect(within(screen.getByText("Generation attempts").parentElement!).getByText("Unavailable")).toBeInTheDocument();
-  expect(within(screen.getByText("External target usage").parentElement!).getByText("Unavailable")).toBeInTheDocument();
+  expect(within(screen.getByText("External target usage").parentElement!).getByText("Not reported")).toBeInTheDocument();
   for (const text of [/· Connected agent/, /Baseline \/ unenhanced/, /No refinement/, /hard maximum/i,
     /Partial\/unsealed observation/i, /1 direct turn/, /SecMate tokens/i]) {
     expect(screen.queryByText(text)).not.toBeInTheDocument();

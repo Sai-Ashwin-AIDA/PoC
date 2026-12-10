@@ -1,0 +1,29 @@
+{
+  "id": "final-service",
+  "evidence_class": "offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "-ra",
+    "--junitxml=../Documents/service-agent-phase1-evidence/20261209-builder/final-service.xml"
+  ],
+  "start_utc": "2026-12-09T06:19:35.402215+00:00",
+  "exit": 0,
+  "counts": {
+    "collected": 203,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 199
+  },
+  "seconds": 6.906999999890104,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\final-service.log",
+  "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase1-evidence/20261209-builder/final-service.xml",
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

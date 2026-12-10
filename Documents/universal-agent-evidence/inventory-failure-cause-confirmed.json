@@ -1,0 +1,10 @@
+{
+  "last_saved_stage": "PREFLIGHT",
+  "observation_fields": [
+    "metadata",
+    "stage"
+  ],
+  "failed_run_profile_rejected_its_observed_metadata": true,
+  "refreshed_profile_accepts_observed_metadata": true,
+  "failed_run_preserved": true
+}

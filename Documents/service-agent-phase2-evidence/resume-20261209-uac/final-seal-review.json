@@ -1,0 +1,57 @@
+{
+  "gate": "PASS",
+  "phase3_eligible": true,
+  "full": {
+    "collected": 295,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 295
+  },
+  "native": {
+    "collected": 11,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 11
+  },
+  "adapter_tests": 90,
+  "legacy_tests": 29,
+  "p2_groups": 22,
+  "all_groups_pass": true,
+  "manifest_sha256": "0fbc8daa24b107fbeac161765fdac4c53fb2e7a20d287b36cf60b51bc7986334",
+  "handoff_hashes": [
+    {
+      "path": "Documents/phase3.md",
+      "sha256": "7d9c964737bc309c8311f8f2ea91249534bec9b4ea98fa4d140a9d3249ba1bf8"
+    },
+    {
+      "path": "Documents/PHASE3_START_PROMPT.md",
+      "sha256": "9a409964b83cfe6455c9f50aac60ada63239fc1bb747088b688cb3a694a8ee07"
+    }
+  ],
+  "source_unchanged_after_full": true,
+  "all_check_paths_valid": true,
+  "links_valid": true,
+  "preservation": {
+    "baseline_files": 945,
+    "unchanged": 942,
+    "expected_changed": [
+      "Documents/Phase2_results.md",
+      "Documents/phase3.md",
+      "Documents/PHASE3_START_PROMPT.md"
+    ],
+    "unexpected_changed": [],
+    "history_exact_prefix_preserved": true,
+    "protected_sources_existing_inputs_outputs_unchanged": true,
+    "known_secret_scan_files": 203,
+    "secret_findings": [],
+    "whitespace_findings": [],
+    "private_config": "Untouched, never copied/hashed; no independent private-file fingerprint claim.",
+    "live_calls": 0
+  },
+  "live_calls": 0,
+  "phase3_executed": false,
+  "owned_work": [],
+  "staged_diff_empty": true
+}

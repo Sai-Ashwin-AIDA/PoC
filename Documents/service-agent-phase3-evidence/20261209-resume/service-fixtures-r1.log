@@ -1,0 +1,10 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.0.2, pluggy-1.7.0
+rootdir: C:\Users\AdhithyaKV\PoC\local-service-agent
+configfile: pyproject.toml
+collected 90 items / 61 deselected / 29 selected
+
+tests\test_five_tool_http.py .............................               [100%]
+
+- generated xml file: C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase3-evidence\20261209-resume\service-fixtures.xml -
+====================== 29 passed, 61 deselected in 4.41s ======================

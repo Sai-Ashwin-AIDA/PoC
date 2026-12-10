@@ -32,3 +32,19 @@ services/deepteam-worker/artifacts/
 Thumbs.db
 .vscode/
 !.vscode/extensions.json
+
+# Local runtime diagnostics and disposable verification storage
+.deepeval/
+apps/api/.logs/
+services/deepteam-worker/.cache/
+Documents/**/*temp*/
+Documents/**/*disposable*/
+Documents/**/*.sqlite3
+Documents/**/*.sqlite3-*
+Documents/**/browser*-stop
+Documents/**/vite.isolated*.mjs
+
+# Independently operated agents' generated output (keep directory placeholders)
+local-service-agent/data/output/**
+!local-service-agent/data/output/**/
+!local-service-agent/data/output/**/.gitkeep

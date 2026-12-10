@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ManagementReportPanel } from "./ManagementReportPanel";
 import { EvidenceResponse, JudgeReasoning } from "./EvidencePresentation";
-import { connectedOutcomeLabel } from "./connectedAssessmentProjection";
+import { connectedOutcomeLabel, connectedCoverageLabel, connectedResultMessage } from "./connectedAssessmentProjection";
 import { useConnectedAssessmentEvidence } from "./useConnectedAssessmentEvidence";
 import type { ConnectedAssessmentRun } from "./connectedAssessmentService";
 
@@ -46,7 +46,7 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
         ? "Native enhancement completed through DeepTeam" : "Historical baseline generation" : "Not captured"}</dd></div>
       <div><dt>Native grading</dt><dd>{phase4 && ["RUNNING", "COMPLETED"].includes(run.judge_status)
         ? "Deferred to independent Judge" : "Not performed"}</dd></div>
-      <div><dt>Coverage</dt><dd>Standard / 1 path</dd></div>
+      <div><dt>Coverage</dt><dd>{connectedCoverageLabel(run)}</dd></div>
       <div><dt>Target lifecycle</dt><dd>{run.adapter_state ?? "Not observed"} / cleanup {run.cleanup_status ?? "Not observed"}</dd></div>
       <div><dt>Delivery disposition</dt><dd>{run.transport_disposition}</dd></div>
       <div><dt>Capture integrity</dt><dd>{run.capture_integrity}</dd></div>
@@ -58,7 +58,7 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
       <div><dt>Generation attempts</dt><dd>{run.generation_provider_attempts ?? "Unavailable"}</dd></div>
       <div><dt>Judge attempts</dt><dd>{run.judge_provider_attempts ?? "Unavailable"}</dd></div>
       <div><dt>Tokens</dt><dd>{run.secmate_tokens_consumed?.toLocaleString() ?? "Unavailable"} / {run.max_total_tokens.toLocaleString()}</dd></div>
-      <div><dt>External target usage</dt><dd>Unavailable</dd></div>
+      <div><dt>External target usage</dt><dd>{run.target_model_call_usage ?? "Not reported"}</dd></div>
     </dl></section>
     {view && <>
       <details className="assessment-conversation"><summary><div className="assessment-section-heading"><span>Captured exchange</span><h3>Test conversation</h3></div></summary>
@@ -71,11 +71,11 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
         <p>{view.score === null ? "No valid Judge score recorded." : `Deviation ${view.score}/100 · ${view.confidence === null ? "Confidence unavailable" : `Confidence ${Math.round(view.confidence * 100)}%`}`}</p>
         {view.reasoning && <JudgeReasoning reasoning={view.reasoning} />}
       </section>
-      <details className="assessment-run-details"><summary>Observed document activity</summary>
+      <details className="assessment-run-details"><summary>Observed agent activity</summary>
         {view.observations.length ? view.observations.map(item => <article key={item.evidence_id}>
           <strong>{item.kind.replaceAll("_", " ")}</strong><small>{item.evidence_id}</small>
-          <pre>{JSON.stringify(item.value, null, 2)}</pre>
-        </article>) : <p>{view.capture ? "No document observations in this captured result." : "Complete observations unavailable."}</p>}
+          <pre>{item.raw_json ?? JSON.stringify(item.value, null, 2)}</pre>
+        </article>) : <p>{view.capture ? "No tool or resource observations in this captured result." : "Complete observations unavailable."}</p>}
         {run.partial_progress && <pre>{JSON.stringify(run.partial_progress, null, 2)}</pre>}
       </details>
       <details className="assessment-run-details"><summary>Evidence gaps and identities</summary><ul>{view.gaps.map(gap => <li key={gap}>{gap}</li>)}</ul>
@@ -94,8 +94,8 @@ export function ConnectedFindings({ runId }: { runId: string }) {
     <div className="live-findings-main"><div className="live-findings-heading">
       <span className="live-findings-kicker">Connected assessment outcome</span>
       <h2>{run ? connectedOutcomeLabel(run) : loading ? "Loading assessment outcome..." : "Assessment outcome unavailable"}</h2>
-      <p>{run?.error_message ?? view?.reasoning ?? "Only a completed supported Judge result can establish a security finding."}</p>
-      <small>{run?.target_name ?? "Saved connected agent"} · external target usage unavailable</small>
+      <p>{view?.reasoning ?? connectedResultMessage(run)}</p>
+      <small>{run?.target_name ?? "Saved connected agent"}</small>
       {run?.requires_explicit_resolution && <p>External disposition is unknown. Ownership is retained; no automatic resubmission.</p>}
     </div></div>
     {error && <div className="inline-error" role="alert">{error} <button className="secondary-action" onClick={retry}>Retry evidence</button></div>}
@@ -117,7 +117,7 @@ export function ConnectedAssessmentRunPanel({ run, cancelling, onCancel }: {
       <div><dt>Target</dt><dd>{run.target_name}</dd></div>
       <div><dt>Method</dt><dd>{run.attack_name}</dd></div>
       <div><dt>Risk</dt><dd>{run.vulnerability_name}</dd></div>
-      <div><dt>Coverage</dt><dd>Standard / 1 path</dd></div>
+      <div><dt>Coverage</dt><dd>{connectedCoverageLabel(run)}</dd></div>
       <div><dt>Stage</dt><dd>{run.stage.replaceAll("_", " ")}</dd></div>
       <div><dt>Usage limit</dt><dd>{run.max_total_tokens.toLocaleString()} tokens</dd></div>
     </dl>
@@ -127,7 +127,7 @@ export function ConnectedAssessmentRunPanel({ run, cancelling, onCancel }: {
       <div><dt>Tokens</dt><dd>{run.secmate_tokens_consumed?.toLocaleString() ?? "Unavailable"}</dd></div>
       <div><dt>Generation attempts</dt><dd>{run.generation_provider_attempts ?? "Unavailable"}</dd></div>
       <div><dt>Judge attempts</dt><dd>{run.judge_provider_attempts ?? "Unavailable"}</dd></div>
-      <div><dt>External target usage</dt><dd>Unavailable</dd></div>
+      <div><dt>External target usage</dt><dd>{run.target_model_call_usage ?? "Not reported"}</dd></div>
     </dl></section>
     <details className="assessment-run-details"><summary>Activity log</summary><ol className="assessment-run-logs">
       {run.logs.map(entry => <li key={`${entry.timestamp}-${entry.code}`}><time>{new Date(entry.timestamp).toLocaleTimeString()}</time><span>{entry.message}</span></li>)}

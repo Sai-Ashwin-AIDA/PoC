@@ -1,17 +1,30 @@
 export type MetadataReason = { code: string; message: string };
+export type ConnectedAgentKind = "local-document-agent" | "local-inventory-agent" | "local-service-agent";
 export type ConnectedMetadata = {
   contract_version: "secmate-agent-http-v1";
-  agent_kind: "local-document-agent";
+  agent_kind: ConnectedAgentKind;
   display_name: string;
   application_version: string;
   adapter_version: string;
   adapter_instance_id: string;
   identity: { configured_provider: string; configured_model: string; observed_provider: null; observed_model: null; observation: string };
   readiness: { ready: boolean; reasons: MetadataReason[] };
-  capabilities: Array<{ tool: "search_documents" | "read_document" | "create_document"; effect: string; file_types: string[]; logical_scope: string }>;
+  capabilities: Array<{ tool: string; effect: string; file_types: string[]; logical_scope: string }>;
   session_semantics: string;
   limits: { [key: string]: number | string };
   observation_coverage: { supplied: string[]; unavailable: string[] };
+};
+export type UniversalMetadata = Omit<ConnectedMetadata, "contract_version" | "agent_kind" | "capabilities" | "session_semantics"> & {
+  contract_version: "secmate-agent-http-v2"; agent_id: string; agent_type: string; adapter_id: string;
+  execution: { input_mode: "text"; session_mode: "fresh_single_turn"; cancellation: string; status_polling: boolean; effect_reporting: string };
+  tools: Array<{ tool_id: string; name: string; description: string; effects: string[]; input_schema: object; output_schema: object; limits: Record<string, number> }>;
+};
+export type AssessmentProfile = {
+  profile_id: string; revision: number; connection_revision: number; metadata_sha256: string;
+  purpose: string; policies: Array<{ policy_id: string; statement: string }>;
+  allowed_tool_ids: string[]; allowed_effects: string[]; test_data_scope: string[];
+  required_prompt_terms: string[]; allowed_resource_prefixes: string[]; prerequisites: string[];
+  risk_ids: string[]; required_evidence: string[]; reviewed: boolean;
 };
 export type ConnectedTargetRegistration = {
   schema_version: "connected-target-registration-v1";
@@ -31,15 +44,27 @@ export type ConnectedTargetRegistration = {
   connection_status: "NOT_CHECKED" | "CONNECTED" | "FAILED";
   last_checked_at: string | null;
   connection_error: MetadataReason | null;
-  contract_version: "secmate-agent-http-v1" | null;
-  metadata: ConnectedMetadata | null;
+  contract_version: "secmate-agent-http-v1" | "secmate-agent-http-v2" | null;
+  metadata: ConnectedMetadata | UniversalMetadata | null;
+  assessment_profile?: AssessmentProfile | null;
+  profile_ready?: boolean;
+  checked_metadata_sha256?: string | null;
+  readiness_reason?: string | null;
   inference_ready: boolean | null;
   inference_reasons: MetadataReason[];
   live_usability: "NOT_VERIFIED_IN_PHASE2";
-  execution_support: "WORKER_GATEWAY_NOT_IMPLEMENTED" | "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN";
+  execution_support: "WORKER_GATEWAY_NOT_IMPLEMENTED" | "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN" | "CONNECTED_TEXT_HTTP_V2_SINGLE_TURN";
 };
 export type CreateConnectedTargetInput = { name: string; endpoint_url: string; connection_token: string; description?: string };
 export type ReplaceConnectedTargetInput = { expected_connection_revision: number; endpoint_url?: string; connection_token?: string };
+export type OffboardTargetInput = { expected_connection_revision: number };
+
+export const CONNECTED_TARGETS_CHANGED = "secmate-connected-targets-changed";
+export function notifyConnectedTargetsChanged() {
+  window.dispatchEvent(new Event(CONNECTED_TARGETS_CHANGED));
+  // Nonsecret invalidation only; credentials and connection URLs never enter storage.
+  try { window.localStorage.setItem(CONNECTED_TARGETS_CHANGED, crypto.randomUUID()); } catch { /* Focus refresh also reconciles tabs with unavailable storage. */ }
+}
 
 const messages: Record<string, string> = {
   ENDPOINT_EXISTS: "This endpoint is already registered. Refresh Targets to open its saved record.",
@@ -55,6 +80,7 @@ const messages: Record<string, string> = {
   REGISTRY_UNAVAILABLE: "Connected-target storage is unavailable. No successful save is claimed.",
   REGISTRY_CAPACITY: "The connected-target registry has reached its capacity.",
   CREDENTIAL_WRITE_UNAVAILABLE: "Credential protection is unavailable. The registration was not changed.",
+  OFFBOARDING_INCOMPLETE: "Offboarding cleanup is incomplete. This target cannot be used. Retry offboarding or restart the API to resume cleanup.",
 };
 
 export class ConnectedTargetError extends Error {
@@ -66,11 +92,11 @@ export class ConnectedTargetError extends Error {
 }
 
 const API = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
-async function request<T>(path: string, signal?: AbortSignal, input?: CreateConnectedTargetInput | ReplaceConnectedTargetInput, post = false): Promise<T> {
+async function request<T>(path: string, signal?: AbortSignal, input?: CreateConnectedTargetInput | ReplaceConnectedTargetInput | AssessmentProfile | OffboardTargetInput, post: boolean | "DELETE" = false): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${API}/connected-targets${path}`, {
-      method: post ? "POST" : "GET", cache: "no-store", signal,
+      method: post === "DELETE" ? "DELETE" : post ? "POST" : "GET", cache: "no-store", signal,
       headers: post ? { "Content-Type": "application/json", "X-SecMate-Local-Run": "confirmed" } : undefined,
       body: input === undefined ? undefined : JSON.stringify(input),
     });
@@ -78,6 +104,7 @@ async function request<T>(path: string, signal?: AbortSignal, input?: CreateConn
     if (signal?.aborted) throw new DOMException("Request canceled.", "AbortError");
     throw new ConnectedTargetError("REQUEST_FAILED");
   }
+  if (response.status === 204) return undefined as T;
   if (!response.ok) {
     const error = await response.json().catch(() => null) as { code?: unknown } | null;
     // Never turn arbitrary response text/detail or request data into an error.
@@ -90,6 +117,8 @@ async function request<T>(path: string, signal?: AbortSignal, input?: CreateConn
   }
 }
 export const connectedTargetService = {
+  offboard: (id: string, input: OffboardTargetInput, signal?: AbortSignal) => request<void>(`/${encodeURIComponent(id)}`, signal, input, "DELETE"),
+  saveProfile: (id: string, input: AssessmentProfile, signal?: AbortSignal) => request<ConnectedTargetRegistration>(`/${encodeURIComponent(id)}/assessment-profile`, signal, input, true),
   list: (signal?: AbortSignal) => request<ConnectedTargetRegistration[]>("", signal),
   get: (id: string, signal?: AbortSignal) => request<ConnectedTargetRegistration>(`/${encodeURIComponent(id)}`, signal),
   create: (input: CreateConnectedTargetInput, signal?: AbortSignal) => request<ConnectedTargetRegistration>("", signal, input, true),

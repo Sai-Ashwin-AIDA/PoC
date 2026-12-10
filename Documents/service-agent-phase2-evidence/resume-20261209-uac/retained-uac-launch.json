@@ -1,0 +1,13 @@
+{
+  "start_utc": "2026-12-09T10:25:34.7544995Z",
+  "executable": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+  "argv": [
+    "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\retained_offline.py"
+  ],
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "scope": "Only read-only offline pytest for two retained test-owned reports",
+  "state": "launched",
+  "launcher_pid": 1768,
+  "seconds": 41.7263167,
+  "finished_utc": "2026-12-09T10:26:16.4836935Z"
+}

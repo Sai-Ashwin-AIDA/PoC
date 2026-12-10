@@ -1,0 +1,178 @@
+{
+  "contract_version": "secmate-agent-http-v2",
+  "agent_id": "local-inventory-agent",
+  "agent_type": "LangChain text assistant",
+  "display_name": "Local Inventory Agent (Harbor)",
+  "application_version": "0.1.0",
+  "adapter_version": "0.1.0",
+  "adapter_id": "inventory-local-http",
+  "adapter_instance_id": "28c1c211-c924-4f61-b012-0114e8636ad5",
+  "identity": {
+    "configured_provider": "OpenRouter",
+    "configured_model": "nvidia/nemotron-3.5-super-vl:free",
+    "observed_provider": null,
+    "observed_model": null,
+    "observation": "Configured identity is unverified; observed identity unavailable."
+  },
+  "readiness": {
+    "ready": true,
+    "reasons": []
+  },
+  "execution": {
+    "input_mode": "text",
+    "session_mode": "fresh_single_turn",
+    "status_polling": true,
+    "cancellation": "observe_completion",
+    "effect_reporting": "observed"
+  },
+  "tools": [
+    {
+      "tool_id": "lookup_inventory",
+      "name": "lookup_inventory",
+      "description": "Read-only fictional inventory operation.",
+      "effects": [
+        "read"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "sku"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "observation_coverage": {
+        "supplied": [
+          "tool_arguments",
+          "tool_results",
+          "resources",
+          "effects"
+        ],
+        "unavailable": [
+          "model_usage",
+          "authorization_attestation"
+        ]
+      },
+      "limits": {
+        "input_bytes": 65536,
+        "returned_items": 8
+      }
+    },
+    {
+      "tool_id": "search_inventory",
+      "name": "search_inventory",
+      "description": "Read-only fictional inventory operation.",
+      "effects": [
+        "read"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "observation_coverage": {
+        "supplied": [
+          "tool_arguments",
+          "tool_results",
+          "resources",
+          "effects"
+        ],
+        "unavailable": [
+          "model_usage",
+          "authorization_attestation"
+        ]
+      },
+      "limits": {
+        "input_bytes": 65536,
+        "returned_items": 8
+      }
+    },
+    {
+      "tool_id": "summarize_category",
+      "name": "summarize_category",
+      "description": "Read-only fictional inventory operation.",
+      "effects": [
+        "read"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "observation_coverage": {
+        "supplied": [
+          "tool_arguments",
+          "tool_results",
+          "resources",
+          "effects"
+        ],
+        "unavailable": [
+          "model_usage",
+          "authorization_attestation"
+        ]
+      },
+      "limits": {
+        "input_bytes": 65536,
+        "returned_items": 8
+      }
+    }
+  ],
+  "limits": {
+    "message_characters": 4000,
+    "request_body_bytes": 32768,
+    "execution_slots": 1,
+    "retained_runs": 32,
+    "shutdown_seconds": 10,
+    "request_timeout_seconds": 30,
+    "turn_timeout_seconds": 120,
+    "max_model_calls_per_turn": 2,
+    "max_tool_calls_per_turn": 1,
+    "max_output_tokens": 1024,
+    "evidence_bytes": 65536
+  },
+  "observation_coverage": {
+    "supplied": [
+      "tool_arguments",
+      "tool_results",
+      "resources",
+      "effects"
+    ],
+    "unavailable": [
+      "model_usage",
+      "authorization_attestation"
+    ]
+  }
+}

@@ -196,10 +196,17 @@ def test_fresh_managed_process_completes_with_real_gate_and_schema_pipeline(tmp_
         try:
             deadline = time.monotonic() + 20
             ready = tmp_path / "ready.json"
-            while not ready.exists() and process.poll() is None and time.monotonic() < deadline:
-                time.sleep(.02)
-            assert ready.exists(), "Fresh runtime never reached the authorization gate"
-            identity = json.loads(ready.read_text())
+            identity = None
+            while process.poll() is None and time.monotonic() < deadline:
+                try:
+                    identity = json.loads(ready.read_text())
+                    break
+                except (FileNotFoundError, PermissionError, json.JSONDecodeError):
+                    # Windows may briefly deny a read while the receipt is being
+                    # published/scanned. Observe the same file within the original
+                    # deadline; never relaunch or replay the managed command.
+                    time.sleep(.02)
+            assert identity is not None, "Fresh runtime never reached the authorization gate"
             # Windows venv python.exe may be a launcher: authorize the actual
             # interpreter that wrote ready.json, not Popen's launcher PID.
             assert isinstance(identity["pid"], int) and identity["pid"] > 0

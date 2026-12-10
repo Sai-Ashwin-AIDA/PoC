@@ -1,0 +1,1 @@
+{"attached": true, "error_code": null, "console_process_ids": [21732, 9620, 18264, 13996, 21396, 26384, 26084, 23340, 6968, 7252, 2172, 32756, 14264, 19804, 2500, 13140, 8004, 20052, 31524, 7536, 23236, 27700, 12092, 9632], "probe_pid": 21732, "expected_only": true, "unexpected_process_ids": [], "signals_sent": 0, "processes_stopped": 0}

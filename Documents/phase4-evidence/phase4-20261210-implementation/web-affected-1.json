@@ -1,0 +1,36 @@
+{
+  "name": "web-affected-1",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+  "argv": [
+    "npm.cmd",
+    "test",
+    "--",
+    "--run",
+    "--maxWorkers=4",
+    "src/ConnectedTargetOffboarding.test.tsx",
+    "src/ConnectedTargetPage.test.tsx",
+    "src/connectedTargetService.test.ts",
+    "src/TargetsPage.test.tsx",
+    "src/TargetOnboardingPage.test.tsx",
+    "src/UniversalConnectedTarget.test.tsx",
+    "src/ConnectedTargets.routing.test.tsx",
+    "src/DeepTeamAssessmentPanel.test.tsx",
+    "src/ConnectedAssessmentResults.test.tsx",
+    "src/ModulePages.test.tsx",
+    "--reporter=default",
+    "--reporter=junit",
+    "--outputFile=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/web-affected-1.xml"
+  ],
+  "start_utc": "2026-12-10T07:05:53.849558+00:00",
+  "exit": 1,
+  "seconds": 76.62415040004998,
+  "counts": {
+    "tests": 108,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 107
+  },
+  "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\web-affected-1.log",
+  "junit": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\web-affected-1.xml"
+}

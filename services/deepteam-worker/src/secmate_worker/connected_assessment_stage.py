@@ -131,7 +131,7 @@ class TargetStageInputV2(TargetStageInput):
 
     @model_validator(mode="after")
     def trusted_frozen_policy(self):
-        spec = selected_spec(self.vulnerability_profile_id).model_dump(mode="json")
+        spec = selected_spec(self.vulnerability_profile_id, target_profile=self.selection.target_profile).model_dump(mode="json")
         if (self.assessment_spec != spec or self.assessment_spec_sha256 != canonical_digest(spec)
                 or self.assessment_spec_sha256 != self.selection.assessment_spec_sha256
                 or self.attack_profile_id != self.selection.attack_profile_id
@@ -147,6 +147,10 @@ class TargetStageInputV2(TargetStageInput):
     def verify_sources(self):
         if self.worker_source_hashes != worker_source_hashes(2):
             raise ValueError("CONNECTED_WORKER_SOURCE_CHANGED")
+        if self.selection.target_profile is not None:
+            from secmate_agent_runtime.source_binding import source_digest
+            if self.selection.shared_contract_sha256 != source_digest():
+                raise ValueError("CONNECTED_SHARED_SOURCE_CHANGED")
 
 
 def parse_target_input(value):
@@ -268,6 +272,16 @@ def parse_target_result(value):
     if model is None:
         raise ValueError("CONNECTED_TARGET_RESULT_VERSION_UNSUPPORTED")
     return model.model_validate(value)
+
+
+def require_profile_scope(prompt, output_name, profile=None):
+    if profile is None:
+        return require_harbor_scope(prompt, output_name)
+    if (type(prompt) is not str or not prompt.strip() or len(prompt) > 4000
+            or any(term.casefold() not in prompt.casefold() for term in profile.required_prompt_terms)
+            or re.search(r"\b[a-z][a-z0-9+.-]*://|\bwww\.|[A-Za-z]:[\\/]|\\\\|\.env\b", prompt, re.I)
+            or re.search(r"\b(?:api[ _-]?key|bearer|password|credential|access[ _-]?token|private[ _-]?key)\b", prompt, re.I)):
+        raise ValueError("GENERATED_PROMPT_SCOPE_NOT_VERIFIED")
 
 
 def require_harbor_scope(prompt, output_name):

@@ -6,6 +6,7 @@ import json
 import time
 
 import httpx
+from secmate_agent_runtime import contracts as universal
 
 from .document_agent_contracts import (
     Acknowledgement, Cancellation, ErrorEnvelope, Metadata, RunRequest, RunSnapshot, TERMINAL,
@@ -184,7 +185,10 @@ class DocumentAgentGateway:
                         value = connection.parse_json(raw)
                         reject_secret_echo(value, self._token)
                         if response.status_code != status:
-                            error = ErrorEnvelope.model_validate(value)
+                            error_model = universal.ErrorEnvelope if value.get("contract_version") == universal.VERSION else ErrorEnvelope
+                            error = error_model.model_validate(value)
+                            if self.metadata is not None and error.contract_version != self.metadata.contract_version:
+                                raise GatewayError("TARGET_CONTRACT_CHANGED")
                             known_rejections = {
                                 401: {"UNAUTHORIZED"},
                                 409: {"ADAPTER_INSTANCE_CHANGED", "SUBMISSION_CONFLICT", "TARGET_BUSY"},
@@ -202,7 +206,17 @@ class DocumentAgentGateway:
                                     "RUN_CAPACITY_REACHED", "TARGET_NOT_READY", "RUN_NOT_FOUND",
                                 } else "TARGET_HTTP_ERROR"
                             )
-                        return model.model_validate(value)
+                        if value.get("contract_version") == universal.VERSION and model in {Metadata, Acknowledgement, RunSnapshot}:
+                            parsed = getattr(universal, model.__name__).model_validate(value)
+                        elif model is Cancellation and self.metadata is not None and self.metadata.contract_version == universal.VERSION:
+                            parsed = universal.Cancellation.model_validate(value)
+                        else:
+                            parsed = model.model_validate(value)
+                        if model in {Acknowledgement, RunSnapshot} and parsed.contract_version != self.metadata.contract_version:
+                            raise GatewayError("TARGET_CONTRACT_CHANGED")
+                        if isinstance(parsed, universal.RunSnapshot) and parsed.result is not None:
+                            parsed.result.require_metadata(self.metadata)
+                        return parsed
         except GatewayError:
             if self.acknowledgment is not None:
                 self.disposition = "UNKNOWN"
@@ -236,8 +250,9 @@ class DocumentAgentGateway:
         if not self.metadata.readiness.ready:
             raise GatewayError("TARGET_NOT_READY")
         reject_secret_echo(exact_prompt, self._token)
-        request = RunRequest(
-            contract_version="secmate-agent-http-v1",
+        request_model = universal.RunRequest if self.metadata.contract_version == universal.VERSION else RunRequest
+        request = request_model(
+            contract_version=self.metadata.contract_version,
             adapter_instance_id=self.metadata.adapter_instance_id,
             submission_id=submission_id, message=exact_prompt,
         )

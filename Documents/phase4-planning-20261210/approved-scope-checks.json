@@ -1,0 +1,71 @@
+{
+  "at_utc": "2026-12-10T06:39:00.176599+00:00",
+  "scope": "Final implementation instructions only; no application code changes",
+  "authority": "Operator approved all ten frontend cleanup items and required no saved-target removal",
+  "phase3": "CLOSED_ON_OPERATOR_ACCEPTANCE",
+  "phase4": "PLANNED_IMPLEMENTATION_NOT_STARTED",
+  "approved_ui_items": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "acceptance_rows": 12,
+  "checks": "PASS: current document links/whitespace, phase2/phase3 context, approved scope and preservation constraints",
+  "files": [
+    {
+      "path": "Documents/phase4.md",
+      "bytes": 27735,
+      "sha256": "d5c95a07a8313cae4e7b3c44ed895f4e7e48de66ba79f6db256c88ece4ccc5c0"
+    },
+    {
+      "path": "Documents/PHASE4_START_PROMPT.md",
+      "bytes": 8522,
+      "sha256": "1adac1d3fd2f5f225ead4d320091faa04e18ac39b567e7bed6b8dd83d5fe486d"
+    },
+    {
+      "path": "Documents/PHASE4_UI_COPY_REVIEW.md",
+      "bytes": 6176,
+      "sha256": "0383f65043bda3e373df9a1cc1b6b709264b204c5b3fb2451589151eaa6fe009"
+    }
+  ],
+  "prior_versions": [
+    {
+      "path": "Documents/phase4-planning-20261210/phase4.pre-ui-approval.md",
+      "bytes": 15870,
+      "sha256": "094a202ea77d6ed533d63858c4cfaa9dea5ca06c9f1b198800791bd7b070d4ad"
+    },
+    {
+      "path": "Documents/phase4-planning-20261210/PHASE4_START_PROMPT.pre-ui-approval.md",
+      "bytes": 2390,
+      "sha256": "642fbd76bd415307f4ea429a4489ac86a9242fe0cfeaa37ac4c8c8d478eed5f6"
+    },
+    {
+      "path": "Documents/phase4-planning-20261210/PHASE4_UI_COPY_REVIEW.pre-approval.md",
+      "bytes": 5971,
+      "sha256": "968f4802963faca1824df6026a004e2c7c80e068fcd28c270c3f01ff5b7ae58e"
+    }
+  ],
+  "saved_operator_targets_present": [
+    {
+      "id": "connected-039ee236-3268-4fd9-b46d-4ef343859fd4",
+      "name": "Doc Agent"
+    },
+    {
+      "id": "connected-1f28f16f-868b-40e1-82fe-e7930b0e65bc",
+      "name": "Inventory agent"
+    },
+    {
+      "id": "connected-34e941cd-f879-4aa1-ab51-5afc925fd61d",
+      "name": "Local Service Agent (Harbor)"
+    }
+  ],
+  "runtime_actions": "GET registry only; no DELETE, registration/profile mutation, target run, provider/Judge call or process restart",
+  "application_tests": "Not run: documentation-only update"
+}

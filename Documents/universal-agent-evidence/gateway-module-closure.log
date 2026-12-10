@@ -1,0 +1,48 @@
+.......................F
+================================== FAILURES ===================================
+_______ test_gateway_real_target_asgi_core_tools_and_pinned_sdk[False] ________
+tests\test_document_agent_gateway.py:406: in test_gateway_real_target_asgi_core_tools_and_pinned_sdk
+    actual = await client.collect()
+             ^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_worker\document_agent_gateway.py:362: in collect
+    snapshot = await self.poll()
+               ^^^^^^^^^^^^^^^^^
+src\secmate_worker\document_agent_gateway.py:289: in poll
+    return await self._poll_once(cleanup=cleanup)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\secmate_worker\document_agent_gateway.py:310: in _poll_once
+    snapshot = await self._request(
+src\secmate_worker\document_agent_gateway.py:232: in _request
+    raise GatewayError("TARGET_OPERATION_FAILED") from None
+E   secmate_worker.document_agent_gateway.GatewayError: TARGET_OPERATION_FAILED
+
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "C:\Users\AdhithyaKV\PoC\services\deepteam-worker\tests\test_document_agent_gateway.py", line 406, in test_gateway_real_target_asgi_core_tools_and_pinned_sdk
+    actual = await client.collect()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\services\deepteam-worker\src\secmate_worker\document_agent_gateway.py", line 362, in collect
+    snapshot = await self.poll()
+               ^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\services\deepteam-worker\src\secmate_worker\document_agent_gateway.py", line 289, in poll
+    return await self._poll_once(cleanup=cleanup)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\services\deepteam-worker\src\secmate_worker\document_agent_gateway.py", line 310, in _poll_once
+    snapshot = await self._request(
+               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AdhithyaKV\PoC\services\deepteam-worker\src\secmate_worker\document_agent_gateway.py", line 232, in _request
+    raise GatewayError("TARGET_OPERATION_FAILED") from None
+secmate_worker.document_agent_gateway.GatewayError: TARGET_OPERATION_FAILED
+
+During handling of the above exception, another exception occurred:
+
+OSError: [Errno 22] Invalid argument
+
+During handling of the above exception, another exception occurred:
+tests\test_document_agent_gateway.py:467: in test_gateway_real_target_asgi_core_tools_and_pinned_sdk
+    stream.close()
+E   OSError: [Errno 22] Invalid argument
+=========================== short test summary info ===========================
+FAILED tests/test_document_agent_gateway.py::test_gateway_real_target_asgi_core_tools_and_pinned_sdk[False]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 23 passed in 110.12s (0:01:50)

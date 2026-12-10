@@ -10,7 +10,9 @@ import httpcore
 import httpx
 import pytest
 
-from phase2_fixtures import metadata, metadata_response, network_forbidden
+from phase2_fixtures import (
+    inventory_metadata, metadata, metadata_response, network_forbidden, service_metadata,
+)
 from secmate_api.target_connection import (
     ApprovedDestination, BoundedResolver, CheckFailure, DestinationPolicy, MetadataClient,
     PinnedBackend, PinnedTransport, admit_address, validate_metadata,
@@ -23,6 +25,32 @@ def test_actual_wire_fixture_and_lower_budgets():
     fixture["readiness"] = {"ready": False, "reasons": [{"code": "INFERENCE_NOT_READY", "message": "Not configured."}]}
     fixture["limits"]["max_model_calls_per_turn"] = 2
     assert not validate_metadata(json.dumps(fixture).encode(), "private-marker").readiness.ready
+
+
+@pytest.mark.parametrize("fixture", [inventory_metadata, service_metadata])
+def test_read_only_kind_metadata_is_accepted(fixture):
+    value = fixture()
+    parsed = validate_metadata(json.dumps(value).encode(), "private-marker")
+    assert parsed.agent_kind == value["agent_kind"]
+    assert {capability.tool for capability in parsed.capabilities} == {
+        capability["tool"] for capability in value["capabilities"]
+    }
+
+
+def test_mixed_kind_capabilities_are_rejected():
+    value = inventory_metadata()
+    value["capabilities"][0] = metadata()["capabilities"][0]
+    with pytest.raises(CheckFailure) as error:
+        validate_metadata(json.dumps(value).encode(), "private-marker")
+    assert error.value.code == "INVALID_METADATA"
+
+
+def test_kind_mismatched_session_semantics_are_rejected():
+    value = service_metadata()
+    value["session_semantics"] = metadata()["session_semantics"]
+    with pytest.raises(CheckFailure) as error:
+        validate_metadata(json.dumps(value).encode(), "private-marker")
+    assert error.value.code == "INVALID_METADATA"
 
 
 @pytest.mark.parametrize("mutate,code", [

@@ -1,0 +1,35 @@
+{
+  "id": "api-manual-registry",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+  "argv": [
+    "C:/Users/AdhithyaKV/PoC/apps/api/.venv/Scripts/python.exe",
+    "tests/phase2_driver.py",
+    "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/test_manual_registry.py",
+    "tests/test_universal_profiles.py",
+    "tests/test_connected_targets.py",
+    "-p",
+    "pytest_asyncio.plugin",
+    "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/api-temp",
+    "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/api-manual-registry.xml",
+    "-ra"
+  ],
+  "start_utc": "2026-12-10T05:20:45.617635+00:00",
+  "exit": 0,
+  "counts": {
+    "collected": 49,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 49
+  },
+  "seconds": 11.421000000089407,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\api-manual-registry.log",
+  "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/api-manual-registry.xml",
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

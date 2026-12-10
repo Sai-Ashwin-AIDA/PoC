@@ -1,0 +1,36 @@
+{
+  "name": "api-final",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+  "argv": [
+    "C:\\Users\\AdhithyaKV\\PoC\\apps\\api\\.venv\\Scripts\\python.exe",
+    "tests/phase2_driver.py",
+    "tests/test_connected_targets.py",
+    "tests/test_connected_target_store.py",
+    "tests/test_universal_profiles.py",
+    "tests/test_connected_assessment_capability.py",
+    "tests/test_connected_assessment_recovery.py",
+    "tests/test_connected_assessment_runs.py",
+    "tests/test_connection_secrets.py",
+    "tests/test_connected_target_offboarding.py",
+    "tests/test_connected_assessments.py",
+    "tests/test_connected_assessment_artifacts.py",
+    "tests/test_connected_target_contracts.py",
+    "-p",
+    "pytest_asyncio.plugin",
+    "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/api-final-temp",
+    "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/api-final.xml",
+    "-ra"
+  ],
+  "start_utc": "2026-12-10T07:21:33.156335+00:00",
+  "exit": 0,
+  "seconds": 110.9226301999297,
+  "counts": {
+    "tests": 186,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 186
+  },
+  "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\api-final.log",
+  "junit": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\api-final.xml"
+}

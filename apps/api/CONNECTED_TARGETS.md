@@ -48,8 +48,9 @@ traversal, backslashes and ambiguous routing are rejected. Do not enter
 ## Start and verify deliberately
 
 Start the **unchanged** document adapter separately using its existing app-local
-instructions. Do not replace an existing listener or provide a token in argv.
-From `apps/web`, use the existing command:
+instructions. The read-only inventory and service-request adapters use the same
+registration flow on ports 7311 and 7312. Do not replace an existing listener or
+provide a token in argv. From `apps/web`, use the existing command:
 
 ```powershell
 npm run dev
@@ -141,3 +142,26 @@ and preserves worker source/interpreter paths for existing regressions:
 From `apps/web`: `npm test -- --run --maxWorkers=4`, then `npm run build`.
 Actual counts/failures, real-vs-mock boundaries and the pending human-review gate
 belong in `Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE2_RESULTS.md`.
+
+
+## Shared v2 migration
+
+The registry validates shared v2 metadata independently of legacy v1. New v2
+execution requires a successful current check and an operator-reviewed assessment
+profile. `POST /api/v1/connected-targets/{id}/assessment-profile` uses the existing
+local mutation guard and active/unresolved ownership exclusion. It requires the
+next profile revision and binds the registration revision plus checked metadata
+SHA-256. Metadata cannot approve policy or alter destination approval. Profile
+storage is separate from historical registry rows.
+
+The HTTP gateway is the existing pinned transport/ownership implementation, with
+protocol-version dispatch only. Generic tool/event/resource/effect DTOs come from
+the new pure local dependency; target application factories are never imported
+inside SecMate. Install that dependency in both API and worker environments as
+shown in [the setup handover](../../Documents/CONNECTED_AGENT_V2_SETUP.md).
+
+Legacy Inventory/Service v1 check success is not terminal-result compatibility.
+Use the current Inventory v2 CLI and review its profile before assessment launch.
+Historical Document policy and report readers remain frozen. See the
+[contract](../../Documents/CONNECTED_AGENT_HTTP_V2.md) and
+[results](../../Documents/LOCAL_INVENTORY_AGENT_SECMATE_INTEGRATION_RESULTS.md).

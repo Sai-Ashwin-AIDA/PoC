@@ -1,0 +1,15 @@
+{
+  "name": "web-build-1",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+  "argv": [
+    "npm.cmd",
+    "run",
+    "build"
+  ],
+  "start_utc": "2026-12-10T07:06:04.330786+00:00",
+  "exit": 0,
+  "seconds": 8.503035299945623,
+  "counts": null,
+  "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\web-build-1.log",
+  "junit": null
+}

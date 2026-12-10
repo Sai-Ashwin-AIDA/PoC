@@ -1,0 +1,16 @@
+{
+  "id": "final-audit",
+  "evidence_class": "packet-preservation-current-byte-audit",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-builder\\final_audit.py"
+  ],
+  "start_utc": "2026-12-09T11:26:17.244743+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 8.046000000089407,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-builder\\final-audit.log",
+  "junit_path": null,
+  "duration_scope": "Verification interval before final packet persistence and seal"
+}

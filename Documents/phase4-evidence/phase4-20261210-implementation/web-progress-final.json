@@ -1,0 +1,28 @@
+{
+  "name": "web-progress-final",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+  "argv": [
+    "npm.cmd",
+    "test",
+    "--",
+    "--run",
+    "--maxWorkers=4",
+    "src/ConnectedTargetOffboarding.test.tsx",
+    "src/ConnectedTargetPage.test.tsx",
+    "--reporter=default",
+    "--reporter=junit",
+    "--outputFile=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/web-progress-final.xml"
+  ],
+  "start_utc": "2026-12-10T07:33:24.690370+00:00",
+  "exit": 0,
+  "seconds": 16.801175199914724,
+  "counts": {
+    "tests": 29,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 29
+  },
+  "log": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\web-progress-final.log",
+  "junit": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\phase4-evidence\\phase4-20261210-implementation\\web-progress-final.xml"
+}

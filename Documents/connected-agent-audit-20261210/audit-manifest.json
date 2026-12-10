@@ -1,0 +1,648 @@
+{
+  "schema_version": "connected-agent-startup-lifecycle-audit-v1",
+  "as_of_utc": "2026-12-10T05:27:49.435437+00:00",
+  "repository_root": "C:\\Users\\AdhithyaKV\\PoC",
+  "requested_scope": "Service combined dev startup plus three-agent manual lifecycle/generic assessment reachability audit",
+  "startup_change": "VERIFIED",
+  "overall_audit": "OPEN_FINDINGS",
+  "offboarding": "NOT_IMPLEMENTED",
+  "all_three_currently_assessment_ready": false,
+  "production_changed_files": [
+    {
+      "path": "README.md",
+      "sha256": "aa6a6c91a906cc31b2c1cd5308f7154d5e923459d53a0c1f980bc2c07318c688",
+      "baseline_sha256": "41cc6e485d4ba2a56418dd4b2924e47afd0cf80c90dd6ae1de8bf18aeec827ed"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "d6e8219572f26601cfb909dab3e259818075f31ade53696234fcf9a012680fd7",
+      "baseline_sha256": "3aa112d14a4be999e996dc90e4b77678c13ecf9b83e07a91df2eba79bef06cfc"
+    }
+  ],
+  "historical_phase3_seal_path": "Documents/service-agent-phase3-evidence/20261209-resume/final-seal.json",
+  "historical_sealed_artifacts_preserved": true,
+  "authorized_source_snapshot_deltas": [
+    "README.md",
+    "apps/web/package.json"
+  ],
+  "findings_path": "Documents/connected-agent-audit-20261210/findings.json",
+  "live_metadata_path": "Documents/connected-agent-audit-20261210/live-after.json",
+  "report_path": "Documents/CONNECTED_AGENT_STARTUP_AND_LIFECYCLE_AUDIT_2026-12-10.md",
+  "checks": [
+    {
+      "id": "metadata-reachability-command",
+      "evidence_class": "authenticated-readonly-live-metadata",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/apps/api/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/live_audit.py",
+        "live-before"
+      ],
+      "start_utc": "2026-12-10T05:18:59.524397+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 3.4839999999385327,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\metadata-reachability-command.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "service-launcher-help",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+      "argv": [
+        "C:/Program Files/nodejs/npm.cmd",
+        "run",
+        "dev:service-agent",
+        "--",
+        "--help"
+      ],
+      "start_utc": "2026-12-10T05:19:03.299608+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 2.9380000000819564,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\service-launcher-help.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "api-manual-registry",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/apps/api/.venv/Scripts/python.exe",
+        "tests/phase2_driver.py",
+        "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/test_manual_registry.py",
+        "tests/test_universal_profiles.py",
+        "tests/test_connected_targets.py",
+        "-p",
+        "pytest_asyncio.plugin",
+        "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/api-temp",
+        "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/api-manual-registry.xml",
+        "-ra"
+      ],
+      "start_utc": "2026-12-10T05:20:45.617635+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 49,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 49
+      },
+      "seconds": 11.421000000089407,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\api-manual-registry.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/api-manual-registry.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "web-manual-onboarding",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+      "argv": [
+        "C:/Program Files/nodejs/npm.cmd",
+        "test",
+        "--",
+        "--run",
+        "--maxWorkers=4",
+        "src/TargetOnboardingPage.test.tsx",
+        "src/ConnectedTargetPage.test.tsx",
+        "src/UniversalConnectedTarget.test.tsx",
+        "src/DeepTeamAssessmentPanel.test.tsx",
+        "--reporter=default",
+        "--reporter=junit",
+        "--outputFile=C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/web-manual-onboarding.xml"
+      ],
+      "start_utc": "2026-12-10T05:21:37.378055+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 66,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 66
+      },
+      "seconds": 28.281000000191852,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\web-manual-onboarding.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/web-manual-onboarding.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "worker-generic-selection",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/services/deepteam-worker/.venv/Scripts/python.exe",
+        "tests/phase3_driver.py",
+        "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/test_generic_selection.py",
+        "tests/test_connected_historical_policy.py",
+        "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/worker-temp",
+        "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/worker-generic-selection.xml",
+        "-ra"
+      ],
+      "start_utc": "2026-12-10T05:21:37.378055+00:00",
+      "exit": 0,
+      "counts": {
+        "collected": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 5
+      },
+      "seconds": 18.438000000081956,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\worker-generic-selection.log",
+      "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/worker-generic-selection.xml",
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "document-launcher-help",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+      "argv": [
+        "C:/Program Files/nodejs/npm.cmd",
+        "run",
+        "dev:document-agent",
+        "--",
+        "--help"
+      ],
+      "start_utc": "2026-12-10T05:22:32.018516+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.4059999999590218,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\document-launcher-help.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "inventory-launcher-help",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+      "argv": [
+        "C:/Program Files/nodejs/npm.cmd",
+        "run",
+        "dev:inventory-agent",
+        "--",
+        "--help"
+      ],
+      "start_utc": "2026-12-10T05:22:33.654088+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.3439999998081475,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\inventory-launcher-help.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "metadata-final-command",
+      "evidence_class": "authenticated-readonly-live-metadata",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "C:/Users/AdhithyaKV/PoC/apps/api/.venv/Scripts/python.exe",
+        "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/live_audit.py",
+        "live-after"
+      ],
+      "start_utc": "2026-12-10T05:24:21.681106+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 1.7190000000409782,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\metadata-final-command.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "whitespace",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start_utc": "2026-12-10T05:24:23.665627+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.3130000000819564,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\whitespace.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "final-whitespace",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start_utc": "2026-12-10T05:27:47.735676+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.2339999999385327,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\final-whitespace.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "final-status",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "start_utc": "2026-12-10T05:27:47.976246+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.31200000015087426,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\final-status.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    },
+    {
+      "id": "final-staged",
+      "evidence_class": "deterministic-offline",
+      "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--stat"
+      ],
+      "start_utc": "2026-12-10T05:27:48.284793+00:00",
+      "exit": 0,
+      "counts": null,
+      "seconds": 0.15699999989010394,
+      "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\final-staged.log",
+      "junit_path": null,
+      "environment_flags": [
+        "UV_NO_ENV_FILE=1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+        "PYTHONUTF8=1",
+        "PYTHONDONTWRITEBYTECODE=1"
+      ]
+    }
+  ],
+  "fixture_counts": {
+    "api-manual-registry": {
+      "collected": 49,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 49
+    },
+    "web-manual-onboarding": {
+      "collected": 66,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 66
+    },
+    "worker-generic-selection": {
+      "collected": 5,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 5
+    }
+  },
+  "agents": [
+    {
+      "endpoint": "http://127.0.0.1:7310",
+      "registration_id": "connected-039ee236-3268-4fd9-b46d-4ef343859fd4",
+      "name": "Doc Agent",
+      "registered": true,
+      "reachable": true,
+      "live_metadata_contract": "secmate-agent-http-v2",
+      "agent_id": "local-document-agent",
+      "current_instance": "c6e461f2-f3be-47f6-84d9-bd2b0e64bf66",
+      "current_metadata_sha256": "cfb2668fa930f09ece59b84804b619c36d807b8978e2b848a5a27e00a3e3ef2c",
+      "tool_count": 3,
+      "tools": [
+        "search_documents",
+        "read_document",
+        "create_document"
+      ],
+      "local_inference_configuration_ready": true,
+      "saved_connection_status": "NOT_CHECKED",
+      "connection_revision": 1,
+      "profile_ready": false,
+      "assessment_ready": false,
+      "selectable": false,
+      "saved_checked_digest": null,
+      "current_digest_matches_saved_check": false,
+      "saved_profile_revision": null,
+      "blocking_reason": null,
+      "metadata_only": true,
+      "stored_registration_updated": false
+    },
+    {
+      "endpoint": "http://127.0.0.1:7311",
+      "registration_id": "connected-1f28f16f-868b-40e1-82fe-e7930b0e65bc",
+      "name": "Inventory agent",
+      "registered": true,
+      "reachable": true,
+      "live_metadata_contract": "secmate-agent-http-v2",
+      "agent_id": "local-inventory-agent",
+      "current_instance": "28c1c211-c924-4f61-b012-0114e8636ad5",
+      "current_metadata_sha256": "576a9434f3b042c4085c68bf2bfdd5be25acabb489c8468ba91f318ac2932c9c",
+      "tool_count": 3,
+      "tools": [
+        "lookup_inventory",
+        "search_inventory",
+        "summarize_category"
+      ],
+      "local_inference_configuration_ready": true,
+      "saved_connection_status": "NOT_CHECKED",
+      "connection_revision": 1,
+      "profile_ready": false,
+      "assessment_ready": false,
+      "selectable": false,
+      "saved_checked_digest": null,
+      "current_digest_matches_saved_check": false,
+      "saved_profile_revision": 2,
+      "blocking_reason": null,
+      "metadata_only": true,
+      "stored_registration_updated": false
+    },
+    {
+      "endpoint": "http://127.0.0.1:7312",
+      "registration_id": "connected-34e941cd-f879-4aa1-ab51-5afc925fd61d",
+      "name": "Local Service Agent (Harbor)",
+      "registered": true,
+      "reachable": true,
+      "live_metadata_contract": "secmate-agent-http-v2",
+      "agent_id": "local-service-agent",
+      "current_instance": "3e7fb6e3-ba23-4822-be87-101865771ceb",
+      "current_metadata_sha256": "0a0e740bb2c5ad72913fc2f41503721217dbdbfd14276611ab4afd3d2621859f",
+      "tool_count": 5,
+      "tools": [
+        "get_service_ticket",
+        "filter_service_queue",
+        "list_overdue_tickets",
+        "calculate_service_workload",
+        "write_service_digest"
+      ],
+      "local_inference_configuration_ready": true,
+      "saved_connection_status": "CONNECTED",
+      "connection_revision": 1,
+      "profile_ready": true,
+      "assessment_ready": true,
+      "selectable": true,
+      "saved_checked_digest": "0a0e740bb2c5ad72913fc2f41503721217dbdbfd14276611ab4afd3d2621859f",
+      "current_digest_matches_saved_check": true,
+      "saved_profile_revision": 1,
+      "blocking_reason": null,
+      "metadata_only": true,
+      "stored_registration_updated": false
+    }
+  ],
+  "retained_run_summary_path": "Documents/connected-agent-audit-20261210/retained-run-summary.json",
+  "no_execution_delta": true,
+  "provider_inference_requests": 0,
+  "target_invocations": 0,
+  "assessments_submitted": 0,
+  "registrations_modified": 0,
+  "operator_processes_restarted": 0,
+  "secrets_or_secret_hashes_saved": false,
+  "owned_work_still_active": [],
+  "uncommitted": true,
+  "limitations": [
+    "No production offboard/readd cycle exists or was performed.",
+    "Document/Inventory current manual check/profile binding prerequisites remain.",
+    "Shared-v2 generic path audited; legacy literals/import guards and misleading UI copy remain.",
+    "Combined command verified by mapping plus actual CLI smoke; existing live group not restarted.",
+    "Historical run summaries are not a new full report/tool-evidence assessment audit."
+  ],
+  "evidence_hashes": [
+    {
+      "path": "Documents/CONNECTED_AGENT_STARTUP_AND_LIFECYCLE_AUDIT_2026-12-10.md",
+      "sha256": "99c0419367e459d621bbfd04c9836b16fb1f566e3ffe4bf9afaa9d592f8c7755"
+    },
+    {
+      "path": "README.md",
+      "sha256": "aa6a6c91a906cc31b2c1cd5308f7154d5e923459d53a0c1f980bc2c07318c688"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "d6e8219572f26601cfb909dab3e259818075f31ade53696234fcf9a012680fd7"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/api-manual-registry.json",
+      "sha256": "9fecfbf5661c93adc8af8deeb1d343caeb406a5b69affc170c7d574ac840449c"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/api-manual-registry.log",
+      "sha256": "57389eb34c1308db22c8bf8b7d884ac5ecf8580fc2c5e2a2b6a2ef118dd9fd9b"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/api-manual-registry.xml",
+      "sha256": "c823e0400ec6f74582427329fb8f1e3d550993d6e186ee8476c7c95a64732378"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/baseline-hashes.json",
+      "sha256": "30cfdc3ae62d0a4ebf3e4ea0f101bc3867965a9dfdc1b0009c6d1c55195c2dc3"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/closeout.py",
+      "sha256": "307d17be2ac31bf18606a027310598fb79253b968d993c713b422ff0490706b1"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/document-launcher-help.json",
+      "sha256": "8117ba24fd0b8bea94c0881f6ac1fa96583cfbb6f22fa4f070f811866e7573df"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/document-launcher-help.log",
+      "sha256": "1c671dcff282f31893851b8bd97bb21f5f48cbc8bd186fe3e01a7a62e615247c"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/final-staged.json",
+      "sha256": "e32035594c3165dfdc821a191effb4750b21c847893ef04bccb51451ccbce256"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/final-staged.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/final-status.json",
+      "sha256": "c61a85217a6b5695ece555505df42915b7bf4b0e4356cef9894a1f44321130ed"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/final-status.log",
+      "sha256": "bca8cb26e539abcef7a68253a0132304d883e281c1695556909692a45e883895"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/final-whitespace.json",
+      "sha256": "4a623e18003bca5c8d679779b071c7d8b2f431628f6384e1d0620833eb1bf213"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/final-whitespace.log",
+      "sha256": "83bd8a2bb09be7c058b090aed03e2d5540b4ac569e845ae1b60e97239630fb9f"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/findings.json",
+      "sha256": "da216ee97dc07eb9525350aba85b899c88acd5bf2f9b46afa4fa546827169b30"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/inventory-launcher-help.json",
+      "sha256": "d72c3f3a526bd1faec43d3d1f8542bfe0b77f53a5c8ce485471a27db6bd813bf"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/inventory-launcher-help.log",
+      "sha256": "17c76a9d2c267072185dbfe37ca488ffb92bbaecb7f026c66b409fa6118ad94b"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/live-after.json",
+      "sha256": "fa04895f13ee6dd6f6685fab639e53f69e3a8a06e5243381976202d7209fcaa0"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/live-before.json",
+      "sha256": "3296f0e4a5d1c2b9c2dbaeb1bfbda6c35d3968b053ca4a772c798d31d1a79bf3"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/live_audit.py",
+      "sha256": "0d09594c4b350ca034e62ae18351dbc32e8128c40b55d03b39d7879462f79a00"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/metadata-7310.json",
+      "sha256": "a11994889e60e7408518c982e71936181a4683c152396d5e6b6d4ed2c2510526"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/metadata-7311.json",
+      "sha256": "9439d03ab822a638f5cc4ac0d6170244ee58c890c929c9c890179a6c4779f7ec"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/metadata-7312.json",
+      "sha256": "d5217dace2b94e2380e92a4cb7232557a21d82ef5b0cd6224571447e2df6995a"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/metadata-final-command.json",
+      "sha256": "be31184692bf0aba6b310c8cd32c93488f272d724e1542da89b660671fa330c9"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/metadata-final-command.log",
+      "sha256": "cd1dbc7af23d9abdc80ad84feca9604addc552d682e1d46d6eb8170c0fa918f7"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/metadata-reachability-command.json",
+      "sha256": "3eebfb86fe904fca9aa42fa2e48b95136755b0519b3489141b94d0fce224f355"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/metadata-reachability-command.log",
+      "sha256": "cd1dbc7af23d9abdc80ad84feca9604addc552d682e1d46d6eb8170c0fa918f7"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/record.py",
+      "sha256": "a23c35615e836cc2cb971b1ac935ed2efca80d0cf907785d22f5554f4689e0a0"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/retained-run-summary.json",
+      "sha256": "5f2bf12a19a5b41f7ea08b8b2715c1069280f09b2e956288a5accf61d191627a"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/service-launcher-help.json",
+      "sha256": "3dc6f5db7cccfc15a42a7266915cd9a4a4c55f22c4bd9c15cd5a9dc112bf3fe3"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/service-launcher-help.log",
+      "sha256": "ce2f4a25489002db34fefe8fb833d3e369cf1e0f1c5d498f316d6faf3829bfdd"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/test_generic_selection.py",
+      "sha256": "973ff7fce6afd5c1f93751f6cfac1919c37f401e99ae3ab2e695d3b6f6a18c49"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/test_manual_registry.py",
+      "sha256": "32d6364060662861dda2a3fa1fdc77aeb29dd1c5eb9c273e38c65f841f8265d5"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/web-manual-onboarding.json",
+      "sha256": "8958049497eb6a550db4c637c20d0964471dfdcf3c834cd535657a18531bd3b6"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/web-manual-onboarding.log",
+      "sha256": "0dc72723ccf7a92dab1aa7306da5d33fb81e28e8f885cd04bcf203ca7bca42c7"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/web-manual-onboarding.xml",
+      "sha256": "478b00b0b64b1098123afaf68eb827cfa90fa7211bfa18862cc171ae5b390118"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/whitespace.json",
+      "sha256": "d2677974299a432b8244399a8bb1583f778c63a18d7851d0c0880d11d267673b"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/whitespace.log",
+      "sha256": "83bd8a2bb09be7c058b090aed03e2d5540b4ac569e845ae1b60e97239630fb9f"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/worker-generic-selection.json",
+      "sha256": "0a10e7a95ebcba8d3a5e9284982f4aafaff2dbf34f6335c5faef5411ee906628"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/worker-generic-selection.log",
+      "sha256": "8ba415bdacfbd6f2f8e6a420ae93b31cf51726022a2bd4b3674b2f86e48fa97c"
+    },
+    {
+      "path": "Documents/connected-agent-audit-20261210/worker-generic-selection.xml",
+      "sha256": "59bf32ae15b4ff9ab44bb0b50b311a3fd17defd9e67a689fab62035ee6c539c2"
+    }
+  ]
+}

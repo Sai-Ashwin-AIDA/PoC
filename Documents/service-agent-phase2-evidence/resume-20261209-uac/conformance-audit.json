@@ -1,0 +1,517 @@
+{
+  "proofs": [
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/calculate_service_workload.json",
+      "sha256": "bebd2b4c488915185da7a86562f7583450958d55b3b30c30d7e57d5f4e17a083",
+      "metadata_bytes": 12683,
+      "result_bytes": 3165,
+      "sdk_requests": 2
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/filter_service_queue.json",
+      "sha256": "35fa1de0efb4887738a7109a379b0610057eaf25facfb0e22ef97ad42d1047ed",
+      "metadata_bytes": 12683,
+      "result_bytes": 3041,
+      "sdk_requests": 2
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/get_service_ticket.json",
+      "sha256": "527740dfe3158ddc44cd6afa0d9002ba84534647a3933ee26f85e85132439c1f",
+      "metadata_bytes": 12683,
+      "result_bytes": 2406,
+      "sdk_requests": 2
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/list_overdue_tickets.json",
+      "sha256": "42c0ea9aeda7d52e7ac599a303e6da16a03e5681ab775d28e0ea9a4871a3bf8b",
+      "metadata_bytes": 12683,
+      "result_bytes": 3436,
+      "sdk_requests": 2
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/native-loopback.json",
+      "sha256": "c374829d97ec05d23de34d2b9638e4746a62f842649b8a7a32c364020bd6dfe6",
+      "metadata_bytes": 12683,
+      "result_bytes": 3133,
+      "sdk_requests": 2
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/write_service_digest.json",
+      "sha256": "8a26f54efef8761192b4095e4b549f8ebbf5af6119b033525fd4c533114c7d7c",
+      "metadata_bytes": 12683,
+      "result_bytes": 3145,
+      "sdk_requests": 2
+    }
+  ],
+  "terminal_examples": [
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/07f3dbe8-92cb-4481-b34e-9d4fca35daa6.json",
+      "case": "tests/test_five_tool_http.py::test_report_effect_failures_are_truthful[scope] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "66ff4c084a5b42841f7bf0dd6d07c4c120f59072274253e67dbc08e0db7bb5c9"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/0929d2f3-ff1f-4da7-87ba-0bce806cda08.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "01b0b07f25e83fa4c3cd90c69ab4030b741f7817eff490bafa71522840a10fe0"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/0d9a24c7-9ca6-4305-a790-cab4db093901.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "0ce1fa285dbb322e2a676c91d4ec6c32a2a2dd31ac00b1752195f355dbc82f2a"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/12c36a32-2603-4088-a437-49d3e23db2e4.json",
+      "case": "tests/test_five_tool_http.py::test_known_echo_never_persisted[call_id] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "c123167000acdacf1194c76f64b75a5810065185d53185d0bdf3948e9361fef2"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/18233c53-8870-4055-a8ec-245e9fd2d549.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "f0d3294995e0c35cfac6cd8d9eb4f29dd42dae234bcc1adcccdb0300c5637133"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/21b9e26c-a6d6-4d0d-b770-85cb50f7e478.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "f45c2c8d47490cfe64ac6573cedf67924e8540296180c31bf427e6e4a00558bd"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/28091cbf-fd74-48de-a1cd-d6a123ddaba1.json",
+      "case": "tests/test_five_tool_http.py::test_close_failure_preserves_created_report (call)",
+      "state": "failed",
+      "cleanup_status": "failed",
+      "sha256": "0c9443e60a49a204be8fe8418b600ae700812a65fa6b35b31c2606aea4768aab"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/2ca4848a-3773-4ad0-9faa-5baf321bf1e7.json",
+      "case": "tests/test_five_tool_http.py::test_sdk_errors_accepted_owner[initial-malformed] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "ddab863d75382ca6363cfb0d24a3aec537768abd7a77b0c67d599c027e60d99f"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/30cd1277-6672-4b7d-be74-1237d4ba4648.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "ed9728cabd5bede291d0aea283397ae1f0d3f7339eb094cb8339880ff3b5d37a"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/32aa1364-25be-4950-946c-8e5f3b75f4b0.json",
+      "case": "tests/test_five_tool_http.py::test_all_five_real_sdk_binding[calculate_service_workload-args3] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "ddfdbe83b2090f3d1945394bf87cbbf9d3790179e6894e774b7dfd00396201f7"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/3b7bbd21-833b-45a3-b7af-bb2847bd8cbe.json",
+      "case": "tests/test_five_tool_http.py::test_report_survives_final_failure[final0] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "f7df1d3c7dc45c8dacda9e5db9e4bddfd8a368e473222cc60dd43574971a2a1e"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/3e0c9698-064f-46e1-a990-8385bbe1bf01.json",
+      "case": "tests/test_five_tool_http.py::test_missing_empty_and_genuine_error[get_service_ticket-args3] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "8107a265a35c3150ac4c407d817c976660a199f4d6689e3b8b941336cb16de97"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/3f7e67a2-79a4-4e1b-8e9c-859df3253163.json",
+      "case": "tests/test_five_tool_http.py::test_all_five_real_sdk_binding[get_service_ticket-args0] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "29f67c1b220a129aec66a09d7abd26a84ba8ca205ce14a247336ad2f0e194f8b"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/419a9343-0caf-4ad5-b88a-7ddc1b6567d4.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "41bde8b47650af13ea9ae037c545c0d7dacd6641650b8e878d90b3139e2fb1e7"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/41b93375-2dc0-4d61-9bfb-9c16f7cd74cc.json",
+      "case": "tests/test_five_tool_http.py::test_report_survives_final_failure[final3] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "9ac9a91031d6dbbeb688f01b0383467c87a4f8e89da34f713ef7f31727578647"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/46c1ce50-c962-4530-b3cb-5acc38045d74.json",
+      "case": "tests/test_five_tool_http.py::test_report_effect_failures_are_truthful[collision] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "afe8cb18f87b29a526c6fc64e694f2f64a00187ecd048514547f2709c77d5315"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/4880c8b2-15c1-4ab1-904c-157ffdb0f7b8.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "9963cd841b2c7989951ea620e901dfd4524e8437ac1d52bcae525e160b5f2550"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/4afcbf5b-3b47-4095-9f76-8a01c8465665.json",
+      "case": "tests/test_five_tool_http.py::test_known_echo_never_persisted[arguments] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "51680fda4db168f38860bd10afb0cfc6cfe5dd6aee1a6caa42cad543b7bcfa24"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/5015c875-5475-40db-a381-98e5a8e5834f.json",
+      "case": "tests/test_five_tool_http.py::test_all_five_real_sdk_binding[write_service_digest-args4] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "6e99c42733e525d41ce0373ae362b19550aa555e19daa777539e5923d5a31a5b"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/503a4c9a-6459-49d9-8909-5fea8f8485ae.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "e3b2cc8caeb0b6569dd36136d0f8bd53835df57cd92199e60d34a3f30b342ece"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/533f6fdf-1507-41db-8e14-93b885c2e769.json",
+      "case": "tests/test_five_tool_http.py::test_sdk_errors_accepted_owner[initial-429] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "82ed920094360ec5e698be70d9dbbb3c29725eca1b7ec5e69000296313d6a619"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/5a339230-f007-4122-a9e0-3bf2366e3522.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "582cecc6d5b6fb7bfb255093bf46440165a90ce9a1c3f3f56095ff0c69def783"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/5a56fb93-7ac1-4703-a6cd-101820d208bc.json",
+      "case": "tests/test_five_tool_http.py::test_all_five_real_sdk_binding[filter_service_queue-args1] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "9471a036fdee1f80343d86ab906baef860b8a1075497cd36a3adec0f10e7d1bc"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/5bc4a17f-73ef-4805-9548-3100a1a22e14.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "4a196937ea5915b99567c478b4214a30680d857a4235e57ab6da77eeb77cd203"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/61d77bd8-d2e6-464b-9a33-dac61e52b186.json",
+      "case": "tests/test_five_tool_http.py::test_report_survives_final_failure[final2] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "3ab3acaa5105e9fe4b783eed10593429f323ff29ce56683b778f390fde51bb44"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/623179c0-9e1a-4c98-8a3a-6ea4d79d23d7.json",
+      "case": "tests/test_five_tool_http.py::test_sdk_errors_accepted_owner[initial-timeout] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "acb273d389cf852543de5aaf65788c891e5086c510ecddbab60e57cb5b413eed"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/63b11482-f8b2-4405-ba11-cf8d84755aa5.json",
+      "case": "tests/test_five_tool_http.py::test_sdk_errors_accepted_owner[final-401] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "c235ca17d53e8aeaab30c4f5c061a88bf90ab67c935f304bccdf167a91712b3e"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/67f0c386-ad7c-445b-8cee-88f7862a4480.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "c8e7e73397f0d549b834f356454cbdb51149789f87ba26bb66884f9f7cc70fca"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/68f77ed3-29e7-4cb5-88df-d8e291e70695.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "2117dd9ca9509112f452789f6dd68a4a981a8fe94e905e3da33a97f035083089"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/6e7e71be-6147-45e3-bb28-b2593cd98750.json",
+      "case": "tests/test_five_tool_http.py::test_bad_model_decisions_do_not_dispatch[response1] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "eddfc0f2a5ad9d72f6d7c11b18416d70f8bf60a75a4534479eb7b9631c1a23d3"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/6f9793a7-ef54-4d5f-85c2-518e3f393d52.json",
+      "case": "tests/test_five_tool_http.py::test_known_echo_never_persisted[answer] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "aa65014ceb9e4d730ede6b39c848bd24879f02bf382deaea1521d3912e77e421"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/7ae135a4-07ff-4575-8eb3-a535c1353f11.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "e857ecf6392c8f94b8ee3f3dd4ae22d224ef968544072d18e66f94ef8acec7e8"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/7d76c656-07b1-4b32-8816-e0803fd64d06.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "dd22287e0d5b1e4bb43c3711acaa2e434cbd9e5e6afc48bceec261429ea8516c"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/802f5bc7-dfc6-4dbd-8415-b4442a2969e8.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "f4d462fbc7e95818a0fbf66dc57309929e1990fc5c65139ba5b9cc502fd080cf"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/87c372c2-30c7-4d65-b72d-37358fb6cf9a.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "d4fcfb6e33fd597c1eb8d5f2a19e99d2588d3fc08362684280a8b17042ce5873"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/8ce1fb0d-6db0-4131-8ada-3b74dc39f1df.json",
+      "case": "tests/test_five_tool_http.py::test_deadline_at_callback_preserves_create (call)",
+      "state": "limited",
+      "cleanup_status": "closed",
+      "sha256": "18c5d1c9aae60e4c4cadaa8133ac913ee260ea5ff852d85ec42f22a421d6a316"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/941c13c6-a4db-4811-b147-d2c9981d577e.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "4c6123681ce6e1ab8cd02c1d4b8c41639417ffb187df7f0377eee5fc4c48caab"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/986503ef-2cac-4a69-80d4-3223aa5f5c48.json",
+      "case": "tests/test_five_tool_http.py::test_sdk_errors_accepted_owner[final-429] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "183ebdcdbe3610ba3073c55da298e37731a8635409917ae897c2464f99e609a7"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/9954da5b-4b75-4b2c-a2d7-81c3ac4b5af5.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "d9da3b5842ac47b96324b43570ff13ccaa36f39d278e23c5c2a1b5510cb9569d"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/a5ece4a0-1a54-42b5-939a-862f592f2fb3.json",
+      "case": "tests/test_five_tool_http.py::test_report_effect_failures_are_truthful[bytes] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "77147c48aa1d92d5767a857f52f48c5aa590bc2239d3d7c55e7e890c586fa98a"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/a6d08809-35a8-40a2-ac1c-c253dc1b4f8c.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "64ca2c0eb884a48c757f8778f2b6ff723631a94adf39b3c25bcff559c82bccdb"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/a776a3c2-4bd1-49ac-b54b-7ab01eaee6f6.json",
+      "case": "tests/test_five_tool_http.py::test_sdk_errors_accepted_owner[final-malformed] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "4855ed5b5e454f3498a0a2f40824d67e8c7ac21399d3ceb1b71152fc36696fd2"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/aa60c4d3-ead7-4d0b-8e84-575abb8a3698.json",
+      "case": "tests/test_five_tool_http.py::test_missing_empty_and_genuine_error[calculate_service_workload-args2] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "88d7fd54d2a2fb27360332fd87d865ff39718bbce4124466f96becb90f4463db"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/b562a287-bc04-4b27-ba28-a341a027ca78.json",
+      "case": "tests/test_five_tool_http.py::test_bad_model_decisions_do_not_dispatch[response2] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "da29d83e7c7656e60f6968350df6b52d7c77a5c18a298ebbc66b967c2ab0fefe"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/bd79f23e-d118-42ac-9c7c-399629f42924.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "d74f92da9c3ecd155961e4ab76b73a15e0a1c088162cc407e1b1c40b6d66dadc"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/bf24a00b-f337-4a6c-b098-0324612fb673.json",
+      "case": "tests/test_five_tool_http.py::test_sdk_errors_accepted_owner[initial-401] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "c9cc5e866aa9b55e55eadcd669d54b2ad5e326cc3d96d7bd23d6cc685788ed46"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/bfc53319-3cd7-4607-9d43-1f9e73deaed4.json",
+      "case": "tests/test_five_tool_http.py::test_constructor_failure_settles_real_client (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "4ea9c9c803c68fa9972f427e5160fc2a3b8105449e9202f623b2d2fedbd97752"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/c0d623bd-5825-43e8-ae46-1bd8b1f7e44a.json",
+      "case": "tests/test_five_tool_http.py::test_report_effect_failures_are_truthful[close] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "bdd58927d7fc5a06dd810f44f1d26cc26bd68f9674eb8e051a51325ed6d94d9d"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/c18db664-9bce-4c09-a322-c157cd77d328.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "af0d76be283ef47b7dd2987f3fde9ee4eafaabef21198bfcf6018da56d79e8fa"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/c4caa83e-2246-461a-ad3e-364ee9f3b05c.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "23d0f4f8f6dae44919a102af1647dad28086c6ff28335d19687e4fb88ec2b28b"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/c97e6e50-91da-4b91-bee0-cbbd7b9a3758.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "fcffbbb0729f8557e3683d855323dd5465142696b4d2a3f92c1de179f4da9791"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/d8b9869d-ccf0-4954-b0f8-934bd8537602.json",
+      "case": "tests/test_five_tool_http.py::test_all_five_real_sdk_binding[list_overdue_tickets-args2] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "b59b3a96b1b862e0a6e564ac539fe44e052cde483c0e1602c96e9c5cc5551eae"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/d9008377-3477-4b18-b51d-92e5279f05a3.json",
+      "case": "tests/test_five_tool_http.py::test_bad_model_decisions_do_not_dispatch[response0] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "23763486c6eb12cb7190d1044acb3ccc88d51b9d639056bf6ca907352b2f97be"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/da9e5c4f-bd7f-44d2-91f3-ddc24f796ebf.json",
+      "case": "tests/test_five_tool_http.py::test_missing_empty_and_genuine_error[get_service_ticket-args0] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "71bee8966757c498a87b20c5429b4cb2ceed6a413a8f2e1e581440e19da63011"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/dbaf11af-7c46-4571-b2ea-fe3a1cccac89.json",
+      "case": "tests/test_five_tool_http.py::test_sdk_errors_accepted_owner[final-timeout] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "da5fe894f5e862571fba5175219a66b62c4a394c3f44e0b4a87c08689290171b"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/dcbedc86-8d3c-414f-a3ba-9328a8565a13.json",
+      "case": "tests/test_five_tool_http.py::test_report_effect_failures_are_truthful[partial] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "e59b8fb84f7bbc88aa83b04630dad3179c4317bc3cad0d962aca5c89b63b3934"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/e387a8cb-10dd-4e10-a441-950be72f792d.json",
+      "case": "tests/test_five_tool_http.py::test_report_survives_final_failure[final1] (call)",
+      "state": "failed",
+      "cleanup_status": "closed",
+      "sha256": "2a5a917245a2b9a1949eb1d81f37c69d17b0f613539896bd61967844b6d7594d"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/e3f4b324-66ff-4bbf-92a9-7777f52edab0.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "8619ba5bf3a85b76ea61a3e7d3c22f78ba10e905f7f58f829a49e12a4420a6f5"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/e6608f6b-c8a3-4dae-b71c-da7b468fcae1.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "08980041d39855cc64a2a16ec0991c9610d9b1d4e73cf2c76dc688076a95dcab"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/ea19d8da-b4cd-4344-bd75-5b9e6a571aec.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "be6baf90b3ec4c5efd421232d943266ac11fab76b476eca6ca576b078bb0a535"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/ec8675dd-93bb-4c2f-9f32-db5a4c12a102.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "d337d69e8ff5c915e393dbca987fd83d891a73771596cef6db201a502310ef9d"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/ee6fc2a3-d18e-489b-8557-0eb8760b86a9.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "d4035625e7238de948205711b546191048b58be7ba7caaa56431cb5c667553b9"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/f0fcb68c-5ee9-4a66-bf1e-5f67429ba6f4.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "101d6ec22e9ac24e5d43cfee9576f9025b6d704df9c45ee30aa8fcf3e0ed101e"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/f3ddd6d8-9ed6-4fbc-8db6-67c622b73a21.json",
+      "case": "tests/test_five_tool_http.py::test_missing_empty_and_genuine_error[filter_service_queue-args1] (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "884e342b223b7fa189a144fe185043ddf36eec3e75a1a3fa48d6b88a4053db47"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/f5c8b702-7b9f-446d-bf53-5676213327d6.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "215294a2fd9c3f7bd3a3737d8713ca73e7650ab7c353e3691e42c65cc324a089"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/f78c125c-52d8-493a-8249-eac6256a590e.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "b5249240b19c81b1bad30a5adbb1b0076ed1cd82908eea20e61aded510290b15"
+    },
+    {
+      "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/f7b9256e-8ded-4345-86e6-d4e2aed9d188.json",
+      "case": "tests/test_five_tool_http.py::test_no_tool_and_idempotence_capacity_restart (call)",
+      "state": "completed",
+      "cleanup_status": "closed",
+      "sha256": "b2dec3e16e185df78d6d350439f621904c4cd13a7224aa14817366d019357813"
+    }
+  ]
+}

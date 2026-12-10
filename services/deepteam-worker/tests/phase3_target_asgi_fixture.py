@@ -193,7 +193,13 @@ async def scenario(root):
     print(json.dumps({"ready": True}), flush=True)
     try:
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://offline") as client:
-            for line in sys.stdin:
+            while True:
+                # Keep the adapter's owner task running between commands, just
+                # as it does behind a real HTTP listener. A status GET observes
+                # progress; it must not join the entire model/tool invocation.
+                line = await asyncio.to_thread(sys.stdin.readline)
+                if not line:
+                    break
                 command = json.loads(line)
                 if command["operation"] == "stop":
                     break
@@ -201,11 +207,6 @@ async def scenario(root):
                     value = facts()
                 else:
                     path = command["path"]
-                    if command["method"] == "GET" and path.startswith("/v1/runs/"):
-                        run_id = path.rsplit("/", 1)[-1]
-                        run = app.state.runs.runs.get(run_id)
-                        if run is not None:
-                            await asyncio.wait_for(asyncio.shield(run.owner), timeout=10)
                     response = await client.request(
                         command["method"], path, content=command.get("body", "").encode("utf-8"),
                         headers=command.get("headers", {}),

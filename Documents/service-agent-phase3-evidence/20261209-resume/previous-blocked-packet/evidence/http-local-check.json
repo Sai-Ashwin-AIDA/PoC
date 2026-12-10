@@ -1,0 +1,23 @@
+{
+  "id": "http-local-check",
+  "evidence_class": "local-inference-free-configuration",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\local-service-agent-five-tools-http.exe",
+    "--app-root",
+    "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+    "--check"
+  ],
+  "start_utc": "2026-12-09T11:18:57.246261+00:00",
+  "exit": 2,
+  "counts": null,
+  "seconds": 2.6089999999385327,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-builder\\http-local-check.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

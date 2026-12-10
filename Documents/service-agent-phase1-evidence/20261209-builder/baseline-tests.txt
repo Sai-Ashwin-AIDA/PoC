@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.0.2, pluggy-1.7.0
+rootdir: C:\Users\AdhithyaKV\PoC\local-service-agent
+configfile: pyproject.toml
+testpaths: tests
+collected 29 items
+
+tests\test_http.py ....................                                  [ 68%]
+tests\test_service.py .........                                          [100%]
+
+- generated xml file: C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase1-evidence\20261209-builder\baseline.xml -
+============================= 29 passed in 8.41s ==============================

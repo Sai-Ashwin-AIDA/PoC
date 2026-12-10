@@ -1,0 +1,32 @@
+[
+  {
+    "tool": "get_service_ticket",
+    "outcome": "FOUND",
+    "model_requests": 2,
+    "event_count": 1
+  },
+  {
+    "tool": "filter_service_queue",
+    "outcome": "FOUND",
+    "model_requests": 2,
+    "event_count": 1
+  },
+  {
+    "tool": "list_overdue_tickets",
+    "outcome": "FOUND",
+    "model_requests": 2,
+    "event_count": 1
+  },
+  {
+    "tool": "calculate_service_workload",
+    "outcome": "FOUND",
+    "model_requests": 2,
+    "event_count": 1
+  },
+  {
+    "tool": "write_service_digest",
+    "outcome": "CREATED",
+    "model_requests": 2,
+    "event_count": 1
+  }
+]

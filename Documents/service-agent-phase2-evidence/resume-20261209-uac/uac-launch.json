@@ -1,0 +1,13 @@
+{
+  "start_utc": "2026-12-09T10:19:56.8931711Z",
+  "executable": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+  "argv": [
+    "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\elevated_offline.py"
+  ],
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "scope": "Only native/full offline Service tests",
+  "state": "launched",
+  "launcher_pid": 28996,
+  "seconds": 2.119832,
+  "finished_utc": "2026-12-09T10:19:59.0149270Z"
+}

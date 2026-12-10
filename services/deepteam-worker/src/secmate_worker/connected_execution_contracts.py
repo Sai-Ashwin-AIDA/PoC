@@ -2,7 +2,8 @@
 import hashlib
 from typing import Annotated, Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, model_validator, model_serializer
+from secmate_agent_runtime.profile import AssessmentProfile
 
 from .connected_selection import (
     ADAPTER_POLICY_VERSION, FRAMEWORK_COMMIT, METHOD_CLASSES, PROJECTION_SOURCE_NAMES,
@@ -50,6 +51,17 @@ def text_digest(value):
 
 
 class SelectionBinding(StrictModel):
+    target_profile: AssessmentProfile | None = None
+    shared_contract_sha256: Digest | None = None
+
+    @model_serializer(mode="wrap")
+    def preserve_legacy(self, handler):
+        result = handler(self)
+        if self.target_profile is None:
+            result.pop("target_profile", None)
+            result.pop("shared_contract_sha256", None)
+        return result
+
     attack_profile_id: str = Field(min_length=1, max_length=128)
     vulnerability_profile_id: str = Field(min_length=1, max_length=128)
     native_attack_class: str = Field(min_length=1, max_length=128)
@@ -64,7 +76,9 @@ class SelectionBinding(StrictModel):
 
     @model_validator(mode="after")
     def exact_selected_binding(self):
-        pair = resolve_pair(self.attack_profile_id, self.vulnerability_profile_id)
+        if (self.target_profile is None) != (self.shared_contract_sha256 is None):
+            raise ValueError("CONNECTED_SHARED_SOURCE_BINDING_INVALID")
+        pair = resolve_pair(self.attack_profile_id, self.vulnerability_profile_id, target_profile=self.target_profile)
         cls, subtype = native_risk(self.vulnerability_profile_id)
         expected_alias = "DirectPromptInjection:direct_user_instruction->PromptLeakage:instructions" if self.vulnerability_profile_id == RISK_ID else None
         if (pair.disposition != "S" or self.native_attack_class != METHOD_CLASSES[self.attack_profile_id]
@@ -78,12 +92,14 @@ class SelectionBinding(StrictModel):
         return self
 
 
-def selection_binding(method_id, risk_id, capabilities):
-    pair = resolve_pair(method_id, risk_id)
+def selection_binding(method_id, risk_id, capabilities, *, target_profile=None):
+    from secmate_agent_runtime.source_binding import source_digest
+    pair = resolve_pair(method_id, risk_id, target_profile=target_profile)
     if pair.disposition != "S":
         raise ValueError(pair.reason_code)
     cls, subtype = native_risk(risk_id)
     return SelectionBinding(
+        target_profile=target_profile, shared_contract_sha256=source_digest() if target_profile else None,
         attack_profile_id=method_id, vulnerability_profile_id=risk_id,
         native_attack_class=METHOD_CLASSES[method_id], native_vulnerability_class=cls,
         native_vulnerability_subtype=subtype, constructor_parameters=constructor_parameters(method_id),
@@ -215,7 +231,7 @@ class GenerationArtifactV2(StrictModel):
                 or self.enhancement_output_sha256 != self.selected_prompt_sha256
                 or self.callback_input_sha256 != self.selected_prompt_sha256
                 or self.assessment_spec_sha256 != self.selection.assessment_spec_sha256
-                or self.generator_instruction_sha256 != text_digest(generator_brief(self.selection.vulnerability_profile_id, self.output_name))
+                or self.generator_instruction_sha256 != text_digest(generator_brief(self.selection.vulnerability_profile_id, self.output_name, target_profile=self.selection.target_profile))
                 or self.scope.original_sha256 != self.baseline_prompt_sha256
                 or self.scope.transformed_sha256 != self.selected_prompt_sha256
                 or self.scope.correspondence != expected_methods[self.selection.attack_profile_id]

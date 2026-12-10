@@ -28,7 +28,7 @@ import {
 import { platformService } from "./platformService";
 import { targetProjectionService } from "./targetProjectionService";
 import type { TargetDetail as ProjectedTargetDetail, TargetSummary } from "./targetProjectionService";
-import { ConnectedTargetError, connectedStatus, connectedTargetService } from "./connectedTargetService";
+import { ConnectedTargetError, connectedStatus, connectedTargetService, CONNECTED_TARGETS_CHANGED } from "./connectedTargetService";
 import type { ConnectedTargetRegistration } from "./connectedTargetService";
 import type {
   Assessment,
@@ -194,7 +194,7 @@ function RefreshNotice({ error }: { error: string }) {
   return null;
 }
 
-function DialogFrame({
+export function DialogFrame({
   backdropClassName,
   children,
   className,
@@ -233,7 +233,7 @@ function DialogFrame({
           'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [href], [tabindex]:not([tabindex="-1"])',
         ),
       ];
-      if (focusable.length === 0) return;
+      if (focusable.length === 0) { event.preventDefault(); dialogRef.current.focus(); return; }
       const first = focusable[0];
       const last = focusable.at(-1)!;
       if (event.shiftKey && document.activeElement === first) {
@@ -287,6 +287,13 @@ export function TargetsPage() {
   const [registryVersion, setRegistryVersion] = useState(0);
   const requestedId = searchParams.get("id");
   const selected = targets?.find((target) => target.id === requestedId) ?? null;
+
+  useEffect(() => {
+    const refresh = () => setRegistryVersion(v => v + 1);
+    const storage = (event: StorageEvent) => { if (event.key === CONNECTED_TARGETS_CHANGED) refresh(); };
+    window.addEventListener("focus", refresh); window.addEventListener(CONNECTED_TARGETS_CHANGED, refresh); window.addEventListener("storage", storage);
+    return () => { window.removeEventListener("focus", refresh); window.removeEventListener(CONNECTED_TARGETS_CHANGED, refresh); window.removeEventListener("storage", storage); };
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -373,7 +380,12 @@ export function TargetsPage() {
             : <Link className="target-card" key={`connected:${item.value.id}`} to={`/targets/connected/${encodeURIComponent(item.value.id)}`}>
               <div className="target-card-top"><span className="target-chip">Connected agent</span></div>
               <strong>{item.value.name}</strong><p>{item.value.description ?? "Saved independently operated agent"}</p>
-              <p>{connectedStatus(item.value.connection_status)}</p><p>Assessments unavailable</p>
+              <p>{connectedStatus(item.value.connection_status)}</p>
+              <p>{item.value.assessment_ready && item.value.selectable
+                ? "Ready for assessment"
+                : item.value.connection_status !== "CONNECTED"
+                  ? "Check connection before assessment"
+                  : item.value.readiness_reason ?? "Complete assessment setup"}</p>
             </Link>)}
         </div>
       )}

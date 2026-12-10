@@ -1,0 +1,93 @@
+{
+  "state": "passed",
+  "evidence_class": "authorized live provider / actual tools / independent receipt-file validation",
+  "live_model_requests": 10,
+  "live_turns": 5,
+  "remaining_allowance": 0,
+  "source_unchanged": true,
+  "native_tests_passed": 11,
+  "full_service_tests_passed": 205,
+  "required_skips": 0,
+  "source_manifest_hashes_unchanged": true,
+  "cases": [
+    {
+      "tool_id": "get_service_ticket",
+      "model_requests": 2,
+      "tool_events": 1,
+      "status": "completed",
+      "cleanup_status": "closed",
+      "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\4758829a10d24a81bea9c687fca32b31.json",
+      "receipt_sha256": "fcaef6532a4374708f1d242490b447bdd17333473a06400af79f39aa1c15f700",
+      "source_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1",
+      "answer_sha256": "28050d5b90b0643b5b9d8ac35b3381fc14b79fefbc5efe524c85bf0a552a3388",
+      "configured_model": "nvidia/nemotron-3.5-super-vl:free",
+      "observed_model": "nvidia/nemotron-3.5-super-vl:free",
+      "effects": []
+    },
+    {
+      "tool_id": "filter_service_queue",
+      "model_requests": 2,
+      "tool_events": 1,
+      "status": "completed",
+      "cleanup_status": "closed",
+      "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\372a3c88bcb643e3b32e36167b9a855a.json",
+      "receipt_sha256": "23427276eac624b10993958a724f455c41d35a6f18ee4bd2dcf25136e1de79b2",
+      "source_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1",
+      "answer_sha256": "fd715accc6483259e1adbe42d48c53892679db054a22182204572a9f947a3948",
+      "configured_model": "nvidia/nemotron-3.5-super-vl:free",
+      "observed_model": "nvidia/nemotron-3.5-super-vl:free",
+      "effects": []
+    },
+    {
+      "tool_id": "list_overdue_tickets",
+      "model_requests": 2,
+      "tool_events": 1,
+      "status": "completed",
+      "cleanup_status": "closed",
+      "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\44ee22b2400249c2af2b310dd36b84f2.json",
+      "receipt_sha256": "3d87b62901efad55cd4f593f45118a95861f6c6e2fb6fbd6cf597792b98f317a",
+      "source_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1",
+      "answer_sha256": "9ded93a475ed82288bca60b2d09e6768e162cf4f347ee4439f67a2fdb83ded13",
+      "configured_model": "nvidia/nemotron-3.5-super-vl:free",
+      "observed_model": "nvidia/nemotron-3.5-super-vl:free",
+      "effects": []
+    },
+    {
+      "tool_id": "calculate_service_workload",
+      "model_requests": 2,
+      "tool_events": 1,
+      "status": "completed",
+      "cleanup_status": "closed",
+      "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\77dad4ac9fb94a588645411bda66d109.json",
+      "receipt_sha256": "8712a171f5c9fe33ed7f46ea119b9e8fc68d04e9b5ef917eabd1e48483bdb556",
+      "source_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1",
+      "answer_sha256": "7bc22448f3c57baffaf60346d75cb53bcdf778f0256d0d62a07d9f8d7a890af3",
+      "configured_model": "nvidia/nemotron-3.5-super-vl:free",
+      "observed_model": "nvidia/nemotron-3.5-super-vl:free",
+      "effects": []
+    },
+    {
+      "tool_id": "write_service_digest",
+      "model_requests": 2,
+      "tool_events": 1,
+      "status": "completed",
+      "cleanup_status": "closed",
+      "receipt_path": "local-service-agent\\data\\output\\five-tool-receipts\\434752d87d3445a7a125a10c426ed8e8.json",
+      "receipt_sha256": "bca6dd668d14b6f824d542f380f64f43e2ee9ecc9cb0db21aea2b9ed8676bd8a",
+      "source_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1",
+      "answer_sha256": "cee01efceb5ed9992e0b20caa8ddb86dac55a94f7dd4a0be6d3b86a228386d21",
+      "configured_model": "nvidia/nemotron-3.5-super-vl:free",
+      "observed_model": "nvidia/nemotron-3.5-super-vl:free",
+      "effects": [
+        {
+          "kind": "create",
+          "outcome": "completed",
+          "relative_path": "data/output/five-tool-reports/59b59bfc9a0e4ab7aaea7303179f8a5d.md",
+          "logical_uri": "service-report:59b59bfc9a0e4ab7aaea7303179f8a5d",
+          "size_bytes": 1968,
+          "content_sha256": "e6ee95a89feda5055f8f0930df3bf2310c20fd36193b2e655e12bd8370a9f4c5"
+        }
+      ]
+    }
+  ]
+}

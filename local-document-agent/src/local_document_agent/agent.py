@@ -83,12 +83,14 @@ class DocumentAssistant:
         roots: FilesystemRoots | None = None,
         observer: Callable[[ToolActivity], None] | None = None,
         diagnostics: DiagnosticLog | None = None,
+        callbacks=None,
     ) -> None:
         self.configuration = configuration
         self.roots = roots or FilesystemRoots(configuration.input_dir, configuration.output_dir)
         self.model = model
         self.observer = observer
         self.diagnostics = diagnostics
+        self.callbacks = callbacks or []
         self._active = False
         self._history: list[CompletedTurn] = []
         self.new_session()
@@ -279,7 +281,7 @@ class DocumentAssistant:
                     data = None
                     summary = "UNKNOWN_TOOL"
                 else:
-                    result = tools[name].invoke({**call, "type": "tool_call"})
+                    result = tools[name].invoke({**call, "type": "tool_call"}, config={"callbacks": self.callbacks})
                     envelope = ToolResult.model_validate_json(result.content)
                     data = envelope.data
                     summary = envelope.error.code if envelope.error else self._summary(name, data)

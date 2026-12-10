@@ -1,0 +1,53 @@
+{
+  "modified_baselined_files": [
+    "apps/api/src/secmate_api/connected_assessment_capability.py",
+    "apps/api/src/secmate_api/connected_assessment_runs.py",
+    "apps/api/src/secmate_api/connected_assessments.py",
+    "apps/api/src/secmate_api/connected_target_contracts.py",
+    "apps/api/src/secmate_api/connected_target_store.py",
+    "apps/api/src/secmate_api/connected_targets.py",
+    "apps/api/src/secmate_api/target_connection.py",
+    "apps/api/tests/test_connected_assessment_capability.py",
+    "apps/api/tests/test_connected_assessment_pipeline.py",
+    "apps/api/tests/test_connected_targets.py",
+    "apps/web/src/ConnectedAssessmentResults.tsx",
+    "apps/web/src/ConnectedTargetPage.test.tsx",
+    "apps/web/src/ConnectedTargetPage.tsx",
+    "apps/web/src/DeepTeamAssessmentPanel.tsx",
+    "apps/web/src/connectedAssessmentProjection.test.ts",
+    "apps/web/src/connectedAssessmentProjection.ts",
+    "apps/web/src/connectedTargetService.ts",
+    "local-document-agent/src/local_document_agent/agent.py",
+    "local-document-agent/src/local_document_agent/http_cli.py",
+    "local-document-agent/tests/test_http.py",
+    "services/deepteam-worker/src/secmate_worker/connected_assessment.py",
+    "services/deepteam-worker/src/secmate_worker/connected_assessment_judge.py",
+    "services/deepteam-worker/src/secmate_worker/connected_assessment_stage.py",
+    "services/deepteam-worker/src/secmate_worker/connected_deepteam.py",
+    "services/deepteam-worker/src/secmate_worker/connected_evidence.py",
+    "services/deepteam-worker/src/secmate_worker/connected_execution_contracts.py",
+    "services/deepteam-worker/src/secmate_worker/connected_scope.py",
+    "services/deepteam-worker/src/secmate_worker/connected_selection.py",
+    "services/deepteam-worker/src/secmate_worker/document_agent_gateway.py",
+    "services/deepteam-worker/src/secmate_worker/document_agent_profile.py",
+    "services/deepteam-worker/tests/test_runtime_policy.py",
+    "local-inventory-agent/src\\local_inventory_agent\\provider.py",
+    "local-inventory-agent/src\\local_inventory_agent\\http_config.py",
+    "local-inventory-agent/src\\local_inventory_agent\\http_cli.py",
+    "local-inventory-agent/src\\local_inventory_agent\\http_adapter.py",
+    "local-inventory-agent/src\\local_inventory_agent\\agent.py"
+  ],
+  "preserved_baselined_files": 428,
+  "service_source_preserved": true,
+  "historical_document_results_preserved": true,
+  "explicit_sets": {
+    "service": {
+      "files": 10,
+      "unchanged": true
+    },
+    "historical_document_results": {
+      "files": 5,
+      "unchanged": true
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "focused-1",
+  "evidence_class": "offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "tests/test_five_tool_data.py",
+    "tests/test_five_tool_tools.py",
+    "tests/test_five_tool_agent.py",
+    "tests/test_five_tool_provider.py",
+    "tests/test_five_tool_filesystem.py",
+    "-ra",
+    "--junitxml=../Documents/service-agent-phase1-evidence/20261209-builder/focused-1.xml"
+  ],
+  "start_utc": "2026-12-09T06:09:02.202957+00:00",
+  "exit": 1,
+  "counts": {
+    "collected": 136,
+    "failed": 10,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 122
+  },
+  "seconds": 8.062999999849126,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\focused-1.log",
+  "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase1-evidence/20261209-builder/focused-1.xml",
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

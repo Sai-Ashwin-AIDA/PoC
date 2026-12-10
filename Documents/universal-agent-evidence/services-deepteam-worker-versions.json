@@ -1,0 +1,11 @@
+{
+  "python": "3.11.17 (main, Oct  3 2026, 01:03:09) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "secmate-agent-runtime": "0.1.0",
+    "pydantic": "2.13.5",
+    "httpx": "0.28.1",
+    "pytest": "9.1.1",
+    "deepteam": "1.0.9",
+    "deepeval": "3.6.2"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "exit": 0,
+  "note": "Sender control-signal exit is not a shutdown proof; parent independently observes actual listener/supervisor settlement."
+}

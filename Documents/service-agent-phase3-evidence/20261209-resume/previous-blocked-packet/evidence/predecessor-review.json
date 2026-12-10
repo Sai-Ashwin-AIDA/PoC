@@ -1,0 +1,17 @@
+{
+  "gate": "VERIFIED",
+  "checked_hashes": 71,
+  "manifest_seal_verified": true,
+  "p2_groups": 22,
+  "retained_full": 295,
+  "retained_native": 11,
+  "retained_report_checks": 2,
+  "predecessor_helpers_settled": true,
+  "pure_packet_audit_passed": true,
+  "baseline_files": 1089,
+  "fully_loaded_text_files": 921,
+  "unreadable": [],
+  "semantic_review": "Instruction/handoff/protocol/Inventory/profile/configuration/entrypoint sources directly inspected; full-byte inventory is not a claim of line-by-line semantic review.",
+  "historical_evidence_not_mutated": true,
+  "live_calls": 0
+}

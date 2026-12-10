@@ -1,0 +1,23 @@
+{
+  "id": "final-listener-ownership",
+  "evidence_class": "read-only-native-process-inventory",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "powershell.exe",
+    "-NoProfile",
+    "-Command",
+    "$ports = @(7310,7311,7312,8000,5173); $rows = @(); foreach ($port in $ports) { $listeners = @(Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue); foreach ($entry in $listeners) { $proc = Get-Process -Id $entry.OwningProcess -ErrorAction SilentlyContinue; $rows += [pscustomobject]@{port=$port;address=$entry.LocalAddress;pid=$entry.OwningProcess;name=$proc.ProcessName;started=if($proc){$proc.StartTime.ToUniversalTime().ToString('o')}else{$null};executable=if($proc){$proc.Path}else{$null}} } }; [pscustomobject]@{listeners=$rows;service7312occupied=(@($rows | Where-Object {$_.port -eq 7312}).Count -gt 0);processes_stopped=0} | ConvertTo-Json -Depth 4"
+  ],
+  "start_utc": "2026-12-09T11:26:17.680260+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 6.469000000040978,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-builder\\final-listener-ownership.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

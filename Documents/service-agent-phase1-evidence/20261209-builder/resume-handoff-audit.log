@@ -1,0 +1,57 @@
+{
+  "gate": "PASS",
+  "next_slice_eligible": true,
+  "source_hashes_verified": 38,
+  "junit": {
+    "collected": 205,
+    "passed": 205,
+    "skipped": 0,
+    "failed": 0
+  },
+  "required_skip_reason": null,
+  "live_requests": 10,
+  "p1_matrix_rows": 18,
+  "handoff_sections": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+  ],
+  "candidate_metadata_bytes": 12613,
+  "tool_sizes": {
+    "get_service_ticket": {
+      "input_schema_bytes": 185,
+      "output_schema_bytes": 1194,
+      "result_bytes": 486
+    },
+    "filter_service_queue": {
+      "input_schema_bytes": 573,
+      "output_schema_bytes": 1518,
+      "result_bytes": 1118
+    },
+    "list_overdue_tickets": {
+      "input_schema_bytes": 448,
+      "output_schema_bytes": 1629,
+      "result_bytes": 1502
+    },
+    "calculate_service_workload": {
+      "input_schema_bytes": 248,
+      "output_schema_bytes": 2397,
+      "result_bytes": 1225
+    },
+    "write_service_digest": {
+      "input_schema_bytes": 415,
+      "output_schema_bytes": 897,
+      "result_bytes": 532
+    }
+  },
+  "all_referenced_check_logs_and_junit_exist": true,
+  "retained_five_sdk_tool_and_report_proofs_verified": true,
+  "no_owned_background_work": true,
+  "no_phase2_implementation": true
+}

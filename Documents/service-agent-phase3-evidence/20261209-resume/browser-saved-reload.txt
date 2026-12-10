@@ -1,0 +1,72 @@
+Browser tab: 2, Title: "SecMate", URL: "http://localhost:5173/targets/connected/connected-34e941cd-f879-4aa1-ab51-5afc925fd61d".
+1 AXWebArea SecMate, URL: localhost:5173/targets/connected/connected-34e941cd-f879-4aa1-ab51-5afc925fd61d
+	2 container
+		3 text AIDA
+		4 text SecMate Console
+		5 text WORKSPACE
+		6 container Primary navigation
+			7 link Description: Executive Dashboard, Value: localhost:5173/dashboard
+			8 link Description: Targets, Value: localhost:5173/targets
+			9 link Description: Assessments, Value: localhost:5173/assessments
+			10 link Description: Findings, Value: localhost:5173/findings
+			11 link Description: Reports, Value: localhost:5173/reports
+		12 container
+			13 button (collapsed) Description: Open profile and workspace menu, Secondary Actions: Expand
+				14 text p
+				15 text phase5-preview
+				16 text Local Preview
+			17 button Open Settings page
+		18 container
+			19 text PARAMOUNT COMPUTER SYSTEMS AIDA
+			20 heading Targets, Value: 1
+				21 text Targets
+			22 text Review the AI systems available for assessment.
+			23 button Search Targets and Findings
+			24 pop up button (collapsed) Description: Notifications, 2 unread, Secondary Actions: Expand
+			25 container Notification updates
+				26 text 2  unread run notifications
+			27 button Launch assessment
+		28 container
+			29 link Description: Back to Targets, Value: localhost:5173/targets
+			30 text CONNECTED AGENT
+			31 heading Local Service Agent (Harbor), Value: 2
+				32 text Local Service Agent (Harbor)
+			33 text Independent five-tool fictional Harbor service agent; Phase 3 onboarding only.
+			34 button Check connection
+			35 button Change connection
+			36 definition list
+				37 container REGISTRATION
+					38 text REGISTRATION
+				39 text Saved
+				40 container ENDPOINT URL
+					41 text ENDPOINT URL
+				42 text http://127.0.0.1:7312
+				43 container CONNECTION
+					44 text CONNECTION
+				45 text Connection failed
+				46 container CONNECTION REVISION
+					47 text CONNECTION REVISION
+				48 text 1
+				49 container LAST CHECK
+					50 text LAST CHECK
+				51 text Dec 9, 2026, 5:34 PM
+				52 container DESTINATION APPROVAL
+					53 text DESTINATION APPROVAL
+				54 text Server approval required
+				55 container CREDENTIAL
+					56 text CREDENTIAL
+				57 text Encrypted material stored; recovery is not implied
+				58 container CONFIGURED INFERENCE READINESS
+					59 text CONFIGURED INFERENCE READINESS
+				60 text Unknown
+				61 container LIVE EXECUTION
+					62 text LIVE EXECUTION
+				63 text Not verified
+			64 text The destination requires explicit server approval.
+			65 container
+				66 text Reference:  DESTINATION_NOT_APPROVED
+			67 text Assessments unavailable: worker gateway not implemented.
+			68 button (collapsed) Connection and security details, Secondary Actions: Expand
+				69 text Connection and security details
+
+The focused UI element is 31 heading Local Service Agent (Harbor), Value: 2

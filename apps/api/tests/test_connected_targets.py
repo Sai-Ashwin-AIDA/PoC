@@ -8,9 +8,10 @@ from fastapi.testclient import TestClient
 import httpx
 import pytest
 
-from phase2_fixtures import metadata, metadata_response, network_forbidden
+from phase2_fixtures import inventory_metadata, metadata, metadata_response, network_forbidden, service_metadata
 from test_connected_target_store import FakeProtector
 from secmate_api import main
+from secmate_api.connected_assessment_capability import CapabilitySnapshot, ConnectedExecutionGuard
 from secmate_api.connected_target_contracts import CreateTarget, RegistryError, ReplaceConnection
 from secmate_api.connected_targets import ConnectedTargets, make_router
 from secmate_api.target_connection import DestinationPolicy, MetadataClient
@@ -86,6 +87,50 @@ def test_safe_save_first_read_check_change_flow(setup, tmp_path, caplog):
     assert evidence.read_bytes() == b"harmless preserved evidence"
     assert TOKEN not in caplog.text
     assert all(TOKEN.encode() not in p.read_bytes() for p in service.store.directory.iterdir() if p.is_file())
+
+
+@pytest.mark.parametrize("factory,endpoint", [
+    (inventory_metadata, "http://127.0.0.1:7311"),
+    (service_metadata, "http://127.0.0.1:7312"),
+])
+def test_legacy_read_only_kind_registers_and_checks_without_execution_compatibility(tmp_path, monkeypatch, factory, endpoint):
+    def forbidden(*args, **kwargs):
+        pytest.fail("Unexpected runtime/network integration")
+    monkeypatch.setattr("socket.getaddrinfo", forbidden)
+    monkeypatch.setattr("socket.create_connection", forbidden)
+    reported = factory()
+
+    def handler(request):
+        assert request.method == "GET" and request.url.path == "/v1/metadata"
+        return metadata_response(reported)
+
+    guard = ConnectedExecutionGuard(tmp_path / "worker/active.lock")
+    guard.set_snapshot(CapabilitySnapshot(
+        gateway_available=True, worker_available=True, models_configured=True,
+    ))
+    service = ConnectedTargets(
+        tmp_path / "registry", protector=FakeProtector(),
+        policy=DestinationPolicy(json.dumps([endpoint])),
+        client=MetadataClient(lambda *_: httpx.MockTransport(handler)),
+        execution_guard=guard,
+    )
+    app = FastAPI()
+    app.include_router(make_router(service, main._require_local_confirmed_request))
+    client = TestClient(app)
+
+    saved = create(client, endpoint)
+    assert saved.status_code == 201
+    target = saved.json()
+    assert target["connection_status"] == "NOT_CHECKED"
+
+    checked = client.post(f"{BASE}/{target['id']}/connection-check", headers=HEADERS)
+    assert checked.status_code == 200
+    body = checked.json()
+    assert body["connection_status"] == "CONNECTED"
+    assert body["contract_version"] == "secmate-agent-http-v1"
+    assert body["metadata"]["agent_kind"] == reported["agent_kind"]
+    assert body["execution_support"] == "WORKER_GATEWAY_NOT_IMPLEMENTED"
+    assert not body["selectable"] and not body["assessment_ready"]
 
 
 @pytest.mark.parametrize("headers", [{}, {"X-SecMate-Local-Run": "confirmed", "Origin": "http://localhost:5173.evil"},

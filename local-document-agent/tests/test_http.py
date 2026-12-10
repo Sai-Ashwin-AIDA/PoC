@@ -204,7 +204,7 @@ def test_entrypoint_startup_configuration_and_safe_errors(tmp_path, monkeypatch,
     def run(app, **kwargs):
         seen.append(kwargs)
         assert app.state.runs.runs == {}
-        assert not app.state.runs.settings.readiness().ready
+        assert not app.state.runs.metadata().readiness.ready
     monkeypatch.setattr(uvicorn, "run", run)
     assert http_cli.main(["--app-root", str(tmp_path)]) == 0
     assert seen[0]["host"] == "127.0.0.1" and seen[0]["port"] == 7310

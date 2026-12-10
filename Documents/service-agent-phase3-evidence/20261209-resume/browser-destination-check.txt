@@ -1,0 +1,10 @@
+Browser tab: 2, Title: "SecMate", URL: "http://localhost:5173/targets/connected/connected-34e941cd-f879-4aa1-ab51-5afc925fd61d".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 29
++			66 text Connection check completed. Review the connection status below. CONNECTED AGENT
+~				44 text Connection failed
+~				50 text Dec 9, 2026, 5:34 PM
++			67 text The destination requires explicit server approval.
++			68 container
++				69 text Reference:  DESTINATION_NOT_APPROVED
+The focused UI element is 0 AXWebArea SecMate, URL: localhost:5173/targets/connected/connected-34e941cd-f879-4aa1-ab51-5afc925fd61d

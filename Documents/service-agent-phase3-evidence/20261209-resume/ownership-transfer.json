@@ -1,0 +1,20 @@
+{
+  "approved": true,
+  "reference": "Human reply: Approve this policy and accept listener ownership after verification",
+  "processes": [
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/service-session2/service-owner.json",
+      "launcher_pid": 32744,
+      "state": "running",
+      "owner": "operator \u2014 explicit human acceptance after verified Phase3 readiness"
+    },
+    {
+      "path": "Documents/service-agent-phase3-evidence/20261209-resume/group-owner.json",
+      "launcher_pid": 25340,
+      "state": "running",
+      "owner": "operator \u2014 explicit human acceptance after verified Phase3 readiness"
+    }
+  ],
+  "active_builder_owned_work": [],
+  "target_runs": 0
+}

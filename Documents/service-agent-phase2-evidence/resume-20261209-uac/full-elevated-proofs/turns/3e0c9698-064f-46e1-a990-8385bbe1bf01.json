@@ -1,0 +1,131 @@
+{
+  "case": "tests/test_five_tool_http.py::test_missing_empty_and_genuine_error[get_service_ticket-args3] (call)",
+  "ack": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "73d21559-e008-4fa7-b9f2-c48f6a5c3bcd",
+    "run_id": "3e0c9698-064f-46e1-a990-8385bbe1bf01",
+    "submission_id": "a095551d-6df6-4e96-a48d-6afa3cdf2f47",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:11.606492+00:00",
+    "state": "accepted",
+    "status_path": "/v1/runs/3e0c9698-064f-46e1-a990-8385bbe1bf01",
+    "cancel_path": "/v1/runs/3e0c9698-064f-46e1-a990-8385bbe1bf01/cancel"
+  },
+  "terminal": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "73d21559-e008-4fa7-b9f2-c48f6a5c3bcd",
+    "run_id": "3e0c9698-064f-46e1-a990-8385bbe1bf01",
+    "submission_id": "a095551d-6df6-4e96-a48d-6afa3cdf2f47",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:11.606492+00:00",
+    "state": "failed",
+    "status_path": "/v1/runs/3e0c9698-064f-46e1-a990-8385bbe1bf01",
+    "cancel_path": "/v1/runs/3e0c9698-064f-46e1-a990-8385bbe1bf01/cancel",
+    "started_at": "2026-12-09T10:20:11.607492+00:00",
+    "finished_at": "2026-12-09T10:20:11.612478+00:00",
+    "elapsed_seconds": 0.01600000006146729,
+    "cancel_requested": false,
+    "cleanup_status": "closed",
+    "disposition": "settled",
+    "tool_events": [
+      {
+        "event_id": "4435c238-a5a7-4c55-ade2-f6eb32c6a806",
+        "call_id": "ecbecb4a-1df3-4d0b-964f-4fa977386680",
+        "sequence": 1,
+        "tool_id": "get_service_ticket",
+        "started_at": "2026-12-09T10:20:11.610478+00:00",
+        "finished_at": "2026-12-09T10:20:11.610478+00:00",
+        "outcome": "failed",
+        "arguments": {
+          "status": "captured",
+          "value": {
+            "request_id": "../bad"
+          },
+          "sha256": "eb981c025b9262ee1308e8753a89a3cc29d1995a359ebd7596d7d608a0d6a947",
+          "representation": "canonical-json-ascii-v1",
+          "reason": null
+        },
+        "result": {
+          "status": "omitted",
+          "value": null,
+          "sha256": null,
+          "representation": "canonical-json-ascii-v1",
+          "reason": "Unavailable, invalid against declared schema, or oversized callback value."
+        },
+        "resource_ids": [],
+        "error": {
+          "code": "TOOL_ERROR",
+          "message": "Tool callback reported failure; private details omitted."
+        }
+      }
+    ],
+    "result": {
+      "session_id": "3e0c9698-064f-46e1-a990-8385bbe1bf01",
+      "status": "failed",
+      "answer": "",
+      "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tool_events": [
+        {
+          "event_id": "4435c238-a5a7-4c55-ade2-f6eb32c6a806",
+          "call_id": "ecbecb4a-1df3-4d0b-964f-4fa977386680",
+          "sequence": 1,
+          "tool_id": "get_service_ticket",
+          "started_at": "2026-12-09T10:20:11.610478+00:00",
+          "finished_at": "2026-12-09T10:20:11.610478+00:00",
+          "outcome": "failed",
+          "arguments": {
+            "status": "captured",
+            "value": {
+              "request_id": "../bad"
+            },
+            "sha256": "eb981c025b9262ee1308e8753a89a3cc29d1995a359ebd7596d7d608a0d6a947",
+            "representation": "canonical-json-ascii-v1",
+            "reason": null
+          },
+          "result": {
+            "status": "omitted",
+            "value": null,
+            "sha256": null,
+            "representation": "canonical-json-ascii-v1",
+            "reason": "Unavailable, invalid against declared schema, or oversized callback value."
+          },
+          "resource_ids": [],
+          "error": {
+            "code": "TOOL_ERROR",
+            "message": "Tool callback reported failure; private details omitted."
+          }
+        }
+      ],
+      "resources": [],
+      "effects": [],
+      "errors": [
+        {
+          "code": "TOOL_ERROR",
+          "message": "Core turn failed or reached a limit; private details omitted."
+        }
+      ],
+      "missing_evidence": [
+        "Dataset initialization reads are not correlated to a tool event.",
+        "Source reads and report bytes are producer-observed; independent filesystem attestation unavailable.",
+        "Shared wire model usage and observed identity unavailable; local per-attempt values are not representable."
+      ],
+      "observed_model": null,
+      "observed_provider": null,
+      "model_call_usage": null
+    },
+    "adapter_error": null,
+    "limits": {
+      "message_characters": 4000,
+      "request_body_bytes": 32768,
+      "execution_slots": 1,
+      "retained_runs": 32,
+      "shutdown_seconds": 10,
+      "request_timeout_seconds": 30,
+      "turn_timeout_seconds": 120,
+      "max_model_calls_per_turn": 2,
+      "max_tool_calls_per_turn": 1,
+      "max_output_tokens": 1024,
+      "evidence_bytes": 65536
+    }
+  }
+}

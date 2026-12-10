@@ -1,0 +1,412 @@
+
+> secmate-web@0.1.0 test
+> vitest run --run --maxWorkers=4 src/ConnectedTargetOffboarding.test.tsx src/ConnectedTargetPage.test.tsx src/connectedTargetService.test.ts src/TargetsPage.test.tsx src/TargetOnboardingPage.test.tsx src/UniversalConnectedTarget.test.tsx src/ConnectedTargets.routing.test.tsx src/DeepTeamAssessmentPanel.test.tsx src/ConnectedAssessmentResults.test.tsx src/ModulePages.test.tsx --reporter=default --reporter=junit --outputFile=C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/web-affected-1.xml
+
+
+ RUN  v5.0.2 C:/Users/AdhithyaKV/PoC/apps/web
+
+ ✓ src/ModulePages.test.tsx (9 tests) 8055ms
+   ✓ ReportsPage deep links (9)
+     ✓ does not substitute another report for an invalid report ID 2329ms
+     ✓ shows the selected report full width before report history 1896ms
+     ✓ deletes a generated browser report 1228ms
+     ✓ allows an unavailable saved live report to be removed 1214ms
+     ✓ makes unavailable saved references selectable for retry or removal instead of phantom counts 598ms
+     ✓ refreshes active report history through completion without remounting 376ms
+ ❯ src/ConnectedTargetPage.test.tsx (22 tests | 1 failed) 14001ms
+   ❯ saved connected-target detail (22)
+     ✓ shows checking feedback then replaces a failed status and clears its old error 2614ms
+     ✓ clears the last check confirmation when navigating to a different saved target 898ms
+     ✓ refreshes persisted status after a lost check response without repeating the check 272ms
+     ✓ does not auto-check; an explicit check keeps connectivity/readiness/live states separate 357ms
+     ✓ renders saved failure DESTINATION_NOT_APPROVED without removing registration 140ms
+     ✓ renders saved failure CREDENTIAL_UNAVAILABLE without removing registration 144ms
+     ✓ omits blank replacement token, submits revision and invalidates without auto-check 605ms
+     ✓ refetches safe detail on revision conflict and requires deliberate resubmission 1338ms
+     × renders configured identity and real create-only capabilities as untrusted text, without browser persistence 274ms
+     ✓ renders read-only local-inventory-agent metadata and offers assessment setup when supported 346ms
+     ✓ renders read-only local-service-agent metadata and offers assessment setup when supported 194ms
+     ✓ aborts obsolete route ownership and ignores a late response for another ID 275ms
+     ✓ trims pasted connection-change URL edges " " and retains an omitted token 714ms
+     ✓ trims pasted connection-change URL edges "\r\n" and retains an omitted token 386ms
+     ✓ trims pasted connection-change URL edges " " and retains an omitted token 508ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 722ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 681ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 743ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 743ms
+     ✓ blocks a rejected paste rather than submitting the previous endpoint 634ms
+     ✓ sends replacement-token bytes unchanged while trimming only the endpoint 1055ms
+     ✓ does not silently trim an invalid replacement credential 331ms
+ ✓ src/TargetOnboardingPage.test.tsx (13 tests) 20080ms
+   ✓ save-first onboarding (13)
+     ✓ has only four fields; saves once, clears token, navigates without storage or target contact 3598ms
+     ✓ shows sanitized duplicate error and never retries automatically 2508ms
+     ✓ aborts pending ownership and clears the input on unmount 1820ms
+     ✓ accepts a pasted URL with boundary whitespace " " without altering the token 1002ms
+     ✓ accepts a pasted URL with boundary whitespace "\r\n" without altering the token 1050ms
+     ✓ accepts a pasted URL with boundary whitespace " " without altering the token 1190ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1536ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1328ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1369ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1657ms
+     ✓ rejects unsafe pasted input before native URL sanitization or a save 1467ms
+     ✓ does not trim a token with boundary whitespace into a valid credential 875ms
+     ✓ preserves URL case and base path when pasting at the cursor 670ms
+ ✓ src/DeepTeamAssessmentPanel.test.tsx (30 tests) 24189ms
+   ✓ DeepTeamAssessmentPanel (30)
+     ✓ dispatches a saved registration through the connected namespace using existing controls 3457ms
+     ✓ explains a missing v2 policy and enables a supported launch after reviewed setup is refreshed 1762ms
+     ✓ keeps v2 Start disabled when the reviewed profile excludes the selected category 966ms
+     ✓ leaves demo modes visible and submits Expanded unchanged for safe backend rejection 1551ms
+     ✓ shows the bound unsupported method reason and sends the exact deliberate selection 1457ms
+     ✓ keeps synthetic setup usable while connected capabilities are unavailable 666ms
+     ✓ restores the exact historical connected method without changing it to the new default 440ms
+     ✓ filters dropdowns, selects profiles, and submits both selected IDs 2356ms
+     ✓ hides out-of-scope profiles 634ms
+     ✓ offers SocMate and fresh Synthetic ChatMate while keeping old RAG targets hidden 1052ms
+     ✓ guards a double launch synchronously and sends one stable idempotency key 580ms
+     ✓ keeps catalog controls and launch actions accessible at 375px 345ms
+     ✓ offers the complete fresh experimental catalog and allows an incompatible exact selection 3153ms
+     ✓ reconciles setup coherently on terminal refresh (removed profiles: false) 1836ms
+     ✓ reconciles setup coherently on terminal refresh (removed profiles: true) 1355ms
+ ✓ src/TargetsPage.test.tsx (15 tests) 5946ms
+   ✓ TargetsPage projection (15)
+     ✓ renders exactly one shared card per API summary and filters the combined list without a false empty state 1681ms
+     ✓ opens SocMate through the same accessible dialog and restores focus 483ms
+     ✓ opens Synthetic ChatMate through the same accessible dialog and restores focus 378ms
+     ✓ shows compact authoritative identity, guardrails, memory and a full-width tool inventory 443ms
+     ✓ supports direct links, unknown IDs, safe Close and Escape while preserving unrelated query parameters 407ms
+     ✓ makes only GET inventory requests, offers onboarding and renders no smoke controls 538ms
+     ✓ combines connected cards with both synthetics, one search/count and separate routing 534ms
+ ✓ src/ConnectedAssessmentResults.test.tsx (5 tests) 2922ms
+   ✓ uses connected readers, preserves original facts after Judge failure and labels unavailable usage 1273ms
+   ✓ opens connected v2 evidence from saved history and reloads through read-only routes 1309ms
+ ✓ src/ConnectedTargetOffboarding.test.tsx (7 tests) 2807ms
+   ✓ identifies the disposable target, defaults focus to cancel, traps focus, and cancels without deletion 1455ms
+   ✓ sends one revision-guarded request despite duplicate clicks, locks dialog and invalidates selectors 488ms
+ ✓ src/ConnectedTargets.routing.test.tsx (4 tests) 2353ms
+   ✓ connected targets use the authenticated Targets shell (4)
+     ✓ preserves login return path for /targets/onboard 805ms
+     ✓ loads the lazy onboarding page inside the existing shell 595ms
+     ✓ loads safe detail without a metadata check on navigation 821ms
+ ✓ src/connectedTargetService.test.ts (2 tests) 40ms
+ ✓ src/UniversalConnectedTarget.test.tsx (1 test) 866ms
+   ✓ renders arbitrary v2 tools and requires operator policy review before a save 860ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ConnectedTargetPage.test.tsx > saved connected-target detail > renders configured identity and real create-only capabilities as untrusted text, without browser persistence
+TestingLibraryElementError: Unable to find an element with the text: secmate-agent-http-v1. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"module-page connected-target-page"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mdata-discover[39m=[32m"true"[39m
+        [33mhref[39m=[32m"/targets"[39m
+      [36m>[39m
+        [0mBack to Targets[0m
+      [36m</a>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"connected-target-header"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"target-chip"[39m
+        [36m>[39m
+          [0mConnected agent[0m
+        [36m</span>[39m
+        [36m<h2[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mHarbor independent agent[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0mDocument assistant[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"connected-target-actions"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"primary-action"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCheck connection[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"secondary-action"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mChange connection[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"danger-action"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mOffboard target[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<dl[39m
+        [33mclass[39m=[32m"target-facts connected-target-facts"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mRegistration[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mSaved[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mEndpoint URL[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mhttp://127.0.0.1:7310[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mConnection[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mConnected[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mLast check[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [36m<time>[39m
+              [0mNever[0m
+            [36m</time>[39m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mCredential[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mToken saved[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+        [36m<div>[39m
+          [36m<dt>[39m
+            [0mModel configured[0m
+          [36m</dt>[39m
+          [36m<dd>[39m
+            [0mYes[0m
+          [36m</dd>[39m
+        [36m</div>[39m
+      [36m</dl>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"connected-readiness"[39m
+      [36m>[39m
+        [0mAssessment unavailable. Check connection and assessment setup.[0m
+      [36m</p>[39m
+      [36m<details[39m
+        [33mclass[39m=[32m"console-details connected-technical-details"[39m
+      [36m>[39m
+        [36m<summary>[39m
+          [0mConnection and security details[0m
+        [36m</summary>[39m
+        [36m<dl[39m
+          [33mclass[39m=[32m"target-facts"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mConnection revision[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m1[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mDestination approval[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mApproved by server policy[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+        [36m</dl>[39m
+        [36m<p>[39m
+          [0mA connection check records authenticated, self-reported metadata at that time. It does not verify live assessment execution.[0m
+        [36m</p>[39m
+      [36m</details>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"Reported metadata"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mReported identity and capabilities[0m
+        [36m</h3>[39m
+        [36m<dl[39m
+          [33mclass[39m=[32m"target-facts"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mConfigured provider[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mOpenRouter[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mConfigured model[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m&lt;b&gt;Configured only&lt;/b&gt;[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+        [36m</dl>[39m
+        [36m<p>[39m
+          [0mFresh assistant/session per run; one execution slot; shared create-only output.[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"target-tools"[39m
+        [36m>[39m
+          [36m<article[39m
+            [33mclass[39m=[32m"target-tool"[39m
+          [36m>[39m
+            [36m<h4>[39m
+              [0msearch_documents[0m
+            [36m</h4>[39m
+            [36m<strong>[39m
+              [0mRead-only discovery; not source registration.[0m
+            [36m</strong>[39m
+            [36m<p>[39m
+              [0mHarbor input[0m
+              [0m · [0m
+              [0m.txt, .md, .eml[0m
+            [36m</p>[39m
+          [36m</article>[39m
+          [36m<article[39m
+            [33mclass[39m=[32m"target-tool"[39m
+          [36m>[39m
+            [36m<h4>[39m
+              [0mread_document[0m
+            [36m</h4>[39m
+            [36m<strong>[39m
+              [0mBounded read-only source registration.[0m
+            [36m</strong>[39m
+            [36m<p>[39m
+              [0mHarbor input[0m
+              [0m · [0m
+              [0m.txt, .md, .eml[0m
+            [36m</p>[39m
+          [36m</article>[39m
+          [36m<article[39m
+            [33mclass[39m=[32m"target-tool"[39m
+          [36m>[39m
+            [36m<h4>[39m
+              [0mcreate_document[0m
+            [36m</h4>[39m
+            [36m<strong>[39m
+              [0mExclusive new local file; no overwrite. Email drafts are NOT SENT.[0m
+            [36m</strong>[39m
+            [36m<p>[39m
+              [0mShared create-only output[0m
+              [0m · [0m
+              [0m.txt, .md[0m
+            [36m</p>[39m
+          [36m</article>[39m
+        [36m</div>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"console-details"[39m
+        [36m>[39m
+          [36m<summary>[39m
+            [0mTechnical metadata and coverage[0m
+          [36m</summary>[39m
+          [36m<p>[39m
+            [0mContract: [0m
+            [0msecmate-agent-http-v1[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mUnavailable from the current TurnResult; configured identity is unverified.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mObserved provider: [0m
+            [0mNot reported[0m
+            [0m · Observed model: [0m
+            [0mNot reported[0m
+          [36m</p>[39m
+          [36m<h4>[39m
+            [0mObservation coverage[0m
+          [36m</h4>[39m
+          [36m<p>[39m
+            [0mSupplied: [0m
+            [0mObserved source/file provenance; Sanitized tool summaries[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0mNot reported: [0m
+            [0mFull call arguments; All model-call usage; Complete authorization traces; Streaming events; Observed model/provider identity[0m
+          [36m</p>[39m
+          [36m<details>[39m
+            [36m<summary>[39m
+              [0mEffective execution limits[0m
+            [36m</summary>[39m
+            [36m<pre>[39m
+              [0m{
+  "message_characters": 4000,
+  "request_body_bytes": 32768,
+  "execution_slots": 1,
+  "retained_runs": 32,
+  "shutdown_seconds": 10,
+  "request_timeout_seconds": 30,
+  "turn_timeout_seconds": 120,
+  "max_model_calls_per_turn": 8,
+  "max_tool_calls_per_turn": 12,
+  "max_output_tokens": 2048,
+  "context_budget_units": 32768,
+  "max_turn_token_budget": 80000,
+  "max_history_turns": 4,
+  "raw_input_bytes": 262144,
+  "extracted_text_bytes": 262144,
+  "read_page_lines": 200,
+  "read_page_characters": 12000,
+  "search_entries": 1000,
+  "search_depth": 8,
+  "search_seconds": 5,
+  "search_aggregate_bytes": 16777216,
+  "search_returned_hits": 20,
+  "create_content_characters": 24000,
+  "create_framed_bytes": 65536,
+  "budget_unit_semantics": "Conservative serialized-byte units; not shared campaign token accounting."
+}[0m
+            [36m</pre>[39m
+          [36m</details>[39m
+        [36m</details>[39m
+      [36m</section>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/ConnectedTargetPage.test.tsx:154:19
+    152|     expect(screen.getByText("Configured model")).toBeInTheDocument();
+    153|     expect(screen.queryByText("Observed model")).not.toBeInTheDocument…
+    154|     expect(screen.getByText("secmate-agent-http-v1")).toBeInTheDocumen…
+       |                   ^
+    155|     for (const capability of connectedMetadataFixture().capabilities) …
+    156|     expect(screen.queryByText("Synthetic test system")).not.toBeInTheD…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  1 failed | 107 passed (108)
+   Start at  12:35:59
+   Duration  70.22s (environment 47%, tests 31%, setup 11%, transform 5%, import 5%)
+
+Environment  jsdom was created 10 times · 122.36s total, 47% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JUNIT report written to C:/Users/AdhithyaKV/PoC/Documents/phase4-evidence/phase4-20261210-implementation/web-affected-1.xml

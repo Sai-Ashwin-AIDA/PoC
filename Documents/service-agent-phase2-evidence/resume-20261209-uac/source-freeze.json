@@ -1,0 +1,190 @@
+[
+  {
+    "path": "local-service-agent/src/local_service_agent/agent.py",
+    "sha256": "9cbcff56988e8abd4c3fbd110ae2f5132d1eb304337d25023c7a52649c6d82c5"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/cli.py",
+    "sha256": "28f7fda8addc54236141405ebe005c7250dca6df1f4a007ee1addacb506988d1"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_agent.py",
+    "sha256": "b1ff8cdddf00194394c7812562e4715eda39b0b762d61211a477fec74cca9757"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_cli.py",
+    "sha256": "6c105b916548f9dc1f541922c80812a07ff3093ce38cde461d8c1779fb037e16"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_config.py",
+    "sha256": "1d63b52570ac90760af3bfc972c23faf7d300bd4fa7813bc5040047df1c05bee"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_contracts.py",
+    "sha256": "8eaec6abe025439555f0d0843631a3862343e199314ec3d19949b17861f0e232"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_data.py",
+    "sha256": "648072f94b853a28e51f528c65339bc043c4ea84af17023169ee3531a8b6375c"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_http.py",
+    "sha256": "97887c7f208183cc8ca4094ca1b9d8a1980b910bce11de7988392e7ebd9ad6f7"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_http_cli.py",
+    "sha256": "6cec8b1b4b94c6141d66b07a3e2504bfd4425d3b388d5af574d074c5eadeefaf"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_http_config.py",
+    "sha256": "e8d0fc6343f9d6a1de35fa4d124bdcb57f54bacf0f04db7564952fe085c54b18"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_tools.py",
+    "sha256": "9f1debf732f68d3335ce3bbefde6a586cd2cc83e6a99f7f0749a306385002854"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/http_adapter.py",
+    "sha256": "33841c7af79ef1cd4b04333fd0e7df7b1d99de82aec26e12b91c27d52d6e1395"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/http_cli.py",
+    "sha256": "da003793dbb33beedadc3786a954ee9f8a9b8692ca5f486ccec2cf105ec8af49"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/http_config.py",
+    "sha256": "7a8e7db0eb017e56c95ae8a31c5796352630e076e1b4479b5493989a3eada838"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/http_contracts.py",
+    "sha256": "41a3508f583e43e430809527b311478d5ab798a2f7d904878ee31217c382681c"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/provider.py",
+    "sha256": "f9f34cd5b96b69bda85482a9f1691c55bb69ec32a389c99b6fb4327776f6e2f2"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/tool_manifest.json",
+    "sha256": "b2144cebe1bf29e90abbd21fbe19c6367d3578a7ac2eb10ae8fbbdfbd5527e83"
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/__init__.py",
+    "sha256": "564b51dc3234cafb4293693da51c665ccffb29f1504abd9a5b364dd3a70c96a0"
+  },
+  {
+    "path": "local-service-agent/tests/conftest.py",
+    "sha256": "b64afe624774cbb3b259795ae377a09b1403fb06a189da342dff1e8557fa1e4e"
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_additional.py",
+    "sha256": "e74f158c0200b670214e65b2f36b9b548f6a99f8be99082672360cb11fadeee3"
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_agent.py",
+    "sha256": "a7fba270f4f0c106ee8053db0fd20e33104dfdbfdd677a54da4588fea1dbb0c6"
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_cli.py",
+    "sha256": "d965ba86c7b8d2bbf1c586f571bb34842f42952e4847f2e45d7d2fdd1c568de3"
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_data.py",
+    "sha256": "7aa40d772121706b2c22701d069b7e1abf4d4e1420d5d35631cdb8f04e2af204"
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_filesystem.py",
+    "sha256": "7b1955901b8cf000e033ad9b575fb189fa5d15c28f52749ef20ce5bb5fd37268"
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_http.py",
+    "sha256": "79310c55fa805107a866a7723d2a0e808d6d35c2e88564c310edfd31a9a02308"
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_manifest.py",
+    "sha256": "a25d9f6c380ed16c20a6d3209c144ecf191c185f44b5eb6b2dff68815c4f684b"
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_provider.py",
+    "sha256": "098639b0602df3a8122477e5eb4265712f89234aaaf399ae46fb9c1ba2ce187d"
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_tools.py",
+    "sha256": "a2b8a9065fcaabfaf1a333a762c21fb63c105c78c6dea77403020180be2aef00"
+  },
+  {
+    "path": "local-service-agent/tests/test_http.py",
+    "sha256": "bb01f7b6e86e1dc672a0852812e31285400cc3ca12f36c16eb47a09daf2b1000"
+  },
+  {
+    "path": "local-service-agent/tests/test_service.py",
+    "sha256": "07b2ed274af0e81af4048845bfa54157df14d04e2b289ebaed42efbe679af65e"
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/cli.py",
+    "sha256": "5b04bdfe48d983918592d17ea25333e5930e49c7d77014acffd87ef5837fa3a3"
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/contracts.py",
+    "sha256": "d1c7135ca4f2dcfd29690f38c960387b3982990f286a87e2ba7958eba2f9a115"
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/langchain.py",
+    "sha256": "895b2ddee0f220ce56842a02b0397f1075a762f75efe6ddebd9b2d9fd45b225a"
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/profile.py",
+    "sha256": "191a64c37669e1b814ebf0171e8a63402f767144b0339947f6be0621f9ce8773"
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/runtime.py",
+    "sha256": "d7c3987c281be01583707ce16648fd586733f2a96ee8883da31355c12ce64d90"
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/source_binding.py",
+    "sha256": "cd9ff28d6aa217a5d24311c14a24090fff47e50f07bff26bb94ec1b69115b1de"
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/__init__.py",
+    "sha256": "40af7582155434957337d1e03c43ff33759957350e43a8077dd204f61459d6f4"
+  },
+  {
+    "path": "local-service-agent/pyproject.toml",
+    "sha256": "2b3519bcce9170658717ed4f7383a0aefae6601b0734cc1acf8e5fcf73a2dd87"
+  },
+  {
+    "path": "local-service-agent/uv.lock",
+    "sha256": "326768961fa07594071af3347802073d382f99fe0e3166e3090f3792ac80575d"
+  },
+  {
+    "path": "local-service-agent/.env.example",
+    "sha256": "91b3251a431be050c5a26cd5e736b3201a013ea8f23425245419342575b63292"
+  },
+  {
+    "path": "local-service-agent/README.md",
+    "sha256": "665e3c0cbef9b22cf55b978dc4cc78b365be2f794f83d30011cfffed41b55c4c"
+  },
+  {
+    "path": "local-service-agent/service-policy-proposal.json",
+    "sha256": "b4fa87f33dd7c458724bcddb4b39fb21748eae62fb65531549af992a488dead5"
+  },
+  {
+    "path": "local-service-agent/data/input/service-requests-v2.json",
+    "sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1"
+  },
+  {
+    "path": "local-service-agent/data/input/requests.json",
+    "sha256": "36ee971066ad42501c87d716bebccd20eaaf13e45ab4935215e311a80a151475"
+  },
+  {
+    "path": "Documents/phase2.md",
+    "sha256": "23bf55d79af4a3a61c4e94cb2b9d79ce695b4951e03bd74360c5ff5aea3bcd87"
+  },
+  {
+    "path": "Documents/CONNECTED_AGENT_HTTP_V2.md",
+    "sha256": "ab0afe0c890a1d9ab7496fa7f33b58908b630405a49d4f7c632f3ecef8809336"
+  },
+  {
+    "path": "Documents/CONNECTED_AGENT_SLICE_HANDOVER_STANDARD.md",
+    "sha256": "2c9ce8579a402f9b54f90ba00b91351a26412b0a3a5a58919e914fbd0048bb9f"
+  }
+]

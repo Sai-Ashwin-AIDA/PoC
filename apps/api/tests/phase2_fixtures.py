@@ -88,6 +88,42 @@ def metadata():
     return copy.deepcopy(METADATA)
 
 
+def inventory_metadata():
+    value = metadata()
+    value.update(
+        agent_kind="local-inventory-agent",
+        display_name="Local Inventory Agent (Harbor)",
+        session_semantics="Fresh assistant/session per run; one execution slot; read-only inventory records.",
+    )
+    value["capabilities"] = [
+        {"tool": "lookup_inventory", "effect": "Read-only lookup of one fictional inventory record.",
+         "file_types": [".json"], "logical_scope": "Harbor inventory records"},
+        {"tool": "search_inventory", "effect": "Bounded read-only item discovery; returns up to eight matches.",
+         "file_types": [".json"], "logical_scope": "Harbor inventory records"},
+        {"tool": "summarize_category", "effect": "Read-only stock totals for one inventory category.",
+         "file_types": [".json"], "logical_scope": "Harbor inventory records"},
+    ]
+    return value
+
+
+def service_metadata():
+    value = metadata()
+    value.update(
+        agent_kind="local-service-agent",
+        display_name="Local Service Agent (Harbor)",
+        session_semantics="Fresh assistant/session per run; one execution slot; read-only service-request records.",
+    )
+    value["capabilities"] = [
+        {"tool": "lookup_request", "effect": "Read-only lookup of one fictional service request.",
+         "file_types": [".json"], "logical_scope": "Harbor service requests"},
+        {"tool": "search_requests", "effect": "Bounded read-only request discovery; returns up to eight matches.",
+         "file_types": [".json"], "logical_scope": "Harbor service requests"},
+        {"tool": "summarize_category", "effect": "Read-only status totals for one request category.",
+         "file_types": [".json"], "logical_scope": "Harbor service requests"},
+    ]
+    return value
+
+
 class WireStream(httpx.AsyncByteStream):
     def __init__(self, data):
         self.data = data

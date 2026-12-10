@@ -1,0 +1,28 @@
+[
+  {
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+    "command": [
+      "npm.cmd",
+      "test",
+      "--",
+      "--run",
+      "--maxWorkers=4"
+    ],
+    "started_at": "2026-12-08T06:34:21.309338+00:00",
+    "exit": 0,
+    "seconds": 98.308,
+    "log": "Documents\\universal-agent-evidence\\web-1.log"
+  },
+  {
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+    "command": [
+      "npm.cmd",
+      "run",
+      "build"
+    ],
+    "started_at": "2026-12-08T06:35:59.618144+00:00",
+    "exit": 0,
+    "seconds": 4.197,
+    "log": "Documents\\universal-agent-evidence\\web-2.log"
+  }
+]

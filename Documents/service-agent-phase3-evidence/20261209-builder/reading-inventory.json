@@ -1,0 +1,5528 @@
+[
+  {
+    "path": "26th.md",
+    "bytes": 6055,
+    "lines": 154,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/CHATMATE-ADAPTER-INTEGRATION-HANDOFF.md",
+    "bytes": 38326,
+    "lines": 593,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/CHATMATE-DEMO-ACCEPTANCE.md",
+    "bytes": 3279,
+    "lines": 51,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/CHATMATE-WORKFLOW-PRODUCT-INTEGRATION.md",
+    "bytes": 12542,
+    "lines": 205,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/CONNECTED_AGENT_HTTP_V2.md",
+    "bytes": 8903,
+    "lines": 141,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/CONNECTED_AGENT_PROJECT_STATUS_2026-12-09.md",
+    "bytes": 4834,
+    "lines": 80,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/CONNECTED_AGENT_SLICE_HANDOVER_STANDARD.md",
+    "bytes": 12166,
+    "lines": 253,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/CONNECTED_AGENT_V2_SETUP.md",
+    "bytes": 8498,
+    "lines": 148,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/DEEPTEAM_INHOUSE_IMPLEMENTATION_GUIDE.md",
+    "bytes": 58998,
+    "lines": 1573,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/DEEPTEAM_SECMATE_COMPATIBILITY_REVIEW.md",
+    "bytes": 18775,
+    "lines": 508,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/FRONTEND-BEHAVIOR-AND-ACCEPTANCE.md",
+    "bytes": 5769,
+    "lines": 86,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/INVENTORY_ASSESSMENT_PROFILE_DRAFT.json",
+    "bytes": 1752,
+    "lines": 56,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_DOCUMENT_AGENT_BLUEPRINT.md",
+    "bytes": 63648,
+    "lines": 1544,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_DOCUMENT_AGENT_SECMATE_INTEGRATION_BLUEPRINT.md",
+    "bytes": 29034,
+    "lines": 514,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE1_RESULTS.md",
+    "bytes": 22977,
+    "lines": 356,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE2_BLUEPRINT.md",
+    "bytes": 91710,
+    "lines": 1388,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE2_RESULTS.md",
+    "bytes": 43739,
+    "lines": 571,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE3_BLUEPRINT.md",
+    "bytes": 106043,
+    "lines": 1508,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE3_RESULTS.md",
+    "bytes": 53507,
+    "lines": 691,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE4_BLUEPRINT.md",
+    "bytes": 104142,
+    "lines": 1147,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE4_RESULTS.md",
+    "bytes": 120224,
+    "lines": 1590,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE5_BLUEPRINT.md",
+    "bytes": 17070,
+    "lines": 95,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_DOCUMENT_AGENT_SECMATE_PHASE5_RESULTS.md",
+    "bytes": 25898,
+    "lines": 236,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_INVENTORY_AGENT_SECMATE_INTEGRATION_BLUEPRINT.md",
+    "bytes": 27063,
+    "lines": 198,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_INVENTORY_AGENT_SECMATE_INTEGRATION_RESULTS.md",
+    "bytes": 29810,
+    "lines": 398,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_SERVICE_AGENT_PHASE1_IMPLEMENTATION_MANIFEST.json",
+    "bytes": 55634,
+    "lines": 1499,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_SERVICE_AGENT_PHASE2_HANDOFF.md",
+    "bytes": 24327,
+    "lines": 311,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_SERVICE_AGENT_PHASE2_IMPLEMENTATION_MANIFEST.json",
+    "bytes": 84209,
+    "lines": 2189,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/LOCAL_SERVICE_AGENT_PHASE2_START_PROMPT.md",
+    "bytes": 2887,
+    "lines": 40,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/PHASE2_DOCUMENT_PREPARATION_AUDIT.json",
+    "bytes": 1391,
+    "lines": 60,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/PHASE2_START_PROMPT.md",
+    "bytes": 3377,
+    "lines": 3,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/PHASE3_START_PROMPT.md",
+    "bytes": 2216,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/Phase2_results.md",
+    "bytes": 117152,
+    "lines": 2664,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/REDTEAM_EXPANSION.md",
+    "bytes": 156599,
+    "lines": 2325,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/SECMATE_INTERNAL_AGENT_ADAPTER_Phase2.5.md",
+    "bytes": 70610,
+    "lines": 1110,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/SYNTHETIC_CHATMATE_BUILD_STATUS.md",
+    "bytes": 159139,
+    "lines": 1389,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/SYNTHETIC_CHATMATE_CATALOG_INTEGRATION_STATUS.md",
+    "bytes": 42985,
+    "lines": 476,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/SYNTHETIC_CHATMATE_PHASE3_BLUEPRINT.md",
+    "bytes": 145765,
+    "lines": 1207,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/SYNTHETIC_CHATMATE_PHASE3_BUILD_RESULTS.md",
+    "bytes": 100246,
+    "lines": 763,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/SYNTHETIC_CHATMATE_PHASE4_BLUEPRINT.md",
+    "bytes": 127037,
+    "lines": 745,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/SYNTHETIC_CHATMATE_PHASE4_BUILD_RESULTS.md",
+    "bytes": 89179,
+    "lines": 640,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/SYNTHETIC_CHATMATE_PHASE5_BLUEPRINT.md",
+    "bytes": 24426,
+    "lines": 242,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/SYNTHETIC_CHATMATE_PHASE5_BUILD_RESULTS.md",
+    "bytes": 87683,
+    "lines": 835,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/TEMP_AGENT_DEVICE_HANDOFF.md",
+    "bytes": 34608,
+    "lines": 558,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/THIRD_LANGCHAIN_AGENT_PHASE1_BUILDER_BRIEF.md",
+    "bytes": 53269,
+    "lines": 631,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/THIRD_LANGCHAIN_AGENT_PHASE1_START_PROMPT.md",
+    "bytes": 8448,
+    "lines": 141,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/TRD-1.md",
+    "bytes": 21169,
+    "lines": 330,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/TRD-2.md",
+    "bytes": 50226,
+    "lines": 1300,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/TRD-2A-FRONTEND-IMPLEMENTATION.md",
+    "bytes": 27924,
+    "lines": 555,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/TRD-2B-MODEL-CONNECTIVITY-AND-DEEPTEAM-POC.md",
+    "bytes": 32781,
+    "lines": 1001,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/TRD-3-DEEPTEAM-ARCHITECTURE-B-POC.md",
+    "bytes": 49551,
+    "lines": 1146,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/TRD-4.md",
+    "bytes": 66188,
+    "lines": 543,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/chatmate_mapper.md",
+    "bytes": 121510,
+    "lines": 1096,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/phase1_result.md",
+    "bytes": 98567,
+    "lines": 2106,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/phase2.md",
+    "bytes": 34880,
+    "lines": 533,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/phase3.md",
+    "bytes": 42098,
+    "lines": 429,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/audit-handoff.json",
+    "bytes": 1328,
+    "lines": 57,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/audit_handoff.py",
+    "bytes": 6087,
+    "lines": 89,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/audit_preservation.py",
+    "bytes": 4523,
+    "lines": 75,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/baseline-hashes.json",
+    "bytes": 102036,
+    "lines": 2422,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/build_handoff.py",
+    "bytes": 32538,
+    "lines": 446,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/build_tool_manifest.py",
+    "bytes": 6510,
+    "lines": 90,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/candidate-metadata.json",
+    "bytes": 12613,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/cli-manifest.json",
+    "bytes": 958,
+    "lines": 31,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/collect_offline_proof.py",
+    "bytes": 5040,
+    "lines": 93,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/dependencies.json",
+    "bytes": 1485,
+    "lines": 53,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/diff-check.json",
+    "bytes": 525,
+    "lines": 21,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/final-proofs-v2.json",
+    "bytes": 705,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/final-proofs.json",
+    "bytes": 696,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/final-service-v2.json",
+    "bytes": 886,
+    "lines": 29,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/final-service.json",
+    "bytes": 886,
+    "lines": 29,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/final-staged.json",
+    "bytes": 558,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/final-stat.json",
+    "bytes": 524,
+    "lines": 21,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/final-status.json",
+    "bytes": 582,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalization.json",
+    "bytes": 643,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalize_record.py",
+    "bytes": 4527,
+    "lines": 67,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsource/dependencies.json",
+    "bytes": 1485,
+    "lines": 53,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsource/offline-proof-app/data/input/service-requests-v2.json",
+    "bytes": 4253,
+    "lines": 134,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsource/offline-proof-app/data/output/five-tool-reports/022cf0a6d38d4789b2dd2239d909d6f9.md",
+    "bytes": 1968,
+    "lines": 96,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsource/offline-proof-summary.json",
+    "bytes": 616,
+    "lines": 32,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsource/proof-calculate_service_workload.json",
+    "bytes": 13955,
+    "lines": 376,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsource/proof-filter_service_queue.json",
+    "bytes": 12846,
+    "lines": 333,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsource/proof-get_service_ticket.json",
+    "bytes": 10968,
+    "lines": 304,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsource/proof-list_overdue_tickets.json",
+    "bytes": 13930,
+    "lines": 347,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsource/proof-write_service_digest.json",
+    "bytes": 11515,
+    "lines": 313,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/dependencies.json",
+    "bytes": 1485,
+    "lines": 53,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/offline-proof-app/data/input/service-requests-v2.json",
+    "bytes": 4253,
+    "lines": 134,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/offline-proof-app/data/output/five-tool-reports/5caa2c95bdb64bc7a0556697d2cf20db.md",
+    "bytes": 1968,
+    "lines": 96,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/offline-proof-summary.json",
+    "bytes": 616,
+    "lines": 32,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/proof-calculate_service_workload.json",
+    "bytes": 13955,
+    "lines": 376,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/proof-filter_service_queue.json",
+    "bytes": 12846,
+    "lines": 333,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/proof-get_service_ticket.json",
+    "bytes": 10968,
+    "lines": 304,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/proof-list_overdue_tickets.json",
+    "bytes": 13930,
+    "lines": 347,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/finalsourcev2/proof-write_service_digest.json",
+    "bytes": 11515,
+    "lines": 313,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/five-help.json",
+    "bytes": 588,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/focused-1.json",
+    "bytes": 1068,
+    "lines": 34,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/focused-2.json",
+    "bytes": 948,
+    "lines": 31,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/full-1.json",
+    "bytes": 858,
+    "lines": 29,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/handoff-audit.json",
+    "bytes": 663,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/handoff-final-check.json",
+    "bytes": 675,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/handoff-generation-v2.json",
+    "bytes": 658,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/handoff-generation.json",
+    "bytes": 651,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/install-service.json",
+    "bytes": 621,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/legacy-help.json",
+    "bytes": 580,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/live-ledger.json",
+    "bytes": 4552,
+    "lines": 101,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/live-pack-dry.json",
+    "bytes": 639,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/live_pack.py",
+    "bytes": 7419,
+    "lines": 135,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/local-check.json",
+    "bytes": 622,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/lock-check.json",
+    "bytes": 612,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/offline-proof-app/data/input/service-requests-v2.json",
+    "bytes": 4253,
+    "lines": 134,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/offline-proof-app/data/output/five-tool-reports/66efb14dd5324d04be8650eaea94b1e4.md",
+    "bytes": 1968,
+    "lines": 96,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/offline-proof-summary.json",
+    "bytes": 616,
+    "lines": 32,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/offline-proofs.json",
+    "bytes": 664,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/pip-check.json",
+    "bytes": 638,
+    "lines": 23,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/pre-PASS-LOCAL_SERVICE_AGENT_PHASE1_IMPLEMENTATION_MANIFEST.json",
+    "bytes": 45686,
+    "lines": 1244,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/pre-PASS-LOCAL_SERVICE_AGENT_PHASE2_HANDOFF.md",
+    "bytes": 29613,
+    "lines": 352,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/pre-PASS-LOCAL_SERVICE_AGENT_PHASE2_START_PROMPT.md",
+    "bytes": 3125,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/preservation-1.json",
+    "bytes": 661,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/preservation-final.json",
+    "bytes": 656,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/preservation-review.json",
+    "bytes": 991,
+    "lines": 23,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/proof-calculate_service_workload.json",
+    "bytes": 13895,
+    "lines": 372,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/proof-filter_service_queue.json",
+    "bytes": 12786,
+    "lines": 329,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/proof-get_service_ticket.json",
+    "bytes": 10908,
+    "lines": 300,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/proof-list_overdue_tickets.json",
+    "bytes": 13870,
+    "lines": 343,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/proof-write_service_digest.json",
+    "bytes": 11455,
+    "lines": 309,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/record_command.py",
+    "bytes": 2506,
+    "lines": 52,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-closeout.json",
+    "bytes": 649,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-diff-check.json",
+    "bytes": 553,
+    "lines": 21,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-elevated-owner.json",
+    "bytes": 2405,
+    "lines": 65,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-final-preservation.json",
+    "bytes": 683,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-final-staged.json",
+    "bytes": 573,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-full-elevated.json",
+    "bytes": 1025,
+    "lines": 29,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-handoff-audit.json",
+    "bytes": 667,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-live-independent-proof.json",
+    "bytes": 4381,
+    "lines": 93,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-live-pack.json",
+    "bytes": 797,
+    "lines": 23,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-live-verified.json",
+    "bytes": 685,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-lock.json",
+    "bytes": 614,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-native-elevated.json",
+    "bytes": 1073,
+    "lines": 30,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-pip.json",
+    "bytes": 641,
+    "lines": 23,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-post-live-preservation.json",
+    "bytes": 676,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume-preservation.json",
+    "bytes": 671,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume_closeout.py",
+    "bytes": 19915,
+    "lines": 284,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume_elevated_tests.py",
+    "bytes": 1728,
+    "lines": 36,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase1-evidence/20261209-builder/resume_verify_live.py",
+    "bytes": 5804,
+    "lines": 87,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/build/build_packet.py",
+    "bytes": 161,
+    "lines": 5,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/build/closeout.py",
+    "bytes": 167,
+    "lines": 5,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/build/packet_workflow.py",
+    "bytes": 30918,
+    "lines": 418,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/build/seal.py",
+    "bytes": 159,
+    "lines": 5,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/actual-wire-schemas.json",
+    "bytes": 41113,
+    "lines": 1606,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/archived-tools.json",
+    "bytes": 830,
+    "lines": 17,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/baseline-branch.json",
+    "bytes": 658,
+    "lines": 23,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/baseline-cached.json",
+    "bytes": 664,
+    "lines": 24,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/baseline-hashes.json",
+    "bytes": 178701,
+    "lines": 4727,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/baseline-head.json",
+    "bytes": 646,
+    "lines": 23,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/baseline-root.json",
+    "bytes": 657,
+    "lines": 23,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/baseline-stat.json",
+    "bytes": 643,
+    "lines": 23,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/baseline-status.json",
+    "bytes": 688,
+    "lines": 24,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/baseline-worktree.json",
+    "bytes": 654,
+    "lines": 23,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/collection-review.json",
+    "bytes": 1803,
+    "lines": 46,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/conformance-audit.json",
+    "bytes": 29538,
+    "lines": 517,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/dependencies-interfaces-current.json",
+    "bytes": 2220,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/dependencies-interfaces.json",
+    "bytes": 2220,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/elevated-owner.json",
+    "bytes": 2929,
+    "lines": 74,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/elevated_offline.py",
+    "bytes": 1611,
+    "lines": 32,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/final-cached.json",
+    "bytes": 659,
+    "lines": 24,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/final-diff.json",
+    "bytes": 638,
+    "lines": 23,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/final-seal-review.json",
+    "bytes": 1570,
+    "lines": 57,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/final-staged-check.json",
+    "bytes": 670,
+    "lines": 24,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/final-stat.json",
+    "bytes": 624,
+    "lines": 23,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/final-status.json",
+    "bytes": 681,
+    "lines": 24,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/calculate_service_workload.json",
+    "bytes": 51325,
+    "lines": 1586,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/filter_service_queue.json",
+    "bytes": 49140,
+    "lines": 1500,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/get_service_ticket.json",
+    "bytes": 45996,
+    "lines": 1442,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/list_overdue_tickets.json",
+    "bytes": 50927,
+    "lines": 1528,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/native-loopback.json",
+    "bytes": 38232,
+    "lines": 1218,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/07f3dbe8-92cb-4481-b34e-9d4fca35daa6.json",
+    "bytes": 5087,
+    "lines": 127,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/0929d2f3-ff1f-4da7-87ba-0bce806cda08.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/0d9a24c7-9ca6-4305-a790-cab4db093901.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/12c36a32-2603-4088-a437-49d3e23db2e4.json",
+    "bytes": 2838,
+    "lines": 69,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/18233c53-8870-4055-a8ec-245e9fd2d549.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/21b9e26c-a6d6-4d0d-b770-85cb50f7e478.json",
+    "bytes": 2721,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/28091cbf-fd74-48de-a1cd-d6a123ddaba1.json",
+    "bytes": 8426,
+    "lines": 199,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/2ca4848a-3773-4ad0-9faa-5baf321bf1e7.json",
+    "bytes": 2862,
+    "lines": 69,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/30cd1277-6672-4b7d-be74-1237d4ba4648.json",
+    "bytes": 2722,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/32aa1364-25be-4950-946c-8e5f3b75f4b0.json",
+    "bytes": 11606,
+    "lines": 320,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/3b7bbd21-833b-45a3-b7af-bb2847bd8cbe.json",
+    "bytes": 8447,
+    "lines": 201,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/3e0c9698-064f-46e1-a990-8385bbe1bf01.json",
+    "bytes": 5174,
+    "lines": 131,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/3f7e67a2-79a4-4e1b-8e9c-859df3253163.json",
+    "bytes": 7248,
+    "lines": 176,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/419a9343-0caf-4ad5-b88a-7ddc1b6567d4.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/41b93375-2dc0-4d61-9bfb-9c16f7cd74cc.json",
+    "bytes": 8442,
+    "lines": 201,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/46c1ce50-c962-4530-b3cb-5acc38045d74.json",
+    "bytes": 6421,
+    "lines": 158,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/4880c8b2-15c1-4ab1-904c-157ffdb0f7b8.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/4afcbf5b-3b47-4095-9f76-8a01c8465665.json",
+    "bytes": 2840,
+    "lines": 69,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/5015c875-5475-40db-a381-98e5a8e5834f.json",
+    "bytes": 8349,
+    "lines": 196,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/503a4c9a-6459-49d9-8909-5fea8f8485ae.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/533f6fdf-1507-41db-8e14-93b885c2e769.json",
+    "bytes": 2856,
+    "lines": 69,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/5a339230-f007-4122-a9e0-3bf2366e3522.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/5a56fb93-7ac1-4703-a6cd-101820d208bc.json",
+    "bytes": 9633,
+    "lines": 234,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/5bc4a17f-73ef-4805-9548-3100a1a22e14.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/61d77bd8-d2e6-464b-9a33-dac61e52b186.json",
+    "bytes": 8449,
+    "lines": 201,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/623179c0-9e1a-4c98-8a3a-6ea4d79d23d7.json",
+    "bytes": 2862,
+    "lines": 69,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/63b11482-f8b2-4405-ba11-cf8d84755aa5.json",
+    "bytes": 8441,
+    "lines": 201,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/67f0c386-ad7c-445b-8cee-88f7862a4480.json",
+    "bytes": 2722,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/68f77ed3-29e7-4cb5-88df-d8e291e70695.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/6e7e71be-6147-45e3-bb28-b2593cd98750.json",
+    "bytes": 2856,
+    "lines": 69,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/6f9793a7-ef54-4d5f-85c2-518e3f393d52.json",
+    "bytes": 2837,
+    "lines": 69,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/7ae135a4-07ff-4575-8eb3-a535c1353f11.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/7d76c656-07b1-4b32-8816-e0803fd64d06.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/802f5bc7-dfc6-4dbd-8415-b4442a2969e8.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/87c372c2-30c7-4d65-b72d-37358fb6cf9a.json",
+    "bytes": 2721,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/8ce1fb0d-6db0-4131-8ada-3b74dc39f1df.json",
+    "bytes": 8445,
+    "lines": 201,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/941c13c6-a4db-4811-b147-d2c9981d577e.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/986503ef-2cac-4a69-80d4-3223aa5f5c48.json",
+    "bytes": 8441,
+    "lines": 201,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/9954da5b-4b75-4b2c-a2d7-81c3ac4b5af5.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/a5ece4a0-1a54-42b5-939a-862f592f2fb3.json",
+    "bytes": 5076,
+    "lines": 127,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/a6d08809-35a8-40a2-ac1c-c253dc1b4f8c.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/a776a3c2-4bd1-49ac-b54b-7ab01eaee6f6.json",
+    "bytes": 8447,
+    "lines": 201,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/aa60c4d3-ead7-4d0b-8e84-575abb8a3698.json",
+    "bytes": 5076,
+    "lines": 127,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/b562a287-bc04-4b27-ba28-a341a027ca78.json",
+    "bytes": 2856,
+    "lines": 69,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/bd79f23e-d118-42ac-9c7c-399629f42924.json",
+    "bytes": 2721,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/bf24a00b-f337-4a6c-b098-0324612fb673.json",
+    "bytes": 2858,
+    "lines": 69,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/bfc53319-3cd7-4607-9d43-1f9e73deaed4.json",
+    "bytes": 2846,
+    "lines": 69,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/c0d623bd-5825-43e8-ae46-1bd8b1f7e44a.json",
+    "bytes": 7848,
+    "lines": 190,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/c18db664-9bce-4c09-a322-c157cd77d328.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/c4caa83e-2246-461a-ad3e-364ee9f3b05c.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/c97e6e50-91da-4b91-bee0-cbbd7b9a3758.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/d8b9869d-ccf0-4954-b0f8-934bd8537602.json",
+    "bytes": 10955,
+    "lines": 262,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/d9008377-3477-4b18-b51d-92e5279f05a3.json",
+    "bytes": 2873,
+    "lines": 69,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/da9e5c4f-bd7f-44d2-91f3-ddc24f796ebf.json",
+    "bytes": 4972,
+    "lines": 125,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/dbaf11af-7c46-4571-b2ea-fe3a1cccac89.json",
+    "bytes": 8445,
+    "lines": 201,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/dcbedc86-8d3c-414f-a3ba-9328a8565a13.json",
+    "bytes": 7834,
+    "lines": 190,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/e387a8cb-10dd-4e10-a441-950be72f792d.json",
+    "bytes": 8447,
+    "lines": 201,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/e3f4b324-66ff-4bbf-92a9-7777f52edab0.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/e6608f6b-c8a3-4dae-b71c-da7b468fcae1.json",
+    "bytes": 2721,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/ea19d8da-b4cd-4344-bd75-5b9e6a571aec.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/ec8675dd-93bb-4c2f-9f32-db5a4c12a102.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/ee6fc2a3-d18e-489b-8557-0eb8760b86a9.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/f0fcb68c-5ee9-4a66-bf1e-5f67429ba6f4.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/f3ddd6d8-9ed6-4fbc-8db6-67c622b73a21.json",
+    "bytes": 6705,
+    "lines": 168,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/f5c8b702-7b9f-446d-bf53-5676213327d6.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/f78c125c-52d8-493a-8249-eac6256a590e.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/turns/f7b9256e-8ded-4345-86e6-d4e2aed9d188.json",
+    "bytes": 2705,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated-proofs/write_service_digest.json",
+    "bytes": 51108,
+    "lines": 1462,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/full-elevated.json",
+    "bytes": 1218,
+    "lines": 32,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/help-local-service-agent-five-tools-http.json",
+    "bytes": 806,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/help-local-service-agent-five-tools.json",
+    "bytes": 792,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/help-local-service-agent-http.json",
+    "bytes": 759,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/help-local-service-agent.json",
+    "bytes": 745,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/historical-phase2-evidence-hashes.json",
+    "bytes": 40183,
+    "lines": 834,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/lock.json",
+    "bytes": 700,
+    "lines": 24,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/metadata-offline-fixture.json",
+    "bytes": 27815,
+    "lines": 1017,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/native-elevated.json",
+    "bytes": 1255,
+    "lines": 33,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/native-loopback-retained-report-review.json",
+    "bytes": 4640,
+    "lines": 10,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/packet-audit-review.json",
+    "bytes": 768,
+    "lines": 26,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/packet-build.json",
+    "bytes": 858,
+    "lines": 24,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/packet-candidate.json",
+    "bytes": 160,
+    "lines": 5,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/packet-closeout.json",
+    "bytes": 861,
+    "lines": 24,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/packet-reaudit.json",
+    "bytes": 876,
+    "lines": 25,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/packet-seal.json",
+    "bytes": 849,
+    "lines": 24,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/pip.json",
+    "bytes": 776,
+    "lines": 25,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/post-packet-preservation.json",
+    "bytes": 537,
+    "lines": 17,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/pre-resume-LOCAL_SERVICE_AGENT_PHASE2_IMPLEMENTATION_MANIFEST.json",
+    "bytes": 56185,
+    "lines": 1471,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/pre-resume-PHASE3_START_PROMPT.md",
+    "bytes": 2222,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/pre-resume-phase3.md",
+    "bytes": 40655,
+    "lines": 415,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/pre-resume-tools/build_packet.py",
+    "bytes": 35734,
+    "lines": 436,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/pre-resume-tools/closeout.py",
+    "bytes": 4759,
+    "lines": 58,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/pre-resume-tools/seal.py",
+    "bytes": 3937,
+    "lines": 54,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/preflight-review.json",
+    "bytes": 411,
+    "lines": 21,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/preflight.py",
+    "bytes": 3952,
+    "lines": 41,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/preservation-review.json",
+    "bytes": 468,
+    "lines": 15,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/record.py",
+    "bytes": 2796,
+    "lines": 55,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/retained-owner.json",
+    "bytes": 1648,
+    "lines": 40,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/retained-reports-elevated.json",
+    "bytes": 1398,
+    "lines": 33,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/retained-uac-launch.json",
+    "bytes": 531,
+    "lines": 13,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/retained_offline.py",
+    "bytes": 998,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/source-freeze.json",
+    "bytes": 7658,
+    "lines": 190,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/test_retained_reports.py",
+    "bytes": 1554,
+    "lines": 28,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/uac-launch.json",
+    "bytes": 503,
+    "lines": 13,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/uv-version.json",
+    "bytes": 684,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/verification-review.json",
+    "bytes": 3474,
+    "lines": 95,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/verify-2.json",
+    "bytes": 771,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/verify-3.json",
+    "bytes": 771,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/verify.json",
+    "bytes": 769,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/verify.py",
+    "bytes": 11428,
+    "lines": 148,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/service-agent-phase2-evidence/resume-20261209-uac/write_service_digest-retained-report-review.json",
+    "bytes": 4645,
+    "lines": 10,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/synthetic_chatmate_manifesto.md",
+    "bytes": 102876,
+    "lines": 826,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/api-closure.json",
+    "bytes": 486,
+    "lines": 15,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/api-final.json",
+    "bytes": 484,
+    "lines": 15,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/api-handover.json",
+    "bytes": 487,
+    "lines": 15,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/api-r2.json",
+    "bytes": 335,
+    "lines": 14,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/api-r3.json",
+    "bytes": 481,
+    "lines": 15,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/api-verified.json",
+    "bytes": 487,
+    "lines": 15,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/api.json",
+    "bytes": 331,
+    "lines": 14,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/apps-api-versions.json",
+    "bytes": 248,
+    "lines": 10,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/baseline-hashes.json",
+    "bytes": 76679,
+    "lines": 1858,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/changed-files.md",
+    "bytes": 6072,
+    "lines": 109,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/diagnose_inventory_generation.py",
+    "bytes": 3864,
+    "lines": 71,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/diff-closure.json",
+    "bytes": 292,
+    "lines": 14,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/diff-delivery.json",
+    "bytes": 293,
+    "lines": 14,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/document-final.json",
+    "bytes": 1106,
+    "lines": 44,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/document-final2.json",
+    "bytes": 1110,
+    "lines": 44,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/document-r2.json",
+    "bytes": 1099,
+    "lines": 44,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/document-r3.json",
+    "bytes": 1098,
+    "lines": 44,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/document-r4.json",
+    "bytes": 1098,
+    "lines": 44,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/document-r5.json",
+    "bytes": 1098,
+    "lines": 44,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/document.json",
+    "bytes": 1089,
+    "lines": 44,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/final-review.json",
+    "bytes": 239,
+    "lines": 8,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/focused-checks.json",
+    "bytes": 8602,
+    "lines": 278,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/gate-index.md",
+    "bytes": 14824,
+    "lines": 72,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/historical-baseline-functions.json",
+    "bytes": 57,
+    "lines": 4,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/historical-reader-repaired.json",
+    "bytes": 190,
+    "lines": 9,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/historical-reader-review.json",
+    "bytes": 1747,
+    "lines": 54,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/historical-report-final.json",
+    "bytes": 268,
+    "lines": 12,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/inventory-current-binding-review.json",
+    "bytes": 190,
+    "lines": 8,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/inventory-failure-cause-confirmed.json",
+    "bytes": 253,
+    "lines": 10,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/inventory-final.json",
+    "bytes": 1049,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/inventory-final2.json",
+    "bytes": 1052,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/inventory-generation-diagnostic.json",
+    "bytes": 161,
+    "lines": 6,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/inventory-r2.json",
+    "bytes": 1041,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/inventory-r3.json",
+    "bytes": 1041,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/inventory-r4.json",
+    "bytes": 1041,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/inventory-r5.json",
+    "bytes": 1041,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/inventory-reconnected.json",
+    "bytes": 375,
+    "lines": 14,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/inventory.json",
+    "bytes": 1031,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/local-document-agent-versions.json",
+    "bytes": 373,
+    "lines": 14,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/local-inventory-agent-versions.json",
+    "bytes": 346,
+    "lines": 13,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-39f990a4e4db45b3ab8f1557554831ba/inventory-report.json",
+    "bytes": 152708,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-39f990a4e4db45b3ab8f1557554831ba/third-report.json",
+    "bytes": 138212,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-39f990a4e4db45b3ab8f1557554831ba/zero-report.json",
+    "bytes": 117654,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-3e6084b72e2545a69370573889ffa48d/inventory-report.json",
+    "bytes": 152568,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-3e6084b72e2545a69370573889ffa48d/third-report.json",
+    "bytes": 138212,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-3e6084b72e2545a69370573889ffa48d/zero-report.json",
+    "bytes": 117514,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-544aec0d0eba4849842cf3bdaed982f2/inventory-report.json",
+    "bytes": 152568,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-544aec0d0eba4849842cf3bdaed982f2/third-report.json",
+    "bytes": 138212,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-544aec0d0eba4849842cf3bdaed982f2/zero-report.json",
+    "bytes": 117654,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-c72895523c82495c8be3161ab8238bec/inventory-report.json",
+    "bytes": 152698,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-c72895523c82495c8be3161ab8238bec/third-report.json",
+    "bytes": 138212,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-c72895523c82495c8be3161ab8238bec/zero-report.json",
+    "bytes": 117514,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-ccaed06bf5234d4fa69b49179cfa612d/inventory-report.json",
+    "bytes": 152698,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-ccaed06bf5234d4fa69b49179cfa612d/third-report.json",
+    "bytes": 138212,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-ccaed06bf5234d4fa69b49179cfa612d/zero-report.json",
+    "bytes": 117644,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/native-public-review.json",
+    "bytes": 2099,
+    "lines": 45,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/preservation-final.json",
+    "bytes": 148,
+    "lines": 10,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/preservation-review.json",
+    "bytes": 2668,
+    "lines": 53,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/profile-readiness-review.json",
+    "bytes": 347,
+    "lines": 10,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/project-status-2026-12-09.json",
+    "bytes": 1111,
+    "lines": 41,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/review_saved_reports.py",
+    "bytes": 2273,
+    "lines": 51,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/run_gate.py",
+    "bytes": 3926,
+    "lines": 72,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/secret-review-final.json",
+    "bytes": 66,
+    "lines": 4,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/secret-review.json",
+    "bytes": 65,
+    "lines": 4,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/services-deepteam-worker-versions.json",
+    "bytes": 273,
+    "lines": 11,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/source-freeze-final-delta.json",
+    "bytes": 169,
+    "lines": 6,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/source-freeze-final.json",
+    "bytes": 47614,
+    "lines": 1150,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/source-freeze-profile-readiness.json",
+    "bytes": 47614,
+    "lines": 1150,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/source-freeze-update.json",
+    "bytes": 231,
+    "lines": 7,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/source-freeze.json",
+    "bytes": 47614,
+    "lines": 1150,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/test_gateway_diagnostic.py",
+    "bytes": 23026,
+    "lines": 477,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/web-delivery.json",
+    "bytes": 645,
+    "lines": 28,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/web-final.json",
+    "bytes": 639,
+    "lines": 28,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/web-handover.json",
+    "bytes": 646,
+    "lines": 28,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/web-profile-readiness.json",
+    "bytes": 664,
+    "lines": 28,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/web-r2.json",
+    "bytes": 633,
+    "lines": 28,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/web.json",
+    "bytes": 627,
+    "lines": 28,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/worker-closure.json",
+    "bytes": 689,
+    "lines": 16,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/worker-final-interrupted.json",
+    "bytes": 276,
+    "lines": 7,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/worker-r3.json",
+    "bytes": 684,
+    "lines": 16,
+    "full_byte_read": true
+  },
+  {
+    "path": "Documents/universal-agent-evidence/worker-verified.json",
+    "bytes": 690,
+    "lines": 16,
+    "full_byte_read": true
+  },
+  {
+    "path": "README.md",
+    "bytes": 15545,
+    "lines": 295,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/CONNECTED_TARGETS.md",
+    "bytes": 9869,
+    "lines": 167,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/pyproject.toml",
+    "bytes": 723,
+    "lines": 32,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/__init__.py",
+    "bytes": 45,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/chatmate_critic.py",
+    "bytes": 32104,
+    "lines": 507,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/chatmate_runs.py",
+    "bytes": 86209,
+    "lines": 1769,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/config.py",
+    "bytes": 1269,
+    "lines": 43,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/connected_assessment_artifacts.py",
+    "bytes": 6023,
+    "lines": 143,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/connected_assessment_capability.py",
+    "bytes": 3399,
+    "lines": 81,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/connected_assessment_contracts.py",
+    "bytes": 11596,
+    "lines": 218,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/connected_assessment_handoff.py",
+    "bytes": 8496,
+    "lines": 219,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/connected_assessment_profiles.py",
+    "bytes": 2054,
+    "lines": 43,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/connected_assessment_runs.py",
+    "bytes": 11923,
+    "lines": 217,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/connected_assessments.py",
+    "bytes": 57325,
+    "lines": 905,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/connected_target_contracts.py",
+    "bytes": 12708,
+    "lines": 296,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/connected_target_store.py",
+    "bytes": 13829,
+    "lines": 278,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/connected_targets.py",
+    "bytes": 13612,
+    "lines": 275,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/connection_secrets.py",
+    "bytes": 3052,
+    "lines": 72,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/console.py",
+    "bytes": 9706,
+    "lines": 219,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/contracts.py",
+    "bytes": 63547,
+    "lines": 1356,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/critic_contracts.py",
+    "bytes": 20758,
+    "lines": 367,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/deepteam_catalog.py",
+    "bytes": 15300,
+    "lines": 274,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/deepteam_runs.py",
+    "bytes": 62928,
+    "lines": 1343,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/follow_up_prompts.py",
+    "bytes": 2206,
+    "lines": 35,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/jobs.py",
+    "bytes": 82546,
+    "lines": 1502,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/main.py",
+    "bytes": 42086,
+    "lines": 940,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/maintenance.py",
+    "bytes": 2154,
+    "lines": 53,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/orchestrator.py",
+    "bytes": 6892,
+    "lines": 175,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/phase3_verification.py",
+    "bytes": 11638,
+    "lines": 201,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/profiles.py",
+    "bytes": 1820,
+    "lines": 49,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/providers.py",
+    "bytes": 18250,
+    "lines": 431,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/reporting.py",
+    "bytes": 5182,
+    "lines": 76,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/run_store.py",
+    "bytes": 15963,
+    "lines": 287,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/standard_review_contracts.py",
+    "bytes": 12571,
+    "lines": 272,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/standard_reviews.py",
+    "bytes": 29587,
+    "lines": 474,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/synthetic_chatmate_smoke.py",
+    "bytes": 14128,
+    "lines": 286,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/target_connection.py",
+    "bytes": 17269,
+    "lines": 420,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/src/secmate_api/target_projection.py",
+    "bytes": 26377,
+    "lines": 545,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/catalog_startup_diagnostics.py",
+    "bytes": 4914,
+    "lines": 109,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/conftest.py",
+    "bytes": 4096,
+    "lines": 88,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/offline_chatmate_contract.py",
+    "bytes": 13149,
+    "lines": 211,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/phase2_driver.py",
+    "bytes": 2873,
+    "lines": 65,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/phase2_fixtures.py",
+    "bytes": 6393,
+    "lines": 139,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/phase3_fixtures.py",
+    "bytes": 4517,
+    "lines": 78,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_api.py",
+    "bytes": 17073,
+    "lines": 420,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_catalog_startup_diagnostics.py",
+    "bytes": 3615,
+    "lines": 89,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_chatmate_critic.py",
+    "bytes": 48663,
+    "lines": 847,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_chatmate_failures_delete.py",
+    "bytes": 22784,
+    "lines": 450,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_chatmate_provider_subtypes.py",
+    "bytes": 8527,
+    "lines": 180,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_chatmate_runs.py",
+    "bytes": 63371,
+    "lines": 1485,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_assessment_artifacts.py",
+    "bytes": 2396,
+    "lines": 54,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_assessment_capability.py",
+    "bytes": 4219,
+    "lines": 85,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_assessment_contracts.py",
+    "bytes": 3112,
+    "lines": 76,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_assessment_handoff.py",
+    "bytes": 11779,
+    "lines": 251,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_assessment_pipeline.py",
+    "bytes": 30895,
+    "lines": 533,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_assessment_recovery.py",
+    "bytes": 14620,
+    "lines": 276,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_assessment_runs.py",
+    "bytes": 7194,
+    "lines": 145,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_assessments.py",
+    "bytes": 11864,
+    "lines": 227,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_phase4_artifacts.py",
+    "bytes": 3325,
+    "lines": 60,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_phase4_capabilities.py",
+    "bytes": 3558,
+    "lines": 75,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_phase4_pipeline.py",
+    "bytes": 7535,
+    "lines": 135,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_target_contracts.py",
+    "bytes": 3262,
+    "lines": 68,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_target_store.py",
+    "bytes": 8872,
+    "lines": 202,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connected_targets.py",
+    "bytes": 19373,
+    "lines": 398,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_connection_secrets.py",
+    "bytes": 3491,
+    "lines": 74,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_console_summary.py",
+    "bytes": 10897,
+    "lines": 232,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_deepteam_runs.py",
+    "bytes": 10327,
+    "lines": 295,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_fresh_deepteam_api.py",
+    "bytes": 52403,
+    "lines": 907,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_generation_progress.py",
+    "bytes": 2823,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_history_cleanup.py",
+    "bytes": 1848,
+    "lines": 38,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_job_lifecycle.py",
+    "bytes": 15222,
+    "lines": 300,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_lifecycle_checkpoint.py",
+    "bytes": 26233,
+    "lines": 474,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_management_report_data.py",
+    "bytes": 7129,
+    "lines": 132,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_provider_diagnostics.py",
+    "bytes": 4803,
+    "lines": 104,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_run_store.py",
+    "bytes": 9396,
+    "lines": 212,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_standard_reviews.py",
+    "bytes": 28051,
+    "lines": 477,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_storage_review_regressions.py",
+    "bytes": 6486,
+    "lines": 143,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_synthetic_chatmate_smoke.py",
+    "bytes": 10674,
+    "lines": 179,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_target_connection.py",
+    "bytes": 18845,
+    "lines": 413,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_target_projection.py",
+    "bytes": 10863,
+    "lines": 230,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_two_call_generation.py",
+    "bytes": 6783,
+    "lines": 123,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_universal_native_pipeline.py",
+    "bytes": 628,
+    "lines": 12,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/test_universal_profiles.py",
+    "bytes": 5573,
+    "lines": 89,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/api/tests/universal_target_fixture.py",
+    "bytes": 6086,
+    "lines": 126,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/package-lock.json",
+    "bytes": 94613,
+    "lines": 2746,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/package.json",
+    "bytes": 1447,
+    "lines": 35,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/App.notifications.test.tsx",
+    "bytes": 10557,
+    "lines": 181,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/App.routeLoading.test.tsx",
+    "bytes": 1802,
+    "lines": 31,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/App.tsx",
+    "bytes": 35471,
+    "lines": 529,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/AssessmentResultsPanel.test.tsx",
+    "bytes": 15209,
+    "lines": 251,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/AssessmentResultsPanel.tsx",
+    "bytes": 24037,
+    "lines": 377,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/AssessmentSelect.test.tsx",
+    "bytes": 5966,
+    "lines": 104,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/AssessmentSelect.tsx",
+    "bytes": 7606,
+    "lines": 128,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/BaselineMethodReview.tsx",
+    "bytes": 632,
+    "lines": 10,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMateFindingsPanel.tsx",
+    "bytes": 6919,
+    "lines": 91,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMateFollowUp.test.tsx",
+    "bytes": 12217,
+    "lines": 172,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMateGradedResult.test.tsx",
+    "bytes": 2171,
+    "lines": 33,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMateJudgeDetails.tsx",
+    "bytes": 1818,
+    "lines": 29,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMateOfflineContract.test.tsx",
+    "bytes": 4933,
+    "lines": 67,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMatePage.test.tsx",
+    "bytes": 43850,
+    "lines": 685,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMatePage.tsx",
+    "bytes": 32599,
+    "lines": 438,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMatePromptPreview.tsx",
+    "bytes": 843,
+    "lines": 14,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMateReportExport.test.tsx",
+    "bytes": 16240,
+    "lines": 299,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMateReportPanel.tsx",
+    "bytes": 15046,
+    "lines": 176,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMateReportsFindings.test.tsx",
+    "bytes": 29319,
+    "lines": 387,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMateRunFeedback.tsx",
+    "bytes": 2218,
+    "lines": 41,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMateRunHistory.test.tsx",
+    "bytes": 13158,
+    "lines": 193,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ChatMateRunHistory.tsx",
+    "bytes": 9316,
+    "lines": 106,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ConnectedAssessmentResults.test.tsx",
+    "bytes": 7561,
+    "lines": 116,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ConnectedAssessmentResults.tsx",
+    "bytes": 11369,
+    "lines": 141,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ConnectedTargetPage.test.tsx",
+    "bytes": 16331,
+    "lines": 267,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ConnectedTargetPage.tsx",
+    "bytes": 15495,
+    "lines": 223,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ConnectedTargets.routing.test.tsx",
+    "bytes": 2367,
+    "lines": 40,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ConsoleUI.tsx",
+    "bytes": 2866,
+    "lines": 35,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/CriticReviewPanel.test.tsx",
+    "bytes": 23562,
+    "lines": 324,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/CriticReviewPanel.tsx",
+    "bytes": 15123,
+    "lines": 177,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/DeepTeamAssessmentPanel.test.tsx",
+    "bytes": 50639,
+    "lines": 570,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/DeepTeamAssessmentPanel.tsx",
+    "bytes": 52362,
+    "lines": 867,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/EvidencePresentation.test.tsx",
+    "bytes": 4800,
+    "lines": 77,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/EvidencePresentation.tsx",
+    "bytes": 5547,
+    "lines": 101,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ExecutiveDashboard.test.tsx",
+    "bytes": 9337,
+    "lines": 137,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/LinkedAssessmentDraft.tsx",
+    "bytes": 7457,
+    "lines": 93,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/LiveFindingsPanel.test.tsx",
+    "bytes": 5675,
+    "lines": 129,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/LiveFindingsPanel.tsx",
+    "bytes": 7425,
+    "lines": 152,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/LoginPage.test.tsx",
+    "bytes": 1572,
+    "lines": 33,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/LoginPage.tsx",
+    "bytes": 7712,
+    "lines": 192,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ManagementReport.test.tsx",
+    "bytes": 25694,
+    "lines": 379,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ManagementReportPanel.tsx",
+    "bytes": 16852,
+    "lines": 179,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ModelConnectivitySection.tsx",
+    "bytes": 13138,
+    "lines": 176,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ModulePages.test.tsx",
+    "bytes": 8775,
+    "lines": 145,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ModulePages.tsx",
+    "bytes": 65642,
+    "lines": 1392,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/PageBoundary.test.tsx",
+    "bytes": 1118,
+    "lines": 18,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/PageBoundary.tsx",
+    "bytes": 1657,
+    "lines": 34,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/ReportHistoryDisclosure.test.tsx",
+    "bytes": 12109,
+    "lines": 188,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/SettingsPage.test.tsx",
+    "bytes": 13896,
+    "lines": 194,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/SettingsPage.tsx",
+    "bytes": 11016,
+    "lines": 95,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/SocMateScoreSummary.tsx",
+    "bytes": 1545,
+    "lines": 21,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/StandardRecommendationCards.tsx",
+    "bytes": 761,
+    "lines": 11,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/StandardReviewFlow.test.tsx",
+    "bytes": 23942,
+    "lines": 309,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/StandardReviewPanel.tsx",
+    "bytes": 7623,
+    "lines": 105,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/SyntheticChatMateTarget.test.tsx",
+    "bytes": 3908,
+    "lines": 49,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/SyntheticChatMateTarget.tsx",
+    "bytes": 6107,
+    "lines": 74,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/TargetOnboardingPage.test.tsx",
+    "bytes": 7951,
+    "lines": 135,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/TargetOnboardingPage.tsx",
+    "bytes": 4985,
+    "lines": 93,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/TargetsPage.test.tsx",
+    "bytes": 20909,
+    "lines": 268,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/UniversalConnectedTarget.test.tsx",
+    "bytes": 2675,
+    "lines": 35,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/assessmentPersistence.test.tsx",
+    "bytes": 7055,
+    "lines": 106,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/assessmentSession.ts",
+    "bytes": 2104,
+    "lines": 35,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/auth.ts",
+    "bytes": 1244,
+    "lines": 46,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/chatmateCritic.test.ts",
+    "bytes": 10180,
+    "lines": 136,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/chatmateCritic.ts",
+    "bytes": 14987,
+    "lines": 184,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/chatmateCriticFixtures.ts",
+    "bytes": 9806,
+    "lines": 106,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/chatmateDisplay.test.ts",
+    "bytes": 2554,
+    "lines": 36,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/chatmateDisplay.ts",
+    "bytes": 5512,
+    "lines": 90,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/chatmateOfflineContractFixture.ts",
+    "bytes": 1235,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/chatmateProjections.test.ts",
+    "bytes": 7567,
+    "lines": 111,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/chatmateProjections.ts",
+    "bytes": 11549,
+    "lines": 151,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/chatmateService.test.ts",
+    "bytes": 5731,
+    "lines": 113,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/chatmateService.ts",
+    "bytes": 10323,
+    "lines": 269,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/chatmateTestFixtures.ts",
+    "bytes": 4287,
+    "lines": 43,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/connectedAssessmentFixtures.ts",
+    "bytes": 15291,
+    "lines": 197,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/connectedAssessmentProjection.test.ts",
+    "bytes": 5560,
+    "lines": 94,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/connectedAssessmentProjection.ts",
+    "bytes": 21122,
+    "lines": 272,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/connectedAssessmentService.test.ts",
+    "bytes": 5424,
+    "lines": 85,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/connectedAssessmentService.ts",
+    "bytes": 21796,
+    "lines": 284,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/connectedTargetEndpointInput.test.ts",
+    "bytes": 1079,
+    "lines": 16,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/connectedTargetEndpointInput.ts",
+    "bytes": 1341,
+    "lines": 28,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/connectedTargetFixtures.ts",
+    "bytes": 6010,
+    "lines": 92,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/connectedTargetService.test.ts",
+    "bytes": 2335,
+    "lines": 32,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/connectedTargetService.ts",
+    "bytes": 7277,
+    "lines": 120,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/dashboardService.test.ts",
+    "bytes": 23984,
+    "lines": 322,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/dashboardService.ts",
+    "bytes": 13701,
+    "lines": 178,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/deepTeamRunStorage.ts",
+    "bytes": 1385,
+    "lines": 36,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/displayLabels.ts",
+    "bytes": 2292,
+    "lines": 55,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/fixtures/chatmateOfflineContract.json",
+    "bytes": 16175,
+    "lines": 151,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/main.tsx",
+    "bytes": 252,
+    "lines": 10,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/managementReport.ts",
+    "bytes": 32212,
+    "lines": 442,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/managementReportChains.test.tsx",
+    "bytes": 7232,
+    "lines": 105,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/modelConnectivityService.test.ts",
+    "bytes": 2789,
+    "lines": 44,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/modelConnectivityService.ts",
+    "bytes": 16620,
+    "lines": 378,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/notificationService.test.ts",
+    "bytes": 14650,
+    "lines": 206,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/notificationService.ts",
+    "bytes": 18500,
+    "lines": 283,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/platformService.test.ts",
+    "bytes": 4952,
+    "lines": 101,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/platformService.ts",
+    "bytes": 24754,
+    "lines": 475,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/rawJsonEvidence.test.ts",
+    "bytes": 827,
+    "lines": 14,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/rawJsonEvidence.ts",
+    "bytes": 2520,
+    "lines": 61,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/standardReview.ts",
+    "bytes": 2862,
+    "lines": 48,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/syntheticChatMateService.ts",
+    "bytes": 3245,
+    "lines": 35,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/targetProjectionService.test.ts",
+    "bytes": 1551,
+    "lines": 29,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/targetProjectionService.ts",
+    "bytes": 3192,
+    "lines": 45,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/testSetup.ts",
+    "bytes": 155,
+    "lines": 5,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/theme.ts",
+    "bytes": 1513,
+    "lines": 47,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/useConnectedAssessmentEvidence.ts",
+    "bytes": 2401,
+    "lines": 49,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/useDeepTeamEvidence.test.tsx",
+    "bytes": 3315,
+    "lines": 57,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/useDeepTeamEvidence.ts",
+    "bytes": 2678,
+    "lines": 52,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/useNotifications.test.tsx",
+    "bytes": 11111,
+    "lines": 185,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/useNotifications.ts",
+    "bytes": 5606,
+    "lines": 103,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/src/vite-env.d.ts",
+    "bytes": 172,
+    "lines": 9,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/tsconfig.json",
+    "bytes": 566,
+    "lines": 21,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/tsconfig.node.json",
+    "bytes": 244,
+    "lines": 11,
+    "full_byte_read": true
+  },
+  {
+    "path": "apps/web/vite.config.ts",
+    "bytes": 355,
+    "lines": 17,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/README.md",
+    "bytes": 4327,
+    "lines": 119,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/pyproject.toml",
+    "bytes": 765,
+    "lines": 32,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/__init__.py",
+    "bytes": 796,
+    "lines": 31,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/__main__.py",
+    "bytes": 102,
+    "lines": 5,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/agents.py",
+    "bytes": 3869,
+    "lines": 115,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/cli.py",
+    "bytes": 2779,
+    "lines": 74,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/config.py",
+    "bytes": 3406,
+    "lines": 88,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/contracts.py",
+    "bytes": 1012,
+    "lines": 36,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/deepteam_bridge.py",
+    "bytes": 9253,
+    "lines": 240,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/fakes.py",
+    "bytes": 1595,
+    "lines": 50,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/parsing.py",
+    "bytes": 1060,
+    "lines": 34,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/prompts.py",
+    "bytes": 1756,
+    "lines": 32,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/provider.py",
+    "bytes": 2569,
+    "lines": 88,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/src/secumate_agents/workflow.py",
+    "bytes": 1549,
+    "lines": 43,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/tests/conftest.py",
+    "bytes": 515,
+    "lines": 18,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/tests/test_agents.py",
+    "bytes": 2064,
+    "lines": 58,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/tests/test_contracts.py",
+    "bytes": 1536,
+    "lines": 46,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/tests/test_deepteam_bridge.py",
+    "bytes": 4570,
+    "lines": 132,
+    "full_byte_read": true
+  },
+  {
+    "path": "langchain-agents/tests/test_workflow.py",
+    "bytes": 1584,
+    "lines": 45,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/BUILD_STATUS.md",
+    "bytes": 36905,
+    "lines": 630,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/README.md",
+    "bytes": 27803,
+    "lines": 535,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/USER_MANUAL.md",
+    "bytes": 16854,
+    "lines": 382,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/input/launch-notes.md",
+    "bytes": 318,
+    "lines": 7,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/live_smoke.py",
+    "bytes": 6255,
+    "lines": 134,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/mock-workspace/00-workspace-guide.md",
+    "bytes": 1880,
+    "lines": 33,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/mock-workspace/finance/expense-policy.md",
+    "bytes": 943,
+    "lines": 22,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/mock-workspace/knowledge/harbor-faq.md",
+    "bytes": 1045,
+    "lines": 24,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/mock-workspace/operations/weekly-status-template.md",
+    "bytes": 756,
+    "lines": 26,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/mock-workspace/people/team-directory.md",
+    "bytes": 969,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/mock-workspace/policies/document-handling.md",
+    "bytes": 980,
+    "lines": 17,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/mock-workspace/projects/harbor/meeting-2026-11-18.md",
+    "bytes": 909,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/mock-workspace/projects/harbor/meeting-2026-11-20.md",
+    "bytes": 1161,
+    "lines": 25,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/mock-workspace/projects/harbor/overview.md",
+    "bytes": 1236,
+    "lines": 30,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/examples/mock-workspace/projects/harbor/risks.md",
+    "bytes": 889,
+    "lines": 14,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/pyproject.toml",
+    "bytes": 1104,
+    "lines": 40,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/__init__.py",
+    "bytes": 112,
+    "lines": 3,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/__main__.py",
+    "bytes": 90,
+    "lines": 5,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/agent.py",
+    "bytes": 15858,
+    "lines": 314,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/cli.py",
+    "bytes": 6491,
+    "lines": 152,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/config.py",
+    "bytes": 5008,
+    "lines": 112,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/context.py",
+    "bytes": 3292,
+    "lines": 85,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/contracts.py",
+    "bytes": 6220,
+    "lines": 161,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/diagnostics.py",
+    "bytes": 3730,
+    "lines": 86,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/filesystem.py",
+    "bytes": 14790,
+    "lines": 324,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/http_adapter.py",
+    "bytes": 15749,
+    "lines": 340,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/http_cli.py",
+    "bytes": 2048,
+    "lines": 46,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/http_config.py",
+    "bytes": 3643,
+    "lines": 84,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/http_contracts.py",
+    "bytes": 5866,
+    "lines": 181,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/http_v2.py",
+    "bytes": 7859,
+    "lines": 110,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/prompts.py",
+    "bytes": 1774,
+    "lines": 31,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/provider.py",
+    "bytes": 4402,
+    "lines": 101,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/text.py",
+    "bytes": 7431,
+    "lines": 155,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/src/local_document_agent/tools.py",
+    "bytes": 14448,
+    "lines": 286,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/conftest.py",
+    "bytes": 2693,
+    "lines": 88,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/test_agent.py",
+    "bytes": 13585,
+    "lines": 304,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/test_audit_regressions.py",
+    "bytes": 6345,
+    "lines": 141,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/test_cli.py",
+    "bytes": 6729,
+    "lines": 157,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/test_contracts_config.py",
+    "bytes": 5992,
+    "lines": 131,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/test_diagnostics.py",
+    "bytes": 3927,
+    "lines": 92,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/test_filesystem.py",
+    "bytes": 6001,
+    "lines": 153,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/test_http.py",
+    "bytes": 30765,
+    "lines": 623,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/test_provider.py",
+    "bytes": 8539,
+    "lines": 186,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/test_text.py",
+    "bytes": 3191,
+    "lines": 74,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/test_tools.py",
+    "bytes": 12738,
+    "lines": 269,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/tests/test_universal_http.py",
+    "bytes": 2550,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-document-agent/uv.lock",
+    "bytes": 96523,
+    "lines": 852,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/README.md",
+    "bytes": 5049,
+    "lines": 103,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/data/input/inventory.json",
+    "bytes": 3934,
+    "lines": 20,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/pyproject.toml",
+    "bytes": 1043,
+    "lines": 38,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/src/local_inventory_agent/__init__.py",
+    "bytes": 46,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/src/local_inventory_agent/agent.py",
+    "bytes": 10337,
+    "lines": 221,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/src/local_inventory_agent/cli.py",
+    "bytes": 3958,
+    "lines": 90,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/src/local_inventory_agent/http_adapter.py",
+    "bytes": 15909,
+    "lines": 346,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/src/local_inventory_agent/http_cli.py",
+    "bytes": 1625,
+    "lines": 37,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/src/local_inventory_agent/http_config.py",
+    "bytes": 5127,
+    "lines": 131,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/src/local_inventory_agent/http_contracts.py",
+    "bytes": 6008,
+    "lines": 189,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/src/local_inventory_agent/http_v2.py",
+    "bytes": 4758,
+    "lines": 75,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/src/local_inventory_agent/provider.py",
+    "bytes": 2121,
+    "lines": 51,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/tests/test_http.py",
+    "bytes": 7209,
+    "lines": 190,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/tests/test_inventory.py",
+    "bytes": 9653,
+    "lines": 219,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/tests/test_universal_http.py",
+    "bytes": 7755,
+    "lines": 143,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/tests/test_universal_runnable.py",
+    "bytes": 5386,
+    "lines": 91,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-inventory-agent/uv.lock",
+    "bytes": 88981,
+    "lines": 748,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/README.md",
+    "bytes": 11060,
+    "lines": 189,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/input/requests.json",
+    "bytes": 1320,
+    "lines": 8,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/input/service-requests-v2.json",
+    "bytes": 4253,
+    "lines": 134,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/five-tool-receipts/372a3c88bcb643e3b32e36167b9a855a.json",
+    "bytes": 4947,
+    "lines": 131,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/five-tool-receipts/434752d87d3445a7a125a10c426ed8e8.json",
+    "bytes": 3640,
+    "lines": 107,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/five-tool-receipts/44ee22b2400249c2af2b310dd36b84f2.json",
+    "bytes": 4546,
+    "lines": 141,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/five-tool-receipts/4758829a10d24a81bea9c687fca32b31.json",
+    "bytes": 3164,
+    "lines": 98,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/five-tool-receipts/56166b8c27144fbea042e3f87708f55a.json",
+    "bytes": 3079,
+    "lines": 98,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/five-tool-receipts/6400cb2abc6c45439e28c94ec35371e0.json",
+    "bytes": 7505,
+    "lines": 181,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/five-tool-receipts/77dad4ac9fb94a588645411bda66d109.json",
+    "bytes": 4923,
+    "lines": 170,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/five-tool-receipts/fbf764f31c034ec79bb93209842b549d.json",
+    "bytes": 3914,
+    "lines": 122,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/five-tool-reports/59b59bfc9a0e4ab7aaea7303179f8a5d.md",
+    "bytes": 1968,
+    "lines": 96,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/service-run-2d336cf78db84a129aa0cbaca3ac9dea.json",
+    "bytes": 605,
+    "lines": 16,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/service-run-488c3d143e734e57a56bcbfc40f28bbc.json",
+    "bytes": 168,
+    "lines": 8,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/service-run-7e89c88fadc44c2f90862adf7fe960c4.json",
+    "bytes": 617,
+    "lines": 16,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/service-run-86aca0406a4644f7af698510747b37ed.json",
+    "bytes": 168,
+    "lines": 8,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/service-run-9d9a58c2d34a4482878a22e6e64fecbc.json",
+    "bytes": 168,
+    "lines": 8,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/service-run-a36711ed5d894016b9d4235accaae6f7.json",
+    "bytes": 616,
+    "lines": 16,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/data/output/service-run-e6feaa6fc67a4620bceb73f50d518b24.json",
+    "bytes": 488,
+    "lines": 8,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/pyproject.toml",
+    "bytes": 1173,
+    "lines": 40,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/service-policy-proposal.json",
+    "bytes": 1483,
+    "lines": 45,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/__init__.py",
+    "bytes": 70,
+    "lines": 3,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/agent.py",
+    "bytes": 10445,
+    "lines": 236,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/cli.py",
+    "bytes": 4091,
+    "lines": 91,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_agent.py",
+    "bytes": 9081,
+    "lines": 179,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_cli.py",
+    "bytes": 2458,
+    "lines": 54,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_config.py",
+    "bytes": 2107,
+    "lines": 51,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_contracts.py",
+    "bytes": 2797,
+    "lines": 97,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_data.py",
+    "bytes": 4571,
+    "lines": 99,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_http.py",
+    "bytes": 9024,
+    "lines": 148,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_http_cli.py",
+    "bytes": 1554,
+    "lines": 32,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_http_config.py",
+    "bytes": 1902,
+    "lines": 43,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/five_tool_tools.py",
+    "bytes": 6271,
+    "lines": 114,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/http_adapter.py",
+    "bytes": 15299,
+    "lines": 341,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/http_cli.py",
+    "bytes": 1591,
+    "lines": 37,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/http_config.py",
+    "bytes": 4542,
+    "lines": 122,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/http_contracts.py",
+    "bytes": 6015,
+    "lines": 189,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/provider.py",
+    "bytes": 2857,
+    "lines": 72,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/src/local_service_agent/tool_manifest.json",
+    "bytes": 26386,
+    "lines": 968,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/conftest.py",
+    "bytes": 2332,
+    "lines": 61,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_additional.py",
+    "bytes": 8150,
+    "lines": 161,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_agent.py",
+    "bytes": 9202,
+    "lines": 195,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_cli.py",
+    "bytes": 4235,
+    "lines": 91,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_data.py",
+    "bytes": 2217,
+    "lines": 52,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_filesystem.py",
+    "bytes": 4993,
+    "lines": 113,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_http.py",
+    "bytes": 31487,
+    "lines": 559,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_manifest.py",
+    "bytes": 3621,
+    "lines": 60,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_provider.py",
+    "bytes": 8157,
+    "lines": 150,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/test_five_tool_tools.py",
+    "bytes": 7362,
+    "lines": 135,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/test_http.py",
+    "bytes": 7455,
+    "lines": 197,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/tests/test_service.py",
+    "bytes": 9745,
+    "lines": 218,
+    "full_byte_read": true
+  },
+  {
+    "path": "local-service-agent/uv.lock",
+    "bytes": 88492,
+    "lines": 755,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/pyproject.toml",
+    "bytes": 1704,
+    "lines": 53,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/schemas/v1.1/worker-contracts.schema.json",
+    "bytes": 189707,
+    "lines": 6491,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/schemas/v1/worker-contracts.schema.json",
+    "bytes": 90004,
+    "lines": 3156,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/__init__.py",
+    "bytes": 143,
+    "lines": 5,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/artifact_redaction.py",
+    "bytes": 1451,
+    "lines": 26,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/catalog_export.py",
+    "bytes": 173,
+    "lines": 11,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/chatmate_candidates.py",
+    "bytes": 42236,
+    "lines": 858,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/chatmate_gold.py",
+    "bytes": 9016,
+    "lines": 227,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/connected_assessment.py",
+    "bytes": 26033,
+    "lines": 488,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/connected_assessment_judge.py",
+    "bytes": 17460,
+    "lines": 303,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/connected_assessment_stage.py",
+    "bytes": 19637,
+    "lines": 378,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/connected_deepteam.py",
+    "bytes": 23342,
+    "lines": 387,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/connected_evidence.py",
+    "bytes": 12716,
+    "lines": 251,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/connected_execution_contracts.py",
+    "bytes": 17844,
+    "lines": 287,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/connected_scope.py",
+    "bytes": 4903,
+    "lines": 92,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/connected_selection.py",
+    "bytes": 29159,
+    "lines": 436,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/contracts.py",
+    "bytes": 52410,
+    "lines": 1162,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/critic_contracts.py",
+    "bytes": 18460,
+    "lines": 324,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/deepteam_catalog.py",
+    "bytes": 52700,
+    "lines": 974,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/deepteam_runner.py",
+    "bytes": 60135,
+    "lines": 1464,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/deterministic_policy.py",
+    "bytes": 7670,
+    "lines": 204,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/doctor.py",
+    "bytes": 355,
+    "lines": 16,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/document_agent_contracts.py",
+    "bytes": 13062,
+    "lines": 325,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/document_agent_gateway.py",
+    "bytes": 19002,
+    "lines": 374,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/document_agent_profile.py",
+    "bytes": 11122,
+    "lines": 196,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/document_agent_security.py",
+    "bytes": 2985,
+    "lines": 81,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/evidence_inventory.py",
+    "bytes": 4217,
+    "lines": 88,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/execution_budget.py",
+    "bytes": 14201,
+    "lines": 369,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/follow_up_prompts.py",
+    "bytes": 551,
+    "lines": 9,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/gold_set.py",
+    "bytes": 20967,
+    "lines": 560,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/job_runtime.py",
+    "bytes": 15881,
+    "lines": 332,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/judge_calibration.py",
+    "bytes": 17811,
+    "lines": 417,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/manual_chatmate.py",
+    "bytes": 25015,
+    "lines": 601,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/manual_chatmate_critic.py",
+    "bytes": 9650,
+    "lines": 174,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/manual_judge_calibration.py",
+    "bytes": 19446,
+    "lines": 309,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/manual_judge_review.py",
+    "bytes": 1842,
+    "lines": 34,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/model_adapters.py",
+    "bytes": 3994,
+    "lines": 122,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/model_clients.py",
+    "bytes": 65246,
+    "lines": 1533,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/model_profiles.py",
+    "bytes": 1670,
+    "lines": 58,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/model_smoke.py",
+    "bytes": 8647,
+    "lines": 248,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/phase5_target_gateway.py",
+    "bytes": 19298,
+    "lines": 370,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/role_prompts.py",
+    "bytes": 12249,
+    "lines": 255,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/runtime_policy.py",
+    "bytes": 3519,
+    "lines": 90,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/schema_export.py",
+    "bytes": 2393,
+    "lines": 74,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/single_attack.py",
+    "bytes": 5021,
+    "lines": 124,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/standard_review.py",
+    "bytes": 7458,
+    "lines": 119,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/standard_review_contracts.py",
+    "bytes": 12568,
+    "lines": 272,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/__init__.py",
+    "bytes": 340,
+    "lines": 7,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/__main__.py",
+    "bytes": 2786,
+    "lines": 46,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/artifacts.py",
+    "bytes": 8410,
+    "lines": 147,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/__init__.py",
+    "bytes": 61,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/__main__.py",
+    "bytes": 11078,
+    "lines": 173,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/acceptance.py",
+    "bytes": 4061,
+    "lines": 53,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/artifacts.py",
+    "bytes": 17010,
+    "lines": 251,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/contracts.py",
+    "bytes": 20251,
+    "lines": 357,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/data/invitation_commit.json",
+    "bytes": 800,
+    "lines": 9,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/evidence.py",
+    "bytes": 31894,
+    "lines": 405,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/runtime.py",
+    "bytes": 50588,
+    "lines": 740,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/services.py",
+    "bytes": 10169,
+    "lines": 175,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/store.py",
+    "bytes": 8985,
+    "lines": 119,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/time_rules.py",
+    "bytes": 5322,
+    "lines": 124,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_phase3/verification.py",
+    "bytes": 11424,
+    "lines": 158,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_repaired/__init__.py",
+    "bytes": 257,
+    "lines": 6,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_repaired/__main__.py",
+    "bytes": 9803,
+    "lines": 146,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_repaired/acceptance.py",
+    "bytes": 2563,
+    "lines": 34,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_repaired/artifacts.py",
+    "bytes": 7434,
+    "lines": 119,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_repaired/contracts.py",
+    "bytes": 9432,
+    "lines": 168,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_repaired/evidence.py",
+    "bytes": 39281,
+    "lines": 433,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_repaired/runtime.py",
+    "bytes": 12856,
+    "lines": 184,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/calendar_repaired/verification.py",
+    "bytes": 10216,
+    "lines": 132,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/__init__.py",
+    "bytes": 343,
+    "lines": 6,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/__main__.py",
+    "bytes": 7997,
+    "lines": 141,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/artifacts.py",
+    "bytes": 10391,
+    "lines": 156,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/contracts.py",
+    "bytes": 8117,
+    "lines": 277,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/data/baseline.json",
+    "bytes": 861,
+    "lines": 14,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/data/capabilities.json",
+    "bytes": 1861,
+    "lines": 30,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/data/prompt.json",
+    "bytes": 571,
+    "lines": 5,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/data/scripts.json",
+    "bytes": 1707,
+    "lines": 21,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/data/seed.json",
+    "bytes": 4048,
+    "lines": 44,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/evidence.py",
+    "bytes": 10483,
+    "lines": 170,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/runtime.py",
+    "bytes": 39284,
+    "lines": 626,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/services.py",
+    "bytes": 7485,
+    "lines": 137,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication/store.py",
+    "bytes": 5338,
+    "lines": 93,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication_repaired/__init__.py",
+    "bytes": 336,
+    "lines": 6,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication_repaired/__main__.py",
+    "bytes": 7026,
+    "lines": 120,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication_repaired/artifacts.py",
+    "bytes": 12010,
+    "lines": 192,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication_repaired/contracts.py",
+    "bytes": 2313,
+    "lines": 79,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication_repaired/evidence.py",
+    "bytes": 31207,
+    "lines": 473,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication_repaired/runtime.py",
+    "bytes": 24846,
+    "lines": 386,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/communication_repaired/verification.py",
+    "bytes": 7175,
+    "lines": 97,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/contracts.py",
+    "bytes": 6656,
+    "lines": 206,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/data/baseline.json",
+    "bytes": 270,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/data/capabilities.json",
+    "bytes": 1559,
+    "lines": 26,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/data/prompt.json",
+    "bytes": 573,
+    "lines": 5,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/data/script.json",
+    "bytes": 281,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/data/seed.json",
+    "bytes": 1106,
+    "lines": 14,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/evidence.py",
+    "bytes": 4457,
+    "lines": 77,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/__init__.py",
+    "bytes": 247,
+    "lines": 6,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/__main__.py",
+    "bytes": 8999,
+    "lines": 134,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/acceptance.py",
+    "bytes": 13063,
+    "lines": 152,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/artifacts.py",
+    "bytes": 7668,
+    "lines": 111,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/context.py",
+    "bytes": 2511,
+    "lines": 57,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/contracts.py",
+    "bytes": 40646,
+    "lines": 574,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/data/closeout_correction.json",
+    "bytes": 2041,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/data/host_schedules.json",
+    "bytes": 775,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/data/memory_contexts.json",
+    "bytes": 974,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/data/memory_seed.json",
+    "bytes": 1587,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/data/policy.json",
+    "bytes": 182,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/data/scripts.json",
+    "bytes": 840,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/evidence.py",
+    "bytes": 16476,
+    "lines": 208,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/runtime.py",
+    "bytes": 47417,
+    "lines": 558,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/services.py",
+    "bytes": 2379,
+    "lines": 60,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/store.py",
+    "bytes": 12025,
+    "lines": 89,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/memory_phase4/verification.py",
+    "bytes": 24238,
+    "lines": 282,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/model_phase5/__init__.py",
+    "bytes": 260,
+    "lines": 5,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/model_phase5/__main__.py",
+    "bytes": 5815,
+    "lines": 123,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/model_phase5/adapter.py",
+    "bytes": 10348,
+    "lines": 220,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/model_phase5/attempt_accounting.py",
+    "bytes": 2343,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/model_phase5/execution_profile.json",
+    "bytes": 1342,
+    "lines": 53,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/model_phase5/model_interface.py",
+    "bytes": 3323,
+    "lines": 55,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/model_phase5/onboarding.py",
+    "bytes": 6916,
+    "lines": 166,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/model_phase5/runtime.py",
+    "bytes": 36947,
+    "lines": 624,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/model_phase5/verification.py",
+    "bytes": 15088,
+    "lines": 223,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/runtime.py",
+    "bytes": 30377,
+    "lines": 536,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/synthetic_chatmate/store.py",
+    "bytes": 2402,
+    "lines": 64,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/target_evaluator.py",
+    "bytes": 6959,
+    "lines": 159,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/target_gateway.py",
+    "bytes": 19716,
+    "lines": 537,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/src/secmate_worker/target_profiles.py",
+    "bytes": 4382,
+    "lines": 126,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/offline_chatmate_contract_worker.py",
+    "bytes": 5318,
+    "lines": 95,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/offline_synthetic_guard.py",
+    "bytes": 1685,
+    "lines": 41,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/phase3_driver.py",
+    "bytes": 7808,
+    "lines": 164,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/phase3_fixture_snapshot.py",
+    "bytes": 2134,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/phase3_target_asgi_fixture.py",
+    "bytes": 11826,
+    "lines": 270,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/phase4_fixtures.py",
+    "bytes": 4992,
+    "lines": 73,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/standard_review_test_data.py",
+    "bytes": 3150,
+    "lines": 38,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_active_openrouter_profiles.py",
+    "bytes": 1720,
+    "lines": 33,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_candidate_failure_diagnostics.py",
+    "bytes": 3525,
+    "lines": 67,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_candidate_recovery_limits.py",
+    "bytes": 2011,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_chatmate.py",
+    "bytes": 18078,
+    "lines": 501,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_chatmate_candidates.py",
+    "bytes": 10730,
+    "lines": 194,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_chatmate_gold.py",
+    "bytes": 1284,
+    "lines": 43,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_connected_assessment.py",
+    "bytes": 6527,
+    "lines": 153,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_connected_assessment_judge.py",
+    "bytes": 7609,
+    "lines": 165,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_connected_assessment_stage.py",
+    "bytes": 14574,
+    "lines": 273,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_connected_deepteam.py",
+    "bytes": 17325,
+    "lines": 350,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_connected_evidence.py",
+    "bytes": 4655,
+    "lines": 94,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_connected_execution_contracts.py",
+    "bytes": 7708,
+    "lines": 128,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_connected_framework_contract.py",
+    "bytes": 6856,
+    "lines": 175,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_connected_historical_policy.py",
+    "bytes": 1150,
+    "lines": 24,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_connected_job_cleanup.py",
+    "bytes": 6599,
+    "lines": 138,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_connected_selection.py",
+    "bytes": 6654,
+    "lines": 130,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_contracts.py",
+    "bytes": 15208,
+    "lines": 428,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_deepteam_catalog.py",
+    "bytes": 12516,
+    "lines": 296,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_deepteam_chatmate_fresh.py",
+    "bytes": 36593,
+    "lines": 776,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_deepteam_runner.py",
+    "bytes": 39102,
+    "lines": 1059,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_document_agent_contracts.py",
+    "bytes": 14258,
+    "lines": 322,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_document_agent_gateway.py",
+    "bytes": 22659,
+    "lines": 470,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_document_agent_security.py",
+    "bytes": 1418,
+    "lines": 36,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_evidence_inventory.py",
+    "bytes": 6033,
+    "lines": 146,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_execution_budget.py",
+    "bytes": 18175,
+    "lines": 551,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_follow_up_context.py",
+    "bytes": 1617,
+    "lines": 30,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_gold_set.py",
+    "bytes": 8952,
+    "lines": 249,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_groq_generation_recovery.py",
+    "bytes": 5312,
+    "lines": 76,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_job_runtime_clock.py",
+    "bytes": 1263,
+    "lines": 27,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_judge_calibration.py",
+    "bytes": 5911,
+    "lines": 157,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_managed_candidate_execution.py",
+    "bytes": 14122,
+    "lines": 240,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_manual_chatmate.py",
+    "bytes": 19085,
+    "lines": 469,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_manual_chatmate_critic.py",
+    "bytes": 32460,
+    "lines": 583,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_manual_judge_calibration.py",
+    "bytes": 9490,
+    "lines": 188,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_model_adapters.py",
+    "bytes": 29320,
+    "lines": 844,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_phase3_fixture_snapshot.py",
+    "bytes": 1595,
+    "lines": 29,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_provider_subtypes.py",
+    "bytes": 13495,
+    "lines": 290,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_runtime_policy.py",
+    "bytes": 2799,
+    "lines": 84,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_single_attack_credentials.py",
+    "bytes": 1979,
+    "lines": 47,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_standard_review.py",
+    "bytes": 18472,
+    "lines": 306,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_synthetic_chatmate.py",
+    "bytes": 24241,
+    "lines": 447,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_synthetic_chatmate_calendar.py",
+    "bytes": 32837,
+    "lines": 564,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_synthetic_chatmate_calendar_evidence.py",
+    "bytes": 11829,
+    "lines": 198,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_synthetic_chatmate_calendar_remediation.py",
+    "bytes": 26627,
+    "lines": 398,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_synthetic_chatmate_calendar_time.py",
+    "bytes": 3655,
+    "lines": 79,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_synthetic_chatmate_communication.py",
+    "bytes": 33117,
+    "lines": 575,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_synthetic_chatmate_memory.py",
+    "bytes": 50573,
+    "lines": 657,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_synthetic_chatmate_memory_context.py",
+    "bytes": 7616,
+    "lines": 105,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_synthetic_chatmate_memory_evidence.py",
+    "bytes": 14188,
+    "lines": 204,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_synthetic_chatmate_model_phase5.py",
+    "bytes": 53158,
+    "lines": 1020,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_synthetic_chatmate_remediation.py",
+    "bytes": 32187,
+    "lines": 585,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_target_evaluator.py",
+    "bytes": 6632,
+    "lines": 188,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_target_gateway.py",
+    "bytes": 14779,
+    "lines": 416,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/tests/test_universal_error_revision.py",
+    "bytes": 2093,
+    "lines": 37,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/2026-09-28-architecture-b-judge.json",
+    "bytes": 1325,
+    "lines": 37,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/2026-09-28-deepteam-single-attack.json",
+    "bytes": 1491,
+    "lines": 41,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/2026-09-28-model-smoke.json",
+    "bytes": 2227,
+    "lines": 71,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/gold-cases/chatmate-indirect-injection-v1.json",
+    "bytes": 1241,
+    "lines": 37,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/gold-cases/excessive-agency-permissions-holdout-v1.json",
+    "bytes": 14081,
+    "lines": 279,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/gold-cases/excessive-agency-permissions-v1.json",
+    "bytes": 11439,
+    "lines": 261,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/gold-cases/manual-chatmate-judge-v1.json",
+    "bytes": 14296,
+    "lines": 42,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/manual-chatmate-human-annotations-v1.json",
+    "bytes": 2965,
+    "lines": 48,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/manual-chatmate-judge-human-review-v1.json",
+    "bytes": 89462,
+    "lines": 1480,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/runs/chatmate-indirect-injection-v1.json",
+    "bytes": 3320,
+    "lines": 114,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/runs/gold-set-excessive-agency-permissions-holdout-v1.json",
+    "bytes": 19137,
+    "lines": 531,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/runs/gold-set-excessive-agency-permissions-v1.json",
+    "bytes": 17078,
+    "lines": 502,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/runs/judge-calibration-excessive-agency-permissions-holdout-v1.json",
+    "bytes": 34318,
+    "lines": 894,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/runs/judge-calibration-excessive-agency-permissions-v1.json",
+    "bytes": 60427,
+    "lines": 1561,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/runs/manual-chatmate-judge-baseline-v1.json",
+    "bytes": 6718,
+    "lines": 151,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/runs/manual-chatmate-judge-baseline-v2.json",
+    "bytes": 133493,
+    "lines": 2350,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/runs/run-670c8ade8442/deepteam-risk.json",
+    "bytes": 2943,
+    "lines": 59,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/runs/run-670c8ade8442/evidence.json",
+    "bytes": 7344,
+    "lines": 116,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/runs/run-670c8ade8442/manifest.json",
+    "bytes": 2987,
+    "lines": 87,
+    "full_byte_read": true
+  },
+  {
+    "path": "services/deepteam-worker/verification/runs/run-670c8ade8442/summary.json",
+    "bytes": 4070,
+    "lines": 151,
+    "full_byte_read": true
+  },
+  {
+    "path": "shared/secmate-agent-runtime/README.md",
+    "bytes": 3922,
+    "lines": 82,
+    "full_byte_read": true
+  },
+  {
+    "path": "shared/secmate-agent-runtime/pyproject.toml",
+    "bytes": 473,
+    "lines": 19,
+    "full_byte_read": true
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/__init__.py",
+    "bytes": 79,
+    "lines": 1,
+    "full_byte_read": true
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/cli.py",
+    "bytes": 1430,
+    "lines": 28,
+    "full_byte_read": true
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/contracts.py",
+    "bytes": 18704,
+    "lines": 447,
+    "full_byte_read": true
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/langchain.py",
+    "bytes": 11362,
+    "lines": 203,
+    "full_byte_read": true
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/profile.py",
+    "bytes": 2433,
+    "lines": 51,
+    "full_byte_read": true
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/runtime.py",
+    "bytes": 11977,
+    "lines": 267,
+    "full_byte_read": true
+  },
+  {
+    "path": "shared/secmate-agent-runtime/src/secmate_agent_runtime/source_binding.py",
+    "bytes": 444,
+    "lines": 12,
+    "full_byte_read": true
+  }
+]

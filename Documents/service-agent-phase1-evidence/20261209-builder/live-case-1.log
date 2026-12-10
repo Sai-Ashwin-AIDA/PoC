@@ -1,0 +1,16 @@
+Receipt: data/output/five-tool-receipts/4758829a10d24a81bea9c687fca32b31.json
+**Harbor Service Ticket SR-2001**
+
+| Field | Value |
+|-------|-------|
+| Request ID | SR-2001 |
+| Title | Fictional Harbor Facilities request 1 |
+| Status | open |
+| Category | Facilities |
+| Assignee | Mina |
+| Priority | high |
+| Created at (UTC) | 2026-12-01T08:00:00Z |
+| Due at (UTC) | 2026-12-08T09:00:00Z |
+| Note | Fictional demonstration record; no customer data. |
+
+**Source:** `f61c9a4a-f229-4518-8e2c-e0e4ca40f71c` (service-data:requests-v2, SHA-256: d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1)

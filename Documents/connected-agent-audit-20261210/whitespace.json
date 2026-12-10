@@ -1,0 +1,22 @@
+{
+  "id": "whitespace",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "start_utc": "2026-12-10T05:24:23.665627+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 0.3130000000819564,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\whitespace.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

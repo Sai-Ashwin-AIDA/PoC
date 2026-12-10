@@ -1,0 +1,36 @@
+
+> secmate-web@0.1.0 test
+> vitest run --run --maxWorkers=4
+
+
+ RUN  v5.0.2 C:/Users/AdhithyaKV/PoC/apps/web
+
+ ❯ src/ManagementReport.test.tsx (17 tests | 1 failed) 10722ms
+   ❯ Management reports (17)
+     × prints and exports full original evidence and transient notes in selection order 5106ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ManagementReport.test.tsx > Management reports > prints and exports full original evidence and transient notes in selection order
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/ManagementReport.test.tsx:63:3
+     61|     expect(items[0].rationales).not.toContain(chat.critic.management_s…
+     62|   });
+     63|   it("prints and exports full original evidence and transient notes in…
+       |   ^
+     64|     const chat = await chatData(), soc = socData();
+     65|     mockFetch(chat, soc);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 47 passed (48)
+      Tests  1 failed | 614 passed (615)
+   Start at  19:32:45
+   Duration  160.47s (environment 54%, tests 28%, setup 10%, import 4%, transform 3%)
+
+Environment  jsdom was created 48 times · 327.38s total, 54% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

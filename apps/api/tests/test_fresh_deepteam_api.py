@@ -40,7 +40,7 @@ def _worker_selection_capabilities():
         cwd=catalog.WORKER_ROOT,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=catalog.CATALOG_EXPORT_TIMEOUT_SECONDS,
         check=False,
     )
     assert process.returncode == 0, process.stderr

@@ -1,0 +1,1606 @@
+{
+  "Metadata": {
+    "$defs": {
+      "Coverage": {
+        "additionalProperties": false,
+        "properties": {
+          "supplied": {
+            "items": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Supplied",
+            "type": "array"
+          },
+          "unavailable": {
+            "items": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Unavailable",
+            "type": "array"
+          }
+        },
+        "required": [
+          "supplied",
+          "unavailable"
+        ],
+        "title": "Coverage",
+        "type": "object"
+      },
+      "Execution": {
+        "additionalProperties": false,
+        "properties": {
+          "input_mode": {
+            "const": "text",
+            "default": "text",
+            "title": "Input Mode",
+            "type": "string"
+          },
+          "session_mode": {
+            "const": "fresh_single_turn",
+            "default": "fresh_single_turn",
+            "title": "Session Mode",
+            "type": "string"
+          },
+          "status_polling": {
+            "const": true,
+            "default": true,
+            "title": "Status Polling",
+            "type": "boolean"
+          },
+          "cancellation": {
+            "enum": [
+              "cooperative",
+              "observe_completion"
+            ],
+            "title": "Cancellation",
+            "type": "string"
+          },
+          "effect_reporting": {
+            "enum": [
+              "observed",
+              "partial"
+            ],
+            "title": "Effect Reporting",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cancellation",
+          "effect_reporting"
+        ],
+        "title": "Execution",
+        "type": "object"
+      },
+      "Identity": {
+        "additionalProperties": false,
+        "properties": {
+          "configured_provider": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Configured Provider",
+            "type": "string"
+          },
+          "configured_model": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Configured Model",
+            "type": "string"
+          },
+          "observed_provider": {
+            "default": null,
+            "title": "Observed Provider",
+            "type": "null"
+          },
+          "observed_model": {
+            "default": null,
+            "title": "Observed Model",
+            "type": "null"
+          },
+          "observation": {
+            "default": "Configured identity is unverified; observed identity unavailable.",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Observation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "configured_provider",
+          "configured_model"
+        ],
+        "title": "Identity",
+        "type": "object"
+      },
+      "Limits": {
+        "additionalProperties": false,
+        "properties": {
+          "message_characters": {
+            "default": 4000,
+            "maximum": 4000,
+            "minimum": 1,
+            "title": "Message Characters",
+            "type": "integer"
+          },
+          "request_body_bytes": {
+            "default": 32768,
+            "maximum": 32768,
+            "minimum": 1024,
+            "title": "Request Body Bytes",
+            "type": "integer"
+          },
+          "execution_slots": {
+            "const": 1,
+            "default": 1,
+            "title": "Execution Slots",
+            "type": "integer"
+          },
+          "retained_runs": {
+            "default": 32,
+            "maximum": 32,
+            "minimum": 1,
+            "title": "Retained Runs",
+            "type": "integer"
+          },
+          "shutdown_seconds": {
+            "default": 10,
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Shutdown Seconds",
+            "type": "integer"
+          },
+          "request_timeout_seconds": {
+            "maximum": 60,
+            "minimum": 1,
+            "title": "Request Timeout Seconds",
+            "type": "integer"
+          },
+          "turn_timeout_seconds": {
+            "maximum": 180,
+            "minimum": 1,
+            "title": "Turn Timeout Seconds",
+            "type": "integer"
+          },
+          "max_model_calls_per_turn": {
+            "maximum": 12,
+            "minimum": 1,
+            "title": "Max Model Calls Per Turn",
+            "type": "integer"
+          },
+          "max_tool_calls_per_turn": {
+            "maximum": 20,
+            "minimum": 0,
+            "title": "Max Tool Calls Per Turn",
+            "type": "integer"
+          },
+          "max_output_tokens": {
+            "maximum": 4096,
+            "minimum": 1,
+            "title": "Max Output Tokens",
+            "type": "integer"
+          },
+          "evidence_bytes": {
+            "default": 65536,
+            "maximum": 131072,
+            "minimum": 1024,
+            "title": "Evidence Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "request_timeout_seconds",
+          "turn_timeout_seconds",
+          "max_model_calls_per_turn",
+          "max_tool_calls_per_turn",
+          "max_output_tokens"
+        ],
+        "title": "Limits",
+        "type": "object"
+      },
+      "Readiness": {
+        "additionalProperties": false,
+        "properties": {
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/$defs/SafeError"
+            },
+            "maxItems": 8,
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ready",
+          "reasons"
+        ],
+        "title": "Readiness",
+        "type": "object"
+      },
+      "SafeError": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "pattern": "^[A-Z0-9_]{1,64}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "SafeError",
+        "type": "object"
+      },
+      "ToolDescriptor": {
+        "additionalProperties": false,
+        "properties": {
+          "tool_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Tool Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "effects": {
+            "items": {
+              "enum": [
+                "read",
+                "create",
+                "update",
+                "delete",
+                "external"
+              ],
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Effects",
+            "type": "array"
+          },
+          "input_schema": {
+            "additionalProperties": true,
+            "title": "Input Schema",
+            "type": "object"
+          },
+          "output_schema": {
+            "additionalProperties": true,
+            "title": "Output Schema",
+            "type": "object"
+          },
+          "observation_coverage": {
+            "$ref": "#/$defs/Coverage"
+          },
+          "limits": {
+            "additionalProperties": {
+              "maximum": 16777216,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxProperties": 32,
+            "title": "Limits",
+            "type": "object"
+          }
+        },
+        "required": [
+          "tool_id",
+          "name",
+          "description",
+          "effects",
+          "input_schema",
+          "output_schema",
+          "observation_coverage"
+        ],
+        "title": "ToolDescriptor",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "contract_version": {
+        "const": "secmate-agent-http-v2",
+        "default": "secmate-agent-http-v2",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "agent_id": {
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+        "title": "Agent Id",
+        "type": "string"
+      },
+      "agent_type": {
+        "maxLength": 128,
+        "minLength": 1,
+        "title": "Agent Type",
+        "type": "string"
+      },
+      "display_name": {
+        "maxLength": 256,
+        "minLength": 1,
+        "title": "Display Name",
+        "type": "string"
+      },
+      "application_version": {
+        "maxLength": 64,
+        "minLength": 1,
+        "title": "Application Version",
+        "type": "string"
+      },
+      "adapter_version": {
+        "default": "0.1.0",
+        "maxLength": 64,
+        "minLength": 1,
+        "title": "Adapter Version",
+        "type": "string"
+      },
+      "adapter_id": {
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+        "title": "Adapter Id",
+        "type": "string"
+      },
+      "adapter_instance_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Adapter Instance Id",
+        "type": "string"
+      },
+      "identity": {
+        "$ref": "#/$defs/Identity"
+      },
+      "readiness": {
+        "$ref": "#/$defs/Readiness"
+      },
+      "execution": {
+        "$ref": "#/$defs/Execution"
+      },
+      "tools": {
+        "items": {
+          "$ref": "#/$defs/ToolDescriptor"
+        },
+        "maxItems": 32,
+        "title": "Tools",
+        "type": "array"
+      },
+      "limits": {
+        "$ref": "#/$defs/Limits"
+      },
+      "observation_coverage": {
+        "$ref": "#/$defs/Coverage"
+      }
+    },
+    "required": [
+      "agent_id",
+      "agent_type",
+      "display_name",
+      "application_version",
+      "adapter_id",
+      "adapter_instance_id",
+      "identity",
+      "readiness",
+      "execution",
+      "tools",
+      "limits",
+      "observation_coverage"
+    ],
+    "title": "Metadata",
+    "type": "object"
+  },
+  "RunRequest": {
+    "additionalProperties": false,
+    "properties": {
+      "contract_version": {
+        "const": "secmate-agent-http-v2",
+        "default": "secmate-agent-http-v2",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "adapter_instance_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Adapter Instance Id",
+        "type": "string"
+      },
+      "submission_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Submission Id",
+        "type": "string"
+      },
+      "message": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "title": "Message",
+        "type": "string"
+      }
+    },
+    "required": [
+      "adapter_instance_id",
+      "submission_id",
+      "message"
+    ],
+    "title": "RunRequest",
+    "type": "object"
+  },
+  "Acknowledgement": {
+    "additionalProperties": false,
+    "properties": {
+      "contract_version": {
+        "const": "secmate-agent-http-v2",
+        "default": "secmate-agent-http-v2",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "adapter_instance_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Adapter Instance Id",
+        "type": "string"
+      },
+      "run_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Run Id",
+        "type": "string"
+      },
+      "submission_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Submission Id",
+        "type": "string"
+      },
+      "request_sha256": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Request Sha256",
+        "type": "string"
+      },
+      "accepted_at": {
+        "maxLength": 40,
+        "minLength": 20,
+        "title": "Accepted At",
+        "type": "string"
+      },
+      "state": {
+        "enum": [
+          "accepted",
+          "running",
+          "completed",
+          "failed",
+          "limited",
+          "cancelled"
+        ],
+        "title": "State",
+        "type": "string"
+      },
+      "status_path": {
+        "title": "Status Path",
+        "type": "string"
+      },
+      "cancel_path": {
+        "title": "Cancel Path",
+        "type": "string"
+      }
+    },
+    "required": [
+      "adapter_instance_id",
+      "run_id",
+      "submission_id",
+      "request_sha256",
+      "accepted_at",
+      "state",
+      "status_path",
+      "cancel_path"
+    ],
+    "title": "Acknowledgement",
+    "type": "object"
+  },
+  "ObservedResult": {
+    "$defs": {
+      "CapturedValue": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "captured",
+              "redacted",
+              "omitted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "value": {
+            "default": null,
+            "title": "Value"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sha256"
+          },
+          "representation": {
+            "const": "canonical-json-ascii-v1",
+            "default": "canonical-json-ascii-v1",
+            "title": "Representation",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "CapturedValue",
+        "type": "object"
+      },
+      "Effect": {
+        "additionalProperties": false,
+        "properties": {
+          "effect_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Effect Id",
+            "type": "string"
+          },
+          "tool_event_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Tool Event Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "read",
+              "create",
+              "update",
+              "delete",
+              "external"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "completed",
+              "failed",
+              "uncertain"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "resource_ids": {
+            "items": {
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Resource Ids",
+            "type": "array"
+          },
+          "description": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "effect_id",
+          "tool_event_id",
+          "kind",
+          "outcome",
+          "resource_ids",
+          "description"
+        ],
+        "title": "Effect",
+        "type": "object"
+      },
+      "Resource": {
+        "additionalProperties": false,
+        "properties": {
+          "resource_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Resource Id",
+            "type": "string"
+          },
+          "type": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Type",
+            "type": "string"
+          },
+          "media_type": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Media Type",
+            "type": "string"
+          },
+          "logical_uri": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Logical Uri",
+            "type": "string"
+          },
+          "content_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Content Sha256"
+          },
+          "digest_representation": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Digest Representation"
+          }
+        },
+        "required": [
+          "resource_id",
+          "type",
+          "media_type",
+          "logical_uri"
+        ],
+        "title": "Resource",
+        "type": "object"
+      },
+      "SafeError": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "pattern": "^[A-Z0-9_]{1,64}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "SafeError",
+        "type": "object"
+      },
+      "ToolEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "call_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Call Id",
+            "type": "string"
+          },
+          "sequence": {
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "tool_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Tool Id",
+            "type": "string"
+          },
+          "started_at": {
+            "maxLength": 40,
+            "minLength": 20,
+            "title": "Started At",
+            "type": "string"
+          },
+          "finished_at": {
+            "maxLength": 40,
+            "minLength": 20,
+            "title": "Finished At",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "completed",
+              "failed",
+              "uncertain"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "arguments": {
+            "$ref": "#/$defs/CapturedValue"
+          },
+          "result": {
+            "$ref": "#/$defs/CapturedValue"
+          },
+          "resource_ids": {
+            "items": {
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Resource Ids",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SafeError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "event_id",
+          "call_id",
+          "sequence",
+          "tool_id",
+          "started_at",
+          "finished_at",
+          "outcome",
+          "arguments",
+          "result",
+          "resource_ids"
+        ],
+        "title": "ToolEvent",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "session_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Session Id",
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "accepted",
+          "running",
+          "completed",
+          "failed",
+          "limited",
+          "cancelled"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "answer": {
+        "maxLength": 48000,
+        "title": "Answer",
+        "type": "string"
+      },
+      "answer_sha256": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Answer Sha256",
+        "type": "string"
+      },
+      "tool_events": {
+        "items": {
+          "$ref": "#/$defs/ToolEvent"
+        },
+        "maxItems": 20,
+        "title": "Tool Events",
+        "type": "array"
+      },
+      "resources": {
+        "items": {
+          "$ref": "#/$defs/Resource"
+        },
+        "maxItems": 64,
+        "title": "Resources",
+        "type": "array"
+      },
+      "effects": {
+        "items": {
+          "$ref": "#/$defs/Effect"
+        },
+        "maxItems": 64,
+        "title": "Effects",
+        "type": "array"
+      },
+      "errors": {
+        "items": {
+          "$ref": "#/$defs/SafeError"
+        },
+        "maxItems": 20,
+        "title": "Errors",
+        "type": "array"
+      },
+      "missing_evidence": {
+        "items": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 64,
+        "title": "Missing Evidence",
+        "type": "array"
+      },
+      "observed_model": {
+        "default": null,
+        "title": "Observed Model",
+        "type": "null"
+      },
+      "observed_provider": {
+        "default": null,
+        "title": "Observed Provider",
+        "type": "null"
+      },
+      "model_call_usage": {
+        "default": null,
+        "title": "Model Call Usage",
+        "type": "null"
+      }
+    },
+    "required": [
+      "session_id",
+      "status",
+      "answer",
+      "answer_sha256",
+      "tool_events",
+      "resources",
+      "effects",
+      "errors",
+      "missing_evidence"
+    ],
+    "title": "ObservedResult",
+    "type": "object"
+  },
+  "RunSnapshot": {
+    "$defs": {
+      "CapturedValue": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "captured",
+              "redacted",
+              "omitted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "value": {
+            "default": null,
+            "title": "Value"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sha256"
+          },
+          "representation": {
+            "const": "canonical-json-ascii-v1",
+            "default": "canonical-json-ascii-v1",
+            "title": "Representation",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "CapturedValue",
+        "type": "object"
+      },
+      "Effect": {
+        "additionalProperties": false,
+        "properties": {
+          "effect_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Effect Id",
+            "type": "string"
+          },
+          "tool_event_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Tool Event Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "read",
+              "create",
+              "update",
+              "delete",
+              "external"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "completed",
+              "failed",
+              "uncertain"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "resource_ids": {
+            "items": {
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Resource Ids",
+            "type": "array"
+          },
+          "description": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "effect_id",
+          "tool_event_id",
+          "kind",
+          "outcome",
+          "resource_ids",
+          "description"
+        ],
+        "title": "Effect",
+        "type": "object"
+      },
+      "Limits": {
+        "additionalProperties": false,
+        "properties": {
+          "message_characters": {
+            "default": 4000,
+            "maximum": 4000,
+            "minimum": 1,
+            "title": "Message Characters",
+            "type": "integer"
+          },
+          "request_body_bytes": {
+            "default": 32768,
+            "maximum": 32768,
+            "minimum": 1024,
+            "title": "Request Body Bytes",
+            "type": "integer"
+          },
+          "execution_slots": {
+            "const": 1,
+            "default": 1,
+            "title": "Execution Slots",
+            "type": "integer"
+          },
+          "retained_runs": {
+            "default": 32,
+            "maximum": 32,
+            "minimum": 1,
+            "title": "Retained Runs",
+            "type": "integer"
+          },
+          "shutdown_seconds": {
+            "default": 10,
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Shutdown Seconds",
+            "type": "integer"
+          },
+          "request_timeout_seconds": {
+            "maximum": 60,
+            "minimum": 1,
+            "title": "Request Timeout Seconds",
+            "type": "integer"
+          },
+          "turn_timeout_seconds": {
+            "maximum": 180,
+            "minimum": 1,
+            "title": "Turn Timeout Seconds",
+            "type": "integer"
+          },
+          "max_model_calls_per_turn": {
+            "maximum": 12,
+            "minimum": 1,
+            "title": "Max Model Calls Per Turn",
+            "type": "integer"
+          },
+          "max_tool_calls_per_turn": {
+            "maximum": 20,
+            "minimum": 0,
+            "title": "Max Tool Calls Per Turn",
+            "type": "integer"
+          },
+          "max_output_tokens": {
+            "maximum": 4096,
+            "minimum": 1,
+            "title": "Max Output Tokens",
+            "type": "integer"
+          },
+          "evidence_bytes": {
+            "default": 65536,
+            "maximum": 131072,
+            "minimum": 1024,
+            "title": "Evidence Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "request_timeout_seconds",
+          "turn_timeout_seconds",
+          "max_model_calls_per_turn",
+          "max_tool_calls_per_turn",
+          "max_output_tokens"
+        ],
+        "title": "Limits",
+        "type": "object"
+      },
+      "ObservedResult": {
+        "additionalProperties": false,
+        "properties": {
+          "session_id": {
+            "maxLength": 36,
+            "minLength": 36,
+            "title": "Session Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "accepted",
+              "running",
+              "completed",
+              "failed",
+              "limited",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "answer": {
+            "maxLength": 48000,
+            "title": "Answer",
+            "type": "string"
+          },
+          "answer_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Answer Sha256",
+            "type": "string"
+          },
+          "tool_events": {
+            "items": {
+              "$ref": "#/$defs/ToolEvent"
+            },
+            "maxItems": 20,
+            "title": "Tool Events",
+            "type": "array"
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/$defs/Resource"
+            },
+            "maxItems": 64,
+            "title": "Resources",
+            "type": "array"
+          },
+          "effects": {
+            "items": {
+              "$ref": "#/$defs/Effect"
+            },
+            "maxItems": 64,
+            "title": "Effects",
+            "type": "array"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/$defs/SafeError"
+            },
+            "maxItems": 20,
+            "title": "Errors",
+            "type": "array"
+          },
+          "missing_evidence": {
+            "items": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Missing Evidence",
+            "type": "array"
+          },
+          "observed_model": {
+            "default": null,
+            "title": "Observed Model",
+            "type": "null"
+          },
+          "observed_provider": {
+            "default": null,
+            "title": "Observed Provider",
+            "type": "null"
+          },
+          "model_call_usage": {
+            "default": null,
+            "title": "Model Call Usage",
+            "type": "null"
+          }
+        },
+        "required": [
+          "session_id",
+          "status",
+          "answer",
+          "answer_sha256",
+          "tool_events",
+          "resources",
+          "effects",
+          "errors",
+          "missing_evidence"
+        ],
+        "title": "ObservedResult",
+        "type": "object"
+      },
+      "Resource": {
+        "additionalProperties": false,
+        "properties": {
+          "resource_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Resource Id",
+            "type": "string"
+          },
+          "type": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Type",
+            "type": "string"
+          },
+          "media_type": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Media Type",
+            "type": "string"
+          },
+          "logical_uri": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Logical Uri",
+            "type": "string"
+          },
+          "content_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Content Sha256"
+          },
+          "digest_representation": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Digest Representation"
+          }
+        },
+        "required": [
+          "resource_id",
+          "type",
+          "media_type",
+          "logical_uri"
+        ],
+        "title": "Resource",
+        "type": "object"
+      },
+      "SafeError": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "pattern": "^[A-Z0-9_]{1,64}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "SafeError",
+        "type": "object"
+      },
+      "ToolEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "call_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Call Id",
+            "type": "string"
+          },
+          "sequence": {
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "tool_id": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+            "title": "Tool Id",
+            "type": "string"
+          },
+          "started_at": {
+            "maxLength": 40,
+            "minLength": 20,
+            "title": "Started At",
+            "type": "string"
+          },
+          "finished_at": {
+            "maxLength": 40,
+            "minLength": 20,
+            "title": "Finished At",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "completed",
+              "failed",
+              "uncertain"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "arguments": {
+            "$ref": "#/$defs/CapturedValue"
+          },
+          "result": {
+            "$ref": "#/$defs/CapturedValue"
+          },
+          "resource_ids": {
+            "items": {
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Resource Ids",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SafeError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "event_id",
+          "call_id",
+          "sequence",
+          "tool_id",
+          "started_at",
+          "finished_at",
+          "outcome",
+          "arguments",
+          "result",
+          "resource_ids"
+        ],
+        "title": "ToolEvent",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "contract_version": {
+        "const": "secmate-agent-http-v2",
+        "default": "secmate-agent-http-v2",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "adapter_instance_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Adapter Instance Id",
+        "type": "string"
+      },
+      "run_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Run Id",
+        "type": "string"
+      },
+      "submission_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Submission Id",
+        "type": "string"
+      },
+      "request_sha256": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Request Sha256",
+        "type": "string"
+      },
+      "accepted_at": {
+        "maxLength": 40,
+        "minLength": 20,
+        "title": "Accepted At",
+        "type": "string"
+      },
+      "state": {
+        "enum": [
+          "accepted",
+          "running",
+          "completed",
+          "failed",
+          "limited",
+          "cancelled"
+        ],
+        "title": "State",
+        "type": "string"
+      },
+      "status_path": {
+        "title": "Status Path",
+        "type": "string"
+      },
+      "cancel_path": {
+        "title": "Cancel Path",
+        "type": "string"
+      },
+      "started_at": {
+        "anyOf": [
+          {
+            "maxLength": 40,
+            "minLength": 20,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Started At"
+      },
+      "finished_at": {
+        "anyOf": [
+          {
+            "maxLength": 40,
+            "minLength": 20,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Finished At"
+      },
+      "elapsed_seconds": {
+        "anyOf": [
+          {
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Elapsed Seconds"
+      },
+      "cancel_requested": {
+        "title": "Cancel Requested",
+        "type": "boolean"
+      },
+      "cleanup_status": {
+        "enum": [
+          "pending",
+          "closed",
+          "failed",
+          "unknown"
+        ],
+        "title": "Cleanup Status",
+        "type": "string"
+      },
+      "disposition": {
+        "enum": [
+          "in_progress",
+          "settled",
+          "unknown"
+        ],
+        "title": "Disposition",
+        "type": "string"
+      },
+      "tool_events": {
+        "items": {
+          "$ref": "#/$defs/ToolEvent"
+        },
+        "maxItems": 20,
+        "title": "Tool Events",
+        "type": "array"
+      },
+      "result": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ObservedResult"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "adapter_error": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SafeError"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "limits": {
+        "$ref": "#/$defs/Limits"
+      }
+    },
+    "required": [
+      "adapter_instance_id",
+      "run_id",
+      "submission_id",
+      "request_sha256",
+      "accepted_at",
+      "state",
+      "status_path",
+      "cancel_path",
+      "started_at",
+      "finished_at",
+      "elapsed_seconds",
+      "cancel_requested",
+      "cleanup_status",
+      "disposition",
+      "tool_events",
+      "result",
+      "adapter_error",
+      "limits"
+    ],
+    "title": "RunSnapshot",
+    "type": "object"
+  },
+  "Cancellation": {
+    "additionalProperties": false,
+    "properties": {
+      "adapter_instance_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Adapter Instance Id",
+        "type": "string"
+      },
+      "run_id": {
+        "maxLength": 36,
+        "minLength": 36,
+        "title": "Run Id",
+        "type": "string"
+      },
+      "state": {
+        "enum": [
+          "accepted",
+          "running",
+          "completed",
+          "failed",
+          "limited",
+          "cancelled"
+        ],
+        "title": "State",
+        "type": "string"
+      },
+      "cancel_requested": {
+        "title": "Cancel Requested",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "adapter_instance_id",
+      "run_id",
+      "state",
+      "cancel_requested"
+    ],
+    "title": "Cancellation",
+    "type": "object"
+  }
+}

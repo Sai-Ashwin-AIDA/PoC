@@ -1,0 +1,40 @@
+{
+  "pid": 2112,
+  "state": "settled",
+  "elevated": true,
+  "start_utc": "2026-12-09T10:26:16.721881+00:00",
+  "outcome": {
+    "id": "retained-reports-elevated",
+    "evidence_class": "native-Windows-elevated-offline-read-only",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+    "argv": [
+      "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\test_retained_reports.py",
+      "-ra",
+      "--basetemp=C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\retained-reports-temp",
+      "--junitxml=C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\retained-reports-elevated.xml"
+    ],
+    "start_utc": "2026-12-09T10:26:16.722876+00:00",
+    "exit": 0,
+    "counts": {
+      "collected": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "seconds": 1.172000000020489,
+    "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\retained-reports-elevated.log",
+    "junit_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\retained-reports-elevated.xml",
+    "environment_flags": [
+      "UV_NO_ENV_FILE=1",
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+      "PYTHONUTF8=1",
+      "provider/tracing environment removed",
+      "PHASE2_PROOF_DIR=test-owned"
+    ]
+  },
+  "finished_utc": "2026-12-09T10:26:17.894849+00:00"
+}

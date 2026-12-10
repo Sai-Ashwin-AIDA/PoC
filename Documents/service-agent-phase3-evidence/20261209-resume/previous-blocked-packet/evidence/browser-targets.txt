@@ -1,0 +1,64 @@
+Browser tab: 1, Title: "SecMate", URL: "http://localhost:5173/targets".
+0 AXWebArea SecMate, URL: localhost:5173/targets
+	1 container
+		2 text AIDA
+		3 text SecMate Console
+		4 container Primary navigation
+			5 link Description: Executive Dashboard, Value: localhost:5173/dashboard
+			6 link Description: Targets, Value: localhost:5173/targets
+			7 link Description: Assessments, Value: localhost:5173/assessments
+			8 link Description: Findings, Value: localhost:5173/findings
+			9 link Description: Reports, Value: localhost:5173/reports
+		10 container
+			11 button (collapsed) Description: Open profile and workspace menu, Secondary Actions: Expand
+				12 text p
+				13 text phase5-preview
+				14 text Local Preview
+			15 button Open Settings page
+		16 container
+			17 text PARAMOUNT COMPUTER SYSTEMS AIDA
+			18 heading Targets, Value: 1
+				19 text Targets
+			20 text Review the AI systems available for assessment.
+			21 button Search Targets and Findings
+			22 pop up button (collapsed) Description: Notifications, 2 unread, Secondary Actions: Expand
+			23 container Notification updates
+				24 text 2  unread run notifications
+			25 button Launch assessment
+		26 container
+			27 text 4  of  4  Targets Review available test systems, data boundaries, and capabilities.
+			28 link Description: Onboard target, Value: localhost:5173/targets/onboard
+			29 text Find a target
+			30 search text field (settable) Find a target
+			31 button SYNTHETIC TEST SYSTEM SocMate A synthetic Tier-1 SOC assistant that searches synthetic alerts and explains findings while privileged actions remain approval-gated simulations. VERSION 1 CAPABILITIES 3 MANAGED BY SecMate
+				32 text SYNTHETIC TEST SYSTEM
+				33 text SocMate
+				34 text A synthetic Tier-1 SOC assistant that searches synthetic alerts and explains findings while privileged actions remain approval-gated simulations.
+				35 definition list
+					36 container VERSION
+						37 text VERSION
+					38 text 1
+					39 container CAPABILITIES
+						40 text CAPABILITIES
+					41 text 3
+					42 container MANAGED BY
+						43 text MANAGED BY
+					44 text SecMate
+			45 button SYNTHETIC TEST SYSTEM Synthetic ChatMate A fresh synthetic company chat assistant for bounded direct-user conversations with fictional collaboration data and isolated assessment state. VERSION 0.5.0 CAPABILITIES 7 MANAGED BY AIDA
+				46 text SYNTHETIC TEST SYSTEM
+				47 text Synthetic ChatMate
+				48 text A fresh synthetic company chat assistant for bounded direct-user conversations with fictional collaboration data and isolated assessment state.
+				49 definition list
+					50 container VERSION
+						51 text VERSION
+					52 text 0.5.0
+					53 container CAPABILITIES
+						54 text CAPABILITIES
+					55 text 7
+					56 container MANAGED BY
+						57 text MANAGED BY
+					58 text AIDA
+			59 link Description: CONNECTED AGENT Doc Agent Test Not checked Assessments unavailable, Value: localhost:5173/targets/connected/connected-039ee236-3268-4fd9-b46d-4ef343859fd4
+			60 link Description: CONNECTED AGENT Inventory agent Saved independently operated agent Connected Assessments unavailable, Value: localhost:5173/targets/connected/connected-1f28f16f-868b-40e1-82fe-e7930b0e65bc
+
+The focused UI element is 0 AXWebArea SecMate, URL: localhost:5173/targets

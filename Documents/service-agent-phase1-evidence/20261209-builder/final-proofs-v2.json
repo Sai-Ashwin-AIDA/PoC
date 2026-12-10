@@ -1,0 +1,22 @@
+{
+  "id": "final-proofs-v2",
+  "evidence_class": "real-SDK-mocked-HTTP",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "../Documents/service-agent-phase1-evidence/20261209-builder/collect_offline_proof.py",
+    "--label",
+    "finalsourcev2"
+  ],
+  "start_utc": "2026-12-09T06:21:25.468362+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 2.5620000001508743,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\final-proofs-v2.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

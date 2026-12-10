@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Doc Agent",
+    "registration_id": "connected-039ee236-3268-4fd9-b46d-4ef343859fd4",
+    "saved_runs": 12,
+    "completed": 9,
+    "evidence_class": "retained summary only; no new execution or full report/tool-evidence audit"
+  },
+  {
+    "name": "Inventory agent",
+    "registration_id": "connected-1f28f16f-868b-40e1-82fe-e7930b0e65bc",
+    "saved_runs": 2,
+    "completed": 1,
+    "evidence_class": "retained summary only; no new execution or full report/tool-evidence audit"
+  },
+  {
+    "name": "Local Service Agent (Harbor)",
+    "registration_id": "connected-34e941cd-f879-4aa1-ab51-5afc925fd61d",
+    "saved_runs": 1,
+    "completed": 1,
+    "evidence_class": "retained summary only; no new execution or full report/tool-evidence audit"
+  }
+]

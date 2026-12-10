@@ -66,7 +66,7 @@ def configured_clients(
         ),
         transport=transport,
         event_sink=event_sink,
-        sleep=model_clients_module.asyncio.sleep,
+        sleep=client_kwargs.pop("sleep", model_clients_module.asyncio.sleep),
         **client_kwargs,
     )
 
@@ -303,12 +303,10 @@ async def test_provider_errors_do_not_expose_credentials(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_groq_retries_rate_limit_using_retry_after(monkeypatch):
+async def test_groq_retries_rate_limit_using_retry_after():
     requests = 0
-    delays = []
-
-    async def no_wait(delay):
-        delays.append(delay)
+    fake_time = FakeTime()
+    delays = fake_time.delays
 
     async def handler(request: httpx.Request) -> httpx.Response:
         nonlocal requests
@@ -317,12 +315,12 @@ async def test_groq_retries_rate_limit_using_retry_after(monkeypatch):
             return httpx.Response(429, headers={"Retry-After": "3"}, json={})
         return httpx.Response(200, json=completion('{"status":"READY"}'))
 
-    monkeypatch.setattr(model_clients_module.asyncio, "sleep", no_wait)
     events: list[ModelAttemptEvent] = []
     clients = configured_clients(
         ModelClientSettings(groq_api_key="test-groq", openrouter_api_key=""),
         transport=httpx.MockTransport(handler),
         event_sink=events.append,
+        clock=fake_time.clock, sleep=fake_time.sleep,
     )
 
     result = await clients.groq_structured("model", "prompt", Reply)

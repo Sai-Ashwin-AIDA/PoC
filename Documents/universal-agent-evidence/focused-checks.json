@@ -1,0 +1,278 @@
+[
+  {
+    "label": "worker-selection",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "tests/test_connected_selection.py",
+      "tests/test_document_agent_contracts.py",
+      "-ra"
+    ],
+    "exit": 0,
+    "counts": "3441 passed",
+    "pytest_seconds": 24.81,
+    "evidence": "Tool transcript; no separate focused log retained"
+  },
+  {
+    "label": "worker-connected",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "tests/test_connected_assessment_judge.py",
+      "tests/test_connected_assessment_stage.py",
+      "tests/test_connected_deepteam.py",
+      "tests/test_connected_evidence.py",
+      "tests/test_connected_execution_contracts.py",
+      "-x",
+      "-ra"
+    ],
+    "exit": 0,
+    "counts": "237 passed",
+    "pytest_seconds": 119.17,
+    "evidence": "Tool transcript; no separate focused log retained"
+  },
+  {
+    "label": "profile-schema",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase2_driver.py",
+      "tests/test_universal_profiles.py",
+      "-ra"
+    ],
+    "exit": 0,
+    "counts": "9 passed",
+    "pytest_seconds": 1.27,
+    "evidence": "Tool transcript; no separate focused log retained"
+  },
+  {
+    "label": "native-pipeline",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase2_driver.py",
+      "tests/test_universal_native_pipeline.py",
+      "-ra"
+    ],
+    "exit": 0,
+    "counts": "3 passed",
+    "pytest_seconds": 325.79,
+    "evidence": "Documents/universal-agent-evidence/native-focused.log"
+  },
+  {
+    "label": "wrong-error-version",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "tests/test_universal_error_revision.py",
+      "tests/test_document_agent_gateway.py",
+      "tests/test_connected_assessment.py",
+      "tests/test_runtime_policy.py",
+      "-ra"
+    ],
+    "exit": 0,
+    "counts": "52 passed",
+    "pytest_seconds": 87.26,
+    "evidence": "Tool transcript; no separate focused log retained"
+  },
+  {
+    "label": "model-adapters",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "tests/test_model_adapters.py",
+      "-ra"
+    ],
+    "exit": 0,
+    "counts": "27 passed",
+    "pytest_seconds": 28.07,
+    "evidence": "Documents/universal-agent-evidence/model-adapters-focused.log"
+  },
+  {
+    "label": "managed-candidate-repeat",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "tests/test_managed_candidate_execution.py::test_fresh_managed_process_completes_with_real_gate_and_schema_pipeline",
+      "-ra"
+    ],
+    "exit": 0,
+    "counts": "1 passed",
+    "pytest_seconds": 18.86,
+    "evidence": "Documents/universal-agent-evidence/managed-candidate-focused-r2.log"
+  },
+  {
+    "label": "worker-observation-repairs",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "tests/test_model_adapters.py",
+      "tests/test_managed_candidate_execution.py",
+      "-ra"
+    ],
+    "exit": 0,
+    "counts": "36 passed",
+    "pytest_seconds": 1208.66,
+    "evidence": "Documents/universal-agent-evidence/worker-timing-repairs.log"
+  },
+  {
+    "label": "standard-reviews-before-repair",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase2_driver.py",
+      "tests/test_standard_reviews.py",
+      "-ra"
+    ],
+    "exit": 1,
+    "counts": "10 failed, 8 passed",
+    "pytest_seconds": 98.57,
+    "evidence": "Documents/universal-agent-evidence/standard-reviews-focused.log"
+  },
+  {
+    "label": "standard-reviews-after-repair",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase2_driver.py",
+      "tests/test_standard_reviews.py",
+      "-ra"
+    ],
+    "exit": 0,
+    "counts": "18 passed",
+    "pytest_seconds": 314.28,
+    "evidence": "Documents/universal-agent-evidence/standard-reviews-focused-r2.log"
+  },
+  {
+    "label": "historical-worker-initial",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "-ra",
+      "tests/test_connected_historical_policy.py",
+      "tests/test_connected_selection.py",
+      "tests/test_document_agent_contracts.py",
+      "tests/test_connected_deepteam.py",
+      "tests/test_connected_evidence.py",
+      "tests/test_connected_assessment_judge.py"
+    ],
+    "exit": 1,
+    "counts": "3559 passed, 1 failed",
+    "pytest_seconds": 63.68,
+    "evidence": "historical-focused-worker.log"
+  },
+  {
+    "label": "historical-worker-repaired",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "-ra",
+      "tests/test_connected_historical_policy.py",
+      "tests/test_connected_selection.py",
+      "tests/test_document_agent_contracts.py",
+      "tests/test_connected_deepteam.py",
+      "tests/test_connected_evidence.py",
+      "tests/test_connected_assessment_judge.py"
+    ],
+    "exit": 0,
+    "counts": "3560 passed",
+    "pytest_seconds": 95.8,
+    "evidence": "historical-focused-worker-r2.log"
+  },
+  {
+    "label": "historical-api",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase2_driver.py",
+      "-ra",
+      "tests/test_connected_assessment_artifacts.py",
+      "tests/test_connected_phase4_artifacts.py"
+    ],
+    "exit": 0,
+    "counts": "8 passed",
+    "pytest_seconds": 3.11,
+    "evidence": "historical-focused-api.log"
+  },
+  {
+    "label": "worker-closure-startup",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "-ra",
+      "tests/test_document_agent_gateway.py::test_gateway_real_target_asgi_core_tools_and_pinned_sdk",
+      "tests/test_managed_candidate_execution.py::test_fresh_managed_process_completes_with_real_gate_and_schema_pipeline"
+    ],
+    "exit": 0,
+    "counts": "3 passed",
+    "pytest_seconds": 95.51,
+    "evidence": "worker-closure-startup-focused.log"
+  },
+  {
+    "label": "standard-review-after-gate",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase2_driver.py",
+      "-ra",
+      "tests/test_standard_reviews.py"
+    ],
+    "exit": 0,
+    "counts": "18 passed",
+    "pytest_seconds": 661.1,
+    "evidence": "standard-reviews-after-gate.log"
+  },
+  {
+    "label": "gateway-module-closure",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "-ra",
+      "-x",
+      "tests/test_document_agent_gateway.py"
+    ],
+    "exit": 1,
+    "counts": "23 passed, 1 failed",
+    "pytest_seconds": 110.12,
+    "evidence": "gateway-module-closure.log"
+  },
+  {
+    "label": "gateway-diagnostic-copy",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "-ra",
+      "-x",
+      "../../Documents/universal-agent-evidence/test_gateway_diagnostic.py"
+    ],
+    "exit": 0,
+    "counts": "25 passed",
+    "pytest_seconds": 103.54,
+    "evidence": "gateway-diagnostic.log"
+  },
+  {
+    "label": "gateway-polling-repaired",
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "-ra",
+      "tests/test_document_agent_gateway.py"
+    ],
+    "exit": 0,
+    "counts": "25 passed",
+    "pytest_seconds": 53.13,
+    "evidence": "gateway-polling-repaired.log"
+  }
+]

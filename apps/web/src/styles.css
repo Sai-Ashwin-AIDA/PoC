@@ -4496,3 +4496,7 @@ a.target-card { color: inherit; text-decoration: none; }
   .connected-target-page .connected-target-facts { grid-template-columns: 1fr; padding: 16px; }
   .connected-target-facts > div { grid-template-columns: 1fr; }
 }
+
+.connected-offboard-dialog { padding: 24px; overflow-wrap: anywhere; }
+.connected-offboard-dialog > h2 { margin-top: 0; }
+@media (max-width: 600px) { .connected-offboard-dialog { padding: 18px; } }

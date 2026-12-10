@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0
+rootdir: C:\Users\AdhithyaKV\PoC\local-inventory-agent
+configfile: pyproject.toml
+testpaths: tests
+collected 40 items
+
+tests\test_http.py ....................                                  [ 50%]
+tests\test_inventory.py .........                                        [ 72%]
+tests\test_universal_http.py .......                                     [ 90%]
+tests\test_universal_runnable.py ....                                    [100%]
+
+============================= 40 passed in 8.26s ==============================

@@ -27,6 +27,7 @@ def test_project_metadata_pins_runtime_and_framework_identity():
 
     assert project["requires-python"] == ">=3.11,<3.12"
     assert project["dependencies"] == [
+        "secmate-agent-runtime==0.1.0",
         "httpx==0.28.1",
         "pydantic==2.13.5",
         "python-dotenv==1.2.3",

@@ -1,0 +1,32 @@
+{
+  "id": "worker-generic-selection",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+  "argv": [
+    "C:/Users/AdhithyaKV/PoC/services/deepteam-worker/.venv/Scripts/python.exe",
+    "tests/phase3_driver.py",
+    "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/test_generic_selection.py",
+    "tests/test_connected_historical_policy.py",
+    "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/worker-temp",
+    "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/worker-generic-selection.xml",
+    "-ra"
+  ],
+  "start_utc": "2026-12-10T05:21:37.378055+00:00",
+  "exit": 0,
+  "counts": {
+    "collected": 5,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 5
+  },
+  "seconds": 18.438000000081956,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\worker-generic-selection.log",
+  "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/worker-generic-selection.xml",
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

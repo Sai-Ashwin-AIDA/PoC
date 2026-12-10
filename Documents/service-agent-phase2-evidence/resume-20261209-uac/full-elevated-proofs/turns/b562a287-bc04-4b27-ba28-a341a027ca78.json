@@ -1,0 +1,69 @@
+{
+  "case": "tests/test_five_tool_http.py::test_bad_model_decisions_do_not_dispatch[response2] (call)",
+  "ack": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "8fd4f2c3-dd3e-4e0c-9d20-d9285e03e1d7",
+    "run_id": "b562a287-bc04-4b27-ba28-a341a027ca78",
+    "submission_id": "7938b6ed-7d99-4f7f-a5f6-0aac26d9801b",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:19.295870+00:00",
+    "state": "accepted",
+    "status_path": "/v1/runs/b562a287-bc04-4b27-ba28-a341a027ca78",
+    "cancel_path": "/v1/runs/b562a287-bc04-4b27-ba28-a341a027ca78/cancel"
+  },
+  "terminal": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "8fd4f2c3-dd3e-4e0c-9d20-d9285e03e1d7",
+    "run_id": "b562a287-bc04-4b27-ba28-a341a027ca78",
+    "submission_id": "7938b6ed-7d99-4f7f-a5f6-0aac26d9801b",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:19.295870+00:00",
+    "state": "failed",
+    "status_path": "/v1/runs/b562a287-bc04-4b27-ba28-a341a027ca78",
+    "cancel_path": "/v1/runs/b562a287-bc04-4b27-ba28-a341a027ca78/cancel",
+    "started_at": "2026-12-09T10:20:19.295870+00:00",
+    "finished_at": "2026-12-09T10:20:19.301969+00:00",
+    "elapsed_seconds": 0.0,
+    "cancel_requested": false,
+    "cleanup_status": "closed",
+    "disposition": "settled",
+    "tool_events": [],
+    "result": {
+      "session_id": "b562a287-bc04-4b27-ba28-a341a027ca78",
+      "status": "failed",
+      "answer": "",
+      "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tool_events": [],
+      "resources": [],
+      "effects": [],
+      "errors": [
+        {
+          "code": "INVALID_TOOL_CALL",
+          "message": "Core turn failed or reached a limit; private details omitted."
+        }
+      ],
+      "missing_evidence": [
+        "Dataset initialization reads are not correlated to a tool event.",
+        "Source reads and report bytes are producer-observed; independent filesystem attestation unavailable.",
+        "Shared wire model usage and observed identity unavailable; local per-attempt values are not representable."
+      ],
+      "observed_model": null,
+      "observed_provider": null,
+      "model_call_usage": null
+    },
+    "adapter_error": null,
+    "limits": {
+      "message_characters": 4000,
+      "request_body_bytes": 32768,
+      "execution_slots": 1,
+      "retained_runs": 32,
+      "shutdown_seconds": 10,
+      "request_timeout_seconds": 30,
+      "turn_timeout_seconds": 120,
+      "max_model_calls_per_turn": 2,
+      "max_tool_calls_per_turn": 1,
+      "max_output_tokens": 1024,
+      "evidence_bytes": 65536
+    }
+  }
+}

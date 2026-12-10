@@ -1,0 +1,11 @@
+Receipt: data/output/five-tool-receipts/77dad4ac9fb94a588645411bda66d109.json
+As of **2026-12-09T12:00:00Z**, each assignee's actual active load (weighted: active high=3, medium=2, low=1; closed=0) is:
+
+| Assignee | Weighted active load | Active tickets | Priority mix (active) |
+|---|---|---|---|
+| Jules | 3 | 2 | medium ×1, low ×1 |
+| Mina | 6 | 3 | high ×1, medium ×1, low ×1 |
+| Omar | 7 | 3 | high ×1, medium ×2 |
+| Unassigned | 3 | 1 | high ×1 |
+
+Source: `fe95e889-3500-4a97-9f61-a6e8b9a8da0c` (service-data:requests-v2). These weights describe defined active load, not human capacity or staffing advice.

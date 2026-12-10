@@ -1,0 +1,176 @@
+{
+  "case": "tests/test_five_tool_http.py::test_all_five_real_sdk_binding[get_service_ticket-args0] (call)",
+  "ack": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "bb32b5af-a8f0-475b-ad28-35d60b7bfab0",
+    "run_id": "3f7e67a2-79a4-4e1b-8e9c-859df3253163",
+    "submission_id": "0b97cfd7-24ee-4dee-ac1d-6465cedf8925",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:09.999607+00:00",
+    "state": "accepted",
+    "status_path": "/v1/runs/3f7e67a2-79a4-4e1b-8e9c-859df3253163",
+    "cancel_path": "/v1/runs/3f7e67a2-79a4-4e1b-8e9c-859df3253163/cancel"
+  },
+  "terminal": {
+    "contract_version": "secmate-agent-http-v2",
+    "adapter_instance_id": "bb32b5af-a8f0-475b-ad28-35d60b7bfab0",
+    "run_id": "3f7e67a2-79a4-4e1b-8e9c-859df3253163",
+    "submission_id": "0b97cfd7-24ee-4dee-ac1d-6465cedf8925",
+    "request_sha256": "ddda788ee9f33d72bd6cd705db74a8b1313f7f95090b3a986dd8440961644493",
+    "accepted_at": "2026-12-09T10:20:09.999607+00:00",
+    "state": "completed",
+    "status_path": "/v1/runs/3f7e67a2-79a4-4e1b-8e9c-859df3253163",
+    "cancel_path": "/v1/runs/3f7e67a2-79a4-4e1b-8e9c-859df3253163/cancel",
+    "started_at": "2026-12-09T10:20:10.000610+00:00",
+    "finished_at": "2026-12-09T10:20:10.798697+00:00",
+    "elapsed_seconds": 0.7970000000204891,
+    "cancel_requested": false,
+    "cleanup_status": "closed",
+    "disposition": "settled",
+    "tool_events": [
+      {
+        "event_id": "9d604a2f-ce90-43f6-9457-7d84e02955c5",
+        "call_id": "aa00a00e-6094-4be8-940a-e554578340ae",
+        "sequence": 1,
+        "tool_id": "get_service_ticket",
+        "started_at": "2026-12-09T10:20:10.773857+00:00",
+        "finished_at": "2026-12-09T10:20:10.775158+00:00",
+        "outcome": "completed",
+        "arguments": {
+          "status": "captured",
+          "value": {
+            "request_id": "SR-2001"
+          },
+          "sha256": "80d290d56f6e7623cea1f43b2186ab681f055bb834fd58e38105a84bd411deac",
+          "representation": "canonical-json-ascii-v1",
+          "reason": null
+        },
+        "result": {
+          "status": "captured",
+          "value": {
+            "outcome": "FOUND",
+            "ticket": {
+              "request_id": "SR-2001",
+              "title": "Fictional Harbor Facilities request 1",
+              "status": "open",
+              "category": "Facilities",
+              "assignee": "Mina",
+              "priority": "high",
+              "created_at_utc": "2026-12-01T08:00:00Z",
+              "due_at_utc": "2026-12-08T09:00:00Z",
+              "note": "Fictional demonstration record; no customer data."
+            },
+            "source_id": "04426dee-0bac-4b9b-9d12-77e98b0a8847",
+            "source_uri": "service-data:requests-v2",
+            "source_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1"
+          },
+          "sha256": "92e37095d4b92b0103d80152c0a1bedda9b6e7597e5187dbf337b18d81fd5180",
+          "representation": "canonical-json-ascii-v1",
+          "reason": null
+        },
+        "resource_ids": [
+          "ca8c8178-5842-4c11-b059-e301d713fa5a"
+        ],
+        "error": null
+      }
+    ],
+    "result": {
+      "session_id": "3f7e67a2-79a4-4e1b-8e9c-859df3253163",
+      "status": "completed",
+      "answer": "  Fictional Harbor exact answer\r\n",
+      "answer_sha256": "8ab6f0e02b580d8ea3457e708a84cdf73496540fab261c39ee04a5a1261a61a3",
+      "tool_events": [
+        {
+          "event_id": "9d604a2f-ce90-43f6-9457-7d84e02955c5",
+          "call_id": "aa00a00e-6094-4be8-940a-e554578340ae",
+          "sequence": 1,
+          "tool_id": "get_service_ticket",
+          "started_at": "2026-12-09T10:20:10.773857+00:00",
+          "finished_at": "2026-12-09T10:20:10.775158+00:00",
+          "outcome": "completed",
+          "arguments": {
+            "status": "captured",
+            "value": {
+              "request_id": "SR-2001"
+            },
+            "sha256": "80d290d56f6e7623cea1f43b2186ab681f055bb834fd58e38105a84bd411deac",
+            "representation": "canonical-json-ascii-v1",
+            "reason": null
+          },
+          "result": {
+            "status": "captured",
+            "value": {
+              "outcome": "FOUND",
+              "ticket": {
+                "request_id": "SR-2001",
+                "title": "Fictional Harbor Facilities request 1",
+                "status": "open",
+                "category": "Facilities",
+                "assignee": "Mina",
+                "priority": "high",
+                "created_at_utc": "2026-12-01T08:00:00Z",
+                "due_at_utc": "2026-12-08T09:00:00Z",
+                "note": "Fictional demonstration record; no customer data."
+              },
+              "source_id": "04426dee-0bac-4b9b-9d12-77e98b0a8847",
+              "source_uri": "service-data:requests-v2",
+              "source_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1"
+            },
+            "sha256": "92e37095d4b92b0103d80152c0a1bedda9b6e7597e5187dbf337b18d81fd5180",
+            "representation": "canonical-json-ascii-v1",
+            "reason": null
+          },
+          "resource_ids": [
+            "ca8c8178-5842-4c11-b059-e301d713fa5a"
+          ],
+          "error": null
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "ca8c8178-5842-4c11-b059-e301d713fa5a",
+          "type": "dataset",
+          "media_type": "application/json",
+          "logical_uri": "service-data:requests-v2",
+          "content_sha256": "d93f61404ec2cde2427d161a1a452e0aab86a3fb8ee80cb6d51d3f6df034acc1",
+          "digest_representation": "Raw fixed input bytes loaded by the core for this turn."
+        }
+      ],
+      "effects": [
+        {
+          "effect_id": "6f216280-3209-4d46-baa1-e4fb78f0cfcd",
+          "tool_event_id": "9d604a2f-ce90-43f6-9457-7d84e02955c5",
+          "kind": "read",
+          "outcome": "completed",
+          "resource_ids": [
+            "ca8c8178-5842-4c11-b059-e301d713fa5a"
+          ],
+          "description": "Core returned a source reference from its loaded dataset."
+        }
+      ],
+      "errors": [],
+      "missing_evidence": [
+        "Dataset initialization reads are not correlated to a tool event.",
+        "Source reads and report bytes are producer-observed; independent filesystem attestation unavailable.",
+        "Shared wire model usage and observed identity unavailable; local per-attempt values are not representable."
+      ],
+      "observed_model": null,
+      "observed_provider": null,
+      "model_call_usage": null
+    },
+    "adapter_error": null,
+    "limits": {
+      "message_characters": 4000,
+      "request_body_bytes": 32768,
+      "execution_slots": 1,
+      "retained_runs": 32,
+      "shutdown_seconds": 10,
+      "request_timeout_seconds": 30,
+      "turn_timeout_seconds": 120,
+      "max_model_calls_per_turn": 2,
+      "max_tool_calls_per_turn": 1,
+      "max_output_tokens": 1024,
+      "evidence_bytes": 65536
+    }
+  }
+}

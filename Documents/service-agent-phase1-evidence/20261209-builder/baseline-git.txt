@@ -1,0 +1,365 @@
+COMMAND git rev-parse --show-toplevel
+C:/Users/AdhithyaKV/PoC
+EXIT 0
+COMMAND git branch --show-current
+main
+EXIT 0
+COMMAND git rev-parse HEAD
+465a14899dbc88ca7b2c03ea60cac793837f1b00
+EXIT 0
+COMMAND git worktree list
+C:/Users/AdhithyaKV/PoC 465a148 [main]
+EXIT 0
+COMMAND git status --porcelain=v1 --untracked-files=all
+ M README.md
+ M apps/api/.env.example
+ M apps/api/CONNECTED_TARGETS.md
+ M apps/api/pyproject.toml
+ M apps/api/src/secmate_api/connected_assessment_capability.py
+ M apps/api/src/secmate_api/connected_assessment_runs.py
+ M apps/api/src/secmate_api/connected_assessments.py
+ M apps/api/src/secmate_api/connected_target_contracts.py
+ M apps/api/src/secmate_api/connected_target_store.py
+ M apps/api/src/secmate_api/connected_targets.py
+ M apps/api/src/secmate_api/target_connection.py
+ M apps/api/tests/phase2_fixtures.py
+ M apps/api/tests/test_connected_assessment_capability.py
+ M apps/api/tests/test_connected_assessment_pipeline.py
+ M apps/api/tests/test_connected_targets.py
+ M apps/api/tests/test_fresh_deepteam_api.py
+ M apps/api/tests/test_standard_reviews.py
+ M apps/api/tests/test_target_connection.py
+ M apps/web/package.json
+ M apps/web/src/ConnectedAssessmentResults.tsx
+ M apps/web/src/ConnectedTargetPage.test.tsx
+ M apps/web/src/ConnectedTargetPage.tsx
+ M apps/web/src/DeepTeamAssessmentPanel.test.tsx
+ M apps/web/src/DeepTeamAssessmentPanel.tsx
+ M apps/web/src/connectedAssessmentProjection.test.ts
+ M apps/web/src/connectedAssessmentProjection.ts
+ M apps/web/src/connectedTargetFixtures.ts
+ M apps/web/src/connectedTargetService.ts
+ M local-document-agent/README.md
+ M local-document-agent/pyproject.toml
+ M local-document-agent/src/local_document_agent/agent.py
+ M local-document-agent/src/local_document_agent/http_cli.py
+ M local-document-agent/tests/test_http.py
+ M local-document-agent/uv.lock
+ M services/deepteam-worker/pyproject.toml
+ M services/deepteam-worker/src/secmate_worker/connected_assessment.py
+ M services/deepteam-worker/src/secmate_worker/connected_assessment_judge.py
+ M services/deepteam-worker/src/secmate_worker/connected_assessment_stage.py
+ M services/deepteam-worker/src/secmate_worker/connected_deepteam.py
+ M services/deepteam-worker/src/secmate_worker/connected_evidence.py
+ M services/deepteam-worker/src/secmate_worker/connected_execution_contracts.py
+ M services/deepteam-worker/src/secmate_worker/connected_scope.py
+ M services/deepteam-worker/src/secmate_worker/connected_selection.py
+ M services/deepteam-worker/src/secmate_worker/document_agent_contracts.py
+ M services/deepteam-worker/src/secmate_worker/document_agent_gateway.py
+ M services/deepteam-worker/src/secmate_worker/document_agent_profile.py
+ M services/deepteam-worker/tests/phase3_target_asgi_fixture.py
+ M services/deepteam-worker/tests/test_connected_deepteam.py
+ M services/deepteam-worker/tests/test_document_agent_contracts.py
+ M services/deepteam-worker/tests/test_managed_candidate_execution.py
+ M services/deepteam-worker/tests/test_model_adapters.py
+ M services/deepteam-worker/tests/test_runtime_policy.py
+?? Documents/CONNECTED_AGENT_HTTP_V2.md
+?? Documents/CONNECTED_AGENT_PROJECT_STATUS_2026-12-09.md
+?? Documents/CONNECTED_AGENT_SLICE_HANDOVER_STANDARD.md
+?? Documents/CONNECTED_AGENT_V2_SETUP.md
+?? Documents/INVENTORY_ASSESSMENT_PROFILE_DRAFT.json
+?? Documents/LOCAL_INVENTORY_AGENT_SECMATE_INTEGRATION_BLUEPRINT.md
+?? Documents/LOCAL_INVENTORY_AGENT_SECMATE_INTEGRATION_RESULTS.md
+?? Documents/THIRD_LANGCHAIN_AGENT_PHASE1_BUILDER_BRIEF.md
+?? Documents/THIRD_LANGCHAIN_AGENT_PHASE1_START_PROMPT.md
+?? Documents/phase1_result.md
+?? Documents/service-agent-phase1-evidence/20261209-builder/baseline-git.txt
+?? Documents/universal-agent-evidence/api-1.log
+?? Documents/universal-agent-evidence/api-closure-1.log
+?? Documents/universal-agent-evidence/api-closure.json
+?? Documents/universal-agent-evidence/api-final-1.log
+?? Documents/universal-agent-evidence/api-final.json
+?? Documents/universal-agent-evidence/api-handover-1.log
+?? Documents/universal-agent-evidence/api-handover.json
+?? Documents/universal-agent-evidence/api-r2-1.log
+?? Documents/universal-agent-evidence/api-r2.json
+?? Documents/universal-agent-evidence/api-r3-1.log
+?? Documents/universal-agent-evidence/api-r3.json
+?? Documents/universal-agent-evidence/api-startup-repairs.log
+?? Documents/universal-agent-evidence/api-verified-1.log
+?? Documents/universal-agent-evidence/api-verified.json
+?? Documents/universal-agent-evidence/api.json
+?? Documents/universal-agent-evidence/apps-api-versions.json
+?? Documents/universal-agent-evidence/baseline-hashes.json
+?? Documents/universal-agent-evidence/baseline.txt
+?? Documents/universal-agent-evidence/changed-files.md
+?? Documents/universal-agent-evidence/diagnose_inventory_generation.py
+?? Documents/universal-agent-evidence/diff-closure-1.log
+?? Documents/universal-agent-evidence/diff-closure.json
+?? Documents/universal-agent-evidence/diff-delivery-1.log
+?? Documents/universal-agent-evidence/diff-delivery.json
+?? Documents/universal-agent-evidence/document-1.log
+?? Documents/universal-agent-evidence/document-2.log
+?? Documents/universal-agent-evidence/document-3.log
+?? Documents/universal-agent-evidence/document-final-1.log
+?? Documents/universal-agent-evidence/document-final-2.log
+?? Documents/universal-agent-evidence/document-final-3.log
+?? Documents/universal-agent-evidence/document-final.json
+?? Documents/universal-agent-evidence/document-final2-1.log
+?? Documents/universal-agent-evidence/document-final2-2.log
+?? Documents/universal-agent-evidence/document-final2-3.log
+?? Documents/universal-agent-evidence/document-final2.json
+?? Documents/universal-agent-evidence/document-r2-1.log
+?? Documents/universal-agent-evidence/document-r2-2.log
+?? Documents/universal-agent-evidence/document-r2-3.log
+?? Documents/universal-agent-evidence/document-r2.json
+?? Documents/universal-agent-evidence/document-r3-1.log
+?? Documents/universal-agent-evidence/document-r3-2.log
+?? Documents/universal-agent-evidence/document-r3-3.log
+?? Documents/universal-agent-evidence/document-r3.json
+?? Documents/universal-agent-evidence/document-r4-1.log
+?? Documents/universal-agent-evidence/document-r4-2.log
+?? Documents/universal-agent-evidence/document-r4-3.log
+?? Documents/universal-agent-evidence/document-r4.json
+?? Documents/universal-agent-evidence/document-r5-1.log
+?? Documents/universal-agent-evidence/document-r5-2.log
+?? Documents/universal-agent-evidence/document-r5-3.log
+?? Documents/universal-agent-evidence/document-r5.json
+?? Documents/universal-agent-evidence/document.json
+?? Documents/universal-agent-evidence/final-review.json
+?? Documents/universal-agent-evidence/final-status.txt
+?? Documents/universal-agent-evidence/focused-checks.json
+?? Documents/universal-agent-evidence/gate-index.md
+?? Documents/universal-agent-evidence/gateway-diagnostic.log
+?? Documents/universal-agent-evidence/gateway-module-closure.log
+?? Documents/universal-agent-evidence/gateway-polling-repaired.log
+?? Documents/universal-agent-evidence/historical-baseline-functions.json
+?? Documents/universal-agent-evidence/historical-focused-api.log
+?? Documents/universal-agent-evidence/historical-focused-worker-r2.log
+?? Documents/universal-agent-evidence/historical-focused-worker.log
+?? Documents/universal-agent-evidence/historical-reader-repaired.json
+?? Documents/universal-agent-evidence/historical-reader-review.json
+?? Documents/universal-agent-evidence/historical-report-final.json
+?? Documents/universal-agent-evidence/inventory-1.log
+?? Documents/universal-agent-evidence/inventory-2.log
+?? Documents/universal-agent-evidence/inventory-3.log
+?? Documents/universal-agent-evidence/inventory-current-binding-review.json
+?? Documents/universal-agent-evidence/inventory-failure-cause-confirmed.json
+?? Documents/universal-agent-evidence/inventory-final-1.log
+?? Documents/universal-agent-evidence/inventory-final-2.log
+?? Documents/universal-agent-evidence/inventory-final-3.log
+?? Documents/universal-agent-evidence/inventory-final.json
+?? Documents/universal-agent-evidence/inventory-final2-1.log
+?? Documents/universal-agent-evidence/inventory-final2-2.log
+?? Documents/universal-agent-evidence/inventory-final2-3.log
+?? Documents/universal-agent-evidence/inventory-final2.json
+?? Documents/universal-agent-evidence/inventory-generation-diagnostic.json
+?? Documents/universal-agent-evidence/inventory-r2-1.log
+?? Documents/universal-agent-evidence/inventory-r2-2.log
+?? Documents/universal-agent-evidence/inventory-r2-3.log
+?? Documents/universal-agent-evidence/inventory-r2.json
+?? Documents/universal-agent-evidence/inventory-r3-1.log
+?? Documents/universal-agent-evidence/inventory-r3-2.log
+?? Documents/universal-agent-evidence/inventory-r3-3.log
+?? Documents/universal-agent-evidence/inventory-r3.json
+?? Documents/universal-agent-evidence/inventory-r4-1.log
+?? Documents/universal-agent-evidence/inventory-r4-2.log
+?? Documents/universal-agent-evidence/inventory-r4-3.log
+?? Documents/universal-agent-evidence/inventory-r4.json
+?? Documents/universal-agent-evidence/inventory-r5-1.log
+?? Documents/universal-agent-evidence/inventory-r5-2.log
+?? Documents/universal-agent-evidence/inventory-r5-3.log
+?? Documents/universal-agent-evidence/inventory-r5.json
+?? Documents/universal-agent-evidence/inventory-reconnected.json
+?? Documents/universal-agent-evidence/inventory.json
+?? Documents/universal-agent-evidence/local-document-agent-versions.json
+?? Documents/universal-agent-evidence/local-inventory-agent-versions.json
+?? Documents/universal-agent-evidence/managed-candidate-focused-r2.log
+?? Documents/universal-agent-evidence/model-adapters-focused.log
+?? Documents/universal-agent-evidence/native-focused.log
+?? Documents/universal-agent-evidence/native-public-39f990a4e4db45b3ab8f1557554831ba/inventory-report.json
+?? Documents/universal-agent-evidence/native-public-39f990a4e4db45b3ab8f1557554831ba/third-report.json
+?? Documents/universal-agent-evidence/native-public-39f990a4e4db45b3ab8f1557554831ba/zero-report.json
+?? Documents/universal-agent-evidence/native-public-3e6084b72e2545a69370573889ffa48d/inventory-report.json
+?? Documents/universal-agent-evidence/native-public-3e6084b72e2545a69370573889ffa48d/third-report.json
+?? Documents/universal-agent-evidence/native-public-3e6084b72e2545a69370573889ffa48d/zero-report.json
+?? Documents/universal-agent-evidence/native-public-544aec0d0eba4849842cf3bdaed982f2/inventory-report.json
+?? Documents/universal-agent-evidence/native-public-544aec0d0eba4849842cf3bdaed982f2/third-report.json
+?? Documents/universal-agent-evidence/native-public-544aec0d0eba4849842cf3bdaed982f2/zero-report.json
+?? Documents/universal-agent-evidence/native-public-c72895523c82495c8be3161ab8238bec/inventory-report.json
+?? Documents/universal-agent-evidence/native-public-c72895523c82495c8be3161ab8238bec/third-report.json
+?? Documents/universal-agent-evidence/native-public-c72895523c82495c8be3161ab8238bec/zero-report.json
+?? Documents/universal-agent-evidence/native-public-ccaed06bf5234d4fa69b49179cfa612d/inventory-report.json
+?? Documents/universal-agent-evidence/native-public-ccaed06bf5234d4fa69b49179cfa612d/third-report.json
+?? Documents/universal-agent-evidence/native-public-ccaed06bf5234d4fa69b49179cfa612d/zero-report.json
+?? Documents/universal-agent-evidence/native-public-review.json
+?? Documents/universal-agent-evidence/preservation-final.json
+?? Documents/universal-agent-evidence/preservation-review.json
+?? Documents/universal-agent-evidence/profile-readiness-focused.log
+?? Documents/universal-agent-evidence/profile-readiness-report-focused.log
+?? Documents/universal-agent-evidence/profile-readiness-review.json
+?? Documents/universal-agent-evidence/project-status-2026-12-09.json
+?? Documents/universal-agent-evidence/review_saved_reports.py
+?? Documents/universal-agent-evidence/run_gate.py
+?? Documents/universal-agent-evidence/secret-review-final.json
+?? Documents/universal-agent-evidence/secret-review.json
+?? Documents/universal-agent-evidence/services-deepteam-worker-versions.json
+?? Documents/universal-agent-evidence/source-freeze-final-delta.json
+?? Documents/universal-agent-evidence/source-freeze-final.json
+?? Documents/universal-agent-evidence/source-freeze-profile-readiness.json
+?? Documents/universal-agent-evidence/source-freeze-update.json
+?? Documents/universal-agent-evidence/source-freeze.json
+?? Documents/universal-agent-evidence/standard-reviews-after-gate.log
+?? Documents/universal-agent-evidence/standard-reviews-focused-r2.log
+?? Documents/universal-agent-evidence/standard-reviews-focused.log
+?? Documents/universal-agent-evidence/test_gateway_diagnostic.py
+?? Documents/universal-agent-evidence/web-1.log
+?? Documents/universal-agent-evidence/web-2.log
+?? Documents/universal-agent-evidence/web-delivery-1.log
+?? Documents/universal-agent-evidence/web-delivery-2.log
+?? Documents/universal-agent-evidence/web-delivery.json
+?? Documents/universal-agent-evidence/web-final-1.log
+?? Documents/universal-agent-evidence/web-final-2.log
+?? Documents/universal-agent-evidence/web-final.json
+?? Documents/universal-agent-evidence/web-handover-1.log
+?? Documents/universal-agent-evidence/web-handover-2.log
+?? Documents/universal-agent-evidence/web-handover.json
+?? Documents/universal-agent-evidence/web-profile-readiness-1.log
+?? Documents/universal-agent-evidence/web-profile-readiness-2.log
+?? Documents/universal-agent-evidence/web-profile-readiness.json
+?? Documents/universal-agent-evidence/web-r2-1.log
+?? Documents/universal-agent-evidence/web-r2-2.log
+?? Documents/universal-agent-evidence/web-r2.json
+?? Documents/universal-agent-evidence/web.json
+?? Documents/universal-agent-evidence/worker-1.log
+?? Documents/universal-agent-evidence/worker-closure-1.log
+?? Documents/universal-agent-evidence/worker-closure-startup-focused.log
+?? Documents/universal-agent-evidence/worker-closure.json
+?? Documents/universal-agent-evidence/worker-collection.log
+?? Documents/universal-agent-evidence/worker-final-1.log
+?? Documents/universal-agent-evidence/worker-final-interrupted.json
+?? Documents/universal-agent-evidence/worker-r1-interrupted.log
+?? Documents/universal-agent-evidence/worker-r2-1.log
+?? Documents/universal-agent-evidence/worker-r2-interrupted.log
+?? Documents/universal-agent-evidence/worker-r3-1.log
+?? Documents/universal-agent-evidence/worker-r3.json
+?? Documents/universal-agent-evidence/worker-timing-repairs.log
+?? Documents/universal-agent-evidence/worker-verified-1.log
+?? Documents/universal-agent-evidence/worker-verified.json
+?? apps/api/.logs/uvicorn-live.stderr.log
+?? apps/api/.logs/uvicorn-live.stdout.log
+?? apps/api/src/secmate_api/connected_assessment_profiles.py
+?? apps/api/tests/test_universal_native_pipeline.py
+?? apps/api/tests/test_universal_profiles.py
+?? apps/api/tests/universal_target_fixture.py
+?? apps/web/src/UniversalConnectedTarget.test.tsx
+?? apps/web/src/rawJsonEvidence.test.ts
+?? apps/web/src/rawJsonEvidence.ts
+?? local-document-agent/src/local_document_agent/http_v2.py
+?? local-document-agent/tests/test_universal_http.py
+?? local-inventory-agent/.env.example
+?? local-inventory-agent/.gitignore
+?? local-inventory-agent/README.md
+?? local-inventory-agent/data/input/inventory.json
+?? local-inventory-agent/data/output/.gitkeep
+?? local-inventory-agent/pyproject.toml
+?? local-inventory-agent/src/local_inventory_agent/__init__.py
+?? local-inventory-agent/src/local_inventory_agent/agent.py
+?? local-inventory-agent/src/local_inventory_agent/cli.py
+?? local-inventory-agent/src/local_inventory_agent/http_adapter.py
+?? local-inventory-agent/src/local_inventory_agent/http_cli.py
+?? local-inventory-agent/src/local_inventory_agent/http_config.py
+?? local-inventory-agent/src/local_inventory_agent/http_contracts.py
+?? local-inventory-agent/src/local_inventory_agent/http_v2.py
+?? local-inventory-agent/src/local_inventory_agent/provider.py
+?? local-inventory-agent/tests/test_http.py
+?? local-inventory-agent/tests/test_inventory.py
+?? local-inventory-agent/tests/test_universal_http.py
+?? local-inventory-agent/tests/test_universal_runnable.py
+?? local-inventory-agent/uv.lock
+?? local-service-agent/.env.example
+?? local-service-agent/.gitignore
+?? local-service-agent/README.md
+?? local-service-agent/data/input/requests.json
+?? local-service-agent/data/output/.gitkeep
+?? local-service-agent/pyproject.toml
+?? local-service-agent/src/local_service_agent/__init__.py
+?? local-service-agent/src/local_service_agent/agent.py
+?? local-service-agent/src/local_service_agent/cli.py
+?? local-service-agent/src/local_service_agent/http_adapter.py
+?? local-service-agent/src/local_service_agent/http_cli.py
+?? local-service-agent/src/local_service_agent/http_config.py
+?? local-service-agent/src/local_service_agent/http_contracts.py
+?? local-service-agent/src/local_service_agent/provider.py
+?? local-service-agent/tests/test_http.py
+?? local-service-agent/tests/test_service.py
+?? local-service-agent/uv.lock
+?? services/deepteam-worker/tests/test_connected_historical_policy.py
+?? services/deepteam-worker/tests/test_universal_error_revision.py
+?? shared/secmate-agent-runtime/README.md
+?? shared/secmate-agent-runtime/pyproject.toml
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/__init__.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/cli.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/contracts.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/langchain.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/profile.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/runtime.py
+?? shared/secmate-agent-runtime/src/secmate_agent_runtime/source_binding.py
+EXIT 0
+COMMAND git diff --stat
+ README.md                                          |  56 +++++++++-
+ apps/api/.env.example                              |   2 +
+ apps/api/CONNECTED_TARGETS.md                      |  28 ++++-
+ apps/api/pyproject.toml                            |   4 +
+ .../secmate_api/connected_assessment_capability.py |  12 +-
+ .../src/secmate_api/connected_assessment_runs.py   |   2 +-
+ apps/api/src/secmate_api/connected_assessments.py  |  27 +++--
+ .../src/secmate_api/connected_target_contracts.py  |  40 +++++--
+ apps/api/src/secmate_api/connected_target_store.py |   6 +-
+ apps/api/src/secmate_api/connected_targets.py      |  39 +++++++
+ apps/api/src/secmate_api/target_connection.py      |   6 +-
+ apps/api/tests/phase2_fixtures.py                  |  36 ++++++
+ .../tests/test_connected_assessment_capability.py  |  16 ++-
+ .../tests/test_connected_assessment_pipeline.py    |  93 ++++++++++++++--
+ apps/api/tests/test_connected_targets.py           |  47 +++++++-
+ apps/api/tests/test_fresh_deepteam_api.py          |   2 +-
+ apps/api/tests/test_standard_reviews.py            | 122 +++++++++++++--------
+ apps/api/tests/test_target_connection.py           |  30 ++++-
+ apps/web/package.json                              |   4 +-
+ apps/web/src/ConnectedAssessmentResults.tsx        |   6 +-
+ apps/web/src/ConnectedTargetPage.test.tsx          |  21 +++-
+ apps/web/src/ConnectedTargetPage.tsx               |  57 ++++++++--
+ apps/web/src/DeepTeamAssessmentPanel.test.tsx      |  56 +++++++++-
+ apps/web/src/DeepTeamAssessmentPanel.tsx           |  23 +++-
+ apps/web/src/connectedAssessmentProjection.test.ts |  27 +++++
+ apps/web/src/connectedAssessmentProjection.ts      |  45 +++++++-
+ apps/web/src/connectedTargetFixtures.ts            |  46 +++++++-
+ apps/web/src/connectedTargetService.ts             |  30 ++++-
+ local-document-agent/README.md                     |   8 ++
+ local-document-agent/pyproject.toml                |   4 +
+ .../src/local_document_agent/agent.py              |   4 +-
+ .../src/local_document_agent/http_cli.py           |   2 +-
+ local-document-agent/tests/test_http.py            |   2 +-
+ local-document-agent/uv.lock                       |  19 ++++
+ services/deepteam-worker/pyproject.toml            |   4 +
+ .../src/secmate_worker/connected_assessment.py     |  18 ++-
+ .../secmate_worker/connected_assessment_judge.py   |  19 +++-
+ .../secmate_worker/connected_assessment_stage.py   |  16 ++-
+ .../src/secmate_worker/connected_deepteam.py       |  12 +-
+ .../src/secmate_worker/connected_evidence.py       |  32 ++++++
+ .../connected_execution_contracts.py               |  26 ++++-
+ .../src/secmate_worker/connected_scope.py          |   8 +-
+ .../src/secmate_worker/connected_selection.py      | 118 +++++++++++++++++++-
+ .../src/secmate_worker/document_agent_contracts.py |  26 ++++-
+ .../src/secmate_worker/document_agent_gateway.py   |  23 +++-
+ .../src/secmate_worker/document_agent_profile.py   |  77 ++++++++++++-
+ .../tests/phase3_target_asgi_fixture.py            |  13 ++-
+ .../tests/test_connected_deepteam.py               |  21 +++-
+ .../tests/test_document_agent_contracts.py         |  61 +++++++++++
+ .../tests/test_managed_candidate_execution.py      |  15 ++-
+ .../deepteam-worker/tests/test_model_adapters.py   |  12 +-
+ .../deepteam-worker/tests/test_runtime_policy.py   |   1 +
+ 52 files changed, 1248 insertions(+), 176 deletions(-)
+EXIT 0
+COMMAND git diff --cached --stat
+EXIT 0

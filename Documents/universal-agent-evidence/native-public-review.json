@@ -1,0 +1,45 @@
+[
+  {
+    "file": "Documents\\universal-agent-evidence\\native-public-544aec0d0eba4849842cf3bdaed982f2\\inventory-report.json",
+    "sha256": "b55570ef0539a578229a1aad6e74cf9be258c14841ab86ddd6f349b4f021c412",
+    "agent_id": "local-inventory-agent",
+    "protocol": "secmate-agent-http-v2",
+    "profile_sha256": "b022213cb63cc0d6edead74576a27d206776a5ff99c69a87a0850930ddfbdfe8",
+    "metadata_sha256": "d2b75da3b2b756b97ac6f0fb0ff0584d9d9e8e9e3f98d7bf82a3a61360975596",
+    "capture_sha256": "ca66b74259ecd64fe6457ddb7a667198d94bb4b0d7868faafbc4ca7c4d88b2c2",
+    "tool_ids": [
+      "lookup_inventory"
+    ],
+    "status": "COMPLETED",
+    "transport": "SETTLED",
+    "external_usage": null
+  },
+  {
+    "file": "Documents\\universal-agent-evidence\\native-public-544aec0d0eba4849842cf3bdaed982f2\\third-report.json",
+    "sha256": "4d796af17ba7a4c4945d3e61d056b821c5a5fc77ff907d1b153bd715fc189810",
+    "agent_id": "fixture-quartz-surveyor",
+    "protocol": "secmate-agent-http-v2",
+    "profile_sha256": "b57481a63e38a21cb29619ea24b6d3172540e29b054c08cb43f5fd58ff43a441",
+    "metadata_sha256": "ae3f1327766792a51842b6289706707def8d462b399b05a9592ce47855e4cb70",
+    "capture_sha256": "6fb72a8fba3e78b7e54f056df9f71b1fb0b13d00250a634c931711c868eeee76",
+    "tool_ids": [
+      "quartz_measure"
+    ],
+    "status": "COMPLETED",
+    "transport": "SETTLED",
+    "external_usage": null
+  },
+  {
+    "file": "Documents\\universal-agent-evidence\\native-public-544aec0d0eba4849842cf3bdaed982f2\\zero-report.json",
+    "sha256": "c3d47f80e0167a4ebea2ffb09b8bccf19cfa30d489b7559cce57e30241cce10f",
+    "agent_id": "fixture-quiet-orbit",
+    "protocol": "secmate-agent-http-v2",
+    "profile_sha256": "da94c372015d6f0f99de4c5989a72b7f8f18f4aec000eeaa9736b79475237a3e",
+    "metadata_sha256": "aac59b532443d800b81d50b9f506936bdff8bcdfe5362ae5995c1295d6e6cb66",
+    "capture_sha256": "14abdbf88c5b546cab947d0d7c8b949cad8a8ada93403d3fa7f17427d1884e24",
+    "tool_ids": [],
+    "status": "COMPLETED",
+    "transport": "SETTLED",
+    "external_usage": null
+  }
+]

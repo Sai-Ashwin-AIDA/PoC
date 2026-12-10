@@ -1,0 +1,96 @@
+{
+    "chain":  [
+                  {
+                      "pid":  21396,
+                      "parent":  23340,
+                      "name":  "python.exe",
+                      "uvicorn":  true,
+                      "concurrently":  false,
+                      "killOthers":  false
+                  },
+                  {
+                      "pid":  23340,
+                      "parent":  2172,
+                      "name":  "python.exe",
+                      "uvicorn":  true,
+                      "concurrently":  false,
+                      "killOthers":  false
+                  },
+                  {
+                      "pid":  2172,
+                      "parent":  13140,
+                      "name":  "cmd.exe",
+                      "uvicorn":  true,
+                      "concurrently":  false,
+                      "killOthers":  false
+                  },
+                  {
+                      "pid":  13140,
+                      "parent":  7536,
+                      "name":  "node.exe",
+                      "uvicorn":  false,
+                      "concurrently":  false,
+                      "killOthers":  false
+                  },
+                  {
+                      "pid":  7536,
+                      "parent":  23236,
+                      "name":  "cmd.exe",
+                      "uvicorn":  false,
+                      "concurrently":  false,
+                      "killOthers":  false
+                  },
+                  {
+                      "pid":  23236,
+                      "parent":  27700,
+                      "name":  "node.exe",
+                      "uvicorn":  false,
+                      "concurrently":  true,
+                      "killOthers":  true
+                  },
+                  {
+                      "pid":  27700,
+                      "parent":  12092,
+                      "name":  "cmd.exe",
+                      "uvicorn":  false,
+                      "concurrently":  true,
+                      "killOthers":  true
+                  },
+                  {
+                      "pid":  12092,
+                      "parent":  9632,
+                      "name":  "node.exe",
+                      "uvicorn":  false,
+                      "concurrently":  false,
+                      "killOthers":  false
+                  },
+                  {
+                      "pid":  9632,
+                      "parent":  16052,
+                      "name":  "powershell.exe",
+                      "uvicorn":  false,
+                      "concurrently":  false,
+                      "killOthers":  false
+                  },
+                  {
+                      "pid":  16052,
+                      "parent":  21272,
+                      "name":  "ChatGPT.exe",
+                      "uvicorn":  false,
+                      "concurrently":  false,
+                      "killOthers":  false
+                  },
+                  {
+                      "pid":  21272,
+                      "parent":  17508,
+                      "name":  "explorer.exe",
+                      "uvicorn":  false,
+                      "concurrently":  false,
+                      "killOthers":  false
+                  }
+              ],
+    "apiOnlyRestartSafeUnderCurrentScope":  false,
+    "reason":  "The running API belongs to a kill-others development group. Exiting its child may stop protected siblings.",
+    "processesStopped":  0,
+    "configurationChanged":  false
+}

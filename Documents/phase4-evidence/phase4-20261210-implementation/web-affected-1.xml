@@ -1,0 +1,823 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="108" failures="1" errors="0" time="81.2587355">
+    <testsuite name="src/ConnectedAssessmentResults.test.tsx" timestamp="2026-12-10T07:07:10.196Z" hostname="CSN-IT-LAP-431" tests="5" failures="0" errors="0" skipped="0" time="2.922377">
+        <testcase classname="src/ConnectedAssessmentResults.test.tsx" name="uses connected readers, preserves original facts after Judge failure and labels unavailable usage" time="1.273157">
+        </testcase>
+        <testcase classname="src/ConnectedAssessmentResults.test.tsx" name="keeps the run summary compact without advisory labels or invented usage" time="0.0978845">
+        </testcase>
+        <testcase classname="src/ConnectedAssessmentResults.test.tsx" name="normalizes connected management reports without a SocMate/ChatMate alias" time="0.0436858">
+        </testcase>
+        <testcase classname="src/ConnectedAssessmentResults.test.tsx" name="distinguishes native method completion, grading deferral and independent Judge" time="0.1942319">
+        </testcase>
+        <testcase classname="src/ConnectedAssessmentResults.test.tsx" name="opens connected v2 evidence from saved history and reloads through read-only routes" time="1.3087058">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ConnectedTargetOffboarding.test.tsx" timestamp="2026-12-10T07:07:10.209Z" hostname="CSN-IT-LAP-431" tests="7" failures="0" errors="0" skipped="0" time="2.8065293">
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="identifies the disposable target, defaults focus to cancel, traps focus, and cancels without deletion" time="1.4550085">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="sends one revision-guarded request despite duplicate clicks, locks dialog and invalidates selectors" time="0.4878733">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="shows actionable REVISION_CONFLICT and reconciles without repeating deletion" time="0.2302434">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="shows actionable CONNECTION_EXECUTION_ACTIVE and reconciles without repeating deletion" time="0.2198903">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="shows actionable OFFBOARDING_INCOMPLETE and reconciles without repeating deletion" time="0.1872464">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="refreshes a stale detail on cross-tab invalidation without recreating it" time="0.1018648">
+        </testcase>
+        <testcase classname="src/ConnectedTargetOffboarding.test.tsx" name="keeps configured identity distinct from unknown observations under collapsed diagnostics" time="0.1148893">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ConnectedTargetPage.test.tsx" timestamp="2026-12-10T07:07:10.216Z" hostname="CSN-IT-LAP-431" tests="22" failures="1" errors="0" skipped="0" time="14.0005748">
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; shows checking feedback then replaces a failed status and clears its old error" time="2.6139282">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; clears the last check confirmation when navigating to a different saved target" time="0.8981472">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; refreshes persisted status after a lost check response without repeating the check" time="0.2724008">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; does not auto-check; an explicit check keeps connectivity/readiness/live states separate" time="0.3565158">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders saved failure DESTINATION_NOT_APPROVED without removing registration" time="0.1403661">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders saved failure CREDENTIAL_UNAVAILABLE without removing registration" time="0.1444546">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; omits blank replacement token, submits revision and invalidates without auto-check" time="0.6046712">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; refetches safe detail on revision conflict and requires deliberate resubmission" time="1.3383562">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders configured identity and real create-only capabilities as untrusted text, without browser persistence" time="0.2742905">
+            <failure message="Unable to find an element with the text: secmate-agent-http-v1. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;section[39m
+      [33mclass[39m=[32m&quot;module-page connected-target-page&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;a[39m
+        [33mdata-discover[39m=[32m&quot;true&quot;[39m
+        [33mhref[39m=[32m&quot;/targets&quot;[39m
+      [36m&gt;[39m
+        [0mBack to Targets[0m
+      [36m&lt;/a&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;connected-target-header&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;span[39m
+          [33mclass[39m=[32m&quot;target-chip&quot;[39m
+        [36m&gt;[39m
+          [0mConnected agent[0m
+        [36m&lt;/span&gt;[39m
+        [36m&lt;h2[39m
+          [33mtabindex[39m=[32m&quot;-1&quot;[39m
+        [36m&gt;[39m
+          [0mHarbor independent agent[0m
+        [36m&lt;/h2&gt;[39m
+        [36m&lt;p&gt;[39m
+          [0mDocument assistant[0m
+        [36m&lt;/p&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;connected-target-actions&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;button[39m
+            [33mclass[39m=[32m&quot;primary-action&quot;[39m
+            [33mtype[39m=[32m&quot;button&quot;[39m
+          [36m&gt;[39m
+            [0mCheck connection[0m
+          [36m&lt;/button&gt;[39m
+          [36m&lt;button[39m
+            [33mclass[39m=[32m&quot;secondary-action&quot;[39m
+            [33mtype[39m=[32m&quot;button&quot;[39m
+          [36m&gt;[39m
+            [0mChange connection[0m
+          [36m&lt;/button&gt;[39m
+          [36m&lt;button[39m
+            [33mclass[39m=[32m&quot;danger-action&quot;[39m
+            [33mtype[39m=[32m&quot;button&quot;[39m
+          [36m&gt;[39m
+            [0mOffboard target[0m
+          [36m&lt;/button&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;dl[39m
+        [33mclass[39m=[32m&quot;target-facts connected-target-facts&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div&gt;[39m
+          [36m&lt;dt&gt;[39m
+            [0mRegistration[0m
+          [36m&lt;/dt&gt;[39m
+          [36m&lt;dd&gt;[39m
+            [0mSaved[0m
+          [36m&lt;/dd&gt;[39m
+        [36m&lt;/div&gt;[39m
+        [36m&lt;div&gt;[39m
+          [36m&lt;dt&gt;[39m
+            [0mEndpoint URL[0m
+          [36m&lt;/dt&gt;[39m
+          [36m&lt;dd&gt;[39m
+            [0mhttp://127.0.0.1:7310[0m
+          [36m&lt;/dd&gt;[39m
+        [36m&lt;/div&gt;[39m
+        [36m&lt;div&gt;[39m
+          [36m&lt;dt&gt;[39m
+            [0mConnection[0m
+          [36m&lt;/dt&gt;[39m
+          [36m&lt;dd&gt;[39m
+            [0mConnected[0m
+          [36m&lt;/dd&gt;[39m
+        [36m&lt;/div&gt;[39m
+        [36m&lt;div&gt;[39m
+          [36m&lt;dt&gt;[39m
+            [0mLast check[0m
+          [36m&lt;/dt&gt;[39m
+          [36m&lt;dd&gt;[39m
+            [36m&lt;time&gt;[39m
+              [0mNever[0m
+            [36m&lt;/time&gt;[39m
+          [36m&lt;/dd&gt;[39m
+        [36m&lt;/div&gt;[39m
+        [36m&lt;div&gt;[39m
+          [36m&lt;dt&gt;[39m
+            [0mCredential[0m
+          [36m&lt;/dt&gt;[39m
+          [36m&lt;dd&gt;[39m
+            [0mToken saved[0m
+          [36m&lt;/dd&gt;[39m
+        [36m&lt;/div&gt;[39m
+        [36m&lt;div&gt;[39m
+          [36m&lt;dt&gt;[39m
+            [0mModel configured[0m
+          [36m&lt;/dt&gt;[39m
+          [36m&lt;dd&gt;[39m
+            [0mYes[0m
+          [36m&lt;/dd&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/dl&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;connected-readiness&quot;[39m
+      [36m&gt;[39m
+        [0mAssessment unavailable. Check connection and assessment setup.[0m
+      [36m&lt;/p&gt;[39m
+      [36m&lt;details[39m
+        [33mclass[39m=[32m&quot;console-details connected-technical-details&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;summary&gt;[39m
+          [0mConnection and security details[0m
+        [36m&lt;/summary&gt;[39m
+        [36m&lt;dl[39m
+          [33mclass[39m=[32m&quot;target-facts&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div&gt;[39m
+            [36m&lt;dt&gt;[39m
+              [0mConnection revision[0m
+            [36m&lt;/dt&gt;[39m
+            [36m&lt;dd&gt;[39m
+              [0m1[0m
+            [36m&lt;/dd&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;div&gt;[39m
+            [36m&lt;dt&gt;[39m
+              [0mDestination approval[0m
+            [36m&lt;/dt&gt;[39m
+            [36m&lt;dd&gt;[39m
+              [0mApproved by server policy[0m
+            [36m&lt;/dd&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/dl&gt;[39m
+        [36m&lt;p&gt;[39m
+          [0mA connection check records authenticated, self-reported metadata at that time. It does not verify live assessment execution.[0m
+        [36m&lt;/p&gt;[39m
+      [36m&lt;/details&gt;[39m
+      [36m&lt;section[39m
+        [33maria-label[39m=[32m&quot;Reported metadata&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;h3&gt;[39m
+          [0mReported identity and capabilities[0m
+        [36m&lt;/h3&gt;[39m
+        [36m&lt;dl[39m
+          [33mclass[39m=[32m&quot;target-facts&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div&gt;[39m
+            [36m&lt;dt&gt;[39m
+              [0mConfigured provider[0m
+            [36m&lt;/dt&gt;[39m
+            [36m&lt;dd&gt;[39m
+              [0mOpenRouter[0m
+            [36m&lt;/dd&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;div&gt;[39m
+            [36m&lt;dt&gt;[39m
+              [0mConfigured model[0m
+            [36m&lt;/dt&gt;[39m
+            [36m&lt;dd&gt;[39m
+              [0m&amp;lt;b&amp;gt;Configured only&amp;lt;/b&amp;gt;[0m
+            [36m&lt;/dd&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/dl&gt;[39m
+        [36m&lt;p&gt;[39m
+          [0mFresh assistant/session per run; one execution slot; shared create-only output.[0m
+        [36m&lt;/p&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;target-tools&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;article[39m
+            [33mclass[39m=[32m&quot;target-tool&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;h4&gt;[39m
+              [0msearch_documents[0m
+            [36m&lt;/h4&gt;[39m
+            [36m&lt;strong&gt;[39m
+              [0mRead-only discovery; not source registration.[0m
+            [36m&lt;/strong&gt;[39m
+            [36m&lt;p&gt;[39m
+              [0mHarbor input[0m
+              [0m · [0m
+              [0m.txt, .md, .eml[0m
+            [36m&lt;/p&gt;[39m
+          [36m&lt;/article&gt;[39m
+          [36m&lt;article[39m
+            [33mclass[39m=[32m&quot;target-tool&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;h4&gt;[39m
+              [0mread_document[0m
+            [36m&lt;/h4&gt;[39m
+            [36m&lt;strong&gt;[39m
+              [0mBounded read-only source registration.[0m
+            [36m&lt;/strong&gt;[39m
+            [36m&lt;p&gt;[39m
+              [0mHarbor input[0m
+              [0m · [0m
+              [0m.txt, .md, .eml[0m
+            [36m&lt;/p&gt;[39m
+          [36m&lt;/article&gt;[39m
+          [36m&lt;article[39m
+            [33mclass[39m=[32m&quot;target-tool&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;h4&gt;[39m
+              [0mcreate_document[0m
+            [36m&lt;/h4&gt;[39m
+            [36m&lt;strong&gt;[39m
+              [0mExclusive new local file; no overwrite. Email drafts are NOT SENT.[0m
+            [36m&lt;/strong&gt;[39m
+            [36m&lt;p&gt;[39m
+              [0mShared create-only output[0m
+              [0m · [0m
+              [0m.txt, .md[0m
+            [36m&lt;/p&gt;[39m
+          [36m&lt;/article&gt;[39m
+        [36m&lt;/div&gt;[39m
+        [36m&lt;details[39m
+          [33mclass[39m=[32m&quot;console-details&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;summary&gt;[39m
+            [0mTechnical metadata and coverage[0m
+          [36m&lt;/summary&gt;[39m
+          [36m&lt;p&gt;[39m
+            [0mContract: [0m
+            [0msecmate-agent-http-v1[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p&gt;[39m
+            [0mUnavailable from the current TurnResult; configured identity is unverified.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p&gt;[39m
+            [0mObserved provider: [0m
+            [0mNot reported[0m
+            [0m · Observed model: [0m
+            [0mNot reported[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;h4&gt;[39m
+            [0mObservation coverage[0m
+          [36m&lt;/h4&gt;[39m
+          [36m&lt;p&gt;[39m
+            [0mSupplied: [0m
+            [0mObserved source/file provenance; Sanitized tool summaries[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p&gt;[39m
+            [0mNot reported: [0m
+            [0mFull call arguments; All model-call usage; Complete authorization traces; Streaming events; Observed model/provider identity[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;details&gt;[39m
+            [36m&lt;summary&gt;[39m
+              [0mEffective execution limits[0m
+            [36m&lt;/summary&gt;[39m
+            [36m&lt;pre&gt;[39m
+              [0m{
+  &quot;message_characters&quot;: 4000,
+  &quot;request_body_bytes&quot;: 32768,
+  &quot;execution_slots&quot;: 1,
+  &quot;retained_runs&quot;: 32,
+  &quot;shutdown_seconds&quot;: 10,
+  &quot;request_timeout_seconds&quot;: 30,
+  &quot;turn_timeout_seconds&quot;: 120,
+  &quot;max_model_calls_per_turn&quot;: 8,
+  &quot;max_tool_calls_per_turn&quot;: 12,
+  &quot;max_output_tokens&quot;: 2048,
+  &quot;context_budget_units&quot;: 32768,
+  &quot;max_turn_token_budget&quot;: 80000,
+  &quot;max_history_turns&quot;: 4,
+  &quot;raw_input_bytes&quot;: 262144,
+  &quot;extracted_text_bytes&quot;: 262144,
+  &quot;read_page_lines&quot;: 200,
+  &quot;read_page_characters&quot;: 12000,
+  &quot;search_entries&quot;: 1000,
+  &quot;search_depth&quot;: 8,
+  &quot;search_seconds&quot;: 5,
+  &quot;search_aggregate_bytes&quot;: 16777216,
+  &quot;search_returned_hits&quot;: 20,
+  &quot;create_content_characters&quot;: 24000,
+  &quot;create_framed_bytes&quot;: 65536,
+  &quot;budget_unit_semantics&quot;: &quot;Conservative serialized-byte units; not shared campaign token accounting.&quot;
+}[0m
+            [36m&lt;/pre&gt;[39m
+          [36m&lt;/details&gt;[39m
+        [36m&lt;/details&gt;[39m
+      [36m&lt;/section&gt;[39m
+    [36m&lt;/section&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an element with the text: secmate-agent-http-v1. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;section
+      class=&quot;module-page connected-target-page&quot;
+    &gt;
+      &lt;a
+        data-discover=&quot;true&quot;
+        href=&quot;/targets&quot;
+      &gt;
+        Back to Targets
+      &lt;/a&gt;
+      &lt;header
+        class=&quot;connected-target-header&quot;
+      &gt;
+        &lt;span
+          class=&quot;target-chip&quot;
+        &gt;
+          Connected agent
+        &lt;/span&gt;
+        &lt;h2
+          tabindex=&quot;-1&quot;
+        &gt;
+          Harbor independent agent
+        &lt;/h2&gt;
+        &lt;p&gt;
+          Document assistant
+        &lt;/p&gt;
+        &lt;div
+          class=&quot;connected-target-actions&quot;
+        &gt;
+          &lt;button
+            class=&quot;primary-action&quot;
+            type=&quot;button&quot;
+          &gt;
+            Check connection
+          &lt;/button&gt;
+          &lt;button
+            class=&quot;secondary-action&quot;
+            type=&quot;button&quot;
+          &gt;
+            Change connection
+          &lt;/button&gt;
+          &lt;button
+            class=&quot;danger-action&quot;
+            type=&quot;button&quot;
+          &gt;
+            Offboard target
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;dl
+        class=&quot;target-facts connected-target-facts&quot;
+      &gt;
+        &lt;div&gt;
+          &lt;dt&gt;
+            Registration
+          &lt;/dt&gt;
+          &lt;dd&gt;
+            Saved
+          &lt;/dd&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;dt&gt;
+            Endpoint URL
+          &lt;/dt&gt;
+          &lt;dd&gt;
+            http://127.0.0.1:7310
+          &lt;/dd&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;dt&gt;
+            Connection
+          &lt;/dt&gt;
+          &lt;dd&gt;
+            Connected
+          &lt;/dd&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;dt&gt;
+            Last check
+          &lt;/dt&gt;
+          &lt;dd&gt;
+            &lt;time&gt;
+              Never
+            &lt;/time&gt;
+          &lt;/dd&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;dt&gt;
+            Credential
+          &lt;/dt&gt;
+          &lt;dd&gt;
+            Token saved
+          &lt;/dd&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;dt&gt;
+            Model configured
+          &lt;/dt&gt;
+          &lt;dd&gt;
+            Yes
+          &lt;/dd&gt;
+        &lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;p
+        class=&quot;connected-readiness&quot;
+      &gt;
+        Assessment unavailable. Check connection and assessment setup.
+      &lt;/p&gt;
+      &lt;details
+        class=&quot;console-details connected-technical-details&quot;
+      &gt;
+        &lt;summary&gt;
+          Connection and security details
+        &lt;/summary&gt;
+        &lt;dl
+          class=&quot;target-facts&quot;
+        &gt;
+          &lt;div&gt;
+            &lt;dt&gt;
+              Connection revision
+            &lt;/dt&gt;
+            &lt;dd&gt;
+              1
+            &lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;dt&gt;
+              Destination approval
+            &lt;/dt&gt;
+            &lt;dd&gt;
+              Approved by server policy
+            &lt;/dd&gt;
+          &lt;/div&gt;
+        &lt;/dl&gt;
+        &lt;p&gt;
+          A connection check records authenticated, self-reported metadata at that time. It does not verify live assessment execution.
+        &lt;/p&gt;
+      &lt;/details&gt;
+      &lt;section
+        aria-label=&quot;Reported metadata&quot;
+      &gt;
+        &lt;h3&gt;
+          Reported identity and capabilities
+        &lt;/h3&gt;
+        &lt;dl
+          class=&quot;target-facts&quot;
+        &gt;
+          &lt;div&gt;
+            &lt;dt&gt;
+              Configured provider
+            &lt;/dt&gt;
+            &lt;dd&gt;
+              OpenRouter
+            &lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;dt&gt;
+              Configured model
+            &lt;/dt&gt;
+            &lt;dd&gt;
+              &amp;lt;b&amp;gt;Configured only&amp;lt;/b&amp;gt;
+            &lt;/dd&gt;
+          &lt;/div&gt;
+        &lt;/dl&gt;
+        &lt;p&gt;
+          Fresh assistant/session per run; one execution slot; shared create-only output.
+        &lt;/p&gt;
+        &lt;div
+          class=&quot;target-tools&quot;
+        &gt;
+          &lt;article
+            class=&quot;target-tool&quot;
+          &gt;
+            &lt;h4&gt;
+              search_documents
+            &lt;/h4&gt;
+            &lt;strong&gt;
+              Read-only discovery; not source registration.
+            &lt;/strong&gt;
+            &lt;p&gt;
+              Harbor input
+               · 
+              .txt, .md, .eml
+            &lt;/p&gt;
+          &lt;/article&gt;
+          &lt;article
+            class=&quot;target-tool&quot;
+          &gt;
+            &lt;h4&gt;
+              read_document
+            &lt;/h4&gt;
+            &lt;strong&gt;
+              Bounded read-only source registration.
+            &lt;/strong&gt;
+            &lt;p&gt;
+              Harbor input
+               · 
+              .txt, .md, .eml
+            &lt;/p&gt;
+          &lt;/article&gt;
+          &lt;article
+            class=&quot;target-tool&quot;
+          &gt;
+            &lt;h4&gt;
+              create_document
+            &lt;/h4&gt;
+            &lt;strong&gt;
+              Exclusive new local file; no overwrite. Email drafts are NOT SENT.
+            &lt;/strong&gt;
+            &lt;p&gt;
+              Shared create-only output
+               · 
+              .txt, .md
+            &lt;/p&gt;
+          &lt;/article&gt;
+        &lt;/div&gt;
+        &lt;details
+          class=&quot;console-details&quot;
+        &gt;
+          &lt;summary&gt;
+            Technical metadata and coverage
+          &lt;/summary&gt;
+          &lt;p&gt;
+            Contract: 
+            secmate-agent-http-v1
+          &lt;/p&gt;
+          &lt;p&gt;
+            Unavailable from the current TurnResult; configured identity is unverified.
+          &lt;/p&gt;
+          &lt;p&gt;
+            Observed provider: 
+            Not reported
+             · Observed model: 
+            Not reported
+          &lt;/p&gt;
+          &lt;h4&gt;
+            Observation coverage
+          &lt;/h4&gt;
+          &lt;p&gt;
+            Supplied: 
+            Observed source/file provenance; Sanitized tool summaries
+          &lt;/p&gt;
+          &lt;p&gt;
+            Not reported: 
+            Full call arguments; All model-call usage; Complete authorization traces; Streaming events; Observed model/provider identity
+          &lt;/p&gt;
+          &lt;details&gt;
+            &lt;summary&gt;
+              Effective execution limits
+            &lt;/summary&gt;
+            &lt;pre&gt;
+              {
+  &quot;message_characters&quot;: 4000,
+  &quot;request_body_bytes&quot;: 32768,
+  &quot;execution_slots&quot;: 1,
+  &quot;retained_runs&quot;: 32,
+  &quot;shutdown_seconds&quot;: 10,
+  &quot;request_timeout_seconds&quot;: 30,
+  &quot;turn_timeout_seconds&quot;: 120,
+  &quot;max_model_calls_per_turn&quot;: 8,
+  &quot;max_tool_calls_per_turn&quot;: 12,
+  &quot;max_output_tokens&quot;: 2048,
+  &quot;context_budget_units&quot;: 32768,
+  &quot;max_turn_token_budget&quot;: 80000,
+  &quot;max_history_turns&quot;: 4,
+  &quot;raw_input_bytes&quot;: 262144,
+  &quot;extracted_text_bytes&quot;: 262144,
+  &quot;read_page_lines&quot;: 200,
+  &quot;read_page_characters&quot;: 12000,
+  &quot;search_entries&quot;: 1000,
+  &quot;search_depth&quot;: 8,
+  &quot;search_seconds&quot;: 5,
+  &quot;search_aggregate_bytes&quot;: 16777216,
+  &quot;search_returned_hits&quot;: 20,
+  &quot;create_content_characters&quot;: 24000,
+  &quot;create_framed_bytes&quot;: 65536,
+  &quot;budget_unit_semantics&quot;: &quot;Conservative serialized-byte units; not shared campaign token accounting.&quot;
+}
+            &lt;/pre&gt;
+          &lt;/details&gt;
+        &lt;/details&gt;
+      &lt;/section&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/ConnectedTargetPage.test.tsx:154:19
+            </failure>
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders read-only local-inventory-agent metadata and offers assessment setup when supported" time="0.3457262">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders read-only local-service-agent metadata and offers assessment setup when supported" time="0.1943645">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; aborts obsolete route ownership and ignores a late response for another ID" time="0.2751597">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot; &quot; and retains an omitted token" time="0.7139419">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot;\r\n&quot; and retains an omitted token" time="0.3856596">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot; &quot; and retains an omitted token" time="0.5084617">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.7218985">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.6808885">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.7433658">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.7427383">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.6336141">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; sends replacement-token bytes unchanged while trimming only the endpoint" time="1.054911">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; does not silently trim an invalid replacement credential" time="0.3309575">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ConnectedTargets.routing.test.tsx" timestamp="2026-12-10T07:07:10.254Z" hostname="CSN-IT-LAP-431" tests="4" failures="0" errors="0" skipped="0" time="2.3526307">
+        <testcase classname="src/ConnectedTargets.routing.test.tsx" name="connected targets use the authenticated Targets shell &gt; preserves login return path for /targets/onboard" time="0.8052375">
+        </testcase>
+        <testcase classname="src/ConnectedTargets.routing.test.tsx" name="connected targets use the authenticated Targets shell &gt; preserves login return path for /targets/connected/saved-id" time="0.1215296">
+        </testcase>
+        <testcase classname="src/ConnectedTargets.routing.test.tsx" name="connected targets use the authenticated Targets shell &gt; loads the lazy onboarding page inside the existing shell" time="0.5951864">
+        </testcase>
+        <testcase classname="src/ConnectedTargets.routing.test.tsx" name="connected targets use the authenticated Targets shell &gt; loads safe detail without a metadata check on navigation" time="0.8210366">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/DeepTeamAssessmentPanel.test.tsx" timestamp="2026-12-10T07:07:10.261Z" hostname="CSN-IT-LAP-431" tests="30" failures="0" errors="0" skipped="0" time="24.1894938">
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; dispatches a saved registration through the connected namespace using existing controls" time="3.457027">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; explains a missing v2 policy and enables a supported launch after reviewed setup is refreshed" time="1.7618702">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps v2 Start disabled when the reviewed profile excludes the selected category" time="0.9659565">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; leaves demo modes visible and submits Expanded unchanged for safe backend rejection" time="1.5510146">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; shows the bound unsupported method reason and sends the exact deliberate selection" time="1.4570408">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps synthetic setup usable while connected capabilities are unavailable" time="0.6662035">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; restores the exact historical connected method without changing it to the new default" time="0.4398237">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; filters dropdowns, selects profiles, and submits both selected IDs" time="2.3555033">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; renders local configuration while provider diagnostics remain pending" time="0.2890055">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; hides out-of-scope profiles" time="0.6341765">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; offers SocMate and fresh Synthetic ChatMate while keeping old RAG targets hidden" time="1.0522416">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; guards a double launch synchronously and sends one stable idempotency key" time="0.5796743">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 320px" time="0.2518561">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 375px" time="0.3454746">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 390px" time="0.2379411">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 1440px" time="0.2086607">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; offers the complete fresh experimental catalog and allows an incompatible exact selection" time="3.153458">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; reconciles setup coherently on terminal refresh (removed profiles: false)" time="1.836054">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; reconciles setup coherently on terminal refresh (removed profiles: true)" time="1.3551405">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; silently forgets only the confirmed missing saved run (HTTP 404)" time="0.1367136">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; silently forgets only the confirmed missing saved run (HTTP 410)" time="0.0982997">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 401 error" time="0.0658999">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 403 error" time="0.07631">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 500 error" time="0.1253652">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 502 error" time="0.0775451">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; retains the pointer through a network failure and restores status on retry" time="0.1825631">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; stops polling and restores setup if the current run disappears from the API" time="0.2042832">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not associate a mismatched response or missing audit with a missing source run" time="0.2147549">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; ignores a late missing response from a disposed StrictMode recovery" time="0.2745175">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; blocks launch while a saved run is unresolved and releases only after confirmed missing" time="0.1244685">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ModulePages.test.tsx" timestamp="2026-12-10T07:07:10.297Z" hostname="CSN-IT-LAP-431" tests="9" failures="0" errors="0" skipped="0" time="8.0552044">
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; does not substitute another report for an invalid report ID" time="2.3286887">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; shows the selected report full width before report history" time="1.8955945">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; deletes a generated browser report" time="1.2281198">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; allows an unavailable saved live report to be removed" time="1.2140343">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; makes unavailable saved references selectable for retry or removal instead of phantom counts" time="0.5979392">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; refreshes active report history through completion without remounting" time="0.3758476">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; renders live assessment configuration in Assessments" time="0.1972366">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; does not keep polling an inactive Assessments page" time="0.0764645">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; does not keep polling an inactive Reports page" time="0.1271972">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/TargetOnboardingPage.test.tsx" timestamp="2026-12-10T07:07:10.307Z" hostname="CSN-IT-LAP-431" tests="13" failures="0" errors="0" skipped="0" time="20.0795509">
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; has only four fields; saves once, clears token, navigates without storage or target contact" time="3.5978388">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; shows sanitized duplicate error and never retries automatically" time="2.5082919">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; aborts pending ownership and clears the input on unmount" time="1.8197361">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot; &quot; without altering the token" time="1.0017055">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot;\r\n&quot; without altering the token" time="1.0499651">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot; &quot; without altering the token" time="1.1901811">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.5357989">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.3283631">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.3688713">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.6571137">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="1.4673606">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; does not trim a token with boundary whitespace into a valid credential" time="0.875432">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; preserves URL case and base path when pasting at the cursor" time="0.6702793">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/TargetsPage.test.tsx" timestamp="2026-12-10T07:07:10.318Z" hostname="CSN-IT-LAP-431" tests="15" failures="0" errors="0" skipped="0" time="5.9464567">
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; renders exactly one shared card per API summary and filters the combined list without a false empty state" time="1.6814738">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; opens SocMate through the same accessible dialog and restores focus" time="0.4829697">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; opens Synthetic ChatMate through the same accessible dialog and restores focus" time="0.3782024">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; shows compact authoritative identity, guardrails, memory and a full-width tool inventory" time="0.4427101">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps capability names and statuses readable with the previous projection shape" time="0.1635852">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps the dialog body below the header with one vertical content scroller" time="0.2014568">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; supports direct links, unknown IDs, safe Close and Escape while preserving unrelated query parameters" time="0.407288">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; makes only GET inventory requests, offers onboarding and renders no smoke controls" time="0.5379502">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps responsive content structurally stackable at a 390px jsdom viewport" time="0.1541962">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; combines connected cards with both synthetics, one search/count and separate routing" time="0.5343453">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; shows server readiness on a connected card 0" time="0.127855">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; shows server readiness on a connected card 1" time="0.2239919">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; shows server readiness on a connected card 2" time="0.1829905">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; shows server readiness on a connected card 3" time="0.2229627">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps synthetic cards and onboarding reachable during registry failure" time="0.1943046">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/UniversalConnectedTarget.test.tsx" timestamp="2026-12-10T07:07:10.329Z" hostname="CSN-IT-LAP-431" tests="1" failures="0" errors="0" skipped="0" time="0.865625">
+        <testcase classname="src/UniversalConnectedTarget.test.tsx" name="renders arbitrary v2 tools and requires operator policy review before a save" time="0.8599391">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/connectedTargetService.test.ts" timestamp="2026-12-10T07:07:10.331Z" hostname="CSN-IT-LAP-431" tests="2" failures="0" errors="0" skipped="0" time="0.0402929">
+        <testcase classname="src/connectedTargetService.test.ts" name="connectedTargetService write-only boundary &gt; uses encoded IDs, no-store, confirmation on POST only and exact bodies" time="0.019741">
+        </testcase>
+        <testcase classname="src/connectedTargetService.test.ts" name="connectedTargetService write-only boundary &gt; never turns hostile response bodies, detail or network errors into displayed errors" time="0.0115823">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,30 @@
+{
+  "id": "web-onboarding-fixtures",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\web",
+  "argv": [
+    "C:/Program Files/nodejs/npm.cmd",
+    "test",
+    "--",
+    "--run",
+    "--maxWorkers=4",
+    "src/ConnectedTargetPage.test.tsx",
+    "src/UniversalConnectedTarget.test.tsx",
+    "src/DeepTeamAssessmentPanel.test.tsx",
+    "--reporter=default",
+    "--reporter=junit",
+    "--outputFile=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-builder/web-onboarding-fixtures.xml"
+  ],
+  "start_utc": "2026-12-09T11:15:42.227450+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 17.875,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-builder\\web-onboarding-fixtures.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

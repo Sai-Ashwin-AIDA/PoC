@@ -1,0 +1,20 @@
+{
+  "id": "resume-live-verified",
+  "evidence_class": "independent-retained-live-proof",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "../Documents/service-agent-phase1-evidence/20261209-builder/resume_verify_live.py"
+  ],
+  "start_utc": "2026-12-09T06:38:06.017643+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 0.5939999998081475,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-live-verified.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

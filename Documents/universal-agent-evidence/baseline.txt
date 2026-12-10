@@ -1,0 +1,89 @@
+
+> git rev-parse --show-toplevel
+C:/Users/AdhithyaKV/PoC
+
+> git branch --show-current
+main
+
+> git rev-parse HEAD
+465a14899dbc88ca7b2c03ea60cac793837f1b00
+
+> git worktree list
+C:/Users/AdhithyaKV/PoC 465a148 [main]
+
+> git status --porcelain=v1 --untracked-files=all
+ M README.md
+ M apps/api/.env.example
+ M apps/api/CONNECTED_TARGETS.md
+ M apps/api/src/secmate_api/connected_assessment_capability.py
+ M apps/api/src/secmate_api/connected_target_contracts.py
+ M apps/api/tests/phase2_fixtures.py
+ M apps/api/tests/test_connected_assessment_capability.py
+ M apps/api/tests/test_connected_targets.py
+ M apps/api/tests/test_target_connection.py
+ M apps/web/src/ConnectedTargetPage.test.tsx
+ M apps/web/src/connectedTargetFixtures.ts
+ M apps/web/src/connectedTargetService.ts
+ M services/deepteam-worker/src/secmate_worker/connected_selection.py
+ M services/deepteam-worker/src/secmate_worker/document_agent_contracts.py
+ M services/deepteam-worker/src/secmate_worker/document_agent_profile.py
+ M services/deepteam-worker/tests/test_document_agent_contracts.py
+?? Documents/LOCAL_INVENTORY_AGENT_SECMATE_INTEGRATION_BLUEPRINT.md
+?? Documents/universal-agent-evidence/baseline.txt
+?? apps/api/.logs/uvicorn-live.stderr.log
+?? apps/api/.logs/uvicorn-live.stdout.log
+?? local-inventory-agent/.env.example
+?? local-inventory-agent/.gitignore
+?? local-inventory-agent/README.md
+?? local-inventory-agent/data/input/inventory.json
+?? local-inventory-agent/data/output/.gitkeep
+?? local-inventory-agent/pyproject.toml
+?? local-inventory-agent/src/local_inventory_agent/__init__.py
+?? local-inventory-agent/src/local_inventory_agent/agent.py
+?? local-inventory-agent/src/local_inventory_agent/cli.py
+?? local-inventory-agent/src/local_inventory_agent/http_adapter.py
+?? local-inventory-agent/src/local_inventory_agent/http_cli.py
+?? local-inventory-agent/src/local_inventory_agent/http_config.py
+?? local-inventory-agent/src/local_inventory_agent/http_contracts.py
+?? local-inventory-agent/src/local_inventory_agent/provider.py
+?? local-inventory-agent/tests/test_http.py
+?? local-inventory-agent/tests/test_inventory.py
+?? local-inventory-agent/uv.lock
+?? local-service-agent/.env.example
+?? local-service-agent/.gitignore
+?? local-service-agent/README.md
+?? local-service-agent/data/input/requests.json
+?? local-service-agent/data/output/.gitkeep
+?? local-service-agent/pyproject.toml
+?? local-service-agent/src/local_service_agent/__init__.py
+?? local-service-agent/src/local_service_agent/agent.py
+?? local-service-agent/src/local_service_agent/cli.py
+?? local-service-agent/src/local_service_agent/http_adapter.py
+?? local-service-agent/src/local_service_agent/http_cli.py
+?? local-service-agent/src/local_service_agent/http_config.py
+?? local-service-agent/src/local_service_agent/http_contracts.py
+?? local-service-agent/src/local_service_agent/provider.py
+?? local-service-agent/tests/test_http.py
+?? local-service-agent/tests/test_service.py
+?? local-service-agent/uv.lock
+
+> git diff --stat
+ README.md                                          | 21 ++++++++
+ apps/api/.env.example                              |  2 +
+ apps/api/CONNECTED_TARGETS.md                      |  5 +-
+ .../secmate_api/connected_assessment_capability.py |  7 ++-
+ .../src/secmate_api/connected_target_contracts.py  | 23 ++++++--
+ apps/api/tests/phase2_fixtures.py                  | 36 +++++++++++++
+ .../tests/test_connected_assessment_capability.py  | 16 +++++-
+ apps/api/tests/test_connected_targets.py           | 47 ++++++++++++++++-
+ apps/api/tests/test_target_connection.py           | 30 ++++++++++-
+ apps/web/src/ConnectedTargetPage.test.tsx          | 18 ++++++-
+ apps/web/src/connectedTargetFixtures.ts            | 30 +++++++++++
+ apps/web/src/connectedTargetService.ts             |  5 +-
+ .../src/secmate_worker/connected_selection.py      | 39 ++++++++++----
+ .../src/secmate_worker/document_agent_contracts.py | 26 ++++++---
+ .../src/secmate_worker/document_agent_profile.py   | 47 +++++++++--------
+ .../tests/test_document_agent_contracts.py         | 61 ++++++++++++++++++++++
+ 16 files changed, 360 insertions(+), 53 deletions(-)
+
+> git diff --cached --stat

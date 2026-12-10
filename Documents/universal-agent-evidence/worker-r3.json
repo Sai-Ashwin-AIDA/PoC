@@ -1,0 +1,16 @@
+[
+  {
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "tests/phase3_driver.py",
+      "-ra"
+    ],
+    "started_at": "2026-12-08T06:55:54.541272+00:00",
+    "exit": 1,
+    "seconds": 3361.633,
+    "log": "Documents\\universal-agent-evidence\\worker-r3-1.log",
+    "synthetic_memory_evidence": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\artifacts\\universal-agent-332915afedfd4c94a1186bc7afd56109\\full-memory",
+    "synthetic_memory_junit": "C:\\Users\\AdhithyaKV\\PoC\\services\\deepteam-worker\\artifacts\\phase4-blocker-verification\\p4b-dd8d4e21\\memory-acceptance.xml"
+  }
+]

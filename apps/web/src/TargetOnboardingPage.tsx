@@ -63,7 +63,7 @@ export function TargetOnboardingPage() {
   return <section className="module-page connected-target-page">
     <Link to="/targets">Back to Targets</Link>
     <h2 ref={heading} tabIndex={-1}>Onboard target</h2>
-    <p>Register an independently operated agent implementing secmate-agent-http-v1. Saving does not contact the agent or send a model request. Check the saved connection explicitly afterward.</p>
+    <p>Connect an agent using its endpoint URL and connection token.</p>
     <form className="connected-target-form" onSubmit={save}>
       <fieldset disabled={saving}>
         <label>Target name<input name="name" required maxLength={100} /></label>
@@ -80,9 +80,9 @@ export function TargetOnboardingPage() {
             catch { setEndpointError(ENDPOINT_INPUT_ERROR); }
           }} /></label>
         {endpointError && <p id="onboard-endpoint-error" className="inline-error" role="alert">{endpointError}</p>}
-        <p>Enter the adapter base URL, not /v1/metadata. The server must explicitly approve the exact destination before checking it.</p>
+        <p>Adapter base URL</p>
         <label>Connection token<input name="connection_token" type="password" ref={token} required maxLength={4096} autoComplete="new-password" spellCheck={false} /></label>
-        <p>Use the adapter connection token, not its provider API key. Stored tokens are write-only and are never returned to this page.</p>
+        <p>Use the agent token, not a provider API key.</p>
         <label>Description<textarea name="description" maxLength={1000} /></label>
       </fieldset>
       {error && <p className="inline-error" role="alert" ref={errorElement} tabIndex={-1}>{error}</p>}

@@ -1,0 +1,1 @@
+{"id": "connected-34e941cd-f879-4aa1-ab51-5afc925fd61d", "connection_revision": 1, "connection_status": "FAILED", "destination_approved": false, "profile_ready": false, "assessment_ready": false, "checked_metadata_sha256": null, "connection_error": {"code": "DESTINATION_NOT_APPROVED", "message": "The destination requires explicit server approval."}}

@@ -1,0 +1,14 @@
+{
+  "approved": true,
+  "reference": "Human reply: Approve this policy and accept listener ownership after verification",
+  "recorded_utc": "2026-12-09T12:42:17.270033+00:00",
+  "metadata_sha256": "0a0e740bb2c5ad72913fc2f41503721217dbdbfd14276611ab4afd3d2621859f",
+  "connection_revision": 1,
+  "profile_revision": 1,
+  "policy_source": "policy-for-human-review.json",
+  "listener_ownership_transfer_approved_after_verification": true,
+  "service_pid": 12280,
+  "development_group_launcher_pid": 25340,
+  "assessment_launch_approved": false,
+  "live_allowance": 0
+}

@@ -1,0 +1,17 @@
+{
+  "baseline_files": 945,
+  "unchanged": 942,
+  "expected_changed": [
+    "Documents/Phase2_results.md",
+    "Documents/phase3.md",
+    "Documents/PHASE3_START_PROMPT.md"
+  ],
+  "unexpected_changed": [],
+  "history_exact_prefix_preserved": true,
+  "protected_sources_existing_inputs_outputs_unchanged": true,
+  "known_secret_scan_files": 198,
+  "secret_findings": [],
+  "whitespace_findings": [],
+  "private_config": "Untouched, never copied/hashed; no independent private-file fingerprint claim.",
+  "live_calls": 0
+}

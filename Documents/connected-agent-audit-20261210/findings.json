@@ -1,0 +1,58 @@
+[
+  {
+    "id": "F1",
+    "severity": "functional gap",
+    "status": "NOT_IMPLEMENTED",
+    "claim": "Connected-agent offboarding/removal via normal UI/API",
+    "evidence": [
+      "apps/api/src/secmate_api/connected_targets.py:227-276",
+      "apps/api/src/secmate_api/connected_target_store.py:217-248",
+      "apps/web/src/connectedTargetService.ts:116-123"
+    ],
+    "detail": "No delete/offboard route/client/store operation. DELETE returns405 in isolated fixtures, registration remains. Duplicate endpoint returns409. Remove-and-readd cannot currently be promised."
+  },
+  {
+    "id": "F2",
+    "severity": "readiness prerequisite",
+    "status": "PARTIAL",
+    "claim": "All three can launch an assessment immediately",
+    "evidence": [
+      "live-after.json"
+    ],
+    "detail": "All three authenticate/shared-v2/config-ready. Document needs current check plus reviewed v2 profile; Inventory needs current check/current reviewed binding. Only Service is currently selectable/assessment-ready."
+  },
+  {
+    "id": "F3",
+    "severity": "misleading UI text",
+    "status": "OPEN",
+    "claim": "Targets card faithfully shows assessment readiness",
+    "evidence": [
+      "apps/web/src/ModulePages.tsx:376"
+    ],
+    "detail": "Connected target cards always render Assessments unavailable, even when the detail/API says ready."
+  },
+  {
+    "id": "F4",
+    "severity": "outdated UI text",
+    "status": "OPEN",
+    "claim": "Onboarding help describes both supported wire revisions",
+    "evidence": [
+      "apps/web/src/TargetOnboardingPage.tsx:66"
+    ],
+    "detail": "Help names only v1; actual registry independently accepts shared-v2 and manual registration tests pass."
+  },
+  {
+    "id": "F5",
+    "severity": "compatibility boundary",
+    "status": "EXPLAINED",
+    "claim": "No agent-specific literals anywhere",
+    "evidence": [
+      "apps/api/src/secmate_api/connected_target_contracts.py:28-38",
+      "services/deepteam-worker/src/secmate_worker/document_agent_contracts.py:117-127",
+      "services/deepteam-worker/src/secmate_worker/connected_selection.py:152-225",
+      "apps/api/src/secmate_api/connected_assessment_artifacts.py:77-86",
+      "services/deepteam-worker/src/secmate_worker/document_agent_security.py:71-76"
+    ],
+    "detail": "Legacy-v1 enums/tool lists/Document fallback policy and named import guards remain. Shared-v2 dispatch uses protocol/descriptors/reviewed profiles; tests with unseen names/renamed tools and equal approved-profile specs pass. This is not a blanket literal-free or exhaustive security-audit claim."
+  }
+]

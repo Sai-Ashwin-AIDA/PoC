@@ -1,0 +1,7 @@
+{
+  "pid": 33112,
+  "reason": "Superseded worker gate started before final historical repair; clean worker closure gate already running",
+  "stopped_at": "2026-12-08T09:37:11.4271612+00:00",
+  "partial_log": "worker-final-1.log",
+  "observed_failures_before_stop": 2
+}

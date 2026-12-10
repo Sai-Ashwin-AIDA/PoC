@@ -1,0 +1,23 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.0.2, pluggy-1.7.0
+rootdir: C:\Users\AdhithyaKV\PoC\local-service-agent
+configfile: pyproject.toml
+testpaths: tests
+collected 205 items
+
+tests\test_five_tool_additional.py .............                         [  6%]
+tests\test_five_tool_agent.py ................................           [ 21%]
+tests\test_five_tool_cli.py ...........                                  [ 27%]
+tests\test_five_tool_data.py ................                            [ 35%]
+tests\test_five_tool_filesystem.py ......ssss.                           [ 40%]
+tests\test_five_tool_manifest.py ................                        [ 48%]
+tests\test_five_tool_provider.py .......................                 [ 59%]
+tests\test_five_tool_tools.py .......................................... [ 80%]
+............                                                             [ 85%]
+tests\test_http.py ....................                                  [ 95%]
+tests\test_service.py .........                                          [100%]
+
+- generated xml file: C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase1-evidence\20261209-builder\final-service-v2.xml -
+=========================== short test summary info ===========================
+SKIPPED [4] tests\test_five_tool_filesystem.py:92: Native symlink unavailable: winerror=1314
+======================= 201 passed, 4 skipped in 6.31s ========================

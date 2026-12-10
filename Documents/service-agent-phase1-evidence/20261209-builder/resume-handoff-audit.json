@@ -1,0 +1,20 @@
+{
+  "id": "resume-handoff-audit",
+  "evidence_class": "source-schema-live-evidence-audit",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "../Documents/service-agent-phase1-evidence/20261209-builder/audit_handoff.py"
+  ],
+  "start_utc": "2026-12-09T06:40:43.975194+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 0.5,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\resume-handoff-audit.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-inventory-agent",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-ra"
+    ],
+    "started_at": "2026-12-08T06:54:26.501107+00:00",
+    "exit": 0,
+    "seconds": 12.345,
+    "log": "Documents\\universal-agent-evidence\\inventory-r3-1.log"
+  },
+  {
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-inventory-agent",
+    "command": [
+      "uv",
+      "lock",
+      "--check",
+      "--offline"
+    ],
+    "started_at": "2026-12-08T06:54:38.848691+00:00",
+    "exit": 0,
+    "seconds": 0.165,
+    "log": "Documents\\universal-agent-evidence\\inventory-r3-2.log"
+  },
+  {
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-inventory-agent",
+    "command": [
+      "uv",
+      "pip",
+      "check",
+      "--python",
+      ".venv/Scripts/python.exe"
+    ],
+    "started_at": "2026-12-08T06:54:39.065387+00:00",
+    "exit": 0,
+    "seconds": 0.965,
+    "log": "Documents\\universal-agent-evidence\\inventory-r3-3.log"
+  }
+]

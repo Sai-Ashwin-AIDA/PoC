@@ -1,0 +1,22 @@
+{
+  "id": "metadata-reachability-command",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "C:/Users/AdhithyaKV/PoC/apps/api/.venv/Scripts/python.exe",
+    "C:/Users/AdhithyaKV/PoC/Documents/connected-agent-audit-20261210/live_audit.py",
+    "live-before"
+  ],
+  "start_utc": "2026-12-10T05:18:59.524397+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 3.4839999999385327,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\connected-agent-audit-20261210\\metadata-reachability-command.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

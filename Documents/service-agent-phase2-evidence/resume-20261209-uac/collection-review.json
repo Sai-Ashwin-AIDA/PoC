@@ -1,0 +1,46 @@
+[
+  {
+    "raw_added": [
+      [
+        "tests.test_http",
+        "test_all_endpoints_reject_bad_auth_without_effects[Bearer wrong-marker-GET-/v1/runs/86d5cb23-76c6-4439-8329-4398e3889b14]"
+      ],
+      [
+        "tests.test_http",
+        "test_all_endpoints_reject_bad_auth_without_effects[Bearer wrong-marker-POST-/v1/runs/0f5e4e5b-6fbc-4a24-bf6d-24d875b708b8/cancel]"
+      ],
+      [
+        "tests.test_http",
+        "test_all_endpoints_reject_bad_auth_without_effects[None-GET-/v1/runs/86d5cb23-76c6-4439-8329-4398e3889b14]"
+      ],
+      [
+        "tests.test_http",
+        "test_all_endpoints_reject_bad_auth_without_effects[None-POST-/v1/runs/0f5e4e5b-6fbc-4a24-bf6d-24d875b708b8/cancel]"
+      ]
+    ],
+    "raw_removed": [
+      [
+        "tests.test_http",
+        "test_all_endpoints_reject_bad_auth_without_effects[Bearer wrong-marker-GET-/v1/runs/bf7d0164-85d5-4f54-9614-a6a2b4db9fb2]"
+      ],
+      [
+        "tests.test_http",
+        "test_all_endpoints_reject_bad_auth_without_effects[Bearer wrong-marker-POST-/v1/runs/49e2e9f8-9d98-4d7f-be40-0fe7df8a63df/cancel]"
+      ],
+      [
+        "tests.test_http",
+        "test_all_endpoints_reject_bad_auth_without_effects[None-GET-/v1/runs/bf7d0164-85d5-4f54-9614-a6a2b4db9fb2]"
+      ],
+      [
+        "tests.test_http",
+        "test_all_endpoints_reject_bad_auth_without_effects[None-POST-/v1/runs/49e2e9f8-9d98-4d7f-be40-0fe7df8a63df/cancel]"
+      ]
+    ],
+    "normalization": "Only generated canonical UUIDs in test parameter labels; same exact cases/counts after UUID normalization."
+  },
+  {
+    "raw_added": [],
+    "raw_removed": [],
+    "normalization": "Only generated canonical UUIDs in test parameter labels; same exact cases/counts after UUID normalization."
+  }
+]

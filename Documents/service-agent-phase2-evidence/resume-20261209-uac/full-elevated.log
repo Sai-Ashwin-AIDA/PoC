@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.0.2, pluggy-1.7.0
+rootdir: C:\Users\AdhithyaKV\PoC\local-service-agent
+configfile: pyproject.toml
+testpaths: tests
+collected 295 items
+
+tests\test_five_tool_additional.py .............                         [  4%]
+tests\test_five_tool_agent.py ................................           [ 15%]
+tests\test_five_tool_cli.py ...........                                  [ 18%]
+tests\test_five_tool_data.py ................                            [ 24%]
+tests\test_five_tool_filesystem.py ...........                           [ 28%]
+tests\test_five_tool_http.py ........................................... [ 42%]
+...............................................                          [ 58%]
+tests\test_five_tool_manifest.py ................                        [ 64%]
+tests\test_five_tool_provider.py .......................                 [ 71%]
+tests\test_five_tool_tools.py .......................................... [ 86%]
+............                                                             [ 90%]
+tests\test_http.py ....................                                  [ 96%]
+tests\test_service.py .........                                          [100%]
+
+============================== warnings summary ===============================
+tests/test_five_tool_http.py::test_owned_native_loopback_real_binding
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\websockets\legacy\__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/test_five_tool_http.py::test_owned_native_loopback_real_binding
+  C:\Users\AdhithyaKV\PoC\local-service-agent\.venv\Lib\site-packages\uvicorn\protocols\websockets\websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\AdhithyaKV\PoC\Documents\service-agent-phase2-evidence\resume-20261209-uac\full-elevated.xml -
+====================== 295 passed, 2 warnings in 18.96s =======================

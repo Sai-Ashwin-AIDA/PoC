@@ -1,0 +1,6 @@
+   Building local-service-agent @ file:///C:/Users/AdhithyaKV/PoC/local-service-agent
+      Built local-service-agent @ file:///C:/Users/AdhithyaKV/PoC/local-service-agent
+Prepared 1 package in 2.92s
+Uninstalled 1 package in 12ms
+Installed 1 package in 20ms
+ ~ local-service-agent==0.1.0 (from file:///C:/Users/AdhithyaKV/PoC/local-service-agent)

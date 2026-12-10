@@ -251,6 +251,23 @@ describe("TargetsPage projection", () => {
     expect(screen.getByText("1 of 3 Targets")).toBeInTheDocument();
   });
 
+  it.each([
+    [connectedFixture(), "Check connection before assessment"],
+    [connectedFixture({ connection_status: "CONNECTED", assessment_ready: true, selectable: true }), "Ready for assessment"],
+    [connectedFixture({ connection_status: "CONNECTED", readiness_reason: "Review the current profile." }), "Review the current profile."],
+    [connectedFixture({ connection_status: "CONNECTED", assessment_ready: true, selectable: false }), "Complete assessment setup"],
+  ])("shows server readiness on a connected card %#", async (registration, expected) => {
+    const original = mockTargetsApi();
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) =>
+      String(input).endsWith("/connected-targets")
+        ? { ok: true, json: async () => [registration] } as Response
+        : original(input, init)));
+    render(<MemoryRouter><TargetsPage /></MemoryRouter>);
+    const card = await screen.findByRole("link", { name: /Harbor independent agent/ });
+    expect(within(card).getByText(expected)).toBeInTheDocument();
+    expect(within(card).queryByText("Assessments unavailable")).not.toBeInTheDocument();
+  });
+
   it("keeps synthetic cards and onboarding reachable during registry failure", async () => {
     const original = mockTargetsApi();
     vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) =>

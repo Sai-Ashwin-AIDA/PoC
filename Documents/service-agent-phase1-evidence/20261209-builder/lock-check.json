@@ -1,0 +1,22 @@
+{
+  "id": "lock-check",
+  "evidence_class": "offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-service-agent",
+  "argv": [
+    "C:/Users/AdhithyaKV/.local/bin/uv.exe",
+    "lock",
+    "--check",
+    "--offline"
+  ],
+  "start_utc": "2026-12-09T06:15:57.551278+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 0.06199999991804361,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase1-evidence\\20261209-builder\\lock-check.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1"
+  ]
+}

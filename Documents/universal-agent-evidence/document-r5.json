@@ -1,0 +1,44 @@
+[
+  {
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-document-agent",
+    "command": [
+      ".tools/bin/uv.exe",
+      "run",
+      "--frozen",
+      "--no-sync",
+      "pytest",
+      "-ra"
+    ],
+    "started_at": "2026-12-08T07:42:42.239086+00:00",
+    "exit": 0,
+    "seconds": 41.124,
+    "log": "Documents\\universal-agent-evidence\\document-r5-1.log"
+  },
+  {
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-document-agent",
+    "command": [
+      ".tools/bin/uv.exe",
+      "lock",
+      "--check",
+      "--offline"
+    ],
+    "started_at": "2026-12-08T07:43:23.375343+00:00",
+    "exit": 0,
+    "seconds": 0.098,
+    "log": "Documents\\universal-agent-evidence\\document-r5-2.log"
+  },
+  {
+    "cwd": "C:\\Users\\AdhithyaKV\\PoC\\local-document-agent",
+    "command": [
+      ".tools/bin/uv.exe",
+      "pip",
+      "check",
+      "--python",
+      ".venv/Scripts/python.exe"
+    ],
+    "started_at": "2026-12-08T07:43:23.512684+00:00",
+    "exit": 0,
+    "seconds": 1.984,
+    "log": "Documents\\universal-agent-evidence\\document-r5-3.log"
+  }
+]

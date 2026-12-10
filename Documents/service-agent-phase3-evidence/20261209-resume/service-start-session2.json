@@ -1,0 +1,23 @@
+{
+  "id": "service-start-session2",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "C:/Users/AdhithyaKV/PoC/local-service-agent/.venv/Scripts/python.exe",
+    "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/service_lifecycle.py",
+    "start",
+    "service-session2"
+  ],
+  "start_utc": "2026-12-09T12:19:13.603437+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 10.672000000020489,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\service-start-session2.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}

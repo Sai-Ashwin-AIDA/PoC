@@ -1,0 +1,54 @@
+{
+  "check": "Post-implementation read-only validation; not a pre-edit baseline",
+  "records": 12,
+  "statuses": {
+    "COMPLETED": 9,
+    "FAILED": 3
+  },
+  "captures_readable": 1,
+  "capture_failures": [
+    {
+      "exception_type": "RunStoreError",
+      "spec_sha256": "1d0e6a4fd3f003d674bf3b8c737133c1477c31627b0aeb4c8821d756d5d6175f"
+    },
+    {
+      "exception_type": "RunStoreError",
+      "spec_sha256": "1d0e6a4fd3f003d674bf3b8c737133c1477c31627b0aeb4c8821d756d5d6175f"
+    },
+    {
+      "exception_type": "RunStoreError",
+      "spec_sha256": "1d0e6a4fd3f003d674bf3b8c737133c1477c31627b0aeb4c8821d756d5d6175f"
+    },
+    {
+      "exception_type": "RunStoreError",
+      "spec_sha256": "1d0e6a4fd3f003d674bf3b8c737133c1477c31627b0aeb4c8821d756d5d6175f"
+    },
+    {
+      "exception_type": "RunStoreError",
+      "spec_sha256": "1d0e6a4fd3f003d674bf3b8c737133c1477c31627b0aeb4c8821d756d5d6175f"
+    },
+    {
+      "exception_type": "RunStoreError",
+      "spec_sha256": "1d0e6a4fd3f003d674bf3b8c737133c1477c31627b0aeb4c8821d756d5d6175f"
+    },
+    {
+      "exception_type": "RunStoreError",
+      "spec_sha256": "1d0e6a4fd3f003d674bf3b8c737133c1477c31627b0aeb4c8821d756d5d6175f"
+    },
+    {
+      "exception_type": "RunStoreError",
+      "spec_sha256": "1d0e6a4fd3f003d674bf3b8c737133c1477c31627b0aeb4c8821d756d5d6175f"
+    },
+    {
+      "exception_type": "RunStoreError",
+      "spec_sha256": "1d0e6a4fd3f003d674bf3b8c737133c1477c31627b0aeb4c8821d756d5d6175f"
+    }
+  ],
+  "spec_digests": [
+    "88c0ab5df107165abf19c706ecf59578d40a250a42bfcaf2eb480ffabfaf73c6"
+  ],
+  "database_bytes_unchanged_during_read": {
+    "control.sqlite3": true,
+    "control.sqlite3-wal": true
+  }
+}

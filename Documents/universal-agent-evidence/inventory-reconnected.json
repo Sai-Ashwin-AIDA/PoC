@@ -1,0 +1,14 @@
+{
+  "reason": "adapter_instance_changed_since_saved_check",
+  "metadata_changes": [
+    "adapter_instance_id"
+  ],
+  "connection_status": "CONNECTED",
+  "profile_ready": true,
+  "assessment_ready": true,
+  "selectable": true,
+  "profile_revision_before": 1,
+  "profile_revision_after": 2,
+  "approved_policy_scope_unchanged": true,
+  "assessments_submitted": 0
+}

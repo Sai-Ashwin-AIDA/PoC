@@ -1,0 +1,9 @@
+{
+  "records": 12,
+  "captures_readable": 10,
+  "capture_failures": [],
+  "database_bytes_unchanged_during_read": {
+    "control.sqlite3": true,
+    "control.sqlite3-wal": true
+  }
+}

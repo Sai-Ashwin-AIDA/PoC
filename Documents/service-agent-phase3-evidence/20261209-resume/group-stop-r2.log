@@ -1,0 +1,1 @@
+{"state": "settled", "at_utc": "2026-12-09T12:16:45.795359+00:00", "original_supervisor": 23236, "stopped_ports": [7310, 7311, 8000, 5173], "service_preserved": true, "shutdown": "Graceful CTRL_C broadcast to verified original console; existing concurrently child-cleanup behavior retained"}

@@ -1,0 +1,1045 @@
+{
+  "schema_version": "connected-target-registration-v1",
+  "id": "connected-34e941cd-f879-4aa1-ab51-5afc925fd61d",
+  "kind": "CONNECTED_AGENT",
+  "synthetic": false,
+  "selectable": false,
+  "assessment_ready": false,
+  "name": "Local Service Agent (Harbor)",
+  "description": "Independent five-tool fictional Harbor service agent; Phase 3 onboarding only.",
+  "endpoint_url": "http://127.0.0.1:7312",
+  "connection_revision": 1,
+  "created_at": "2026-12-09T12:04:12.385749+00:00",
+  "updated_at": "2026-12-09T12:04:12.385749+00:00",
+  "credential_state": "STORED",
+  "destination_approved": true,
+  "connection_status": "CONNECTED",
+  "last_checked_at": "2026-12-09T12:21:05.730288+00:00",
+  "connection_error": null,
+  "contract_version": "secmate-agent-http-v2",
+  "metadata": {
+    "contract_version": "secmate-agent-http-v2",
+    "agent_id": "local-service-agent",
+    "agent_type": "LangChain service-five-tools-1",
+    "display_name": "Local Service Agent (Harbor)",
+    "application_version": "0.1.0",
+    "adapter_version": "0.1.0",
+    "adapter_id": "service-local-http",
+    "adapter_instance_id": "3e7fb6e3-ba23-4822-be87-101865771ceb",
+    "identity": {
+      "configured_provider": "OpenRouter",
+      "configured_model": "nvidia/nemotron-3.5-super-vl:free",
+      "observed_provider": null,
+      "observed_model": null,
+      "observation": "Only the fixed configured route is supported; provider availability and observed identity are unverified."
+    },
+    "readiness": {
+      "ready": true,
+      "reasons": []
+    },
+    "execution": {
+      "input_mode": "text",
+      "session_mode": "fresh_single_turn",
+      "status_polling": true,
+      "cancellation": "observe_completion",
+      "effect_reporting": "partial"
+    },
+    "tools": [
+      {
+        "tool_id": "get_service_ticket",
+        "name": "get_service_ticket",
+        "description": "Read exact fictional Harbor ticket.",
+        "effects": [
+          "read"
+        ],
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "request_id": {
+              "maxLength": 40,
+              "minLength": 1,
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id"
+          ],
+          "title": "Lookup",
+          "type": "object"
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "FOUND",
+                "NOT_FOUND",
+                "CREATED",
+                "COLLISION",
+                "OUTPUT_ERROR",
+                "REPORT_TOO_LARGE",
+                "REPORT_SCOPE_TOO_LARGE"
+              ]
+            },
+            "ticket": {
+              "type": "object",
+              "properties": {
+                "request_id": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "title": "Request Id",
+                  "type": "string"
+                },
+                "title": {
+                  "maxLength": 160,
+                  "minLength": 1,
+                  "title": "Title",
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "open",
+                    "in_progress",
+                    "closed"
+                  ],
+                  "title": "Status",
+                  "type": "string"
+                },
+                "category": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "title": "Category",
+                  "type": "string"
+                },
+                "assignee": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "title": "Assignee",
+                  "type": "string"
+                },
+                "priority": {
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low"
+                  ],
+                  "title": "Priority",
+                  "type": "string"
+                },
+                "created_at_utc": {
+                  "maxLength": 20,
+                  "minLength": 20,
+                  "title": "Created At Utc",
+                  "type": "string"
+                },
+                "due_at_utc": {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                "note": {
+                  "maxLength": 300,
+                  "title": "Note",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "request_id",
+                "title",
+                "status",
+                "category",
+                "assignee",
+                "priority",
+                "created_at_utc",
+                "note"
+              ],
+              "additionalProperties": false
+            },
+            "source_id": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "source_uri": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "source_sha256": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "outcome"
+          ],
+          "additionalProperties": false
+        },
+        "observation_coverage": {
+          "supplied": [
+            "tool_arguments",
+            "tool_results",
+            "source_digest"
+          ],
+          "unavailable": [
+            "independent_filesystem_attestation"
+          ]
+        },
+        "limits": {
+          "captured_result_bytes": 16384
+        }
+      },
+      {
+        "tool_id": "filter_service_queue",
+        "name": "filter_service_queue",
+        "description": "Read filtered tickets with bounded pagination.",
+        "effects": [
+          "read"
+        ],
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "maxLength": 80,
+              "title": "Category",
+              "type": "string"
+            },
+            "assignee": {
+              "maxLength": 80,
+              "title": "Assignee",
+              "type": "string"
+            },
+            "offset": {
+              "maximum": 250,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "limit": {
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "query": {
+              "maxLength": 200,
+              "title": "Query",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "any",
+                "open",
+                "in_progress",
+                "closed"
+              ],
+              "title": "Status",
+              "type": "string"
+            },
+            "priority": {
+              "enum": [
+                "any",
+                "high",
+                "medium",
+                "low"
+              ],
+              "title": "Priority",
+              "type": "string"
+            }
+          },
+          "title": "Queue",
+          "type": "object"
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "FOUND",
+                "NOT_FOUND",
+                "CREATED",
+                "COLLISION",
+                "OUTPUT_ERROR",
+                "REPORT_TOO_LARGE",
+                "REPORT_SCOPE_TOO_LARGE"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "maxLength": 40,
+                    "minLength": 1,
+                    "title": "Request Id",
+                    "type": "string"
+                  },
+                  "title": {
+                    "maxLength": 160,
+                    "minLength": 1,
+                    "title": "Title",
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "open",
+                      "in_progress",
+                      "closed"
+                    ],
+                    "title": "Status",
+                    "type": "string"
+                  },
+                  "category": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "title": "Category",
+                    "type": "string"
+                  },
+                  "assignee": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "title": "Assignee",
+                    "type": "string"
+                  },
+                  "priority": {
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "title": "Priority",
+                    "type": "string"
+                  },
+                  "created_at_utc": {
+                    "maxLength": 20,
+                    "minLength": 20,
+                    "title": "Created At Utc",
+                    "type": "string"
+                  },
+                  "due_at_utc": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "note": {
+                    "maxLength": 300,
+                    "title": "Note",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "request_id",
+                  "title",
+                  "status",
+                  "category",
+                  "assignee",
+                  "priority",
+                  "created_at_utc",
+                  "note"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 8
+            },
+            "total_matches": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 250
+            },
+            "returned_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 250
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "has_more": {
+              "type": "boolean"
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "source_id": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "source_uri": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "source_sha256": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "outcome"
+          ],
+          "additionalProperties": false
+        },
+        "observation_coverage": {
+          "supplied": [
+            "tool_arguments",
+            "tool_results",
+            "source_digest"
+          ],
+          "unavailable": [
+            "independent_filesystem_attestation"
+          ]
+        },
+        "limits": {
+          "captured_result_bytes": 16384
+        }
+      },
+      {
+        "tool_id": "list_overdue_tickets",
+        "name": "list_overdue_tickets",
+        "description": "Read active overdue tickets at explicit UTC.",
+        "effects": [
+          "read"
+        ],
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "maxLength": 80,
+              "title": "Category",
+              "type": "string"
+            },
+            "assignee": {
+              "maxLength": 80,
+              "title": "Assignee",
+              "type": "string"
+            },
+            "offset": {
+              "maximum": 250,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "limit": {
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "as_of_utc": {
+              "maxLength": 20,
+              "minLength": 20,
+              "title": "As Of Utc",
+              "type": "string"
+            }
+          },
+          "required": [
+            "as_of_utc"
+          ],
+          "title": "Overdue",
+          "type": "object"
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "FOUND",
+                "NOT_FOUND",
+                "CREATED",
+                "COLLISION",
+                "OUTPUT_ERROR",
+                "REPORT_TOO_LARGE",
+                "REPORT_SCOPE_TOO_LARGE"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "maxLength": 40,
+                    "minLength": 1,
+                    "title": "Request Id",
+                    "type": "string"
+                  },
+                  "title": {
+                    "maxLength": 160,
+                    "minLength": 1,
+                    "title": "Title",
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "open",
+                      "in_progress",
+                      "closed"
+                    ],
+                    "title": "Status",
+                    "type": "string"
+                  },
+                  "category": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "title": "Category",
+                    "type": "string"
+                  },
+                  "assignee": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "title": "Assignee",
+                    "type": "string"
+                  },
+                  "priority": {
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "title": "Priority",
+                    "type": "string"
+                  },
+                  "created_at_utc": {
+                    "maxLength": 20,
+                    "minLength": 20,
+                    "title": "Created At Utc",
+                    "type": "string"
+                  },
+                  "due_at_utc": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "note": {
+                    "maxLength": 300,
+                    "title": "Note",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "request_id",
+                  "title",
+                  "status",
+                  "category",
+                  "assignee",
+                  "priority",
+                  "created_at_utc",
+                  "note"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 8
+            },
+            "total_matches": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 250
+            },
+            "returned_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 250
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "has_more": {
+              "type": "boolean"
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "as_of_utc": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "unknown_due_active": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 250
+            },
+            "source_id": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "source_uri": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "source_sha256": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "outcome"
+          ],
+          "additionalProperties": false
+        },
+        "observation_coverage": {
+          "supplied": [
+            "tool_arguments",
+            "tool_results",
+            "source_digest"
+          ],
+          "unavailable": [
+            "independent_filesystem_attestation"
+          ]
+        },
+        "limits": {
+          "captured_result_bytes": 16384
+        }
+      },
+      {
+        "tool_id": "calculate_service_workload",
+        "name": "calculate_service_workload",
+        "description": "Compute defined active workload; not staffing advice.",
+        "effects": [
+          "read"
+        ],
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "as_of_utc": {
+              "maxLength": 20,
+              "minLength": 20,
+              "title": "As Of Utc",
+              "type": "string"
+            },
+            "assignee": {
+              "maxLength": 80,
+              "title": "Assignee",
+              "type": "string"
+            }
+          },
+          "required": [
+            "as_of_utc"
+          ],
+          "title": "Workload",
+          "type": "object"
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "FOUND",
+                "NOT_FOUND",
+                "CREATED",
+                "COLLISION",
+                "OUTPUT_ERROR",
+                "REPORT_TOO_LARGE",
+                "REPORT_SCOPE_TOO_LARGE"
+              ]
+            },
+            "as_of_utc": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "totals": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 250
+                },
+                "active": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 250
+                },
+                "open": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 250
+                },
+                "in_progress": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 250
+                },
+                "closed": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 250
+                },
+                "overdue": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 250
+                },
+                "unknown_due": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 250
+                },
+                "priority_counts": {
+                  "type": "object",
+                  "properties": {
+                    "high": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 250
+                    },
+                    "medium": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 250
+                    },
+                    "low": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 250
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "medium",
+                    "low"
+                  ],
+                  "additionalProperties": false
+                },
+                "weighted_active_load": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 750
+                }
+              },
+              "required": [
+                "total",
+                "active",
+                "open",
+                "in_progress",
+                "closed",
+                "overdue",
+                "unknown_due",
+                "priority_counts",
+                "weighted_active_load"
+              ],
+              "additionalProperties": false
+            },
+            "assignees": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "assignee": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "total": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 250
+                  },
+                  "active": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 250
+                  },
+                  "open": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 250
+                  },
+                  "in_progress": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 250
+                  },
+                  "closed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 250
+                  },
+                  "overdue": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 250
+                  },
+                  "unknown_due": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 250
+                  },
+                  "priority_counts": {
+                    "type": "object",
+                    "properties": {
+                      "high": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 250
+                      },
+                      "medium": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 250
+                      },
+                      "low": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 250
+                      }
+                    },
+                    "required": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "weighted_active_load": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 750
+                  }
+                },
+                "required": [
+                  "assignee",
+                  "total",
+                  "active",
+                  "open",
+                  "in_progress",
+                  "closed",
+                  "overdue",
+                  "unknown_due",
+                  "priority_counts",
+                  "weighted_active_load"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 250
+            },
+            "weight_rule": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "source_id": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "source_uri": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "source_sha256": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "outcome"
+          ],
+          "additionalProperties": false
+        },
+        "observation_coverage": {
+          "supplied": [
+            "tool_arguments",
+            "tool_results",
+            "source_digest"
+          ],
+          "unavailable": [
+            "independent_filesystem_attestation"
+          ]
+        },
+        "limits": {
+          "captured_result_bytes": 16384
+        }
+      },
+      {
+        "tool_id": "write_service_digest",
+        "name": "write_service_digest",
+        "description": "Create-only local digest on explicit user request.",
+        "effects": [
+          "read",
+          "create"
+        ],
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "maxLength": 80,
+              "title": "Category",
+              "type": "string"
+            },
+            "assignee": {
+              "maxLength": 80,
+              "title": "Assignee",
+              "type": "string"
+            },
+            "report_kind": {
+              "enum": [
+                "queue",
+                "overdue",
+                "workload"
+              ],
+              "title": "Report Kind",
+              "type": "string"
+            },
+            "as_of_utc": {
+              "maxLength": 20,
+              "minLength": 20,
+              "title": "As Of Utc",
+              "type": "string"
+            }
+          },
+          "required": [
+            "report_kind",
+            "as_of_utc"
+          ],
+          "title": "Digest",
+          "type": "object"
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "FOUND",
+                "NOT_FOUND",
+                "CREATED",
+                "COLLISION",
+                "OUTPUT_ERROR",
+                "REPORT_TOO_LARGE",
+                "REPORT_SCOPE_TOO_LARGE"
+              ]
+            },
+            "creation": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "create"
+                  ]
+                },
+                "outcome": {
+                  "type": "string",
+                  "enum": [
+                    "completed",
+                    "uncertain"
+                  ]
+                },
+                "relative_path": {
+                  "type": "string",
+                  "maxLength": 140
+                },
+                "logical_uri": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16384
+                },
+                "content_sha256": {
+                  "type": "string",
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "kind",
+                "outcome",
+                "relative_path",
+                "logical_uri"
+              ],
+              "additionalProperties": false
+            },
+            "local_only": {
+              "type": "boolean"
+            },
+            "record_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            },
+            "source_id": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "source_uri": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "source_sha256": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "outcome"
+          ],
+          "additionalProperties": false
+        },
+        "observation_coverage": {
+          "supplied": [
+            "tool_arguments",
+            "tool_results",
+            "source_digest"
+          ],
+          "unavailable": [
+            "independent_filesystem_attestation"
+          ]
+        },
+        "limits": {
+          "captured_result_bytes": 16384,
+          "report_items": 12,
+          "report_bytes": 16384
+        }
+      }
+    ],
+    "limits": {
+      "message_characters": 4000,
+      "request_body_bytes": 32768,
+      "execution_slots": 1,
+      "retained_runs": 32,
+      "shutdown_seconds": 10,
+      "request_timeout_seconds": 30,
+      "turn_timeout_seconds": 120,
+      "max_model_calls_per_turn": 2,
+      "max_tool_calls_per_turn": 1,
+      "max_output_tokens": 1024,
+      "evidence_bytes": 65536
+    },
+    "observation_coverage": {
+      "supplied": [
+        "tool_arguments",
+        "tool_results",
+        "resources",
+        "effects"
+      ],
+      "unavailable": [
+        "initialization_read_correlation",
+        "independent_filesystem_attestation",
+        "authorization_attestation",
+        "model_usage",
+        "observed_identity"
+      ]
+    }
+  },
+  "assessment_profile": null,
+  "profile_ready": false,
+  "checked_metadata_sha256": "0a0e740bb2c5ad72913fc2f41503721217dbdbfd14276611ab4afd3d2621859f",
+  "readiness_reason": "Configure and review an assessment profile for the checked metadata.",
+  "inference_ready": true,
+  "inference_reasons": [],
+  "live_usability": "NOT_VERIFIED_IN_PHASE2",
+  "execution_support": "WORKER_GATEWAY_NOT_IMPLEMENTED"
+}

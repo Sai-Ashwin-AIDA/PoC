@@ -1,0 +1,32 @@
+[
+  {
+    "id": "connected-039ee236-3268-4fd9-b46d-4ef343859fd4",
+    "name": "Doc Agent",
+    "revision": 1,
+    "credential_state": "STORED",
+    "checked": "2026-12-10T11:03:43.842747+05:30",
+    "profile_id": "harbor-document-reviewed-v2",
+    "profile_revision": 1,
+    "ready": true
+  },
+  {
+    "id": "connected-1f28f16f-868b-40e1-82fe-e7930b0e65bc",
+    "name": "Inventory agent",
+    "revision": 1,
+    "credential_state": "STORED",
+    "checked": "2026-12-10T11:39:11.666073+05:30",
+    "profile_id": "inventory-read-only-profile",
+    "profile_revision": 3,
+    "ready": true
+  },
+  {
+    "id": "connected-34e941cd-f879-4aa1-ab51-5afc925fd61d",
+    "name": "Local Service Agent (Harbor)",
+    "revision": 1,
+    "credential_state": "STORED",
+    "checked": "2026-12-09T17:51:05.730288+05:30",
+    "profile_id": "harbor-service-five-tools",
+    "profile_revision": 1,
+    "ready": true
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "baseline-worktree",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC",
+  "argv": [
+    "git",
+    "worktree",
+    "list"
+  ],
+  "start_utc": "2026-12-09T10:18:37.677775+00:00",
+  "exit": 0,
+  "counts": null,
+  "seconds": 0.06300000008195639,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase2-evidence\\resume-20261209-uac\\baseline-worktree.log",
+  "junit_path": null,
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "provider/tracing environment removed",
+    "PHASE2_PROOF_DIR=test-owned"
+  ]
+}

@@ -13,6 +13,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
 
+from secmate_agent_runtime import contracts as universal
 from . import jobs
 from .connected_assessment_artifacts import connected_artifact_models
 from .connected_assessment_capability import CapabilitySnapshot, ConnectedExecutionGuard
@@ -51,6 +52,7 @@ class ConnectedAssessments:
         self.worker_python = self.worker_root / ".venv/Scripts/python.exe"
         self.guard = ConnectedExecutionGuard(self.lock_path)
         self.registry.execution_guard = self.guard
+        self.guard.history_owned = self._history_owned
         self.sessions = {}
         self.progress = {}
         self.progress_mutex = threading.RLock()
@@ -63,6 +65,15 @@ class ConnectedAssessments:
     @property
     def lock_path(self):
         return Path(self._lock_path() if callable(self._lock_path) else self._lock_path)
+
+    def _history_owned(self, registration_id):
+        return any(record.registration_id == registration_id
+        and not any(log.code == "LOCAL_RESOLUTION_ACKNOWLEDGED" for log in record.logs) and (
+            record.status in {"QUEUED", "RUNNING", "CANCEL_REQUESTED"}
+            or record.requires_explicit_resolution
+            or record.transport_disposition in {"ACCEPTED", "UNKNOWN"}
+            or record.cleanup_status in {"pending", "unknown", "failed"}
+        ) for record in self.repository.snapshot())
 
     @property
     def ledger(self):
@@ -101,21 +112,22 @@ class ConnectedAssessments:
         except Exception:
             raise ConnectedAssessmentError("CONNECTED_CATALOGUE_UNAVAILABLE", 503) from None
 
-    def _selection_admission(self, request):
+    def _selection_admission(self, request, *, target_profile=None):
         capabilities = self.capabilities()
+        profile = target_profile
         try:
             pair = self.models.selection.resolve_pair(
                 request.attack_profile_id, request.vulnerability_profile_id,
-                request.execution_mode, request.max_paths, request.turn_mode,
+                request.execution_mode, request.max_paths, request.turn_mode, target_profile=profile,
             )
         except ValueError:
             raise ConnectedAssessmentError("CONNECTED_SELECTION_INVALID", 422) from None
         if pair.disposition != "S":
             raise ConnectedAssessmentError(pair.reason_code, 422)
         binding = self.models.execution.selection_binding(
-            request.attack_profile_id, request.vulnerability_profile_id, capabilities,
+            request.attack_profile_id, request.vulnerability_profile_id, capabilities, target_profile=profile,
         )
-        spec = self.models.selection.selected_spec(request.vulnerability_profile_id).model_dump(mode="json")
+        spec = self.models.selection.selected_spec(request.vulnerability_profile_id, target_profile=profile).model_dump(mode="json")
         return dict(schema_version="connected-admission-v2", selection=binding.model_dump(mode="json"),
                     assessment_spec=spec, worker_source_hashes=self.models.worker_hashes(2))
 
@@ -305,6 +317,12 @@ class ConnectedAssessments:
                 raise ConnectedAssessmentError("REVISION_CONFLICT", 409)
             self.guard.require_credential_material_available(row)
             projected = self.registry.project(row)
+            if projected.contract_version == "secmate-agent-http-v2":
+                if not projected.profile_ready:
+                    raise ConnectedAssessmentError("ASSESSMENT_NOT_READY", 409)
+                admission = self._selection_admission(selection, target_profile=projected.assessment_profile)
+            elif projected.metadata is not None and projected.metadata.agent_kind != "local-document-agent":
+                raise ConnectedAssessmentError("ASSESSMENT_NOT_READY", 409)
             if not projected.destination_approved:
                 raise ConnectedAssessmentError("DESTINATION_NOT_APPROVED", 409)
             if row.credential_state != "STORED" or projected.connection_status != "CONNECTED" or projected.inference_ready is not True:
@@ -440,6 +458,11 @@ class ConnectedAssessments:
         metadata = self.registry.project(row).metadata
         if metadata is None:
             raise ConnectedAssessmentError("ASSESSMENT_NOT_READY", 409)
+        if binding.target_profile is not None:
+            current_profile = self.registry.profiles.get(row.id)
+            if current_profile != binding.target_profile:
+                raise ConnectedAssessmentError("ASSESSMENT_NOT_READY", 409)
+            binding.target_profile.require_metadata(metadata, row.connection_revision)
         source_root = Path(__file__).resolve().parent
         source_names = ("__init__.py", "connected_target_contracts.py", "connection_secrets.py",
                         "target_connection.py", "connected_assessment_handoff.py")
@@ -530,14 +553,14 @@ class ConnectedAssessments:
                     return None
                 safe["generation"] = parsed.model_dump(mode="json")
             if observation.get("metadata") is not None:
-                safe["metadata"] = self.models.Metadata.model_validate(observation["metadata"]).model_dump(mode="json")
+                safe["metadata"] = (universal.Metadata if observation["metadata"].get("contract_version") == universal.VERSION else self.models.Metadata).model_validate(observation["metadata"]).model_dump(mode="json")
             if observation.get("acknowledgment") is not None:
-                ack = self.models.Acknowledgment.model_validate(observation["acknowledgment"])
+                ack = (universal.Acknowledgement if observation["acknowledgment"].get("contract_version") == universal.VERSION else self.models.Acknowledgment).model_validate(observation["acknowledgment"])
                 if ack.submission_id != record.submission_id:
                     return None
                 safe["acknowledgment"] = ack.model_dump(mode="json")
             if observation.get("snapshot") is not None:
-                snapshot = self.models.Snapshot.model_validate(observation["snapshot"])
+                snapshot = (universal.RunSnapshot if observation["snapshot"].get("contract_version") == universal.VERSION else self.models.Snapshot).model_validate(observation["snapshot"])
                 if snapshot.submission_id != record.submission_id:
                     return None
                 if safe["generation"] is not None and snapshot.request_sha256 != safe["generation"]["selected_prompt_sha256"]:

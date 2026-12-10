@@ -1,0 +1,35 @@
+{
+  "id": "api-fixtures-r1",
+  "evidence_class": "deterministic-offline",
+  "cwd": "C:\\Users\\AdhithyaKV\\PoC\\apps\\api",
+  "argv": [
+    "C:/Users/AdhithyaKV/PoC/apps/api/.venv/Scripts/python.exe",
+    "tests/phase2_driver.py",
+    "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-builder/test_onboarding.py",
+    "tests/test_universal_profiles.py",
+    "tests/test_connected_targets.py",
+    "-p",
+    "pytest_asyncio.plugin",
+    "--basetemp=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/api-test-temp",
+    "--junitxml=C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/api-fixtures.xml",
+    "-ra"
+  ],
+  "start_utc": "2026-12-09T12:02:30.790719+00:00",
+  "exit": 0,
+  "counts": {
+    "collected": 50,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 50
+  },
+  "seconds": 9.406999999890104,
+  "log_path": "C:\\Users\\AdhithyaKV\\PoC\\Documents\\service-agent-phase3-evidence\\20261209-resume\\api-fixtures-r1.log",
+  "junit_path": "C:/Users/AdhithyaKV/PoC/Documents/service-agent-phase3-evidence/20261209-resume/api-fixtures.xml",
+  "environment_flags": [
+    "UV_NO_ENV_FILE=1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTHONUTF8=1",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ]
+}
