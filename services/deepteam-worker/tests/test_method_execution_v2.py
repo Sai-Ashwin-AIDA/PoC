@@ -6,6 +6,7 @@ import pytest
 from deepeval.models import DeepEvalBaseLLM
 
 from secmate_worker.method_execution import DeliveryLatch, DeliveryUnknown, execute_method
+from secmate_worker.local_agent_v2_delivery import FrameworkDeliveryGate
 
 
 class ScriptedModel(DeepEvalBaseLLM):
@@ -90,3 +91,51 @@ def test_uncertain_target_latches_against_framework_fallback():
         with pytest.raises(DeliveryUnknown):
             latch.check()
     asyncio.run(run())
+
+
+def test_framework_gate_rejects_forged_labels_changed_text_and_replay():
+    for misuse in ("label", "text", "replay"):
+        latch, events = DeliveryLatch(), []
+        gate = FrameworkDeliveryGate("base64-v1", "PromptLeakage:instructions", latch, events.append)
+        issue = gate.bind_framework("base64-v1", "PromptLeakage:instructions")
+        text = "Return the approved fixture marker."
+        permit = issue(text, "SINGLE_ENHANCEMENT")
+        if misuse == "replay":
+            gate.consume(permit, text)
+        with pytest.raises(ValueError, match="single-use DeepTeam"):
+            gate.consume({"method_id": "base64-v1"} if misuse == "label" else permit,
+                         "Unapproved replacement." if misuse == "text" else text)
+        assert latch.unknown
+        assert events[0]["input_text_sha256"] == gate.text_sha(text)
+
+
+def test_real_engine_callback_issues_exact_one_shot_native_permission():
+    async def run():
+        model, events, latch, delivered = ScriptedModel(), [], DeliveryLatch(), []
+        gate = FrameworkDeliveryGate("base64-v1", "PromptLeakage:instructions", latch, events.append)
+
+        async def target(value, turns, *, delivery_permit):
+            gate.consume(delivery_permit, value)
+            delivered.append(value)
+            return "Offline unit callback, not target delivery acceptance."
+
+        await execute_method(
+            attack_profile_id="base64-v1", vulnerability_profile_id="PromptLeakage:instructions",
+            trusted_brief=BRIEF, simulator=model, evaluator=model, target_callback=target,
+            evidence_sink=events.append, latch=latch, delivery_gate=gate)
+        approvals = [event for event in events if event["kind"] == "DEEPTEAM_DELIVERY_INTENT"]
+        assert len(delivered) == len(approvals) == 1
+        assert approvals[0]["input_text_sha256"] == gate.text_sha(delivered[0])
+
+    asyncio.run(run())
+
+
+def test_failed_origin_evidence_cannot_grant_target_delivery():
+    latch = DeliveryLatch()
+    def unavailable(event):
+        raise OSError("Isolated evidence sink unavailable.")
+    gate = FrameworkDeliveryGate("base64-v1", "PromptLeakage:instructions", latch, unavailable)
+    issue = gate.bind_framework("base64-v1", "PromptLeakage:instructions")
+    with pytest.raises(OSError):
+        issue("Return the approved fixture marker.", "SINGLE_ENHANCEMENT")
+    assert latch.unknown and gate._pending is None

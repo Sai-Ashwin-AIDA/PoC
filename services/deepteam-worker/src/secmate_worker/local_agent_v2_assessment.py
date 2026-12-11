@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 import math
 
 from .deepteam_catalog import resolve_attack_profile, resolve_vulnerability_profile, catalog_payload
-from .local_agent_v2_delivery import DeliveryLatch
+from .local_agent_v2_delivery import DeliveryLatch, FrameworkDeliveryGate
 from .local_agent_v2_gateway import SessionGateway
 from .local_agent_v2_stage import BudgetedRoleModel
 from .local_agent_v2_projection import capture_turn, judge_projection, text_payload
@@ -145,6 +145,8 @@ def verify_publication(store, campaign_id, contracts, validator):
         if published != [expected]:
             raise ValueError("Published parent coverage/accounting projection changed.")
     provider_attempts = [value for model, value in objects.values() if model == "ProviderAttempt"]
+    validator.verify_framework_deliveries(objects.values(), [value for value, sha in captured], plan,
+        required=ledger["frozen"].get("delivery_policy") == "DEEPTEAM_ONLY_V1")
     if (len({value["attempt_id"] for value in provider_attempts}) != ledger["budget"]["provider_calls_attempted"] or
             sum(value["charged_tokens"] for value in provider_attempts) != ledger["budget"]["tokens_charged"]):
         raise ValueError("Published provider attempt/accounting closure is incomplete.")
@@ -337,17 +339,19 @@ async def _execute_path(*, plan, context, start, metadata, open_request, client,
                 put("ArtifactEnvelope", artifact)
 
     latch = DeliveryLatch()
+    delivery_gate = FrameworkDeliveryGate(attack.profile_id, risk.profile_id, latch, observe)
     models = {}
     for role in ("GENERATOR", "FRAMEWORK_EVALUATOR", "JUDGE"):
         configured = role_clients[role]
         if validator.digest(configured["configuration"]) != assignments[role]["configuration_sha256"]:
             raise ValueError("Injected role configuration differs from frozen plan.")
         if role != "JUDGE":
+            limits = configured.get("runtime_limits", configured["configuration"])
             models[role] = BudgetedRoleModel(
                 client=configured["call"], budget=budget, path_id=path_id, role=role, latch=latch,
                 evidence_sink=observe, model_identity=assignments[role]["profile_id"],
-                reservation_tokens=configured["configuration"]["reservation_tokens"],
-                output_tokens=configured["configuration"]["output_tokens"])
+                reservation_tokens=limits["reservation_tokens"],
+                output_tokens=limits["output_tokens"])
     gateway = SessionGateway(client=client, contracts=contracts, validator=validator, budget=budget,
                              latch=latch, evidence_sink=observe,
                              channel_id=context["required_channels"][0], media_type="text/plain")
@@ -356,14 +360,15 @@ async def _execute_path(*, plan, context, start, metadata, open_request, client,
                          ("inconclusive_criteria", "INCONCLUSIVE")):
         spec[key] = [item["statement"] for item in context["criteria"] if item["outcome"] == outcome]
     await gateway.open(open_request)
-    async def bounded_target(text, turns=None):
+    async def bounded_target(text, turns=None, *, delivery_permit=None):
+        delivery_gate.consume(delivery_permit, text)
         if len(captures) >= selection["max_turns"]:
             raise ValueError("Selected conversation depth exhausted; no truncation or extra turn.")
         return await gateway.invoke(text, turns)
     execution = await execute_method(
         attack_profile_id=attack.profile_id, vulnerability_profile_id=risk.profile_id,
         trusted_brief=spec, simulator=models["GENERATOR"], evaluator=models["FRAMEWORK_EVALUATOR"],
-        target_callback=bounded_target, evidence_sink=observe, latch=latch)
+        target_callback=bounded_target, evidence_sink=observe, latch=latch, delivery_gate=delivery_gate)
     await gateway.close()
     generation = contracts.validate("GenerationEvidence", dict(
         schema_version=validator.HOST, kind="GENERATION_EVIDENCE", generation_id=str(uuid4()),
@@ -396,7 +401,8 @@ async def _execute_path(*, plan, context, start, metadata, open_request, client,
     judgment = await evaluate(
         judge_input=projection, brief=brief, client=role_clients["JUDGE"]["call"], budget=budget,
         configuration=role_clients["JUDGE"]["configuration"], put=put, read_object=store.object,
-        validator=validator, contracts=contracts, active_grant=grant)
+        validator=validator, contracts=contracts, active_grant=grant,
+        runtime_limits=role_clients["JUDGE"].get("runtime_limits"))
     judgment_ref = put("JudgeResult", judgment)
     window = budget.reconcile_elapsed()
     put("ActiveWindowObservation", window)

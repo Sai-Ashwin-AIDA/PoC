@@ -3853,3 +3853,23 @@ No backend/schema/B2/runtime/recording-store changes, operational access,
 installation, live calls or policy bypass. Stopped at B3.6 acceptance.
 **Live launching remains unimplemented**; real host-v2 Start/managed execution
 composition and separate deployment/live gates remain unfinished.
+
+## 2026-12-11 — full v2 operator workflow approved; DeepTeam-only delivery
+
+Operator approved the concrete source/integration/browser/documentation scope
+and fresh isolated revision-203 design. Continue to full acceptance or a concrete
+approval blocker; no routine subtask approval pauses. Preserve current B1/B2/B3
+components, including completed read-only/onboarding/recording slices.
+
+New steering supersedes proposed direct fixed-case target delivery: only output
+of the actual selected DeepTeam engine path may reach the target. No arbitrary
+text, forged method label, UI preview, recording receipt or draft is delivery
+authority. Source checks may use benign boundary fixtures, not claim simulated
+responses as real native/live acceptance. Live model/target verification remains
+separately approved.
+
+Baseline `main / ed9bef6`; tracked tree clean. Preserve untracked
+`Documents/SECMATE_EXTERNAL_AGENT_ADAPTER_V2_GUIDE.md` without edits.
+Implementation begins with runtime-origin/single-use delivery authorization,
+then durable execution/application composition reusing the existing components.
+See latest continuation in `LANGCHAIN_B3_IMPLEMENTATION_RESULTS.md`.

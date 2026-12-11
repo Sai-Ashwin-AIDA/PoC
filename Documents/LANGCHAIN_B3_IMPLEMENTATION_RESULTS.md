@@ -3,6 +3,37 @@
 Date: 2026-12-10
 Current status: **B3.6 read-only frontend history/results source/isolated UI acceptance PASSED; stopped**
 
+## 2026-12-11 — full operator-workflow continuation approved
+
+Current continuation status: **implementation in progress; not end-to-end accepted**.
+The latest operator approval authorizes the concrete API/worker/UI/contracts/
+integration/browser/documentation file map proposed in this conversation, using
+fresh isolated revision-203 stores, not operational migration. This supersedes
+the earlier slice-only stops below without rewriting their historical scope.
+
+Baseline: `main`, HEAD `ed9bef6`, no tracked modifications. Preserve the new
+untracked `Documents/SECMATE_EXTERNAL_AGENT_ADAPTER_V2_GUIDE.md` as user work.
+No reset, staging, commit, push, installation or operational changes are part
+of this continuation.
+
+Additional explicit steering: **only genuine DeepTeam-path output may be
+delivered to targets**. Direct fixed-case delivery in the proposed verification
+plan is superseded. Do not claim arbitrary text or a method-ID label is
+framework generation. Bind each delivered input to the selected frozen
+DeepTeam execution and retain its exact provenance; preserve genuine native
+continuation and SDK fallback provenance without method substitution.
+Benign fixtures may exercise isolated boundaries, but scripted provider/native
+responses are not new live delivery evidence. Actual model/target calls still
+require separate approval.
+
+Reuse completed B3 onboarding, planning, non-executing configuration recording
+and verified readback; never promote a recording receipt into Start. Reuse B2
+managed gates, budgets, native gateway, independent Judge and immutable evidence.
+The delivery guard change necessarily extends existing worker
+`method_execution.py` and `local_agent_v2_delivery.py` under the new explicit
+DeepTeam-only requirement; it changes no public DTO or approved resource cap.
+All B1/B2 edits will retain their prior-invariant and regression ledger.
+
 ## Scope and approval history
 
 The operator originally approved the full B3 source scope, then narrowed the

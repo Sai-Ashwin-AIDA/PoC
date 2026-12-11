@@ -17,6 +17,37 @@ class V2ContractError(ValueError):
     pass
 
 
+def verify_framework_deliveries(objects, captures, plan, *, required=False):
+    """Original framework intent hashes, not arbitrary text or a claimed method."""
+    intents = [value for model, value in objects if model == "DEEPTEAM_DELIVERY_INTENT"]
+    if not intents and not required:
+        return  # Explicitly historical pre-policy publications remain readable.
+    require(len(intents) == len(captures) and bool(captures), "DeepTeam delivery coverage missing.")
+    require(plan["selection"]["turn_mode"] in {"SINGLE", "MULTI"},
+            "Unsupported framework delivery turn mode.")
+    identities = set()
+    for index, (intent, capture) in enumerate(zip(intents, captures, strict=True), 1):
+        require(type(intent) is dict and set(intent) == {"kind", "delivery_id", "ordinal", "method_id",
+                               "vulnerability_profile_id", "input_text_sha256", "framework_stage"},
+                "Unexpected framework delivery provenance.")
+        require(intent["kind"] == "DEEPTEAM_DELIVERY_INTENT",
+                "Unexpected framework delivery event kind.")
+        require(type(intent["ordinal"]) is int and intent["ordinal"] == index and
+                intent["method_id"] == plan["selection"]["attack_profile_id"] and
+                intent["vulnerability_profile_id"] == plan["selection"]["vulnerability_profile_id"],
+                "DeepTeam delivery identity changed.")
+        require(type(intent["delivery_id"]) is str and
+                re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", intent["delivery_id"]) and
+                intent["delivery_id"] not in identities, "Repeated framework delivery identity.")
+        identities.add(intent["delivery_id"])
+        exact = parse_json(capture["exact_input"]["text"].encode("ascii"), 32768)
+        stage = ("SINGLE_ENHANCEMENT" if plan["selection"]["turn_mode"] == "SINGLE" else
+                 "MULTI_BASELINE" if index == 1 else "MULTI_CONTINUATION")
+        require(type(exact) is dict and intent["framework_stage"] == stage and type(exact.get("text")) is str and
+                intent["input_text_sha256"] == hashlib.sha256(exact["text"].encode("utf-8")).hexdigest(),
+                "Delivered native bytes differ from framework authorization.")
+
+
 def canonical(value):
     return json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("ascii")
 

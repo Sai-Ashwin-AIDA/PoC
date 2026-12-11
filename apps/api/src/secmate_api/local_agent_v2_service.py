@@ -11,7 +11,8 @@ from time import monotonic
 from .local_agent_contracts import ContractError
 from .local_agent_v2_store import (ReadOnlyCampaignStore, readonly_database, CampaignStore,
                                    VerificationFence, database_identity)
-from .local_agent_v2_validation import ContractSet, canonical, digest, parse_json, require, HOST, WIRE
+from .local_agent_v2_validation import (ContractSet, canonical, digest, parse_json, require, HOST, WIRE,
+                                        verify_framework_deliveries)
 from .local_agent_v2_publication import successful_records
 from .run_store import RunStore
 from .jobs import original_worker_exited
@@ -441,7 +442,9 @@ def verify_publication(store, manifest, contracts, retained=None):
         capture_refs.append(refs[turn["capture_sha256"]])
         generations.add(turn["generation_sha256"])
     require(len(generations) == 1 and judge_input["source_capture_sha256s"] ==
-            [ref["sha256"] for ref in capture_refs], "Capture coverage changed.")
+             [ref["sha256"] for ref in capture_refs], "Capture coverage changed.")
+    verify_framework_deliveries(objects.values(), captures, plan,
+        required=ledger["frozen"].get("delivery_policy") == "DEEPTEAM_ONLY_V1")
     for capture, projection, mapping in zip(captures, judge_input["projected_evidence"],
                                            judge_input["source_mappings"], strict=True):
         bundle = get(projection["sha256"], "EvidenceBundle")

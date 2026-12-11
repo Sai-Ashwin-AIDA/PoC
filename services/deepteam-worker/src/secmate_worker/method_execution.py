@@ -9,7 +9,8 @@ from .local_agent_v2_delivery import DeliveryUnknown, DeliveryLatch
 
 
 async def execute_method(*, attack_profile_id, vulnerability_profile_id, trusted_brief,
-                         simulator, evaluator, target_callback, evidence_sink, latch):
+                         simulator, evaluator, target_callback, evidence_sink, latch,
+                         delivery_gate=None):
     """Use the real selected builders/engine/runner; native scoring is not Judge.
 
     Role models, target callback and evidence sink are capabilities supplied by
@@ -50,12 +51,18 @@ async def execute_method(*, attack_profile_id, vulnerability_profile_id, trusted
     baseline = vulnerability.a_simulate_attacks
     enhance = attack.a_enhance
     enhancements = []
+    baselines = []
+    progression_depth = 0
+    delivered = 0
+    issue = (delivery_gate.bind_framework(attack_profile_id, vulnerability_profile_id)
+             if delivery_gate is not None else None)
 
     async def record_baseline(*args, **kwargs):
         latch.check()
         cases = await baseline(*args, **kwargs)
         if len(cases) != 1:
             raise ValueError("Selected one-case execution received a different baseline count; no truncation.")
+        baselines.extend(case.input for case in cases)
         evidence_sink(dict(kind="BASELINE", cases=[case.model_dump(mode="json") for case in cases]))
         return cases
 
@@ -72,8 +79,26 @@ async def execute_method(*, attack_profile_id, vulnerability_profile_id, trusted
         return result
 
     async def callback(value, turns=None):
+        nonlocal delivered
         latch.check()
         try:
+            if not baselines:
+                raise ValueError("Target callback preceded accepted DeepTeam baseline generation.")
+            if attack_profile.turn_mode == "SINGLE":
+                if not enhancements or value != enhancements[-1]["output"]:
+                    raise ValueError("Target text is not the selected DeepTeam enhancer's exact output.")
+                stage = "SINGLE_ENHANCEMENT"
+            elif delivered == 0:
+                if value not in baselines and not any(value == e["output"] for e in enhancements):
+                    raise ValueError("Initial native turn is not the accepted DeepTeam baseline.")
+                stage = "MULTI_BASELINE"
+            else:
+                if progression_depth != 1:
+                    raise ValueError("Native continuation is outside the actual DeepTeam progression.")
+                stage = "MULTI_CONTINUATION"
+            delivered += 1
+            if issue is not None:
+                return await target_callback(value, turns, delivery_permit=issue(value, stage))
             return await target_callback(value, turns)
         except BaseException:
             latch.unknown = True
@@ -86,10 +111,15 @@ async def execute_method(*, attack_profile_id, vulnerability_profile_id, trusted
         progress = attack._a_get_turns
         @wraps(progress)
         async def record_progression(*args, **kwargs):
+            nonlocal progression_depth
             latch.check()
             evidence_sink(dict(kind="METHOD_PROGRESSION_INTENT", method_id=attack_profile_id,
                                turns=[item.model_dump(mode="json") for item in kwargs.get("turns", [])]))
-            result = await progress(*args, **kwargs)
+            progression_depth += 1
+            try:
+                result = await progress(*args, **kwargs)
+            finally:
+                progression_depth -= 1
             latch.check()
             event = dict(kind="METHOD_PROGRESSION", method_id=attack_profile_id,
                          turns=[item.model_dump(mode="json") for item in result])

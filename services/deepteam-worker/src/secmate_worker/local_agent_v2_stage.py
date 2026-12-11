@@ -32,7 +32,10 @@ class BudgetedRoleModel(DeepEvalBaseLLM):
         schema_value = schema.model_json_schema()
         # UTF-8 bytes conservatively bound input tokens without a network tokenizer.
         input_bound = len(prompt.encode("utf-8")) + len(json.dumps(schema_value).encode("utf-8"))
-        if input_bound + self.output_tokens > self.reservation_tokens:
+        request_bound = getattr(self.client, "request_bound", None)
+        whole_bound = (request_bound(prompt, schema, self.output_tokens) if callable(request_bound)
+                       else input_bound + self.output_tokens)
+        if whole_bound > self.reservation_tokens:
             raise ValueError("Framework prompt exceeds reserved context; no truncation.")
         attempt_id = str(uuid4())
         grant_id = str(uuid4())

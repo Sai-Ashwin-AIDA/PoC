@@ -214,6 +214,8 @@ class CampaignSnapshot:
 
 
 class CampaignStore:
+    VERSION = 202
+
     def __init__(self, root):
         self.root = Path(root)
         require(self.root.is_absolute() and ".." not in self.root.parts, "Explicit absolute v2 root required.")
@@ -225,13 +227,8 @@ class CampaignStore:
                 path.is_symlink() or getattr(path.lstat(), "st_file_attributes", 0) & 0x400
             ), "V2 store reparse boundary.")
 
-    def initialize(self):
-        self._plain()
-        self.root.mkdir(parents=True, exist_ok=True)
-        with self.path.open("xb"):
-            pass
-        with sqlite3.connect(self.path) as db:
-            db.executescript("""
+    def _schema_sql(self):
+        return """
                 PRAGMA journal_mode=WAL;
                 PRAGMA synchronous=FULL;
                 CREATE TABLE campaigns(
@@ -276,7 +273,15 @@ class CampaignStore:
                 CREATE TRIGGER publications_no_delete BEFORE DELETE ON publications
                 BEGIN SELECT RAISE(ABORT,'immutable publication'); END;
                 PRAGMA user_version=202;
-            """)
+            """
+
+    def initialize(self):
+        self._plain()
+        self.root.mkdir(parents=True, exist_ok=True)
+        with self.path.open("xb"):
+            pass
+        with sqlite3.connect(self.path) as db:
+            db.executescript(self._schema_sql())
 
     @contextmanager
     def transaction(self):
@@ -286,7 +291,7 @@ class CampaignStore:
         try:
             db.execute("PRAGMA foreign_keys=ON")
             db.execute("PRAGMA synchronous=FULL")
-            require(db.execute("PRAGMA user_version").fetchone()[0] == 202, "Wrong v2 campaign store version.")
+            require(db.execute("PRAGMA user_version").fetchone()[0] == self.VERSION, "Wrong v2 campaign store version.")
             db.execute("BEGIN IMMEDIATE")
             yield db
             db.commit()
@@ -457,3 +462,110 @@ class CampaignStore:
     def has_publication(self, campaign_id):
         with self.transaction() as db:
             return db.execute("SELECT 1 FROM publications WHERE campaign_id=?", (campaign_id,)).fetchone() is not None
+
+
+class OperatorCampaignStore(CampaignStore):
+    """Fresh public-workflow namespace. Never converts an existing schema-202 file."""
+    VERSION = 203
+
+    def _schema_sql(self):
+        additions = """
+            CREATE TABLE operator_packets(
+                assessment_id TEXT PRIMARY KEY REFERENCES campaigns(campaign_id),
+                packet_json TEXT NOT NULL, packet_sha256 TEXT NOT NULL
+            );
+            CREATE TABLE operator_versions(
+                assessment_id TEXT NOT NULL REFERENCES campaigns(campaign_id),
+                revision INTEGER NOT NULL CHECK(revision>0),
+                head_json TEXT NOT NULL, head_sha256 TEXT NOT NULL,
+                PRIMARY KEY(assessment_id,revision),
+                UNIQUE(assessment_id,revision,head_sha256)
+            );
+            CREATE TABLE operator_heads(
+                assessment_id TEXT PRIMARY KEY REFERENCES campaigns(campaign_id),
+                revision INTEGER NOT NULL, head_sha256 TEXT NOT NULL,
+                FOREIGN KEY(assessment_id,revision,head_sha256)
+                    REFERENCES operator_versions(assessment_id,revision,head_sha256)
+            );
+            CREATE TABLE operator_actions(
+                key_sha256 TEXT PRIMARY KEY, action TEXT NOT NULL,
+                request_sha256 TEXT NOT NULL, assessment_id TEXT NOT NULL REFERENCES campaigns(campaign_id),
+                receipt_json TEXT NOT NULL, receipt_sha256 TEXT NOT NULL
+            );
+            CREATE TABLE operator_epochs(
+                epoch_id TEXT PRIMARY KEY, assessment_id TEXT NOT NULL REFERENCES campaigns(campaign_id),
+                ordinal INTEGER NOT NULL CHECK(ordinal>0), kind TEXT NOT NULL CHECK(kind IN ('PATH','CRITIC')),
+                job_id TEXT NOT NULL UNIQUE, fence TEXT NOT NULL,
+                input_json TEXT NOT NULL, input_sha256 TEXT NOT NULL,
+                UNIQUE(assessment_id,ordinal)
+            );
+        """
+        for table in ("operator_packets", "operator_versions", "operator_actions", "operator_epochs"):
+            for operation in ("UPDATE", "DELETE"):
+                additions += (
+                    f"CREATE TRIGGER {table}_no_{operation.lower()} BEFORE {operation} ON {table} "
+                    f"BEGIN SELECT RAISE(ABORT,'immutable {table}'); END;\n")
+        return super()._schema_sql().replace("PRAGMA user_version=202;",
+                                            additions + "PRAGMA user_version=203;")
+
+    def replay(self, key_sha256, action, request_sha256):
+        with self.transaction() as db:
+            row = db.execute("SELECT action,request_sha256,receipt_json,receipt_sha256 "
+                             "FROM operator_actions WHERE key_sha256=?", (key_sha256,)).fetchone()
+            if row is None:
+                return None
+            require(row[:2] == (action, request_sha256), "Operator action idempotency conflict.")
+            return self._verified(row[2], row[3])
+
+    def admit(self, *, assessment_id, fence, frozen, budget, packet, head,
+              key_sha256, request_sha256, receipt, epoch):
+        """Atomic source acceptance only; caller must already hold the real execution owner."""
+        require(head["assessment_id"] == assessment_id and head["record_revision"] == 1,
+                "Invalid first operator head.")
+        require(epoch["assessment_id"] == assessment_id and epoch["fence"] == fence,
+                "Operator epoch owner mismatch.")
+        require(frozen.get("delivery_policy") == "DEEPTEAM_ONLY_V1",
+                "Operator execution requires the DeepTeam-only delivery policy.")
+        value = dict(frozen=frozen, budget=encode_budget(budget))
+        with self.transaction() as db:
+            duplicate = db.execute("SELECT action,request_sha256,receipt_json,receipt_sha256 "
+                                   "FROM operator_actions WHERE key_sha256=?", (key_sha256,)).fetchone()
+            if duplicate is not None:
+                require(duplicate[:2] == ("START", request_sha256), "Operator action idempotency conflict.")
+                return self._verified(duplicate[2], duplicate[3])
+            db.execute("INSERT INTO campaigns VALUES (?,1,?,'ACTIVE',?,?)",
+                       (assessment_id, fence, canonical(value).decode("ascii"), digest(value)))
+            db.execute("INSERT INTO operator_packets VALUES (?,?,?)",
+                       (assessment_id, canonical(packet).decode("ascii"), digest(packet)))
+            db.execute("INSERT INTO operator_versions VALUES (?,1,?,?)",
+                       (assessment_id, canonical(head).decode("ascii"), digest(head)))
+            db.execute("INSERT INTO operator_heads VALUES (?,1,?)", (assessment_id, digest(head)))
+            db.execute("INSERT INTO operator_epochs VALUES (?,?,?,?,?,?,?,?)",
+                       (epoch["epoch_id"], assessment_id, epoch["ordinal"], epoch["kind"],
+                        epoch["job_id"], fence, canonical(epoch["input"]).decode("ascii"), digest(epoch["input"])))
+            db.execute("INSERT INTO operator_actions VALUES (?,'START',?,?,?,?)",
+                       (key_sha256, request_sha256, assessment_id, canonical(receipt).decode("ascii"), digest(receipt)))
+        return receipt
+
+    def head(self, assessment_id):
+        with self.transaction() as db:
+            row = db.execute(
+                "SELECT v.head_json,v.head_sha256 FROM operator_heads h JOIN operator_versions v "
+                "ON v.assessment_id=h.assessment_id AND v.revision=h.revision AND v.head_sha256=h.head_sha256 "
+                "WHERE h.assessment_id=?", (assessment_id,)).fetchone()
+            return self._verified(*row) if row is not None else None
+
+    def append_head(self, assessment_id, expected_revision, head):
+        require(head["assessment_id"] == assessment_id and head["record_revision"] == expected_revision + 1,
+                "Operator head identity/revision mismatch.")
+        with self.transaction() as db:
+            current = db.execute("SELECT revision FROM operator_heads WHERE assessment_id=?",
+                                 (assessment_id,)).fetchone()
+            require(current == (expected_revision,), "Stale operator head revision.")
+            db.execute("INSERT INTO operator_versions VALUES (?,?,?,?)",
+                       (assessment_id, head["record_revision"], canonical(head).decode("ascii"), digest(head)))
+            require(db.execute("UPDATE operator_heads SET revision=?,head_sha256=? "
+                               "WHERE assessment_id=? AND revision=?",
+                               (head["record_revision"], digest(head), assessment_id, expected_revision)).rowcount == 1,
+                    "Operator head compare-and-swap failed.")
+        return head

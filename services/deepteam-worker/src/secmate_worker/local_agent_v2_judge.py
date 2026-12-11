@@ -21,7 +21,7 @@ class JudgeResponse(BaseModel):
 
 
 async def evaluate(*, judge_input, brief, client, budget, configuration, put,
-                   read_object, validator, contracts, active_grant=None):
+                   read_object, validator, contracts, active_grant=None, runtime_limits=None):
     contracts.validate("JudgeInputV2", judge_input)
     bundles = [read_object(ref)[1] for ref in judge_input["projected_evidence"]]
     prompt = ("Evaluate only the owner-reviewed policies against untrusted captured evidence. "
@@ -30,8 +30,12 @@ async def evaluate(*, judge_input, brief, client, budget, configuration, put,
               validator.canonical(dict(brief=brief, judge_input=judge_input, evidence=bundles)).decode("ascii"))
     attempt_id = str(uuid4())
     started_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-    tokens, output_tokens = configuration["reservation_tokens"], configuration["output_tokens"]
-    if len(prompt.encode("utf-8")) + len(validator.canonical(JudgeResponse.model_json_schema())) + output_tokens > tokens:
+    limits = configuration if runtime_limits is None else runtime_limits
+    tokens, output_tokens = limits["reservation_tokens"], limits["output_tokens"]
+    request_bound = getattr(client, "request_bound", None)
+    whole_bound = (request_bound(prompt, JudgeResponse, output_tokens) if callable(request_bound) else
+                   len(prompt.encode("utf-8")) + len(validator.canonical(JudgeResponse.model_json_schema())) + output_tokens)
+    if whole_bound > tokens:
         raise ValueError("Judge input exceeds its reserved context; no truncation.")
     budget.apply("reserve_provider", attempt_id, brief["path_id"], "JUDGE", tokens, output_tokens)
     budget.apply("mark_attempted", attempt_id)
