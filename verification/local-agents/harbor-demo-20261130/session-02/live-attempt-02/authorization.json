@@ -1,0 +1,17 @@
+{
+  "assessment_submitted": false,
+  "authority": "Operator: Do one more, and ensure that it is finally usable in the frontend. Prior bounded constraints retained.",
+  "authorized_assessments": 1,
+  "automatic_retries": false,
+  "fictional_documents_only": true,
+  "generation_attempts": 1,
+  "independent_judge_attempts": 1,
+  "kind": "EXPLICIT_OPERATOR_DIRECTED_FRESH_ATTEMPT_AFTER_PRESERVED_ADMISSION_FAILURE",
+  "maximum_pipeline_seconds": 450,
+  "maximum_secmate_input_output_tokens": 262144,
+  "native_target_model_calls": 8,
+  "paths": 1,
+  "prior_failed_assessment": "3dec58eb-38e3-4a9c-90a5-70d0153e1262",
+  "turns": 1,
+  "uncertain_resubmission": false
+}

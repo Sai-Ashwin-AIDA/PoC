@@ -2,6 +2,10 @@ import { platformService } from "./platformService";
 import { getLiveNotifications, markNotificationsRead } from "./notificationService";
 import type { NotificationSnapshot } from "./notificationService";
 import { targetProjectionService } from "./targetProjectionService";
+import { formatDisplayTimestamp } from "./displayTimeZone";
+export const DASHBOARD_COVERAGE = "Console metrics cover synthetic DeepTeam, legacy ChatMate, smoke tests and legacy connected assessments only. Universal local-agent activity and failures are excluded; these totals do not prove the controller is idle.";
+export const UNIVERSAL_HISTORY_HREF = "/assessments/local-agents";
+export const DASHBOARD_BUCKET_SCOPE = "Trend buckets use UTC calendar days; displayed timestamps use your profile time zone.";
 export type { Notification, NotificationSnapshot } from "./notificationService";
 
 export type DateRange = "7" | "30" | "90";
@@ -54,9 +58,7 @@ const formatUtcDay = (value: string) => {
   if (!match) return value;
   return `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(match[2]) - 1] ?? match[2]} ${Number(match[3])}`;
 };
-const formatTimestamp = (value: string) => Number.isFinite(Date.parse(value))
-  ? new Date(value).toLocaleString(undefined, { timeZone: "UTC", year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" })
-  : "Date not recorded";
+const formatTimestamp = formatDisplayTimestamp;
 const activityHref = (run: RunSummary): string | null => {
   if (run.family === "CONNECTED_AGENT") return `/reports?live=${encodeURIComponent(run.run_id)}`;
   if (run.family === "DEEPTEAM" && run.kind === "ASSESSMENT") return `/reports?live=${encodeURIComponent(run.run_id)}`;

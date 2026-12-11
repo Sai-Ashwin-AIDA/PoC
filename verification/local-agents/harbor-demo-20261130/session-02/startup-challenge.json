@@ -1,0 +1,9 @@
+{
+  "adapter_instance_id": "01b273ed-b0d8-47c6-be0e-b6dc2e56d23d",
+  "agent_id": "4147b9cd-defb-42e4-964f-cdc3a03c4790",
+  "artifact_kind": "OWNER_LOCAL_STATE",
+  "configuration_fingerprint": "a2735c8f6b68ce87b8cd6f79eeba2fb16c0d37c0528056d984350fb95ae2c043",
+  "configuration_generation_id": "726aa9fd-5f63-4429-abf6-40fbc6648052",
+  "confirmation": null,
+  "contract_version": "secmate-local-agent-http-v1"
+}

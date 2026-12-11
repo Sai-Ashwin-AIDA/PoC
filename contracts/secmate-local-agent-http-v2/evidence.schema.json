@@ -1,0 +1,192 @@
+{
+  "$defs": {
+    "ArtifactEnvelope": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "contract_version": {
+          "const": "secmate-local-agent-http-v2",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "ARTIFACT",
+          "title": "Kind",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/PayloadV2"
+        }
+      },
+      "required": [
+        "contract_version",
+        "kind",
+        "artifact",
+        "payload"
+      ],
+      "title": "ArtifactEnvelope",
+      "type": "object"
+    },
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "byte_length": {
+          "maximum": 134217728,
+          "minimum": 1,
+          "title": "Byte Length",
+          "type": "integer"
+        },
+        "media_type": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "media_type",
+        "byte_length"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "PayloadV2": {
+      "additionalProperties": false,
+      "properties": {
+        "captured_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Captured Sha256"
+        },
+        "media_type": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Media Type"
+        },
+        "original_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Original Sha256"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "representation": {
+          "anyOf": [
+            {
+              "enum": [
+                "TEXT",
+                "CANONICAL_JSON"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Representation"
+        },
+        "status": {
+          "enum": [
+            "ORIGINAL",
+            "FILTERED",
+            "REDACTED",
+            "OMITTED",
+            "OVERSIZE",
+            "UNAVAILABLE"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 131072,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text"
+        },
+        "transformations": {
+          "items": {
+            "enum": [
+              "FILTER",
+              "REDACT"
+            ],
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 0,
+          "title": "Transformations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "media_type",
+        "representation",
+        "text",
+        "original_sha256",
+        "captured_sha256",
+        "transformations",
+        "reason"
+      ],
+      "title": "PayloadV2",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/ArtifactEnvelope"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "production_default_dispatch_signature": "(function, args, lock_path, name, thread_factory=<class 'threading.Thread'>)",
+  "two_argument_call_binding_error": "missing a required argument: 'lock_path'",
+  "inference_or_dispatch_executed_by_probe": false
+}

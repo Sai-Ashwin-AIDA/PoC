@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "secmate-local-agent-adapter"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic==2.12.5", "fastapi==0.121.3", "uvicorn==0.38.0"]
+
+[project.scripts]
+secmate-local-agent-owner = "secmate_local_agent_adapter.owner_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/secmate_local_agent_adapter"]
+
+[dependency-groups]
+dev = ["pytest==9.0.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-config --strict-markers"

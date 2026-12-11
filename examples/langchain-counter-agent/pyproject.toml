@@ -1,0 +1,12 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "secmate-langchain-counter-example"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["langchain-core==1.8.4", "langgraph==1.2.16"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/counter_agent"]

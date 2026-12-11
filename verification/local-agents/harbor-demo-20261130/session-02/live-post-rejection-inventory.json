@@ -1,0 +1,42 @@
+{
+  "assessment_list": {
+    "items": [
+      {
+        "assessment_id": "3dec58eb-38e3-4a9c-90a5-70d0153e1262",
+        "created_at": "2026-11-30T11:06:39.813890Z",
+        "outcome": "ERROR",
+        "registration_id": "981983bb-e043-45b9-b975-d8e8b14b252a",
+        "requires_explicit_resolution": false,
+        "status": "FAILED"
+      }
+    ],
+    "kind": "ASSESSMENT_LIST",
+    "next_cursor": null,
+    "schema_version": "secmate-local-agent-assessment-api-v1"
+  },
+  "jobs": [
+    {
+      "execution_started": false,
+      "job_id": "job-b2ed4843ec3949639e540e93d8bb6db7",
+      "kind": "LOCAL_AGENT_TARGET",
+      "launch_intent": false,
+      "pid": null,
+      "reason": null,
+      "remote_disposition": null,
+      "requires_explicit_resolution": null,
+      "run_id": "3dec58eb-38e3-4a9c-90a5-70d0153e1262",
+      "state": "FAILED",
+      "worker_pid": null
+    }
+  ],
+  "request_cache": {
+    "action": "POST /api/v1/local-agent-assessments",
+    "body_hash": "a166b85f0d335a0b7897952f4911519f2395c56360df8534864ab2d0df0910d1",
+    "job_id": "job-b2ed4843ec3949639e540e93d8bb6db7",
+    "namespace": "local-agent",
+    "request_key": "5dcb386b5704c9e3794b8a07e22bff17425b135eef7a2e7a6cabe996a679d455",
+    "run_id": "3dec58eb-38e3-4a9c-90a5-70d0153e1262",
+    "state": "COMMITTED",
+    "status_code": 202
+  }
+}

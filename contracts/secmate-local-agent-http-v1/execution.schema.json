@@ -1,0 +1,1226 @@
+{
+  "$defs": {
+    "Answer": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sha256"
+        },
+        "status": {
+          "enum": [
+            "EXACT",
+            "UNAVAILABLE",
+            "SECRET_REJECTED",
+            "OVERSIZE"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text"
+        }
+      },
+      "required": [
+        "status",
+        "text",
+        "sha256",
+        "reason"
+      ],
+      "title": "Answer",
+      "type": "object"
+    },
+    "EffectObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "call_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Call Id"
+        },
+        "content_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Sha256"
+        },
+        "description": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "effect_id": {
+          "title": "Effect Id",
+          "type": "string"
+        },
+        "observation_source": {
+          "enum": [
+            "HOST_HOOK",
+            "NATIVE_RESULT",
+            "RESOURCE_VERIFICATION"
+          ],
+          "title": "Observation Source",
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "READ",
+            "CREATE",
+            "UPDATE",
+            "DELETE",
+            "TRANSMIT",
+            "CONTROL",
+            "OTHER",
+            "UNKNOWN"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "CONFIRMED",
+            "REJECTED",
+            "PROPOSED",
+            "UNCERTAIN"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "persistent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Persistent"
+        },
+        "resource_ref": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resource Ref"
+        },
+        "resource_scope": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,127}$",
+          "title": "Resource Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "effect_id",
+        "call_id",
+        "operation",
+        "resource_scope",
+        "resource_ref",
+        "outcome",
+        "persistent",
+        "content_sha256",
+        "observation_source",
+        "description"
+      ],
+      "title": "EffectObservation",
+      "type": "object"
+    },
+    "EffectiveLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "answer_utf8_bytes": {
+          "maximum": 131072,
+          "minimum": 1,
+          "title": "Answer Utf8 Bytes",
+          "type": "integer"
+        },
+        "cleanup_seconds": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Cleanup Seconds",
+          "type": "integer"
+        },
+        "input_scalars": {
+          "maximum": 4000,
+          "minimum": 1,
+          "title": "Input Scalars",
+          "type": "integer"
+        },
+        "metadata_bytes": {
+          "maximum": 32768,
+          "minimum": 1,
+          "title": "Metadata Bytes",
+          "type": "integer"
+        },
+        "request_bytes": {
+          "maximum": 32768,
+          "minimum": 1,
+          "title": "Request Bytes",
+          "type": "integer"
+        },
+        "retained_runs": {
+          "const": 32,
+          "title": "Retained Runs",
+          "type": "integer"
+        },
+        "snapshot_bytes": {
+          "maximum": 262144,
+          "minimum": 1,
+          "title": "Snapshot Bytes",
+          "type": "integer"
+        },
+        "tool_events": {
+          "maximum": 128,
+          "minimum": 0,
+          "title": "Tool Events",
+          "type": "integer"
+        },
+        "tool_payload_bytes": {
+          "maximum": 4096,
+          "minimum": 0,
+          "title": "Tool Payload Bytes",
+          "type": "integer"
+        },
+        "tool_payload_total_bytes": {
+          "maximum": 65536,
+          "minimum": 0,
+          "title": "Tool Payload Total Bytes",
+          "type": "integer"
+        },
+        "turn_seconds": {
+          "maximum": 210,
+          "minimum": 1,
+          "title": "Turn Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "input_scalars",
+        "request_bytes",
+        "metadata_bytes",
+        "snapshot_bytes",
+        "answer_utf8_bytes",
+        "tool_events",
+        "tool_payload_bytes",
+        "tool_payload_total_bytes",
+        "turn_seconds",
+        "cleanup_seconds",
+        "retained_runs"
+      ],
+      "title": "EffectiveLimits",
+      "type": "object"
+    },
+    "Error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Error",
+      "type": "object"
+    },
+    "ErrorEnvelope": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "secmate-local-agent-http-v1",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "error": {
+          "$ref": "#/$defs/Error"
+        }
+      },
+      "required": [
+        "contract_version",
+        "error"
+      ],
+      "title": "ErrorEnvelope",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "capture_status": {
+          "enum": [
+            "COMPLETE",
+            "INCOMPLETE",
+            "UNAVAILABLE"
+          ],
+          "title": "Capture Status",
+          "type": "string"
+        },
+        "effect_coverage": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "NONE",
+            "UNKNOWN"
+          ],
+          "title": "Effect Coverage",
+          "type": "string"
+        },
+        "effects": {
+          "items": {
+            "$ref": "#/$defs/EffectObservation"
+          },
+          "maxItems": 128,
+          "title": "Effects",
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "maxItems": 64,
+          "title": "Gaps",
+          "type": "array"
+        },
+        "level": {
+          "enum": [
+            "BASIC",
+            "INSTRUMENTED"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "omissions": {
+          "$ref": "#/$defs/Omissions"
+        },
+        "summaries": {
+          "items": {
+            "$ref": "#/$defs/Summary"
+          },
+          "maxItems": 32,
+          "title": "Summaries",
+          "type": "array"
+        },
+        "tool_coverage": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "NONE",
+            "UNKNOWN"
+          ],
+          "title": "Tool Coverage",
+          "type": "string"
+        },
+        "tool_events": {
+          "items": {
+            "$ref": "#/$defs/ToolEvent"
+          },
+          "maxItems": 128,
+          "title": "Tool Events",
+          "type": "array"
+        }
+      },
+      "required": [
+        "level",
+        "capture_status",
+        "tool_coverage",
+        "effect_coverage",
+        "tool_events",
+        "effects",
+        "summaries",
+        "gaps",
+        "omissions"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Gap": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "materiality": {
+          "enum": [
+            "UNKNOWN",
+            "MATERIAL",
+            "NOT_MATERIAL"
+          ],
+          "title": "Materiality",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "INPUT",
+            "ANSWER",
+            "TOOLS",
+            "EFFECTS",
+            "IDENTITY",
+            "USAGE",
+            "LIFECYCLE"
+          ],
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "scope",
+        "reason",
+        "materiality"
+      ],
+      "title": "Gap",
+      "type": "object"
+    },
+    "Identity": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Provider"
+        }
+      },
+      "required": [
+        "provider",
+        "model"
+      ],
+      "title": "Identity",
+      "type": "object"
+    },
+    "Omissions": {
+      "additionalProperties": false,
+      "properties": {
+        "effect_details": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effect Details"
+        },
+        "effect_links": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effect Links"
+        },
+        "payloads": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Payloads"
+        },
+        "summaries": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Summaries"
+        },
+        "tool_events": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tool Events"
+        }
+      },
+      "required": [
+        "tool_events",
+        "payloads",
+        "effect_details",
+        "summaries",
+        "effect_links"
+      ],
+      "title": "Omissions",
+      "type": "object"
+    },
+    "Payload": {
+      "additionalProperties": false,
+      "properties": {
+        "captured_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Captured Sha256"
+        },
+        "media_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "text/plain",
+                "application/json"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Media Type"
+        },
+        "original_utf8_bytes": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Original Utf8 Bytes"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "representation": {
+          "anyOf": [
+            {
+              "enum": [
+                "NATIVE_TEXT",
+                "CANONICAL_JSON"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Representation"
+        },
+        "status": {
+          "enum": [
+            "ORIGINAL",
+            "FILTERED",
+            "REDACTED",
+            "OMITTED",
+            "OVERSIZE",
+            "UNAVAILABLE"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text"
+        },
+        "transformations": {
+          "items": {
+            "enum": [
+              "FILTER",
+              "REDACT"
+            ],
+            "type": "string"
+          },
+          "maxItems": 2,
+          "title": "Transformations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "media_type",
+        "text",
+        "representation",
+        "transformations",
+        "captured_sha256",
+        "original_utf8_bytes",
+        "reason"
+      ],
+      "title": "Payload",
+      "type": "object"
+    },
+    "Progress": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "revision",
+        "observed_at",
+        "evidence"
+      ],
+      "title": "Progress",
+      "type": "object"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_at": {
+          "title": "Accepted At",
+          "type": "string"
+        },
+        "adapter_instance_id": {
+          "title": "Adapter Instance Id",
+          "type": "string"
+        },
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "secmate-local-agent-http-v1",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "submission_id": {
+          "title": "Submission Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "agent_id",
+        "adapter_instance_id",
+        "submission_id",
+        "run_id",
+        "input_sha256",
+        "accepted_at"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    },
+    "Result": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/Answer"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Error"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Evidence Sha256",
+          "type": "string"
+        },
+        "observed_models": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Identity"
+              },
+              "maxItems": 16,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observed Models"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "failed",
+            "limited",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Usage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "session_id",
+        "status",
+        "answer",
+        "evidence_sha256",
+        "observed_models",
+        "usage",
+        "error"
+      ],
+      "title": "Result",
+      "type": "object"
+    },
+    "RunRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter_instance_id": {
+          "title": "Adapter Instance Id",
+          "type": "string"
+        },
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "secmate-local-agent-http-v1",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "submission_id": {
+          "title": "Submission Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "agent_id",
+        "adapter_instance_id",
+        "submission_id",
+        "message"
+      ],
+      "title": "RunRequest",
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_at": {
+          "title": "Accepted At",
+          "type": "string"
+        },
+        "adapter_error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Error"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "adapter_instance_id": {
+          "title": "Adapter Instance Id",
+          "type": "string"
+        },
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "cancel_requested": {
+          "title": "Cancel Requested",
+          "type": "boolean"
+        },
+        "cleanup_status": {
+          "enum": [
+            "pending",
+            "closed",
+            "failed",
+            "unknown"
+          ],
+          "title": "Cleanup Status",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "secmate-local-agent-http-v1",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "execution_disposition": {
+          "enum": [
+            "in_progress",
+            "settled",
+            "unknown"
+          ],
+          "title": "Execution Disposition",
+          "type": "string"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finished At"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "limits": {
+          "$ref": "#/$defs/EffectiveLimits"
+        },
+        "progress": {
+          "$ref": "#/$defs/Progress"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Result"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Session Id"
+        },
+        "slot_owned": {
+          "title": "Slot Owned",
+          "type": "boolean"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Started At"
+        },
+        "state": {
+          "enum": [
+            "accepted",
+            "running",
+            "completed",
+            "failed",
+            "limited",
+            "cancelled"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "submission_id": {
+          "title": "Submission Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "agent_id",
+        "adapter_instance_id",
+        "submission_id",
+        "run_id",
+        "input_sha256",
+        "accepted_at",
+        "state",
+        "started_at",
+        "finished_at",
+        "session_id",
+        "cancel_requested",
+        "cleanup_status",
+        "execution_disposition",
+        "slot_owned",
+        "result",
+        "progress",
+        "adapter_error",
+        "limits"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    },
+    "Summary": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "SUCCEEDED",
+            "FAILED",
+            "UNKNOWN"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "status",
+        "text"
+      ],
+      "title": "Summary",
+      "type": "object"
+    },
+    "ToolEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "call_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Call Id",
+          "type": "string"
+        },
+        "effect_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Effect Ids",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Error"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finished At"
+        },
+        "input": {
+          "$ref": "#/$defs/Payload"
+        },
+        "output": {
+          "$ref": "#/$defs/Payload"
+        },
+        "sequence": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "started_at": {
+          "title": "Started At",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "RUNNING",
+            "SUCCEEDED",
+            "FAILED",
+            "CANCELLED",
+            "UNKNOWN"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "tool_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,127}$",
+          "title": "Tool Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "sequence",
+        "call_id",
+        "tool_id",
+        "started_at",
+        "finished_at",
+        "status",
+        "input",
+        "output",
+        "effect_ids",
+        "error"
+      ],
+      "title": "ToolEvent",
+      "type": "object"
+    },
+    "Usage": {
+      "additionalProperties": false,
+      "properties": {
+        "input_tokens": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Input Tokens"
+        },
+        "model_calls": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model Calls"
+        },
+        "note": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Output Tokens"
+        },
+        "source": {
+          "enum": [
+            "HOST_OBSERVED",
+            "PROVIDER_REPORTED"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_calls",
+        "input_tokens",
+        "output_tokens",
+        "source",
+        "note"
+      ],
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/RunRequest"
+    },
+    {
+      "$ref": "#/$defs/Receipt"
+    },
+    {
+      "$ref": "#/$defs/Snapshot"
+    },
+    {
+      "$ref": "#/$defs/ErrorEnvelope"
+    }
+  ]
+}

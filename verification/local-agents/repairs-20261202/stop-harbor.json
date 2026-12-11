@@ -1,0 +1,9 @@
+{
+  "service": "harbor",
+  "pid": 13928,
+  "creation_identity": "windows:134406740880955635",
+  "terminal_jobs_checked": 5,
+  "exit_proven": true,
+  "method": "Stable-handle idle termination; not graceful shutdown",
+  "stopped_utc": "2026-12-02T11:31:14.436720+00:00"
+}

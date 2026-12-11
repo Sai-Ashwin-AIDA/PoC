@@ -47,6 +47,7 @@ def test_real_managed_capture_before_independent_judge_with_owned_listener(tmp_p
             tmp_path / "api", protector=WindowsDPAPI(),
             policy=DestinationPolicy(json.dumps([base])),
         )
+        registry.retirement.store.initialize()
         token = "fictional-gateway-connection-token"
         registration = registry.create(CreateTarget.model_validate({
             "name": "Native offline Harbor fixture", "endpoint_url": base, "connection_token": token,

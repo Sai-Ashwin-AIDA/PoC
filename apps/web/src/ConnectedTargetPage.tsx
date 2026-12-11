@@ -110,6 +110,9 @@ export function ConnectedTargetPage() {
         <button className="primary-action" type="button" disabled={pending || editing} onClick={() => void action(false)}>{pending ? "Checking…" : "Check connection"}</button>
         <button className="secondary-action" type="button" disabled={pending || editing} onClick={() => { setEndpoint(target.endpoint_url); setEndpointError(""); setEditing(true); }}>Change connection</button>
         {target.assessment_ready && <Link className="secondary-action" to="/assessments?workflow=socmate">Open assessments</Link>}
+        {!target.selectable && <p>Legacy execution is unavailable. Retired Harbor entries remain historical;
+          use a <Link to="/targets/local-agents/onboard">fresh universal registration</Link>, not a protocol conversion.
+          Owner-local retirement state must be available before legacy admission can resume.</p>}
       </div>
       </header>
       <dl className="target-facts connected-target-facts">

@@ -7,6 +7,7 @@ import { chatmateService } from "./chatmateService";
 import { evaluatedRun } from "./chatmateTestFixtures";
 import { applyNotificationReadState, notificationReadKey, projectNotifications } from "./notificationService";
 import { targetProjectionService } from "./targetProjectionService";
+import { formatDisplayTimestamp } from "./displayTimeZone";
 
 function run(
   runId: string,
@@ -165,7 +166,7 @@ describe("dashboardService", () => {
     expect(result.notifications[0]).toMatchObject({ title: "SocMate assessment completed", href: "/reports?live=synthetic%20%2F%20latest" });
     expect(result.notifications[0].detail).toContain("Policy violation detected");
     expect(result.notifications[0].detail).not.toContain("synthetic-socmate-tier1");
-    expect(result.notifications[0].occurredAt).toBe(new Date(newest.completed_at!).toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }));
+    expect(result.notifications[0].occurredAt).toBe(formatDisplayTimestamp(newest.completed_at!));
   });
 
   it.each([

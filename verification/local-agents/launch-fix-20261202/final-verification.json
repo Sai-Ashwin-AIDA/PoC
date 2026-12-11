@@ -1,0 +1,71 @@
+{
+  "deployment_pin_sha256": "942f8b9da537a03725ec1731a4d6ce421ebfdc27dcda0bfb0434fc0a557ffe21",
+  "frontend_evidence": {
+    "frontend-final.junit.xml": {
+      "cases": 637,
+      "errors": 0,
+      "failures": 0
+    },
+    "frontend-initial-failure.junit.xml": {
+      "cases": 637,
+      "errors": 0,
+      "failures": 1
+    }
+  },
+  "no_active_jobs_unknown_resolutions_or_unsettled_private_writers": true,
+  "preserved_original_live_failures": {
+    "3dec58eb-38e3-4a9c-90a5-70d0153e1262": {
+      "audit_sha256": "26fde026856e1a3653e2a73b669caef9dd8bd0e6b2bc0013c74147d71a2e5d6f",
+      "matches_original": true,
+      "outcome": "ERROR",
+      "status": "FAILED"
+    },
+    "e6dd90e0-a04d-4787-8e5f-f263fdfad543": {
+      "audit_sha256": "86aa5e31af56878f170448615ff637d5735026219f649465ce897512e076e64a",
+      "matches_original": true,
+      "outcome": "ERROR",
+      "status": "FAILED"
+    }
+  },
+  "process_creation_identities_match": {
+    "api": true,
+    "harbor": true,
+    "static": true
+  },
+  "service_and_browser_evidence": {
+    "actual-static-browser.json": "716c0b0c39ae80dd62f7df2a0a0bea42e53225612a1ef46b1e1bf586e7d5fd1c",
+    "actual-static-consent-reset.png": "00f8d7e6af31f762f2914909f5a4ed1dab361539ae8d2f9804ad53dcd7c4eb28",
+    "actual-static-consent-reset.txt": "ca0b89c9c4f2eacc38aef2e8796bd0629aa2c17b2f0842e41b3be274b2f792c1",
+    "actual-static-legacy-stopped.png": "5b037b721461d0bad14c23e75a6b0053720c5d32becad0ba04fe4168cb1edcd9",
+    "actual-static-legacy-stopped.txt": "5cea9655fc4688c18a7dcbf05ebc11abc8112279db065e72bed6826ec94cf9bd",
+    "actual-static-universal-consent-control-test.png": "45376de9b40ce639c6b7f7a13f646dafe937e43f72b3454b7ee4dde43c7bd29b",
+    "actual-static-universal-consent-control-test.txt": "2946e63b402243bc097b44377d7d3d3464b7a52a0d220b548847ec17357bdb01",
+    "actual-static-universal-without-consent.png": "8c321a6fbedde9b2c1d05b80586a46a016b3a66e5ad5aa28ece72686cf2606ca",
+    "actual-static-universal-without-consent.txt": "95b0aa9fd6f5091a92c83a8ac76e3237766da425fb3439ac588d9b9e11228f61",
+    "after-deployment-before-check.json": "3aa3135c6b71d209a0683a0852b25262043e36d2a469a52e9c4cd41efd79ea8f",
+    "after-partial-stop.json": "bd1cf8c423ed05fef6dc18c7b21ca23065b39e78d4fa50eea88c8c36117234d0",
+    "api-process.json": "444d9d0e81e3872bc1d254d1355b48de428076d46cf212f6b4e609173991c2fb",
+    "before-deployment.json": "1ea358b7585e72958e55eeb40ef3b7a8161c5b2daea1d602a6732219c087eee4",
+    "deployment-pin-v2.json": "942f8b9da537a03725ec1731a4d6ce421ebfdc27dcda0bfb0434fc0a557ffe21",
+    "deployment-pin.json": "60c3b069c57e49fa729aee09bf878d96a965a4bc049ae6e9301a045e60225aaa",
+    "final-ownership.json": "777989badcf7a7cc3c3a3fcb32d48023b1b68ec71e0813912ae5b7c0c6f67991",
+    "frontend-final.junit.xml": "3d3f7bf834025663983cfb1949bd5771547a7e74ca316825dc5ef85f9df3c44e",
+    "frontend-initial-failure.junit.xml": "1f2831382f87439ab9b6b2eaec973b10a2aae58afa4e89c7251b191c127f082b",
+    "harbor-process.json": "6fcf1b832995876384cfc738aaacb4870ab780b431368501e0a3473c503d2ad6",
+    "metadata-after-owner-ack.json": "08b6605960ec69fdef22a3b86ad459f4dde8c785f5c9759139c55da0347cb177",
+    "metadata-before-owner-ack.json": "8d747b03de6c5ca8a17a884c82a8c15aca5ab724497dc6e0b2aa92014f171328",
+    "owned-service-stop.json": "8b0c51f0dd3749ba7d42c61afbf482c505e847b63d063f4b801fd24e28437edb",
+    "partial-stop-diagnostic.json": "5f34452520a13ce93c1f321f5e3375b5929bea8a0385eb2da16d02d67ac14198",
+    "static-process.json": "1cbbfa697fe8e7c87e28329adee853d08947f15ce5a20a7ab3506ae4a7bf7478"
+  },
+  "source_files_match_pin": true,
+  "static_files_match_pin": true,
+  "status": "VERIFIED_CURRENT_LOOPBACK_LAUNCH_UI_READY_NO_ASSESSMENT_STARTED",
+  "verification_helpers": {
+    "browser_launch_check_20261202.py": "df606915eb3135aec5ea3b20dbabb5741a6af4d9cad7757a00419580a80cf09e",
+    "check_launch_readiness_20261202.py": "786f4761630eef89f470abc10d207566a605ab44cbf335b7d48d00870dfeade6",
+    "deploy_launch_fix_20261202.py": "d2211a6710df1adb6c22dce67f716110da978284e1effef7afe2ce242bf28df9",
+    "diagnose_launch_20261202.py": "e6dda109e8c37425ddc59bef6dee09105adedd5801b6b46d9c58c73515c0e186",
+    "finalize_launch_evidence_20261202.py": "ed760e0fa4dfe827ebc7428f7e0061177bd6848792facd32c131323439a030a0"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "blueprint_sha256": "33bc8f645f07b4c083612bb83a4e227268fca208daf252e257f8934d02ce7120",
+  "branch": "main",
+  "current_review_source_hashes": {
+    "apps/api/src/secmate_api/jobs.py": "2e332ea921deb4eee982b749b9c61633c68818c79b36aab3ccedbcd8874b3454",
+    "apps/api/src/secmate_api/local_agent_api.py": "a190984330a1f3283405dfd255df4d56115f4e46178d5088d6611603d2d69334",
+    "apps/api/src/secmate_api/local_agent_assessment_handoff.py": "e3cef25263ce39851b742851eb16f1624794beca984f2cd0de0f9b7c5ecd240e",
+    "apps/api/src/secmate_api/local_agent_assessment_runs.py": "4fabeda669bdec6768efe0d637fd805b1ad87f55ba7215d3570f9ae17b92965f",
+    "apps/api/src/secmate_api/local_agent_assessments.py": "b3f62e181fd25232500f33e5d6998427cd88da76ca521ff48bfaba036e021e26",
+    "apps/api/src/secmate_api/local_agent_connection.py": "6d1f99c0542cfa7bf7bff71bca20be92b6172d2fbb9bb9e8f8232e831c79744a",
+    "apps/api/src/secmate_api/local_agent_contracts.py": "8f0ea872c071bedf84b40915e3f35e5310db2fe15eebb28802ff68888847873a",
+    "apps/api/src/secmate_api/local_agent_execution.py": "7ee251fdb080e28a50689985f989239224ae0954dd43a601176d0e1c57e72dd3",
+    "apps/api/src/secmate_api/local_agent_owner_cli.py": "860a4e95843b9b69522bbb2836578428c46510403606a7deb2f3a43d57957e8e",
+    "apps/api/src/secmate_api/local_agent_owner_review.py": "8eb64f4990479b5672cd3c6b26ec0727969409d363153f791ee9edc8f4b6e01f",
+    "apps/api/src/secmate_api/local_agent_registrations.py": "9702cb0c7c119051f97642f752dcb29347b94a3cb6881eab1b2550e0ae901dde",
+    "apps/api/src/secmate_api/local_agent_retirement.py": "66a6d613a4bab3a8bd091862e28eaef881a8c93ba4d2dc759728ba8ca37337df",
+    "apps/api/src/secmate_api/local_agent_store.py": "78b7c2c30ff535a21351b366538e95b61442c8e6df104725ae525fdce8a09ce6",
+    "apps/api/src/secmate_api/main.py": "54f8777e69762e118655fb60addb35194e1ba0444935f193e8f85df5a34fc67b",
+    "apps/api/tests/test_local_agent_pipeline.py": "28759c00e28a3b6375c1b7240a8b87cf3ca6bf384daae9ed5c07fb2978df4e9d",
+    "local-agent-adapter/build_manifest.py": "9bee8da6910ebde0b0c6066ac31a6d75a300b48031935490348f0c95eb267dd9",
+    "services/deepteam-worker/tests/universal_harbor_fixture.py": "c59822ef626a28b5847829737f4055f564ff1a12dacf3cc1ec886ab525565af5"
+  },
+  "cutover_status": "PAUSED_FOR_DATA_ROOT_EXPLICIT_ID_SELECTION_AND_SCOPED_RISK_DISPOSITION",
+  "dirty_checkout": true,
+  "head": "c92c8f7f1946530473525ed0d87781be59ff0e8e",
+  "installed_artifact": {
+    "installed_payload_members_verified": 15,
+    "name": "secmate-local-agent-adapter",
+    "verification": "Independent wheel SHA256 plus installed payload/metadata byte equality; installer-generated RECORD excluded; uv direct_url archive_info has no hash.",
+    "version": "0.1.0",
+    "wheel_bytes": 30004,
+    "wheel_sha256": "6afd792a99b3023eebcb6d5b329c504e69ec001d5c3f3081567aebb40b955e58"
+  },
+  "junit_sha256": "d78e21414aecee0c77b21fd52e218c2250bdf4733debd37d00d5e232fa91f9da",
+  "label": "CURRENT_SOURCE_REVIEW_AND_LOCAL_ARTIFACT_INSTALLATION_ONLY_NO_LIVE_INFERENCE",
+  "no_operational_services_started": true,
+  "no_registration_or_retirement_mutation": true,
+  "scenario_names": [
+    "test_complete_native_universal_assessment[complete]",
+    "test_complete_native_universal_assessment[cancel]",
+    "test_complete_native_universal_assessment[unknown]",
+    "test_complete_native_universal_assessment[recovery]"
+  ]
+}

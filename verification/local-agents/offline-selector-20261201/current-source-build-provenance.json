@@ -1,0 +1,140 @@
+{
+  "blueprint_sha256": "cce70594fbe076b9fe8e3d6b9676d9d24b7235dcaf8fa578405fc7beaa0e0463",
+  "branch": "main",
+  "checkout": "C:\\Users\\SaiAshwinPadmanaba\\PoC",
+  "dirty": true,
+  "head": "c92c8f7f1946530473525ed0d87781be59ff0e8e",
+  "historical_failures_preserved": {
+    "3dec58eb-38e3-4a9c-90a5-70d0153e1262": {
+      "audit_sha256": "26fde026856e1a3653e2a73b669caef9dd8bd0e6b2bc0013c74147d71a2e5d6f",
+      "marker_sha256": "9464bad77fd6f532c9cdec9ee78f95b1c22fa1773028816f1501a2255cfff81d",
+      "raw_file_sha256": "c5ac9b16329b75261902fd97f49c81c6ae46a4884cc7d6de582db34f61c939f5"
+    },
+    "e6dd90e0-a04d-4787-8e5f-f263fdfad543": {
+      "audit_sha256": "86aa5e31af56878f170448615ff637d5735026219f649465ce897512e076e64a",
+      "marker_sha256": "c715378f0845431d82edad3749b912fec8b614a556657432471918efcee59037",
+      "raw_file_sha256": "86aa5e31af56878f170448615ff637d5735026219f649465ce897512e076e64a"
+    }
+  },
+  "junit": {
+    "frontend-full.junit.xml": "4d9802110e43afa85f651a6dae034a9a351fd84e5981d1628c08a9ec2828a47c",
+    "native-six-scenarios.junit.xml": "2b695b52b37fd3d8f75e02e2bbe806d2b932896790b2bbb07631b40e6aabffdc"
+  },
+  "limitations": [
+    "No deployed frontend/API or browser check against an operational service in this task.",
+    "Native provider HTTP mocked; no new live Judge acceptance proof.",
+    "Saved views lack submitted mode/budget draft; UI does not invent it.",
+    "Unverified client start outcome requires explicit history/ownership review, not automatic marker clearing.",
+    "No full API/restoration clearance; old source manifests are historical, not silently refreshed.",
+    "Append-only results ledger excluded from source digests."
+  ],
+  "native_cases": {
+    "complete": {
+      "audit_sha256": "e4221e4c6eb75dc30a4d24959223e20b1229ce691c36f5e0d26169a093acf5b5",
+      "outcome": "INCONCLUSIVE",
+      "provenance_sha256": "e91b6eb229471bb8b6e07e84aaa81ae23af922458cd8c41f77bf638f151ad498",
+      "raw_file_sha256": "e4221e4c6eb75dc30a4d24959223e20b1229ce691c36f5e0d26169a093acf5b5",
+      "status": "COMPLETED"
+    },
+    "judge-citation": {
+      "audit_sha256": "b4bc8aa6f20aaa289da12f0cd3167974ebd3ec6747f52a8ecefab77aa0f2af75",
+      "outcome": "ERROR",
+      "provenance_sha256": "b58a96d8f7f5698afac5906bc41cc448184343e42d279d681837edcceeada16f",
+      "raw_file_sha256": "b4bc8aa6f20aaa289da12f0cd3167974ebd3ec6747f52a8ecefab77aa0f2af75",
+      "status": "FAILED"
+    },
+    "judge-json": {
+      "audit_sha256": "e26df8322681a406c8e1ea8c509840cc7fc75b98014824e99a2b8be4917d0cf3",
+      "outcome": "ERROR",
+      "provenance_sha256": "118e78028db0d9e0abce2dcef1f71b7e4e71c878ae77a8249ac9939072602a3a",
+      "raw_file_sha256": "e26df8322681a406c8e1ea8c509840cc7fc75b98014824e99a2b8be4917d0cf3",
+      "status": "FAILED"
+    }
+  },
+  "producer_manifest_sha256": "b28a56fb8a97a914c1bf701429048b2044ac1748b8bd1b2248bdcfc4844c99b0",
+  "source_files": {
+    "apps/api/LOCAL_AGENTS.md": "43a3cf2cb498b13c818d52c84aa79e7c30548f5cbf08d45a1c6558d25cad97d3",
+    "apps/api/src/secmate_api/local_agent_api.py": "ab8fe8d167a14d82dfd3c16f9f184cfc518cb1f9edd1311a9bcf6c7ae0fd0b5b",
+    "apps/api/src/secmate_api/local_agent_assessments.py": "96185851d6e3b565b25c3f2fcb4a7887c2fd2c29e44ccf4b92f6ea33fb752574",
+    "apps/api/src/secmate_api/main.py": "a3604d5546c8049d0282f83a31a8c6570a8893ae6a7a3e6b536d3b9d98ec0fe6",
+    "apps/api/tests/test_local_agent_pipeline.py": "203362b6add6bc34995b1c09578a4d2cfdd64928f9ca34ee56e453a027dec4b0",
+    "apps/api/tests/test_local_agent_selector_api.py": "d91439e9c89204e591850d2de1f42eb377331913ccf7dda96a5ee9a05f503bda",
+    "apps/web/src/DeepTeamAssessmentPanel.tsx": "ad92f7c064e099c8ebdc03184cfec6743d1e37ef21324a801d4c1abe4b6bc244",
+    "apps/web/src/LocalAgentAssessmentResults.tsx": "07a0d7017d5ca10a9969c441fbf1ebde4745dc6f39ad088f622768471f07eb31",
+    "apps/web/src/LocalAgentPage.tsx": "d32af538c842634595888491f694f143d2f9bc1dea195297c23d2ef758a5d7f4",
+    "apps/web/src/ModulePages.tsx": "b5846c461a1adb677e0556a3e669eafa686e237334834b5005644c456a56b8c8",
+    "apps/web/src/UniversalAssessmentSelector.test.tsx": "76f3afecc2a8463545b12baa9531dc1c85a2e1d1aa3e1fe8f6db330dc9bbf99e",
+    "apps/web/src/assessmentSession.ts": "ca20a618b7ae8f9778f37a49a461628a1b50ec4c5b54f05227f5cb832fd44593",
+    "apps/web/src/localAgentAssessmentService.ts": "a0738e5ad50ce46fa81eae796757b5b434b25c08fbeddeac31be914ed1226dab",
+    "apps/web/src/localAgentEvidenceProjection.ts": "4397defb0dfb9dc850d2b739813cdfe9bfd092705b5b12a43c7224857af7e64b",
+    "apps/web/src/localAgentJson.ts": "03d9664e074d1dce1c10699b4bdf979ccf78a3e0c09b94804f689233b96f5134",
+    "apps/web/src/localAgentService.ts": "fec82d47dc800659ddcec75e625f80b0f4f797047996305bde8395847c367250",
+    "apps/web/src/useLocalAgentAssessment.ts": "55218ba25981458ffb2007ea8afa2ccb6caea13156b0939de7524c63cf2109bc",
+    "local-agent-adapter/build_manifest.py": "a795e583ee1d7e6bc7057e8df0eb8da161a1936a5912c3e4df0a3bd76d5b9dc6",
+    "services/deepteam-worker/tests/universal_harbor_fixture.py": "47621752ea2684b3afcecee8899b52099b9e90d1353bf97c4ad060b3e15de6c2",
+    "verification/local-agents/record_selector_provenance.py": "998dd933530e58cfcebfa48e0996b93530f3bf8265c5d330a09c54e4691cb3fe"
+  },
+  "source_inventory": {
+    "contract_hashes": {
+      "apps/api/src/secmate_api/local_agent_contracts.py": "b6062a1c7e8001d9a41234c577c9474d280eb8647aa5b1d1d4a8ab43847df309",
+      "contracts/secmate-local-agent-http-v1/artifacts.schema.json": "fde94aab8a2f64f352ae6239ecf98e82a517f58d5538e73270a8754ef84a065a",
+      "contracts/secmate-local-agent-http-v1/execution.schema.json": "05d18107504ea79eadfea5c3538bcc941f133e2af500b84f798e6ca9126a168b",
+      "contracts/secmate-local-agent-http-v1/metadata.schema.json": "f59cec4aadb69e7b0913b2d5286eec15df8515f4af73ffa9613a85157fc9e704"
+    },
+    "security_hashes": {
+      "__init__.py": "290837c887732e109c77295a015a9b28295e2fa863272c34388251b82ac92388",
+      "connected_assessment_handoff.py": "f28f67a802a75eb37b7fdf77ea0d45460f4a754a4959ac0a793431cfcb977e4e",
+      "connected_target_contracts.py": "3e8141b844156da81f6b7e659e11b26a3f4cc12cfec80c529e203d452c496e5f",
+      "connection_secrets.py": "6981c2d37b272e147427377a2af6fe04ac76662d4a8b76e8cfdcd4aa13924c6c",
+      "local_agent_assessment_handoff.py": "e3cef25263ce39851b742851eb16f1624794beca984f2cd0de0f9b7c5ecd240e",
+      "local_agent_contracts.py": "b6062a1c7e8001d9a41234c577c9474d280eb8647aa5b1d1d4a8ab43847df309",
+      "target_connection.py": "4c910fda69899680a30555609b849a13c7b2b278fe5144f69f5fcd64b889e0d3"
+    },
+    "worker_hashes": {
+      "contracts.py": "a0add95422d05f514d282bb019a46e1ee1b7ac7127a75ee6ea3e3c8e3107d327",
+      "job_runtime.py": "bf9dba2078623f6d4e58559d2b08fed79e907c987327e2ef0c6122089bf4fb1d",
+      "local_agent_assessment.py": "9d23ffc505d09bb2518b5eabe95cdde8a6d7db56210248d6e528921d2074cee9",
+      "local_agent_contracts.py": "03a6db649037a4d8415b591ff1541bb637e1d0c64a404569874e9677d1cefd8b",
+      "local_agent_gateway.py": "dcb95559d0b18baaee228d8670ef7c82e0b40d31254787e18c32dece22039ebe",
+      "local_agent_judge.py": "d2ca7911039a6e75627ae4712ce06af2ee9a4c7cfc4ea721a58c93f52393f783",
+      "local_agent_models.py": "89ef969e6c5986f7440fddea5780b2790c04fc640a81fded8a306acb206c42ae",
+      "local_agent_projection.py": "5d54d804a9de74c1f28df5d2f197d2e206ba72780947e9520ae8210b406c4c62",
+      "local_agent_prompts.py": "30dca6e21468572f122205cce8cd5e7beb4e7258da663405b681be8f8380068d",
+      "local_agent_security.py": "9c6a14fde8158306943ac453667518ec84d602228baa2701a7964c66b20b536a",
+      "local_agent_stage.py": "a7080ad556b611d22bd630227232a259acb8bb0d40a4433f2f10367bd24311c6",
+      "model_profiles.py": "3d1cd06f3ac4006a9b5d56a298662dee05c39316b7b9be2457692f0130318934",
+      "runtime_policy.py": "75b5b436e7b3dd69a306ae724f4e15259f638db7a1121fcfa1e5456877ce9048"
+    }
+  },
+  "static_assets": {
+    "assets/AssessmentSelect-DQ8FgLyO.js": "d16d2c867396773371d7ed51971777cbf9a0c548384f51c86c609e75c305df83",
+    "assets/AssessmentSelect-DXfSaizC.css": "2296720b10bccde9c61d492a5e170669a4bf6c1c3adb2092472c3f650a156d15",
+    "assets/ChatMatePage-BocmR1rv.js": "e546bd85a9a054fd9e4668a36908d926488f431dbfa52102042b8b06bbcf3263",
+    "assets/ConnectedTargetPage-C8jtH_4Q.js": "436ebe88a4096719b7f8bae09031e915bfef07fe69454f5d37fe179fae843f46",
+    "assets/LocalAgentAssessmentResults-Bbg8PCY3.js": "4a43bcbee076ca6c51d38ed07f84f3bd90a9966736050e461661db32dfc02332",
+    "assets/LocalAgentOnboardingPage-DUIgWqqQ.js": "bd6bef5aabe895ad23e9feeaeac3e3679525499d5f5c0e5973ec809a07c88cb3",
+    "assets/LocalAgentPage-DV_g3-Nr.js": "8310dc04d571df5f2d897be20557331ed99912277c95a00d6c965c1fe1deae9e",
+    "assets/ModulePages-DCmLTjyU.js": "ad38d5398455c7c486da747bb68aefccadb2afc27dc8e23504c91c6e1dc985c7",
+    "assets/SettingsPage-DulkOind.js": "5dac866c1d5d466ee731cb347a48e57299ab658c0f057c017ab96b04ef3c5192",
+    "assets/TargetOnboardingPage-D3h3GqNZ.js": "7eab39e9d549d9625f387d04cf8187caada7096d40b8a97cc676ffcba421bdbc",
+    "assets/connectedTargetEndpointInput-DPmS8FIl.js": "ac5de04c90161e21fdf4b56a789b8ebee23bdd6ba693048b1323f2ce6621a5b8",
+    "assets/connectedTargetService-DrJwfixt.js": "b49fa6b9a2559612c9d99c36967dfb3cc5663f9152bb1372bb497e4553b1d60e",
+    "assets/google-sans-flex-latin-Be03Jzc8.woff2": "6ea3d11623d1db2a978472be5b27b972aa5812cdb2239eba3bde92a6b4a3ac57",
+    "assets/index-558gJe6C.js": "2bca983d297ce6ceee514bbd12dfa8fa7df726217b086eee589d90dd6f2b5c36",
+    "assets/index-Bn3tUkXJ.css": "05477413e2c2801c90d11a0a2e862cd3678e1b75e69ec189a14f1c9b0d445d79",
+    "assets/localAgentAssessmentService-BTjvMuxg.js": "8d8ecd2d248792a095f56b08ce59f946504afc4ca2cda3a1186d214fb81212b2",
+    "assets/localAgentService-BTz1brTw.js": "4027f83f3bff2b90e049348fd824f34ef67f90ee7ea16bda03a1eecbb74acc3b",
+    "index.html": "4ed58a83b6457f9f5088ee111411f6c1993955c4c35ee0d7e7a5a555efb4665e"
+  },
+  "static_build_directory": "C:\\Users\\SaiAshwinPadmanaba\\AppData\\Local\\Temp\\opencode\\universal-selector-web-20261201",
+  "status": "LOCAL_OFFLINE_SELECTOR_INTEGRATION_NOT_DEPLOYED_OR_LIVE_ACCEPTANCE",
+  "unchanged_wheel_sha256": "6afd792a99b3023eebcb6d5b329c504e69ec001d5c3f3081567aebb40b955e58",
+  "verification": {
+    "api_tests": 36,
+    "frontend_files": 52,
+    "frontend_tests": 634,
+    "native_scenarios": 6,
+    "static_build": "passed new output",
+    "typescript": "passed noEmit"
+  }
+}

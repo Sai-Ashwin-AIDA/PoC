@@ -19,7 +19,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-http = ["fastapi==0.121.3", "uvicorn==0.38.0"]
+http = ["fastapi==0.121.3", "uvicorn==0.38.0", "secmate-local-agent-adapter==0.1.0"]
+
+[tool.uv.sources]
+secmate-local-agent-adapter = { path = "../local-agent-adapter/dist/repairs-20261202/secmate_local_agent_adapter-0.1.0-py3-none-any.whl" }
 
 [project.scripts]
 local-document-agent = "local_document_agent.cli:main"

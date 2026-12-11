@@ -1,0 +1,26 @@
+[
+  {
+    "assessment_id": "ccbe871c-3a89-4bca-94ca-2bfa16697e8f",
+    "judge_status": "NOT_RUN",
+    "record_revision": 1,
+    "requires_explicit_resolution": false,
+    "stage": "ADMITTED",
+    "status": "RUNNING"
+  },
+  {
+    "assessment_id": "ccbe871c-3a89-4bca-94ca-2bfa16697e8f",
+    "judge_status": "RUNNING",
+    "record_revision": 4,
+    "requires_explicit_resolution": false,
+    "stage": "JUDGING",
+    "status": "RUNNING"
+  },
+  {
+    "assessment_id": "ccbe871c-3a89-4bca-94ca-2bfa16697e8f",
+    "judge_status": "COMPLETED",
+    "record_revision": 5,
+    "requires_explicit_resolution": false,
+    "stage": "FINISHED",
+    "status": "COMPLETED"
+  }
+]

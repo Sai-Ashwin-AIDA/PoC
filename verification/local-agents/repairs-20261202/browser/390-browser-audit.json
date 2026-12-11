@@ -1,0 +1,2567 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "actual_browser": "Edge headless owned fresh profile",
+  "normal_preview_login": true,
+  "application_source_modified": false,
+  "real_browser_storage_inspected": false,
+  "all_non_get_requests_blocked": true,
+  "attempted_mutations": [],
+  "browser_exceptions": [],
+  "pages": [
+    {
+      "path": "/dashboard",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Executive Dashboard",
+        "Assessment Activity",
+        "Severity mix",
+        "Target activity overview",
+        "Recent activity"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "table-scroll",
+          "w": 305,
+          "client": 305,
+          "scroll": 560,
+          "left": 35,
+          "right": 340,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [],
+      "startButtons": [],
+      "observedSafeErrors": [],
+      "label": "dashboard",
+      "responses": [
+        {
+          "path": "/api/v1/targets",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/targets",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/console-summary",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/targets",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Targets",
+        "Universal local agents"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "module-page targets-page",
+          "w": 347,
+          "client": 347,
+          "scroll": 347,
+          "left": 14,
+          "right": 361,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "347px"
+        },
+        {
+          "tag": "DIV",
+          "cls": "target-grid",
+          "w": 347,
+          "client": 347,
+          "scroll": 347,
+          "left": 14,
+          "right": 361,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "347px"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [],
+      "startButtons": [],
+      "observedSafeErrors": [],
+      "label": "targets",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/targets",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-registrations",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/connected-targets",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/assessments?workflow=socmate",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Assessments",
+        "ChatMate",
+        "Set up assessment"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "module-page",
+          "w": 347,
+          "client": 347,
+          "scroll": 347,
+          "left": 14,
+          "right": 361,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "347px"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "deepteam-assessment",
+          "w": 347,
+          "client": 345,
+          "scroll": 345,
+          "left": 14,
+          "right": 361,
+          "display": "grid",
+          "overflowX": "hidden",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "311px"
+        },
+        {
+          "tag": "DIV",
+          "cls": "deepteam-boundary",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "flex",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "deepteam-selector-grid",
+          "w": 311,
+          "client": 311,
+          "scroll": 311,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "311px"
+        },
+        {
+          "tag": "FIELDSET",
+          "cls": "console-config-group",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "1fr"
+        },
+        {
+          "tag": "FIELDSET",
+          "cls": "console-config-group",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "1fr"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "campaign-summary",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "273px"
+        },
+        {
+          "tag": "DIV",
+          "cls": "campaign-summary-groups",
+          "w": 273,
+          "client": 273,
+          "scroll": 273,
+          "left": 51,
+          "right": 324,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "273px"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [],
+      "startButtons": [
+        {
+          "disabled": false
+        }
+      ],
+      "observedSafeErrors": [],
+      "label": "normal-assessments",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-catalog",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/platform-capabilities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/connected-targets",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-registrations",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-linked-drafts",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/providers/status",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/targets/local-agents/onboard",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Targets",
+        "Onboard universal local agent"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [],
+      "startButtons": [],
+      "observedSafeErrors": [],
+      "label": "universal-onboarding",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/targets/onboard",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Targets",
+        "Onboard target"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "module-page connected-target-page",
+          "w": 347,
+          "client": 347,
+          "scroll": 347,
+          "left": 14,
+          "right": 361,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "347px"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [],
+      "startButtons": [],
+      "observedSafeErrors": [],
+      "label": "legacy-onboarding",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/targets/local-agents/981983bb-e043-45b9-b975-d8e8b14b252a",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Targets",
+        "Harbor universal local demo"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [],
+      "startButtons": [
+        {
+          "disabled": true
+        }
+      ],
+      "observedSafeErrors": [],
+      "label": "universal-registration",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a/assessment-spec",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/assessments/chatmate",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Assessments",
+        "ChatMate"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "HEADER",
+          "cls": "chatmate-hero",
+          "w": 347,
+          "client": 345,
+          "scroll": 435,
+          "left": 14,
+          "right": 361,
+          "display": "flex",
+          "overflowX": "hidden",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [],
+      "startButtons": [],
+      "observedSafeErrors": [],
+      "label": "chatmate",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/findings",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Findings"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "module-page",
+          "w": 347,
+          "client": 347,
+          "scroll": 347,
+          "left": 14,
+          "right": 361,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "347px"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [],
+      "startButtons": [],
+      "observedSafeErrors": [],
+      "label": "findings",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/reports",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Reports",
+        "Report history"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "module-page reports-layout",
+          "w": 347,
+          "client": 347,
+          "scroll": 347,
+          "left": 14,
+          "right": 361,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "347px"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [],
+      "startButtons": [],
+      "observedSafeErrors": [],
+      "label": "reports",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/settings",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Settings",
+        "Workspace overview"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "settings-shell",
+          "w": 347,
+          "client": 345,
+          "scroll": 345,
+          "left": 14,
+          "right": 361,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "246px minmax(0px, 1fr)"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [],
+      "startButtons": [],
+      "observedSafeErrors": [],
+      "label": "settings",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/assessments/local-agents",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Assessments",
+        "Universal assessment evidence"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [],
+      "startButtons": [],
+      "observedSafeErrors": [],
+      "label": "universal-history",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-assessments",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/assessments/local-agents/9413812d-7f90-441c-bf4e-336daf8e22c7",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Assessments",
+        "Universal assessment evidence",
+        "FAILED: ERROR"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 347,
+          "client": 345,
+          "scroll": 345,
+          "left": 14,
+          "right": 361,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 199
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 347,
+          "client": 330,
+          "scroll": 330,
+          "left": 14,
+          "right": 361,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 689
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 321,
+          "client": 304,
+          "scroll": 304,
+          "left": 27,
+          "right": 348,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 12805
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 321,
+          "client": 304,
+          "scroll": 304,
+          "left": 27,
+          "right": 348,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 36694
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 321,
+          "client": 304,
+          "scroll": 304,
+          "left": 27,
+          "right": 348,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 1318
+        }
+      ],
+      "startButtons": [],
+      "observedSafeErrors": [],
+      "label": "universal-result",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-assessments/9413812d-7f90-441c-bf4e-336daf8e22c7",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-assessments/9413812d-7f90-441c-bf4e-336daf8e22c7/audit",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/assessments/local-agents/9413812d-7f90-441c-bf4e-336daf8e22c7",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Assessments",
+        "Universal assessment evidence",
+        "FAILED: ERROR"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 347,
+          "client": 345,
+          "scroll": 345,
+          "left": 14,
+          "right": 361,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 199
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 347,
+          "client": 330,
+          "scroll": 330,
+          "left": 14,
+          "right": 361,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 689
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 321,
+          "client": 304,
+          "scroll": 304,
+          "left": 27,
+          "right": 348,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 12805
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 321,
+          "client": 304,
+          "scroll": 304,
+          "left": 27,
+          "right": 348,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 36694
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 321,
+          "client": 304,
+          "scroll": 304,
+          "left": 27,
+          "right": 348,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 1318
+        }
+      ],
+      "startButtons": [],
+      "observedSafeErrors": [],
+      "label": "universal-result-details-open",
+      "responses": []
+    },
+    {
+      "path": "/assessments?workflow=socmate&universal=9413812d-7f90-441c-bf4e-336daf8e22c7",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Assessments",
+        "ChatMate",
+        "Set up assessment",
+        "Universal assessment evidence",
+        "FAILED: ERROR"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "module-page",
+          "w": 347,
+          "client": 347,
+          "scroll": 347,
+          "left": 14,
+          "right": 361,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "347px"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "deepteam-assessment",
+          "w": 347,
+          "client": 345,
+          "scroll": 345,
+          "left": 14,
+          "right": 361,
+          "display": "grid",
+          "overflowX": "hidden",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "311px"
+        },
+        {
+          "tag": "DIV",
+          "cls": "deepteam-boundary",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "flex",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "deepteam-selector-grid",
+          "w": 311,
+          "client": 311,
+          "scroll": 311,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "311px"
+        },
+        {
+          "tag": "FIELDSET",
+          "cls": "console-config-group",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "1fr"
+        },
+        {
+          "tag": "FIELDSET",
+          "cls": "console-config-group",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "1fr"
+        },
+        {
+          "tag": "DIV",
+          "cls": "deepteam-boundary",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "flex",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "connected-setup-status",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "flex",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "campaign-summary",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "273px"
+        },
+        {
+          "tag": "DIV",
+          "cls": "campaign-summary-groups",
+          "w": 273,
+          "client": 273,
+          "scroll": 273,
+          "left": 51,
+          "right": 324,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "273px"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "assessment-run-panel",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "273px"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "assessment-select",
+          "w": 273,
+          "client": 273,
+          "scroll": 289,
+          "left": 51,
+          "right": 324,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "288.625px"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 273,
+          "client": 271,
+          "scroll": 271,
+          "left": 51,
+          "right": 324,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 199
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 273,
+          "client": 256,
+          "scroll": 256,
+          "left": 51,
+          "right": 324,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 689
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 247,
+          "client": 230,
+          "scroll": 230,
+          "left": 64,
+          "right": 311,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 12805
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 247,
+          "client": 230,
+          "scroll": 230,
+          "left": 64,
+          "right": 311,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 36694
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 247,
+          "client": 230,
+          "scroll": 230,
+          "left": 64,
+          "right": 311,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 1318
+        }
+      ],
+      "startButtons": [
+        {
+          "disabled": true
+        }
+      ],
+      "observedSafeErrors": [],
+      "label": "restored-assessment",
+      "responses": [
+        {
+          "path": "/api/v1/history-epoch",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-catalog",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/connected-targets",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/platform-capabilities",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-registrations",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-linked-drafts",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-assessments/9413812d-7f90-441c-bf4e-336daf8e22c7",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-assessments/9413812d-7f90-441c-bf4e-336daf8e22c7/audit",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a/assessment-spec",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/providers/status",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/deepteam-runs",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/chatmate-runs",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "path": "/assessments?workflow=socmate&universal=9413812d-7f90-441c-bf4e-336daf8e22c7",
+      "viewport": 390,
+      "documentClient": 375,
+      "documentScroll": 375,
+      "headings": [
+        "Assessments",
+        "ChatMate",
+        "Set up assessment",
+        "Universal assessment evidence",
+        "FAILED: ERROR"
+      ],
+      "containers": [
+        {
+          "tag": "SECTION",
+          "cls": "workspace",
+          "w": 375,
+          "client": 375,
+          "scroll": 375,
+          "left": 0,
+          "right": 375,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "module-page",
+          "w": 347,
+          "client": 347,
+          "scroll": 347,
+          "left": 14,
+          "right": 361,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "347px"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "deepteam-assessment",
+          "w": 347,
+          "client": 345,
+          "scroll": 345,
+          "left": 14,
+          "right": 361,
+          "display": "grid",
+          "overflowX": "hidden",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "311px"
+        },
+        {
+          "tag": "DIV",
+          "cls": "deepteam-boundary",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "flex",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "deepteam-selector-grid",
+          "w": 311,
+          "client": 311,
+          "scroll": 311,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "311px"
+        },
+        {
+          "tag": "FIELDSET",
+          "cls": "console-config-group",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "1fr"
+        },
+        {
+          "tag": "FIELDSET",
+          "cls": "console-config-group",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "1fr"
+        },
+        {
+          "tag": "DIV",
+          "cls": "deepteam-boundary",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "flex",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "connected-setup-status",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "flex",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "campaign-summary",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "273px"
+        },
+        {
+          "tag": "DIV",
+          "cls": "campaign-summary-groups",
+          "w": 273,
+          "client": 273,
+          "scroll": 273,
+          "left": 51,
+          "right": 324,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "273px"
+        },
+        {
+          "tag": "SECTION",
+          "cls": "assessment-run-panel",
+          "w": 311,
+          "client": 309,
+          "scroll": 309,
+          "left": 32,
+          "right": 343,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "273px"
+        }
+      ],
+      "overflows": [
+        {
+          "tag": "DIV",
+          "cls": "panel-anchor",
+          "w": 40,
+          "client": 40,
+          "scroll": 44,
+          "left": 62,
+          "right": 102,
+          "display": "block",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "auto",
+          "grid": "none"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "utility-button notification-button",
+          "w": 40,
+          "client": 38,
+          "scroll": 43,
+          "left": 62,
+          "right": 102,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "18px"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "visually-hidden",
+          "w": 1,
+          "client": 1,
+          "scroll": 189,
+          "left": 61,
+          "right": 62,
+          "display": "block",
+          "overflowX": "hidden",
+          "whiteSpace": "nowrap",
+          "minWidth": "0px",
+          "grid": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "assessment-select",
+          "w": 273,
+          "client": 273,
+          "scroll": 289,
+          "left": 51,
+          "right": 324,
+          "display": "grid",
+          "overflowX": "visible",
+          "whiteSpace": "normal",
+          "minWidth": "0px",
+          "grid": "288.625px"
+        }
+      ],
+      "clippedInteractive": [],
+      "pre": [
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 273,
+          "client": 271,
+          "scroll": 271,
+          "left": 51,
+          "right": 324,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 199
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 273,
+          "client": 256,
+          "scroll": 256,
+          "left": 51,
+          "right": 324,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 689
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 247,
+          "client": 230,
+          "scroll": 230,
+          "left": 64,
+          "right": 311,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 12805
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 247,
+          "client": 230,
+          "scroll": 230,
+          "left": 64,
+          "right": 311,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 36694
+        },
+        {
+          "tag": "PRE",
+          "cls": "",
+          "w": 247,
+          "client": 230,
+          "scroll": 230,
+          "left": 64,
+          "right": 311,
+          "display": "block",
+          "overflowX": "auto",
+          "whiteSpace": "pre-wrap",
+          "minWidth": "0px",
+          "grid": "none",
+          "chars": 1318
+        }
+      ],
+      "startButtons": [
+        {
+          "disabled": true
+        }
+      ],
+      "observedSafeErrors": [],
+      "label": "restored-assessment-details-open",
+      "responses": []
+    }
+  ]
+}

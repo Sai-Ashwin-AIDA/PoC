@@ -10,6 +10,7 @@ import { connectedTargetService } from "./connectedTargetService";
 import { connectedFixture, connectedMetadataFixture } from "./connectedTargetFixtures";
 import { connectedAssessmentService, ConnectedAssessmentError } from "./connectedAssessmentService";
 import { connectedRunFixture } from "./connectedAssessmentFixtures";
+import { assessmentUrl,syntheticAssessmentReference,rememberAssessment,currentAssessment } from "./assessmentSession";
 
 const restoredRun: DeepTeamRunRecord = {
   run_id: "restored-run", status: "RUNNING", created_at: "2026-10-30T00:00:00Z", started_at: null, completed_at: null,
@@ -334,7 +335,7 @@ describe("DeepTeamAssessmentPanel", () => {
     }
   });
 
-  it.each([404, 410])("silently forgets only the confirmed missing saved run (HTTP %s)", async status => {
+  it.each([404, 410])("retains missing saved-run recovery holds without deleting markers (HTTP %s)", async status => {
     vi.useFakeTimers();
     try {
       window.localStorage.setItem("secmate.activeDeepteamRun", "missing");
@@ -346,12 +347,12 @@ describe("DeepTeamAssessmentPanel", () => {
       await act(async () => {});
       await act(async () => { await vi.advanceTimersByTimeAsync(6000); });
       expect(get).toHaveBeenCalledExactlyOnceWith("missing");
-      expect(window.localStorage.getItem("secmate.activeDeepteamRun")).toBeNull();
-      expect(window.localStorage.getItem("secmate.deepteamRunHistory")).toBe('["valid-other"]');
+      expect(window.localStorage.getItem("secmate.activeDeepteamRun")).toBe("missing");
+      expect(window.localStorage.getItem("secmate.deepteamRunHistory")).toBe('["missing","valid-other"]');
       expect(window.localStorage.getItem("secmate.preferences")).toBe("preserved");
       expect(window.localStorage.getItem("secmate.currentAssessment.v1")).toBe("preserved-manual-selection");
-      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Start assessment" })).toBeEnabled();
+      expect(screen.getByRole("alert")).toHaveTextContent("DeepTeam run not found.");
+      expect(screen.getByRole("button", { name: "Start assessment" })).toBeDisabled();
     } finally { vi.useRealTimers(); }
   });
 
@@ -380,12 +381,12 @@ describe("DeepTeamAssessmentPanel", () => {
       expect(screen.getByRole("alert")).toHaveTextContent("Network unavailable");
       await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
       expect(get).toHaveBeenCalledTimes(2);
-      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+      expect(screen.getByRole("alert")).toHaveTextContent("Network unavailable");
       expect(window.localStorage.getItem("secmate.activeDeepteamRun")).toBe(restoredRun.run_id);
     } finally { vi.useRealTimers(); }
   });
 
-  it("stops polling and restores setup if the current run disappears from the API", async () => {
+  it("stops missing-run polling but preserves its pointer and launch hold", async () => {
     vi.useFakeTimers();
     try {
       window.localStorage.setItem("secmate.activeDeepteamRun", restoredRun.run_id);
@@ -395,9 +396,9 @@ describe("DeepTeamAssessmentPanel", () => {
       await act(async () => {});
       await act(async () => { await vi.advanceTimersByTimeAsync(6000); });
       expect(get).toHaveBeenCalledTimes(2);
-      expect(window.localStorage.getItem("secmate.activeDeepteamRun")).toBeNull();
-      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Start assessment" })).toBeEnabled();
+      expect(window.localStorage.getItem("secmate.activeDeepteamRun")).toBe(restoredRun.run_id);
+      expect(screen.getByRole("alert")).toHaveTextContent("Missing");
+      expect(screen.getByRole("button", { name: "Assessment in progress..." })).toBeDisabled();
     } finally { vi.useRealTimers(); }
   });
 
@@ -427,7 +428,7 @@ describe("DeepTeamAssessmentPanel", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
-  it("blocks launch while a saved run is unresolved and releases only after confirmed missing", async () => {
+  it("blocks launch while a saved run is unresolved and retains the hold after confirmed missing", async () => {
     window.localStorage.setItem("secmate.activeDeepteamRun", "old");
     let reject!: (error: Error) => void;
     vi.spyOn(modelConnectivityService, "getDeepTeamRun").mockImplementation(() => new Promise((_, fail) => { reject = fail; }));
@@ -436,8 +437,61 @@ describe("DeepTeamAssessmentPanel", () => {
     expect(await screen.findByRole("button", { name: "Recovering saved assessment..." })).toBeDisabled();
     expect(start).not.toHaveBeenCalled();
     await act(async () => reject(new ModelConnectivityError("Missing", 404, "/deepteam-runs/old")));
-    expect(await screen.findByRole("button", { name: "Start assessment" })).toBeEnabled();
-    expect(window.localStorage.getItem("secmate.activeDeepteamRun")).toBeNull();
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Start assessment" })).toBeDisabled();
+    expect(window.localStorage.getItem("secmate.activeDeepteamRun")).toBe("old");
+    expect(screen.getByRole("alert")).toHaveTextContent("Missing");
+  });
+  it("restores the authoritative synthetic namespace through raw DeepTeam readers only",async () => {
+    const raw="api-run-123456abcdef";
+    rememberAssessment(syntheticAssessmentReference(raw));
+    window.localStorage.setItem("secmate.activeDeepteamRun","stale-monitoring-entry");
+    const get=vi.spyOn(modelConnectivityService,"getDeepTeamRun").mockResolvedValue({...restoredRun,run_id:raw,status:"COMPLETED"});
+    const connected=vi.spyOn(connectedAssessmentService,"get");
+    render(<MemoryRouter><DeepTeamAssessmentPanel /></MemoryRouter>);
+    await waitFor(() => expect(get).toHaveBeenCalledWith(raw));
+    await waitFor(() => expect(window.localStorage.getItem("secmate.activeDeepteamRun")).toBe(raw));
+    expect(currentAssessment()).toBe(syntheticAssessmentReference(raw));
+    expect(assessmentUrl(currentAssessment()!)).toBe("/assessments?workflow=socmate&synthetic="+raw);
+    expect(connected).not.toHaveBeenCalled();
+  });
+  it("records accepted synthetic current references over historical universal pointers",async () => {
+    const user=userEvent.setup(),raw="api-run-123456abcdef";
+    rememberAssessment("local-agent-assessment:11111111-1111-4111-8111-111111111111");
+    vi.spyOn(modelConnectivityService,"getDeepTeamRun").mockResolvedValue({...restoredRun,status:"COMPLETED"});
+    const start=vi.spyOn(modelConnectivityService,"startDeepTeamRun").mockImplementation(async selection => ({
+      ...restoredRun,...selection,run_id:raw,scenario:selection.scenario_id,status:"COMPLETED",
+    }));
+    render(<MemoryRouter><DeepTeamAssessmentPanel restoreRunId={restoredRun.run_id} /></MemoryRouter>);
+    await waitFor(() => expect(screen.getByRole("button",{name:"Start assessment"})).toBeEnabled());
+    await user.click(screen.getByRole("button",{name:"Start assessment"}));
+    await waitFor(() => expect(currentAssessment()).toBe(syntheticAssessmentReference(raw)));
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(window.localStorage.getItem("secmate.activeDeepteamRun")).toBe(raw);
+  });
+  it.each([true,false])("applies connected unresolved ownership across connected and synthetic selections (unresolved=%s)",async unresolved => {
+    const user=userEvent.setup();
+    const target=connectedFixture({selectable:true,assessment_ready:true,connection_status:"CONNECTED",
+      metadata:connectedMetadataFixture(),inference_ready:true,execution_support:"DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN"});
+    const saved=connectedRunFixture({status:"FAILED",requires_explicit_resolution:unresolved,artifact_available:false});
+    vi.spyOn(connectedTargetService,"list").mockResolvedValue([target]);
+    vi.spyOn(connectedAssessmentService,"get").mockResolvedValue(saved);
+    render(<MemoryRouter><DeepTeamAssessmentPanel restoreRunId={saved.run_id} /></MemoryRouter>);
+    await waitFor(() => expect(screen.getByRole("combobox",{name:"Target"})).toHaveTextContent(target.name));
+    await waitFor(() => expect(screen.getByRole("button",{name:unresolved ? "Ownership unresolved" : "Start assessment"})).toHaveProperty("disabled",unresolved));
+    await user.click(screen.getByRole("combobox",{name:"Target"}));
+    await user.click(screen.getByRole("option",{name:"SocMate"}));
+    await waitFor(() => expect(screen.getByRole("button",{name:unresolved ? "Ownership unresolved" : "Start assessment"})).toHaveProperty("disabled",unresolved));
+    if (unresolved) expect(screen.getAllByText(/Saved connected assessment ownership is unresolved/).length).toBeGreaterThan(0);
+  });
+  it("keeps the launcher readable and fails closed when browser storage reads are denied",async () => {
+    vi.spyOn(Storage.prototype,"getItem").mockImplementation(() => { throw new DOMException("Denied","SecurityError"); });
+    render(<MemoryRouter><DeepTeamAssessmentPanel /></MemoryRouter>);
+    await screen.findByText("Cannot retain/read launch intent in browser storage. Start is disabled; saved evidence remains available.");
+    expect(screen.getByRole("button",{name:"Start assessment"})).toBeDisabled();
+  });
+  it("does not treat a hand-edited distinct-new query as reviewed intent authorization",async () => {
+    render(<MemoryRouter><DeepTeamAssessmentPanel configureNew initialRegistrationId="11111111-1111-4111-8111-111111111111" /></MemoryRouter>);
+    await screen.findAllByText("A distinct-new configuration requires explicit verified terminal-intent review. Original intent and ownership holds remain in place.");
+    expect(screen.getByRole("button",{name:"Start assessment"})).toBeDisabled();
   });
 });

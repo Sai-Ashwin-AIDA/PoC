@@ -1,0 +1,54 @@
+AIDA
+SecMate Console
+WORKSPACE
+Executive Dashboard
+Targets
+Assessments
+Findings
+Reports
+c
+click-launch-ui-review
+Local Preview
+⌃
+PARAMOUNT COMPUTER SYSTEMS
+AIDA
+Targets
+
+Review the AI systems available for assessment.
+
+2
+2 unread run notifications
+Configure assessment
+Harbor universal local demo
+
+secmate-local-agent-http-v1
+
+http://127.0.0.1:7310
+
+Connection: CONNECTED; owner review: APPROVED
+
+Assessment admission: Ready
+
+Startup acknowledgment is an operator assertion, not proof that prior execution stopped.
+
+Evidence: BASIC; agent 4147b9cd-defb-42e4-964f-cdc3a03c4790; instance e9f4d4da-e1f8-4b3b-bec5-7279552c7418
+
+Explicitly check metadata
+Refresh saved setup
+
+Owner review/revocation and startup acknowledgment use separate owner-local commands, not this page.
+
+Aggregate SecMate input/output token ceiling (1–262,144; PoC recommendation 262,144)
+
+Reviewed risk: DirectPromptInjection:direct_user_instruction; method: prompt-injection-v1. Single turn / single path.
+
+Estimated AI requests per assessment: 2
+
+1 generation + 1 independent Judge; agent requests additional.
+
+Provider requests remaining: Not reported
+
+Clicking Start assessment authorizes this one assessment.
+
+Start assessment
+Back to Targets

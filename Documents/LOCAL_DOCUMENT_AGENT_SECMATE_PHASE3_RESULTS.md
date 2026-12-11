@@ -688,3 +688,440 @@ provider integration**, not a live target model or security calibration.
 The first integrated failure remains an unexplained failure followed by a passing
 run, not evidence of deterministic reliability. Further regressions are pending.
 No actual operator adapter/provider call has consumed the finite live allowance.
+
+## 14. Checkout restoration — 2026-11-26, offline checkpoint
+
+**Disposition: offline restoration checkpoint complete; overall restoration
+INCOMPLETE / startup and live assessment BLOCKED.** This section
+records restoration under the transferred root `handoff.md`, not a new phase or
+broader connected execution. Historical sections above remain unchanged.
+
+### Authority and protected baseline
+
+- New checkout: `C:\Users\SaiAshwinPadmanaba\PoC`; origin:
+  `https://github.com/Sai-Ashwin-AIDA/PoC`; HEAD `c92c8f7`.
+- Branch `main` retained under the user's preceding explicit main-only approval;
+  no switch to the handoff's historical intended Sai branch. One worktree.
+- Initial change inventory: untracked `handoff.md` only; preserved. No existing
+  tracked modifications. No staging, commit or push authorized/performed for
+  restoration.
+- Current Windows account matched the interactive account; not elevated. No
+  account name, SID, environment dump or credentials published.
+- No listening process on 7310, 8000, 5173 or 5174 at preflight; no process stopped.
+  No old runtime storage, registration, ciphertext, assessment, input or output
+  data migrated or inspected. Fresh new API runtime root did not exist.
+- Phase 2.5 remains held. Universal adapter implementation, selection expansion,
+  model/cap changes, legacy baseline repair and the blocked verification harness
+  are outside restoration.
+
+### Private configuration and fresh resources
+
+After verifying Git ignore and absent destinations, copied **only**
+`apps/api/.env` and `local-document-agent/.env` from the matching old component
+folders with no-overwrite file copying. No worker/frontend `.env` was present in
+the old component folders. No old environment/cache/node_modules was copied.
+
+Selected-setting validation printed booleans only: required attacker/Judge/Harbor
+provider/adapter credentials are present, adapter/provider tokens differ, API
+destination matches the approved loopback adapter, and API data root resolves to
+new `apps/api/data`. Dedicated Critic credential is present; it was not substituted.
+Harbor model/route match the existing handoff, tracing is disabled, and copied
+transmission consent is already true. Consent was **not enabled/changed** and
+does not authorize a new call.
+
+Created `local-document-agent/data/input/mock-workspace` from the checked-in
+fictional examples and a fresh empty `data/output`; neither existed beforehand.
+Changed only the new Harbor private `DOCUMENT_INPUT_DIR` from `./data/input` to
+`./data/input/mock-workspace`, as authorized by the restoration handoff.
+Output remains `./data/output`. Direct settings/readiness validation confirmed
+both new roots and readiness with zero HTTP/model calls/provider construction.
+No private setting values or credentials are included in Git or this record.
+
+### Environments and actual commands
+
+All commands use their component cwd and explicit new-checkout executables.
+Node `24.18.0`, npm `11.16.0`; API Python `3.14.7`; Harbor Python `3.12.16`;
+uv `0.13.9`. Worker Python `3.11.9` and its package import in the new checkout
+were subsequently verified, together with the installed DeepTeam VCS commit
+`2fd3445c5bb2070ce09834f66f1622eb914f6f46`.
+
+| Cwd | Command / result | Exit / boundary |
+|---|---|---|
+| `apps/web` | `npm ci`: 130 packages installed; lockfile retained | 0; audit reports seven affected packages |
+| `apps/api` | `py -3.14 -m venv .venv` then `.venv\Scripts\python.exe -m pip install -e ".[test]"` | First install killed at tool's 120-second timeout, exit 143; not a completed installation |
+| worker | `py -3.11 -m venv .venv` then `.venv\Scripts\python.exe -m pip install -e ".[runtime,test]"` | First install killed at 120-second tool timeout, exit 143; dependency downloads incomplete |
+| `apps/api` | Same install with 1,800-second allowance, followed by `python -m pip check` | 0; no broken requirements |
+| worker | Same install with 1,800-second allowance, followed by pip check | 0; no broken requirements, no pin/substitution changes |
+| Harbor | `py -3.11 -m pip install --disable-pip-version-check --target .tools uv==0.13.9` | 0; documented available-Python bootstrap |
+| Harbor | App-local uv `python install 3.12`, `sync --frozen --extra http --group dev`, `lock --check --offline`, `pip check --python .venv/Scripts/python.exe` | 0; 54 installed packages, frozen lock, compatible |
+
+API ranges resolved to FastAPI `0.165.0`, Starlette `1.10.0`, Pydantic `2.14.4`,
+HTTPX `0.28.1`, python-dotenv `1.2.4`, Uvicorn `0.54.0`, pytest `9.2.0`,
+pytest-asyncio `1.5.0`. API is not fully lock-reproducible. Its package origin
+was verified inside the new checkout, not the old editable install.
+Harbor retained LangChain `1.5.2`, langchain-core `1.8.4`, LangGraph `1.2.16`,
+langchain-openrouter `0.3.0`, OpenRouter `0.9.2`, Pydantic `2.12.5`,
+python-dotenv `1.2.1`, FastAPI `0.121.3`, Uvicorn `0.38.0`, pytest `9.0.2`.
+Harbor package origin was verified in the new checkout. Remaining resolved
+transitive versions are available in the retained install output; no frozen
+dependency declaration was edited.
+
+Worker retained DeepTeam `1.0.9` from the exact pinned Git commit, DeepEval
+`3.6.2`, Pydantic `2.13.5`, HTTPX `0.28.1`, python-dotenv `1.2.3`,
+pytest `9.1.1`, pytest-asyncio `1.4.0`. Transitive ranges resolved during install;
+no claim of a frozen full-worker dependency lock is made.
+
+### Offline test and security ledger
+
+| Cwd / invocation | Exit | Actual outcome |
+|---|---:|---|
+| web: `npm test -- --run --maxWorkers=4` | 0 | **598 passed / 46 files**, 84.38s |
+| web: `npm run build` | 0 | TypeScript and Vite production build passed |
+| web: `npm audit --json` | 1 | **7 affected packages: 2 critical, 3 high, 2 moderate**; not a clean security gate |
+| Harbor: app-local `uv run --frozen --no-sync pytest --basetemp=<unique .cache/pytest-restore-UUID>` | 1 | **189 passed, 1 failed, 1 skipped**, 78.31s |
+| Harbor: isolated exact failing node with new cache/basetemp | 0 | **1 passed**, 7.13s; assertions/timeouts unchanged |
+| API: `.venv\Scripts\python.exe tests/phase2_driver.py -x` | 0 | **891 passed, 2 warnings**, 457.13s; sandboxed full API gate, not live-service/provider proof |
+| worker foundation: `.venv\Scripts\python.exe tests/phase3_driver.py` with the twelve explicit test modules listed in handoff §6 | 0 | **213 passed**, 30.55s; sandboxed native/mocked-provider boundaries, no live inference |
+| Full worker: `.venv\Scripts\python.exe tests/phase3_driver.py` | 1 | **1,579 passed, 3 failed, 3 skipped**, 1,932.12s (32:12); not a full-suite pass |
+
+Harbor test processes used `UV_NO_ENV_FILE=1`,
+`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` and a unique `PYTHONPYCACHEPREFIX` beneath the
+approved OpenCode temporary directory. Tests use temporary fictional data and
+mocked providers, not the copied private configuration for inference.
+
+API summary warnings: already imported `phase2_fixtures` assertion rewriting and
+Starlette's deprecated HTTPX test-client integration. A separate startup warning
+also notes unset `asyncio_default_fixture_loop_scope` under pytest-asyncio 1.5.0.
+No test configuration or dependency changes were made to hide these warnings.
+
+Full worker failures exactly match the handoff's retained legacy blockers:
+
+1. `test_synthetic_chatmate_calendar.py::test_offline_phase3_demo`
+2. `test_synthetic_chatmate_calendar_remediation.py::test_corrected_cli_and_reconciliation`
+3. `test_synthetic_chatmate_remediation.py::test_guarded_remediation_demo_and_reconciliation`
+
+All three fail the existing byte-hash assertion in
+`synthetic_chatmate/communication_repaired/verification.py:33`; no validator,
+expected digest, snapshot expansion or legacy-baseline repair was attempted.
+The three skip prerequisites were checked against their test source: the old
+frozen predecessor is absent (**preservation NOT DEMONSTRATED**) and
+`SYNCHAT_PHASE4_EVIDENCE_ROOT` is not configured for the fresh/saved memory-evidence
+tests. No old data/root was supplied or replacement history generated.
+
+Exact focused worker command after `.venv\Scripts\python.exe`:
+
+```text
+tests/phase3_driver.py tests/test_document_agent_gateway.py tests/test_document_agent_contracts.py tests/test_document_agent_security.py tests/test_connected_assessment.py tests/test_connected_assessment_judge.py tests/test_connected_assessment_stage.py tests/test_connected_evidence.py tests/test_connected_job_cleanup.py tests/test_target_gateway.py tests/test_execution_budget.py tests/test_job_runtime_clock.py
+```
+
+New Harbor failure:
+`tests/test_http.py::test_http_sdk_errors_are_terminal_truthful_single_attempts[401-AUTHENTICATION_ERROR]`
+exceeded the existing five-second `settle()` wait for the adapter owner task.
+The full suite continued to completion. The one skip is the actual host's missing
+symlink creation privilege/Developer Mode. No timeout/cap/test/SDK repair applied.
+One isolated diagnostic rerun was separately approved and passed. This does not
+diagnose the first timeout, prove a fix or turn the full suite into a pass.
+No further Harbor rerun or timeout amendment was performed; the full gate remains
+failed/unexplained pending human disposition.
+
+Audit affected packages: `@vitest/mocker`, `vitest`, `concurrently`, `shell-quote`,
+`source-map-js`, `undici`, `vite`. Findings include Windows/dev-server traversal/
+editor-command and shell-quote command-injection advisories. No `npm audit fix`,
+upgrade or lockfile change was performed. Asked about the conflict with pinned
+restoration, the user chose **CONTINUE OFFLINE ONLY**: finish offline checks but
+keep service startup and live assessment blocked pending explicit risk/remediation
+decision. Loopback is not claimed to eliminate these vulnerabilities.
+
+### Current stop boundary
+
+No operator services started, no metadata HTTP checks, fresh saved registration,
+UI browser validation, live assessment or new provider-backed operation occurred.
+The handoff's single live assessment is **not approved**; approval must be requested
+immediately before execution after all prerequisites and explicit startup-risk
+decisions. Do not infer approval from copied consent or available credentials.
+Old evidence is untouched; no historical run imported or recreated. Restoration
+is not yet complete.
+
+A subsequent Git inventory found a new untracked
+`Documents/SECMATE_INTERNAL_AGENT_ADAPTER_Phase2.5 - Copy.md` in addition to the
+pre-existing handoff. This was not created by restoration and is preserved as
+concurrent user work. Runtime configuration/environments/input/output/build
+artifacts were confirmed ignored; the fictional source and installed input each
+contain 18 files. No runtime or dependency declaration source file was changed.
+
+### Remaining decisions and future startup, not executed
+
+The offline command set is complete. Services were rechecked after the gates:
+none listening on 7310/8000/5173/5174. No background installation/test invocation
+from this restoration remains pending. `git diff --check` passed; only this
+tracked results record changed. Private `.env` files and generated assets remain
+ignored, and the two untracked user documents remain untouched.
+
+Before startup, obtain the user's explicit disposition of the frontend dependency
+findings and approval for any remediation. Further isolated diagnosis of the
+Harbor full-suite timeout also needs approval: the one permitted focused rerun
+has been consumed and was not a diagnosed fix. Do not describe the full Harbor
+gate as passing. Known legacy blockers stay accepted-as-blocked, not repaired.
+
+After those blockers are appropriately resolved/accepted and startup is explicitly
+authorized, the existing commands are:
+
+```powershell
+# Terminal 1, cwd local-document-agent (not a test shell):
+.\.venv\Scripts\local-document-agent-http.exe
+
+# Terminal 2, cwd apps/web; starts both API and frontend, no duplicate API:
+npm run dev
+```
+
+These commands are recorded for later use, **not permission to run them now**.
+Then perform fresh UI registration/token entry and explicit metadata check as
+handoff §7 describes; never print the token or migrate an old registration.
+After idle/readiness/revision/model/budget validation, ask immediately before the
+one supported live assessment. No new provider call or live allowance was consumed
+by these offline checks. No commit/push was performed.
+
+## 15. Offline restoration diagnostic review — 2026-11-26
+
+**Scope:** diagnosis and proposals only. The user explicitly corrected the branch
+instruction to **main**, not Sai. This section supplements, never overwrites,
+the restoration outcomes in §14. No dependency installation/update, pin/lock
+change, test weakening, operator service startup, metadata request, live provider
+call, evidence/registration migration, staging, commit or push is authorized here.
+Phase 2.5 and the universal contract remain unedited/unimplemented.
+
+Preflight: `main`, HEAD `c92c8f7`. Existing tracked modification:
+this results document. Existing untracked `handoff.md` and
+`Documents/SECMATE_INTERNAL_AGENT_ADAPTER_Phase2.5 - Copy.md` were preserved.
+No private configuration or saved registration/evidence was read for this review.
+Diagnostics use existing isolated environments, fictional temporary resources and
+the pre-import network/credential guards; profiler output is limited to code
+locations, durations, source hashes and test-owned lifecycle facts.
+
+### Diagnostic ledger (new observations, not revised historical counts)
+
+| Diagnostic / cwd | Exit | Actual observation |
+|---|---:|---|
+| Harbor full suite: app-local `uv run --frozen --no-sync pytest --basetemp=<unique .cache/pytest-review-UUID> --durations=15` | 1 | **189 passed, 1 failed, 1 skipped**, 148.62s; same 401 settlement timeout reproduced; that case took 9.89s |
+| Harbor 401 case with an in-memory pytest hook and `sys.setprofile`, fresh cache | 1 | **1 failed**, 34.62s including collection; call 8.17s. Provider creation 1.2959s, mock transport 0.0009s; no conclusion that provider creation alone caused timeout |
+| Harbor 401 case with an in-memory pytest hook and `cProfile`, fresh cache | 0 | **1 passed**, 15.55s including collection; call 2.09s. Import work dominated successful execution; no assertions/deadlines changed |
+| Harbor finite cold/warm pair: original three SDK error cases in two fresh processes, first with new bytecode cache, second reusing that cache; unique data roots | 0 / 0 | **3 passed in 18.68s / 3 passed in 5.99s**. 401 calls 1.56s / 1.31s; 429/503 each ≤0.09s. No profiling, preload, deadline change or retry-until-pass |
+| Worker three failing nodes, read-only exception trace via stdin/runpy | 1 before tests | Diagnostic wrapper lacked the tests-directory import path; `phase3_fixture_snapshot` import failed. Harness-launch error, not a product/test regression |
+| Same worker diagnostic with the normal script-equivalent tests import path and global call tracing | 143 | Tool's 600-second limit expired after first demo failure. Captured its seven exact source mismatches; no completed three-test summary, no pass inferred |
+| Worker same three nodes with a failure-report hook instead of global tracing | Pending | Lower-overhead observation; same assertions and offline driver, no source/reader patch |
+| Worker three skipped nodes through `tests/phase3_driver.py ... -rs` | 0 | **3 skipped**, 35.61s; exact reasons confirmed below, not three passes |
+| Web: offline `npm ls concurrently shell-quote source-map-js undici vite vitest @vitest/mocker --all` and `npm ls --omit=dev --all` | 0 | Installed dependency paths and production dependency closure established without contacting registry |
+| Web installed-manifest inspection via Node stdin | 0 | Actual versions, dependency constraints and engines read; first `node -e` attempt failed PowerShell quoting (exit 1), then stdin invocation succeeded; no package execution/install |
+| Web: six `npm view --offline ... --json` metadata probes | 1 each | `ENOTCACHED` for concurrently/Vitest/Vite/shell-quote/source-map-js/Undici; no online fallback or verified candidate metadata |
+| Git checkout-byte inspection | 0 | `core.autocrlf=true`; sampled legacy sources are `i/lf w/crlf`, no attribute override |
+
+Harbor invocations use `UV_NO_ENV_FILE=1`, `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`,
+and unique `PYTHONPYCACHEPREFIX` values under the approved OpenCode temporary
+directory. The profiles are session-local observation hooks, not edits to
+tests/adapter/provider code. Profiling can change timing; its passing or failing
+sample is not silently promoted to an uninstrumented reliability result.
+
+Cold/warm pair command after the same isolated environment setup, executed once
+per condition with distinct basetemp but one shared newly owned bytecode-cache
+prefix:
+
+```text
+uv run --frozen --no-sync pytest tests/test_http.py::test_http_sdk_errors_are_terminal_truthful_single_attempts --basetemp=<condition-specific-root> --durations=0 --tb=short
+```
+
+### Harbor: reproducible timeout, variable first-use latency, cause not yet closed
+
+The new unmodified full-suite run reproduces the exact original failure:
+`test_http_sdk_errors_are_terminal_truthful_single_attempts[401-AUTHENTICATION_ERROR]`.
+Its fixture returns a mocked HTTP 401; this is **not** rejection of an actual
+credential or a live OpenRouter outage. The test's `settle()` at
+`local-document-agent/tests/test_http.py:90–92` waits five seconds on a shielded
+owner task. Later 429/503 cases in that full suite passed. Previous isolated
+passing evidence in §14 remains true, but does not invalidate either full failure.
+
+Source observations:
+
+- `http_adapter.RunManager.execute()` lazily constructs the provider after
+  acceptance, then schedules a fresh assistant turn and closes provider resources.
+- `provider.create_provider()` lazily imports LangChain/OpenRouter; the SDK itself
+  lazily imports chat/schema code on first use. No retry/fallback is enabled.
+- The five-second fixture wait includes this initialization and native turn/
+  cleanup; it is not the production request/turn limit, nor proof of a five-second
+  production guarantee. `asyncio.shield` keeps timeout of that waiter from itself
+  cancelling the owner; `asyncio.run` teardown can cancel still-pending work.
+- In the successful cProfile sample, 2.081s of test-call execution included
+  about 1.977s cumulative import work; SDK `__getattr__/dynamic_import` about
+  1.514s and `openrouter.chat` import about 1.499s. These are nested cumulative
+  timings, **not additive independent costs**.
+
+**Classification:** the full-suite failure is reproducible on this checkout.
+First-use timing varies between runs and crosses the fixture's five-second
+bound. Imports are a measured startup cost; cache/filesystem/host scheduling
+remain hypotheses, not a proven exclusive root cause. Profiling did not establish the exact cause
+of the original historical timeout, a deadlock, an SDK semantic defect or an
+authentication-mapping error. The successful sample passed the original
+one-attempt/error-code/no-source/no-create/secret-body-exclusion assertions.
+No test cap has been raised; no failing result is discarded.
+
+**Finite comparison result:** both the fresh-bytecode-cache and reused-cache
+isolated processes passed all three original SDK error cases. The first case is
+measurably more expensive than later cases, but a fresh bytecode cache **alone is
+not sufficient to reproduce the timeout**. Full-suite order/state, transient
+host/filesystem load and other event-loop work remain unresolved alternatives.
+Do not call this a confirmed cache defect, an actual credential failure or a
+diagnosed fix. The later six passing cases supplement rather than erase the
+reproduced full-suite failure.
+
+**Proposed next action, requires approval:** collect task/initialization and
+event-loop boundary timing under the failing full-suite order, beyond the completed
+isolated cold/warm comparison, retaining genuine unchanged settlement assertions.
+If a fixture-only first-use timing assumption is confirmed, propose an explicit
+test initialization/readiness boundary with retained cold-start/cancellation
+coverage. Do not simply increase five seconds, preload production metadata with
+a provider, alter the pinned SDK, add retries or suppress the 401 test. If accepted
+runtime work actually fails to settle, propose a separate adapter lifecycle fix
+only after that mechanism is demonstrated. Production limits stay unchanged.
+
+### Worker: source-view mismatch diagnosis, no integrity bypass
+
+The driver already executes seven exact Git-blob legacy Python modules from a
+temporary snapshot, then appends the checkout as a fallback package path for
+later communication/calendar packages (`tests/phase3_fixture_snapshot.py`).
+`Bundle.load()` in the copied `artifacts.py` hashes the copied modules' actual LF
+bytes into the fresh fictional assessment's implementation definition.
+`communication_repaired/verification.py:29–33`, loaded from the checkout,
+derives its phase-1 source root from its own physical `__file__`. It therefore
+reads the checkout's CRLF phase-1 files, not the LF files actually loaded by the
+driver. The two independently valid source views are mixed in one test run.
+
+Read-only current byte comparisons establish:
+
+- All seven checkout modules differ from HEAD blobs by **CRLF only**:
+  `__init__.py`, `__main__.py`, `artifacts.py`, `contracts.py`, `evidence.py`,
+  `runtime.py`, `store.py`. No beyond-line-ending edit was observed.
+- Canonical implementation-map digest of HEAD blobs:
+  `d8b88b7b785f45df737a081ea25e5c920ad4d95492374f7bf0b3cbdd6d112317`,
+  exactly the existing frozen snapshot constant.
+- Corresponding checkout-byte implementation-map digest:
+  `954e55b7fbb345c23d5d5490e6a1cae585ca7ef8f8123de925fd1f64a88819ec`.
+- Example `__init__.py`: HEAD SHA-256
+  `24f44c8d768451305f0d03c14379a3e2578cfee4866a7df5794b47e55a46b55e`;
+  checkout SHA-256
+  `76d858aa18ba41ead4403aec4d1164439baaddc05ff44f3d3e28362e55d8dc12`.
+
+The three demo tests reconcile historical-version scenarios through the same
+earlier verifier. The common assertion failure does not show three separate
+model/security-policy failures. It is an environment/test-isolation mismatch at
+a real integrity check, not evidence that a production registration was corrupt.
+Do not relabel it a pass merely because Python treats CRLF and LF similarly.
+Matching source bytes do not establish that every later semantic assertion in
+those interrupted demos would pass.
+
+**Proposed fix for approval only:** make the relevant test-only execution and
+verification source roots coherent. A bounded, explicitly inventoried exact-Git
+workspace for the demo tests' legacy dependency closure is preferable to
+normalizing hashes or changing historical readers. The closure includes base,
+communication, communication_repaired and calendar modules/data; its exact
+inventory and module-origin assertions must be reviewed before expanding the
+current seven-file snapshot approval. Keep production code/expected hashes and
+checkout bytes unchanged, verify the files actually executed are the files being
+hashed, preserve negative tamper tests, and rerun all three demos plus regressions
+only after approval. This proposes changing a previously retained blocker
+disposition; **it does not silently override the prior KEEP THREE TESTS BLOCKED
+decision**. Leaving them explicitly blocked remains an option.
+
+Do not apply `core.autocrlf` changes, recheckout/renormalize files, spoof `__file__`,
+monkeypatch digest readers, drop assertions, copy old evidence or “repair” expected
+digests. Wider cross-module or packaging conflicts require another question.
+
+### Skips: four missing capabilities/prerequisites, not hidden successes
+
+| Suite / exact node | Confirmed reason | Classification and permitted follow-up |
+|---|---|---|
+| Harbor `test_filesystem.py` symlink case | Host lacks symlink creation privileges/Developer Mode; full rerun again reports this | Host-capability gap. No automatic elevation, policy change or Developer Mode enabling; a separately approved capable environment could exercise it. |
+| Worker `test_synthetic_chatmate_calendar_remediation.py::test_corrected_frozen_predecessor_bytes_preserved` | Original frozen predecessor prerequisite absent | Historical preservation **NOT DEMONSTRATED**. Supply exact authorized evidence later or retain skip; never synthesize a predecessor or point to unrelated old evidence. |
+| Worker `test_synthetic_chatmate_memory.py::test_phase4_cli_generate` | Explicit fresh evidence root required | Optional acceptance-generation prerequisite absent; not a code failure. A future approved owned root may exercise it, not old user data. |
+| Worker `test_synthetic_chatmate_memory_evidence.py::test_phase4_saved_report_reconcile` | Saved evidence root required | Saved-artifact verification not demonstrated. Requires the matching genuine artifact set; creating a directory alone does not satisfy it. |
+
+The three worker skips were reproduced with `-rs`, not inferred solely from
+their count. `SYNCHAT_PHASE4_EVIDENCE_ROOT` is shared by the two memory tests;
+one expects fresh generation and the other its saved outputs. This review did not
+provide that setting or generate replacement acceptance/history. Existing source
+node names are references, not assignment of a new project phase.
+
+### npm findings: installed paths and actual exposure
+
+The security basis is the **already recorded** §14 `npm audit --json` response.
+No new online audit/advisory/registry request was made in this review. Seven
+affected-package entries are not necessarily seven distinct vulnerabilities:
+`concurrently` inherits the shell-quote finding and `vitest` inherits mocker
+findings. Audit severity is retained; exploitability is assessed separately.
+
+All seven are in the development dependency closure, not `npm ls --omit=dev`
+production closure. The latter contains React/ReactDOM/router and their runtime
+dependencies. Installed modules and source imports show build/test/dev use, not
+these packages being direct browser runtime dependencies. This is not a claim
+that vulnerable tooling cannot compromise a build or developer credentials.
+Serving a static built app differs from running `npm run dev`/Vite in production.
+The Python API/worker transport is not this npm Undici dependency.
+
+| Package / installed version / audit severity | Affected dependency path(s) | Production/build/development exposure |
+|---|---|---|
+| `shell-quote@1.9.0`, critical | root → `concurrently@10.0.5` → exact `shell-quote@1.9.0` | Development process-launch tool. Advisory GHSA-pqg4-j6r4-53mv concerns `quote()` line-terminator injection after a comment token. Installed concurrently calls `quote()` when expanding additional-argument placeholders. Current `npm run dev` uses fixed `npm:dev:api`/`npm:dev:web` commands without those placeholders; that specific exploit path is **not demonstrated**, not certified impossible under other CLI/programmatic use. No production/browser or CSS-build import found. |
+| `concurrently@10.0.5`, critical | root direct dev dependency; severity propagated from shell-quote | Same process-launch exposure, not an independent second command-injection primitive. Its internal shell-quote dependency is exact, so ordinary transitive semver refresh cannot replace it. |
+| `@vitest/mocker@5.0.2`, moderate | root → `vitest@5.0.2` → exact `@vitest/mocker@5.0.2` (testing-library also peers to installed Vitest) | Test/dev-server mock interception. GHSA-qxg6-89mg-rqv8 (unauthenticated manual mock registration) and GHSA-xp26-3454-mjgp (Windows backslash redirect-allowlist bypass). Installed source has WebSocket registration and redirect handling; project uses jsdom/run mode, no configured browser/UI test runner. No exploit test or exposed mock endpoint was started. |
+| `vitest@5.0.2`, moderate | root direct dev dependency → mocker | Same inherited test/server risk. Exact-version companion packages must move together; this is not an independent browser-runtime finding. |
+| `source-map-js@1.2.1`, high | root → `vite@8.3.0` → `postcss@8.5.28` → source-map-js; root → `jsdom@30.1.1` → `css-tree@3.2.1` → same deduped copy | Build/dev/test sourcemap parsing. GHSA-68fv-2mgg-jv7q concerns malicious indexed-section offsets causing event-loop DoS. PostCSS directly imports SourceMapConsumer/Generator. Untrusted CSS/source maps/dependencies matter even without a public server; no claim normal app inputs reach this parser at browser runtime. |
+| `undici@8.11.2`, high | root → `jsdom@30.1.1` → `undici@^8.10.2` | Test-environment networking/WebSocket/resource handling; installed jsdom uses Undici. Existing audit lists EventSource/encoding/renegotiation/WebSocket DoS, SRI bypass, redirect cache disclosure and TLS-option loss. Test setup only registers cleanup; it is **not a universal network-denial guard**. No production npm dependency path; native browser fetch and Node's bundled Undici are separate versioning boundaries, not fixed automatically by this package update. |
+| `vite@8.3.0`, high | root direct dev dependency; shared peer for plugin-react, Vitest and mocker | Build plus dev/preview server. Existing audit includes Windows launch-editor escaping/flag/existence issues, middleware cross-origin script execution, non-Windows fs.allow bypass and four-byte file disclosure. Local config fixes port 5173 and proxies `/api`; it does not explicitly set a host. API loopback binding does not patch Vite. No server was started and no exploit attempted. |
+
+No `.env`, npm credentials/configuration or provider data was inspected to assess
+these paths. Browser app runtime absence is a dependency/source finding, not a
+clean bill of health for the development workstation or an SBOM attestation.
+
+### Narrow npm remediation proposal — approval needed before any change
+
+Advisory-derived minimum fixed versions below come from the existing audit's
+affected ranges, not new online verification. Offline metadata probes had no
+cache; candidate publication, engines, peer dependencies, integrity and complete
+post-fix advisory coverage remain **unverified**. Do not claim a proposed lockfile
+is installable/clean until a separately authorized resolution and verification.
+
+| Change group | Proposed minimal change | Compatibility/risk checks |
+|---|---|---|
+| Process launcher | Prefer a patched **10.x** concurrently release whose declared shell-quote resolves to **≥1.11.0**, outside the reported vulnerable range `<1.11.0`. Exact parent patch not selected. If no suitable parent patch exists, ask separately about a scoped `concurrently → shell-quote@1.11.0` override; do not silently override its exact internal pin. | Windows quoting/argument expansion and child termination may differ. Preserve fixed existing scripts, single API/no reload and graceful idle shutdown. Do not test launcher by starting real services in this review. |
+| Test runner | Target **Vitest 5.0.3 + mocker 5.0.3** (first fixed floor indicated by both `<5.0.3` ranges), with compatible exact-version Vitest companion packages; not a mocker-only override. | Check runner/plugin-react/Vite peers, mock hoisting/isolation and jsdom behavior, all frontend tests and typecheck/build. No major runner migration or config relaxation. |
+| Build/dev server | Target **Vite 8.3.8**, the existing audit's suggested fixed candidate, retaining the 8.x line and React plugin unless a demonstrated peer conflict requires approval. | Existing plugin-react 6.1.1 peers to `vite:^8.0.0`; installed Vitest accepts Vite 8.x. Replacement manifests remain unverified. Check Rolldown/transforms, proxy/strict-port behavior, code splitting, browser routing and safe later server checks. |
+| Shared source maps | Refresh only the permitted **1.x** source-map-js resolution to **1.2.2 or a verified later fixed 1.x**, deduping both paths when compatible. Existing `^1.2.1` parent ranges permit 1.2.2. | CSS mapping, sourcemap ingestion and PostCSS/css-tree compatibility; avoid unrelated parent upgrades. Never hand-edit lock integrity or conceal multiple vulnerable copies. |
+| Test networking | Refresh only jsdom's compatible **8.x** Undici resolution to **8.12.2 or a verified later fixed 8.x**; existing `^8.10.2` permits that floor. | Fetch/redirect/headers, TLS options, cookies/resources and WebSocket mocks. Do not upgrade jsdom merely to force it. Existing Node 24.18.0 meets current jsdom/Undici engine ranges; check candidate ranges, not an assumed guarantee. |
+
+Approval packet should identify exact selected versions and a minimal
+`package.json`/`package-lock.json` diff. Prefer targeted resolver-generated
+lock changes; never broad `npm audit fix`, `--force`, blanket latest updates,
+manual integrity edits, React/router upgrades or Python dependency changes.
+Current ranges/latest declarations are not permission to refresh everything.
+If a small scoped override is required, explain its parent pin conflict and obtain
+explicit approval first.
+
+After separate approval only: verify advisory/publication/engine metadata, resolve
+the targeted changes in an isolated owned environment, inspect the complete
+transitive diff and run `npm ci`, dependency checks, all 598-current frontend
+tests (record the actual new count), TypeScript/build and targeted no-network
+quoting/mock/path/network negative regressions. Re-audit full and production
+dependency closures; no assurance of a clean future audit is prefilled. Any
+network-advisory lookup/install or later local service check needs the relevant
+permission. Live assessment approval remains a separate immediate-before-run gate.
+
+### Approval packet and retained blockers
+
+| Item | Current disposition | Approval requested before further action |
+|---|---|---|
+| Worker source reconciliation | Environment/test-source coherence defect; original full run has three failures; new trace confirms the same byte mismatch in the first demo; lower-overhead confirmation pending | Retain the three known blockers, or approve planning an exact inventoried test-only source workspace/closure. No production reader/hash or checkout normalization change. |
+| Harbor settlement | Reproducible full-suite timeout with passing isolated controls; exact triggering mechanism unresolved, not a proved credential/SDK semantic defect | Approve focused full-suite boundary/order diagnosis before selecting a fixture or runtime fix. No blanket timeout increase or test preload claimed as a fix. |
+| Frontend tooling advisories | Seven affected-package entries remain installed; build/dev/test exposure matters despite absence from production runtime closure | Approve a metadata-verified targeted npm version/lock change plan, then separately approve its exact diff. Parent shell-quote override conflict must be explicitly resolved, not assumed. |
+| Skipped prerequisites | One host capability and three missing historical/acceptance prerequisites, all explicitly not demonstrated | Leave skips documented unless the human supplies the exact evidence or separately approves a capable environment/fresh owned acceptance run. No replacement history. |
+
+No fix or risk acceptance is selected on the user's behalf. Existing registrations,
+credentials, historical captures and concurrent work remain intact. Service startup
+and the single live assessment remain blocked; no inference permission is requested
+prematurely by this diagnostic review.

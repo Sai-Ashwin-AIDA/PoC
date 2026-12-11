@@ -1,0 +1,12 @@
+{
+  "service": "UNIVERSAL_DEMO_API",
+  "status": "START_REQUESTED_NOT_READINESS_PROOF",
+  "pid": 26804,
+  "creation_identity": "windows:134405087715660437",
+  "executable": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\apps\\api\\.venv\\Scripts\\python.exe",
+  "data_root": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\apps\\api\\data",
+  "listen": "127.0.0.1:8000",
+  "allowed_destinations": [
+    "http://127.0.0.1:7310"
+  ]
+}

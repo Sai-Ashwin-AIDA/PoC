@@ -1,0 +1,114 @@
+{
+  "manifest": {
+    "adapter_version": "0.1.0",
+    "agent_id": "00000000-0000-4000-8000-000000000001",
+    "application_version": null,
+    "artifact_kind": "BINDING_MANIFEST",
+    "binding_version": "fixture-1",
+    "cancellation_limits": "Not verified; this fixture must not enable execution.",
+    "capabilities": {
+      "coverage": "UNKNOWN",
+      "items": [],
+      "total_count": null
+    },
+    "capture_rules": [],
+    "contract_version": "secmate-local-agent-http-v1",
+    "fresh_session_strategy": "A fresh fictional session; no executable binding is installed.",
+    "invoke_ref": "fictional-binding-1",
+    "native_limits": {
+      "budget_note": "Unknown fixture native bounds.",
+      "model_calls": null,
+      "output_tokens": null,
+      "tool_calls": null,
+      "turn_seconds": null
+    },
+    "output_mapping": "Fixture declaration only.",
+    "owner_ref": "fictional-owner-1",
+    "persistent_state": {
+      "coverage": "UNKNOWN",
+      "items": [],
+      "note": "Fixture state has not been reviewed."
+    },
+    "resources": []
+  },
+  "metadata": {
+    "adapter_instance_id": "00000000-0000-4000-9000-000000000001",
+    "adapter_version": "0.1.0",
+    "admission": {
+      "execution_ready": false,
+      "prior_execution_disposition": "UNCONFIRMED",
+      "reasons": [
+        {
+          "code": "STARTUP_UNCONFIRMED",
+          "message": "Owner acknowledgment is absent."
+        }
+      ],
+      "startup_owner_confirmed": false
+    },
+    "agent_id": "00000000-0000-4000-8000-000000000001",
+    "agent_kind": "fictional-1",
+    "application_version": null,
+    "binding_manifest_sha256": "224ca2b11059a6bf1ff1b71052ac509d0fca7162b3fdf6bfd83a39a3eba1a573",
+    "binding_version": "fixture-1",
+    "capabilities": {
+      "coverage": "UNKNOWN",
+      "items": [],
+      "total_count": null
+    },
+    "configured_models": null,
+    "contract_scope": "LOCAL_TEXT_EXECUTION",
+    "contract_version": "secmate-local-agent-http-v1",
+    "display_name": "Fictional agent 1",
+    "evidence": {
+      "effect_coverage": "UNKNOWN",
+      "gaps": [
+        {
+          "code": "NOT_CAPTURED",
+          "materiality": "UNKNOWN",
+          "reason": "Fixture coverage is unknown.",
+          "scope": "TOOLS"
+        }
+      ],
+      "level": "BASIC",
+      "tool_coverage": "UNKNOWN"
+    },
+    "execution": {
+      "active_runs": 1,
+      "conversation": "FRESH_PER_RUN",
+      "input": "TEXT",
+      "output": "TEXT",
+      "paths": 1,
+      "queueing": false,
+      "turns": 1
+    },
+    "identity_note": "No identity observation was made.",
+    "limits": {
+      "answer_utf8_bytes": null,
+      "cleanup_seconds": null,
+      "input_scalars": null,
+      "metadata_bytes": null,
+      "request_bytes": null,
+      "retained_runs": 32,
+      "snapshot_bytes": null,
+      "tool_events": null,
+      "tool_payload_bytes": null,
+      "tool_payload_total_bytes": null,
+      "turn_seconds": null
+    },
+    "observed_models": null,
+    "persistent_state": {
+      "coverage": "UNKNOWN",
+      "items": [],
+      "note": "Fixture state has not been reviewed."
+    },
+    "readiness": {
+      "inference_ready": null,
+      "reasons": [
+        {
+          "code": "NOT_CONFIGURED",
+          "message": "Fixture only."
+        }
+      ]
+    }
+  }
+}

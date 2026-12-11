@@ -3,10 +3,12 @@ import { dashboardService } from "./dashboardService";
 import type { Notification } from "./notificationService";
 import { applyNotificationReadState, notificationReadKey, notificationPersistenceError, clearNotificationHistory, notificationClearedKey, NOTIFICATION_HISTORY_CHANGED } from "./notificationService";
 import { platformService } from "./platformService";
+import { formatDisplayTimestamp, useDisplayTimeZone } from "./displayTimeZone";
 
 type State = { user: string; notifications: Notification[]; loading: boolean; error: string };
 
 export function useNotifications(user: string, navigationKey: string, open: boolean) {
+  useDisplayTimeZone();
   const [state, setState] = useState<State>(() => ({ user, notifications: [], loading: true, error: "" }));
   const refreshRef = useRef<() => void>(() => {});
   const triggers = useRef({ navigationKey, open });
@@ -89,7 +91,9 @@ export function useNotifications(user: string, navigationKey: string, open: bool
     if (navigationKey !== previous.navigationKey || (open && !previous.open)) refresh();
   }, [navigationKey, open, refresh]);
 
-  const notifications = state.user === user ? state.notifications : [];
+  const notifications = state.user === user ? state.notifications.map(item => ({
+    ...item, occurredAt: item.timestamp ? formatDisplayTimestamp(item.timestamp) : item.occurredAt,
+  })) : [];
   const markRead = (id: string) => {
     dashboardService.markNotificationRead(user, id);
     setState((current) => current.user === user ? { ...current, notifications: applyNotificationReadState(user, current.notifications), error: notificationPersistenceError(user) || current.error } : current);

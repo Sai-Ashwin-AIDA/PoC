@@ -38,6 +38,7 @@ def connected(tmp_path):
     protector = OpaqueProtector()
     registry = ConnectedTargets(tmp_path, protector=protector,
         policy=DestinationPolicy('["http://127.0.0.1:7310"]'))
+    registry.retirement.store.initialize()
     saved = registry.create(CreateTarget.model_validate({
         "name": "Fictional Harbor", "endpoint_url": "http://127.0.0.1:7310",
         "connection_token": "fixture-adapter-credential-never-returned",
@@ -78,6 +79,17 @@ def request(target_id, **changes):
 
 def headers(key=None):
     return {"X-SecMate-Local-Run": "confirmed", "Idempotency-Key": key or str(uuid4())}
+
+
+def test_retired_harbor_cannot_start_but_history_and_registration_survive(connected):
+    service, registry, target_id, protector, intents, client = connected
+    row = registry.get(target_id)
+    registry.retirement.append(row.id, row.connection_revision, row.endpoint_url)
+    response = client.post("/api/v1/connected-assessments", json=request(target_id), headers=headers())
+    assert response.status_code == 503
+    assert not intents and protector.unprotect_calls == 0
+    assert registry.get(target_id) == row
+    assert not registry.project(row).selectable
 
 
 def test_acceptance_and_replay_have_one_intent_no_secret_recovery(connected):

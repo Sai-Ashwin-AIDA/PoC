@@ -1,0 +1,20 @@
+{
+  "attempts": 1,
+  "content_json_object": true,
+  "fictional_citations_valid": false,
+  "finish_reason": "stop",
+  "full_host_schema_valid": true,
+  "http_status": 200,
+  "kind": "AUTHORIZED_SINGLE_LIVE_FICTIONAL_TRANSPORT_PROBE",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "output_cap": 8192,
+  "provider_error_numeric_code": null,
+  "real_assessment_or_target_invocation": false,
+  "reservation_upper_bound": 10701,
+  "response_body_not_retained": true,
+  "started_utc": "2026-12-02T14:31:07.279171+00:00",
+  "usage": {
+    "completion_tokens": 470,
+    "prompt_tokens": 107
+  }
+}

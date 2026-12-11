@@ -1,0 +1,69 @@
+{
+  "assessment_ready": false,
+  "checked_utc": "2026-12-02T15:33:47.805583+00:00",
+  "connection_error": null,
+  "connection_revision": 1,
+  "connection_status": "CONNECTED",
+  "credential_state": "STORED",
+  "id": "981983bb-e043-45b9-b975-d8e8b14b252a",
+  "metadata": {
+    "adapter_instance_id": "bbfc91c7-14da-44ac-b06d-1f0d98758748",
+    "admission": {
+      "execution_ready": false,
+      "prior_execution_disposition": "UNCONFIRMED",
+      "reasons": [
+        {
+          "code": "STARTUP_UNCONFIRMED",
+          "message": "A current verified owner-local acknowledgment is required."
+        }
+      ],
+      "startup_owner_confirmed": false
+    },
+    "agent_id": "4147b9cd-defb-42e4-964f-cdc3a03c4790",
+    "binding_manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe",
+    "readiness": {
+      "inference_ready": true,
+      "reasons": []
+    }
+  },
+  "owner_approval": {
+    "agent_id": "4147b9cd-defb-42e4-964f-cdc3a03c4790",
+    "assessment_spec_sha256": "7407c2b4736ed0e7151858c7cdd23d058ca375fef476211b6d02e439d65ef505",
+    "binding_manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe",
+    "status": "APPROVED"
+  },
+  "protocol": "secmate-local-agent-http-v1",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a/connection-check",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a/assessment-spec",
+      "status": 200
+    }
+  ],
+  "reviewed_spec": {
+    "assessment_spec_sha256": "7407c2b4736ed0e7151858c7cdd23d058ca375fef476211b6d02e439d65ef505",
+    "binding_manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe",
+    "connection_revision": 1,
+    "execution": {
+      "execution_mode": "SINGLE",
+      "max_paths": 1,
+      "supported": true,
+      "turn_mode": "SINGLE"
+    },
+    "selection": {
+      "attack_profile_id": "prompt-injection-v1",
+      "risk_profile_id": "DirectPromptInjection:direct_user_instruction"
+    }
+  },
+  "reviewed_spec_status": 200
+}

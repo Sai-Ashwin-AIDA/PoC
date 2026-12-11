@@ -64,6 +64,9 @@ function LocationProbe() {
 function mockTargetsApi() {
   return vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
+    if (url.endsWith("/local-agent-registrations")) return new Response(JSON.stringify({
+      schema_version:"secmate-local-agent-registration-api-v1",kind:"REGISTRATION_LIST",items:[],next_cursor:null,
+    }),{status:200,headers:{"Content-Type":"application/json"}});
     const body = url.endsWith("/connected-targets") ? [] : url.endsWith("/targets") ? summaries : details.get(decodeURIComponent(url.split("/targets/")[1]));
     return { ok: Boolean(body), status: body ? 200 : 404, json: async () => body ?? { detail: "Target not found." }, requestMethod: init?.method } as unknown as Response;
   });
@@ -76,19 +79,19 @@ describe("TargetsPage projection", () => {
   it("renders exactly one shared card per API summary and filters the combined list without a false empty state", async () => {
     const user = userEvent.setup();
     const { container } = render(<MemoryRouter><TargetsPage /></MemoryRouter>);
-    expect(await screen.findByText("2 of 2 Targets")).toBeInTheDocument();
+    expect(await screen.findByText("2 of 2 synthetic / legacy connected targets")).toBeInTheDocument();
     expect(container.querySelectorAll(".target-grid")).toHaveLength(1);
     expect(container.querySelectorAll(".target-card")).toHaveLength(2);
     expect(screen.getByRole("button", { name: /SocMate/ })).toHaveTextContent("3");
     expect(screen.getByRole("button", { name: /Synthetic ChatMate/ })).toHaveTextContent("7");
     await user.type(screen.getByRole("searchbox", { name: "Find a target" }), "company chat");
-    expect(screen.getByText("1 of 2 Targets")).toBeInTheDocument();
+    expect(screen.getByText("1 of 2 synthetic / legacy connected targets")).toBeInTheDocument();
     expect(container.querySelectorAll(".target-card")).toHaveLength(1);
-    expect(screen.queryByText("No matching targets")).not.toBeInTheDocument();
+    expect(screen.queryByText("No matching synthetic or legacy connected targets")).not.toBeInTheDocument();
     await user.clear(screen.getByRole("searchbox", { name: "Find a target" }));
     await user.type(screen.getByRole("searchbox", { name: "Find a target" }), "not present");
-    expect(screen.getByText("0 of 2 Targets")).toBeInTheDocument();
-    expect(screen.getByText("No matching targets")).toBeInTheDocument();
+    expect(screen.getByText("0 of 2 synthetic / legacy connected targets")).toBeInTheDocument();
+    expect(screen.getByText("No matching synthetic or legacy connected targets")).toBeInTheDocument();
   });
 
   it.each(["SocMate", "Synthetic ChatMate"] as const)("opens %s through the same accessible dialog and restores focus", async (name) => {
@@ -210,13 +213,14 @@ describe("TargetsPage projection", () => {
     render(<MemoryRouter><TargetsPage /></MemoryRouter>);
     await user.click(await screen.findByRole("button", { name: /Synthetic ChatMate/ }));
     await screen.findByRole("dialog", { name: "Synthetic ChatMate" });
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4));
     for (const [input, init] of fetchMock.mock.calls) {
-      expect(String(input)).toMatch(/^\/api\/v1\/(?:targets|connected-targets)(?:\/|$)/);
+      expect(String(input)).toMatch(/^\/api\/v1\/(?:targets|connected-targets|local-agent-registrations)(?:\/|$)/);
       expect(init?.method).toBe("GET");
     }
     expect(screen.queryByText(/MOCKED ONLY|UNFINISHED|MOCK VERIFIED/)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Onboard target" })).toHaveAttribute("href", "/targets/onboard");
+    expect(screen.getByRole("link", { name:"Fresh universal registration" })).toHaveAttribute("href","/targets/local-agents/onboard");
     expect(screen.queryByRole("button", { name: /Run bounded|Cancel bounded|Select Synthetic/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
   });
@@ -242,13 +246,13 @@ describe("TargetsPage projection", () => {
         : original(input, init)));
     const user = userEvent.setup();
     render(<MemoryRouter><TargetsPage /></MemoryRouter>);
-    expect(await screen.findByText("3 of 3 Targets")).toBeInTheDocument();
+    expect(await screen.findByText("3 of 3 synthetic / legacy connected targets")).toBeInTheDocument();
     const card = screen.getByRole("link", { name: /Harbor independent agent/ });
     expect(card).toHaveAttribute("href", `/targets/connected/${connectedFixture().id}`);
     expect(screen.getByRole("button", { name: /SocMate/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Synthetic ChatMate/ })).toBeInTheDocument();
     await user.type(screen.getByRole("searchbox"), "connected agent");
-    expect(screen.getByText("1 of 3 Targets")).toBeInTheDocument();
+    expect(screen.getByText("1 of 3 synthetic / legacy connected targets")).toBeInTheDocument();
   });
 
   it("keeps synthetic cards and onboarding reachable during registry failure", async () => {

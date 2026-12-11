@@ -1,0 +1,14 @@
+{
+  "browser_exit_code": 0,
+  "url": "http://127.0.0.1:5173/assessments/local-agents/e6dd90e0-a04d-4787-8e5f-f263fdfad543",
+  "expected_heading_present": false,
+  "exact_generated_input_present": false,
+  "exact_native_answer_present": false,
+  "evidence_verification_error_absent": true,
+  "independent_judgment_visible": false,
+  "screenshot_created": true,
+  "dom_sha256": "5c4ac7f4fd68a32628502b5612468237f53413905b1927cdd2f93c410a961213",
+  "screenshot_sha256": "fd882ba59a3bcb56110ec2c738cb5e01e4008f3aed693b0d8ceec178ef652df1",
+  "network_policy": "Fixed loopback UI/API; non-loopback proxy to local closed port; no reused browser profile.",
+  "inference_requests_by_test": 0
+}

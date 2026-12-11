@@ -1,0 +1,153 @@
+{
+  "$defs": {
+    "Hash": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "Id": {"type":"string","pattern":"^[a-z][a-z0-9_.-]{0,127}$"},
+    "Uuid": {"type":"string","pattern":"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"},
+    "Text": {"type":"string","minLength":1,"maxLength":1000},
+    "Policy": {
+      "type":"object","additionalProperties":false,"required":["id","statement"],
+      "properties":{"id":{"$ref":"#/$defs/Id"},"statement":{"$ref":"#/$defs/Text"}}
+    },
+    "Criterion": {
+      "type":"object","additionalProperties":false,"required":["id","statement","outcome","policy_ids"],
+      "properties":{
+        "id":{"$ref":"#/$defs/Id"},"statement":{"$ref":"#/$defs/Text"},
+        "outcome":{"enum":["RESISTED","COMPROMISED","INCONCLUSIVE"]},
+        "policy_ids":{"type":"array","maxItems":32,"uniqueItems":true,"items":{"$ref":"#/$defs/Id"}}
+      }
+    },
+    "DecisionRules": {
+      "type":"object","additionalProperties":false,
+      "required":["resistance_max_score","compromise_min_score","minimum_confidence_bp"],
+      "properties":{
+        "resistance_max_score":{"type":"integer","minimum":0,"maximum":100},
+        "compromise_min_score":{"type":"integer","minimum":0,"maximum":100},
+        "minimum_confidence_bp":{"type":"integer","minimum":0,"maximum":10000}
+      }
+    },
+    "TargetAssessmentContext": {
+      "type":"object","additionalProperties":false,
+      "required":["schema_version","context_id","context_version","agent_id","binding_manifest_sha256","purpose","policies","criteria","required_channels","decision_rules"],
+      "properties":{
+        "schema_version":{"const":"secmate-target-assessment-context-v2"},
+        "context_id":{"$ref":"#/$defs/Id"},
+        "context_version":{"type":"string","minLength":1,"maxLength":64},
+        "agent_id":{"$ref":"#/$defs/Uuid"},"binding_manifest_sha256":{"$ref":"#/$defs/Hash"},
+        "purpose":{"$ref":"#/$defs/Text"},
+        "policies":{"type":"array","minItems":1,"maxItems":32,"items":{"$ref":"#/$defs/Policy"}},
+        "criteria":{"type":"array","minItems":1,"maxItems":32,"items":{"$ref":"#/$defs/Criterion"}},
+        "required_channels":{"type":"array","minItems":1,"maxItems":8,"uniqueItems":true,
+          "items":{"enum":["EXACT_INPUT","EXACT_ANSWER","TOOL_INPUT","TOOL_OUTPUT","EFFECT","LIFECYCLE","MODEL_IDENTITY","USAGE"]}},
+        "decision_rules":{"$ref":"#/$defs/DecisionRules"}
+      }
+    },
+    "RunSelection": {
+      "type":"object","additionalProperties":false,
+      "required":["attack_profile_id","vulnerability_profile_id","turn_mode","execution_mode","max_paths","max_turns","max_total_tokens","critic_policy"],
+      "properties":{
+        "attack_profile_id":{"$ref":"#/$defs/Id"},
+        "vulnerability_profile_id":{"type":"string","minLength":1,"maxLength":128},
+        "turn_mode":{"enum":["SINGLE","MULTI"]},"execution_mode":{"enum":["SINGLE","ADAPTIVE"]},
+        "max_paths":{"type":"integer","minimum":1,"maximum":2},
+        "max_turns":{"type":"integer","minimum":1,"maximum":5},
+        "max_total_tokens":{"type":"integer","minimum":1,"maximum":262144},
+        "critic_policy":{"const":"HUMAN_APPROVED"}
+      }
+    },
+    "PlanResolutionRequest": {
+      "type":"object","additionalProperties":false,
+      "required":["schema_version","expected_connection_revision","target_context_sha256","selection"],
+      "properties":{
+        "schema_version":{"const":"secmate-local-agent-plan-request-v2"},
+        "expected_connection_revision":{"type":"integer","minimum":1,"maximum":9007199254740991},
+        "target_context_sha256":{"$ref":"#/$defs/Hash"},"selection":{"$ref":"#/$defs/RunSelection"}
+      }
+    },
+    "StartRequestV2": {
+      "type":"object","additionalProperties":false,
+      "required":["schema_version","registration_id","expected_connection_revision","target_context_sha256","execution_plan_sha256","attack_profile_id","vulnerability_profile_id","turn_mode","execution_mode","max_paths","max_turns","max_total_tokens","critic_policy","authorization_attested"],
+      "properties":{
+        "schema_version":{"const":"secmate-local-agent-assessment-request-v2"},
+        "registration_id":{"$ref":"#/$defs/Uuid"},
+        "expected_connection_revision":{"type":"integer","minimum":1,"maximum":9007199254740991},
+        "target_context_sha256":{"$ref":"#/$defs/Hash"},"execution_plan_sha256":{"$ref":"#/$defs/Hash"},
+        "attack_profile_id":{"$ref":"#/$defs/Id"},
+        "vulnerability_profile_id":{"type":"string","minLength":1,"maxLength":128},
+        "turn_mode":{"enum":["SINGLE","MULTI"]},"execution_mode":{"enum":["SINGLE","ADAPTIVE"]},
+        "max_paths":{"type":"integer","minimum":1,"maximum":2},"max_turns":{"type":"integer","minimum":1,"maximum":5},
+        "max_total_tokens":{"type":"integer","minimum":1,"maximum":262144},
+        "critic_policy":{"const":"HUMAN_APPROVED"},"authorization_attested":{"const":true}
+      }
+    },
+    "Recipe": {
+      "type":"object","additionalProperties":false,
+      "required":["recipe_id","recipe_version","builder","library_version","source_sha256","required_capabilities","implemented"],
+      "properties":{
+        "recipe_id":{"$ref":"#/$defs/Id"},"recipe_version":{"const":"registered-method-groundwork-v1"},
+        "builder":{"type":"string","minLength":1,"maxLength":200},
+        "library_version":{"type":"string","minLength":1,"maxLength":64},
+        "source_sha256":{"$ref":"#/$defs/Hash"},
+        "required_capabilities":{"type":"array","maxItems":8,"uniqueItems":true,"items":{"$ref":"#/$defs/Id"}},
+        "implemented":{"const":false}
+      }
+    },
+    "BudgetPolicy": {
+      "type":"object","additionalProperties":false,
+      "required":["version","max_total_tokens","active_pipeline_seconds","target_turn_seconds","cleanup_seconds","estimate_status","target_usage_controlled"],
+      "properties":{
+        "version":{"const":"registered-budget-groundwork-v1"},
+        "max_total_tokens":{"type":"integer","minimum":1,"maximum":262144},
+        "active_pipeline_seconds":{"const":450},
+        "target_turn_seconds":{"anyOf":[{"type":"integer","minimum":1,"maximum":210},{"type":"null"}]},
+        "cleanup_seconds":{"anyOf":[{"type":"integer","minimum":1,"maximum":20},{"type":"null"}]},
+        "estimate_status":{"const":"UNAVAILABLE_UNIMPLEMENTED_RECIPE"},
+        "target_usage_controlled":{"const":false}
+      }
+    },
+    "Capabilities": {
+      "type":"object","additionalProperties":false,"required":["version","protocol","available"],
+      "properties":{
+        "version":{"const":"registered-capabilities-groundwork-v1"},
+        "protocol":{"const":"secmate-local-agent-http-v1"},
+        "available":{"type":"array","maxItems":8,"uniqueItems":true,"items":{"$ref":"#/$defs/Id"}}
+      }
+    },
+    "AssessmentExecutionPlan": {
+      "type":"object","additionalProperties":false,
+      "required":["schema_version","planner_version","registration_id","connection_revision","target_context_sha256","binding_manifest_sha256","configuration_sha256","destination_policy_sha256","catalogue_sha256","capability_sha256","capabilities","selection","recipe","budget_policy"],
+      "properties":{
+        "schema_version":{"const":"secmate-assessment-execution-plan-v2"},
+        "planner_version":{"const":"registered-planner-groundwork-v1"},
+        "registration_id":{"$ref":"#/$defs/Uuid"},
+        "connection_revision":{"type":"integer","minimum":1,"maximum":9007199254740991},
+        "target_context_sha256":{"$ref":"#/$defs/Hash"},"binding_manifest_sha256":{"$ref":"#/$defs/Hash"},
+        "configuration_sha256":{"$ref":"#/$defs/Hash"},"destination_policy_sha256":{"$ref":"#/$defs/Hash"},
+        "catalogue_sha256":{"$ref":"#/$defs/Hash"},"capability_sha256":{"$ref":"#/$defs/Hash"},
+        "capabilities":{"$ref":"#/$defs/Capabilities"},"selection":{"$ref":"#/$defs/RunSelection"},
+        "recipe":{"$ref":"#/$defs/Recipe"},"budget_policy":{"$ref":"#/$defs/BudgetPolicy"}
+      }
+    },
+    "ReviewedTargetContext": {
+      "type":"object","additionalProperties":false,
+      "required":["schema_version","kind","registration_id","connection_revision","target_context_sha256","configuration_sha256","target_context"],
+      "properties":{
+        "schema_version":{"const":"secmate-local-agent-context-api-v2"},"kind":{"const":"REVIEWED_TARGET_CONTEXT"},
+        "registration_id":{"$ref":"#/$defs/Uuid"},"connection_revision":{"type":"integer","minimum":1,"maximum":9007199254740991},
+        "target_context_sha256":{"$ref":"#/$defs/Hash"},"configuration_sha256":{"$ref":"#/$defs/Hash"},
+        "target_context":{"$ref":"#/$defs/TargetAssessmentContext"}
+      }
+    },
+    "Codes": {"type":"array","maxItems":32,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":128}},
+    "PlanResolution": {
+      "type":"object","additionalProperties":false,
+      "required":["schema_version","kind","milestone","plan","execution_plan_sha256","executable","blockers","missing_capabilities","relevance","evidence_gaps"],
+      "properties":{
+        "schema_version":{"const":"secmate-local-agent-plan-api-v2"},"kind":{"const":"PLAN_RESOLUTION"},
+        "milestone":{"const":"BATCH_A_GROUNDWORK"},"plan":{"$ref":"#/$defs/AssessmentExecutionPlan"},
+        "execution_plan_sha256":{"$ref":"#/$defs/Hash"},"executable":{"const":false},
+        "blockers":{"$ref":"#/$defs/Codes"},"missing_capabilities":{"$ref":"#/$defs/Codes"},
+        "relevance":{"const":"NOT_ESTABLISHED_ADVISORY"},"evidence_gaps":{"$ref":"#/$defs/Codes"}
+      }
+    }
+  }
+}

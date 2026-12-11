@@ -22,6 +22,8 @@ from uuid import UUID
 _inputs = {}
 _connected_intent = None
 _connected_target_run = None
+_registered_v2_private = None
+_registered_v2_frozen = None
 
 
 def read_frozen(path):
@@ -71,6 +73,7 @@ def job():
 
 
 def require_permission(operation="PROVIDER", remote_run_id=None):
+    global _registered_v2_frozen
     if "SECMATE_JOB_ID" not in os.environ:
         return
     value = job()
@@ -84,29 +87,73 @@ def require_permission(operation="PROVIDER", remote_run_id=None):
     )
     if base_invalid:
         raise RuntimeError("Durable worker authorization expired or was revoked")
-    if value.get("kind") not in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+    if value.get("kind") == "REGISTERED_V2_PATH":
+        if operation not in {"PROVIDER", "WATCHDOG", "CAPTURE", "CAPTURE_SEAL",
+                             "TARGET_METADATA", "TARGET_SUBMIT", "TARGET_CANCEL", "TARGET_POLL"}:
+            raise RuntimeError("Registered v2 operation is not authorized")
+        connection = sqlite3.connect(Path(os.environ["SECMATE_JOB_DB"]).as_uri() + "?mode=ro",
+                                     uri=True, timeout=5)
+        try:
+            verified_key = (value["job_id"], value["token"], value.get("v2_frozen_sha256"))
+            payload_column = "frozen_json" if _registered_v2_frozen is None else "NULL"
+            row = connection.execute(
+                "SELECT state,deadline,cancelled," + payload_column + ",frozen_sha256 FROM local_agent_v2_holds "
+                "WHERE campaign_id=? AND fence=?",
+                (value.get("v2_campaign_id"), value.get("v2_fence"))).fetchone()
+        finally:
+            connection.close()
+        if (row is None or row[0] != "ACTIVE" or row[2] or value["cancel_requested"] or
+                not 0 < row[1] - time.perf_counter() <= 450 or
+                row[1] != value.get("pipeline_deadline_perf_counter") or
+                row[4] != value.get("v2_frozen_sha256")):
+            raise RuntimeError("Registered v2 global owner is revoked, changed or UNKNOWN")
+        if _registered_v2_frozen is None:
+            if hashlib.sha256(row[3].encode("ascii")).hexdigest() != row[4]:
+                raise RuntimeError("Registered v2 frozen owner payload changed")
+            original = json.loads(row[3])
+            _registered_v2_frozen = (verified_key, original["started_perf_counter"] + original["active_window_seconds"])
+        if _registered_v2_frozen[0] != verified_key or time.perf_counter() >= _registered_v2_frozen[1]:
+            raise RuntimeError("Registered v2 original active window expired or changed")
+        if operation not in {"WATCHDOG", "CAPTURE"} and _registered_v2_private is None:
+            raise RuntimeError("Registered v2 private handoff is not authorized")
+        return
+    if value.get("kind") not in {"CONNECTED_TARGET", "CONNECTED_JUDGE", "LOCAL_AGENT_TARGET", "LOCAL_AGENT_JUDGE"}:
         if value["cancel_requested"]:
             raise RuntimeError("Durable worker authorization expired or was revoked")
         return
     pipeline = value.get("pipeline_deadline_perf_counter", 0) - time.perf_counter()
-    if not math.isfinite(pipeline) or not 0 < pipeline <= 480:
+    ceiling = 450 if value["kind"].startswith("LOCAL_AGENT_") else 480
+    if not math.isfinite(pipeline) or not 0 < pipeline <= ceiling:
         raise RuntimeError("Connected pipeline authorization expired")
     allowed = {"PROVIDER", "WATCHDOG", "CAPTURE", "CAPTURE_SEAL"}
-    if value["kind"] == "CONNECTED_TARGET":
+    if value["kind"] in {"CONNECTED_TARGET", "LOCAL_AGENT_TARGET"}:
         allowed |= {"TARGET_METADATA", "TARGET_SUBMIT", "TARGET_CANCEL", "TARGET_POLL"}
     if operation not in allowed:
         raise RuntimeError("Connected operation is not authorized")
     if value["cancel_requested"]:
         cleanup = value.get("cleanup_deadline_perf_counter", 0) - time.perf_counter()
         if (
-            value["kind"] != "CONNECTED_TARGET" or not math.isfinite(cleanup) or not 0 < cleanup <= 20
+            value["kind"] not in {"CONNECTED_TARGET", "LOCAL_AGENT_TARGET"} or not math.isfinite(cleanup) or not 0 < cleanup <= 20
             or operation not in {"WATCHDOG", "CAPTURE", "CAPTURE_SEAL", "TARGET_CANCEL", "TARGET_POLL"}
         ):
             raise RuntimeError("Connected cleanup authorization expired or operation denied")
-    if operation in {"TARGET_CANCEL", "TARGET_POLL"} and (
-        _connected_target_run is None or remote_run_id != _connected_target_run
-    ):
+    owned = _local_target_run if value["kind"].startswith("LOCAL_AGENT_") else _connected_target_run
+    if operation in {"TARGET_CANCEL", "TARGET_POLL"} and (owned is None or remote_run_id != owned):
         raise RuntimeError("Connected cleanup requires the exact owned target run")
+
+
+def bind_registered_v2_private(binding):
+    """One-shot own-code binding, after bounded frame validation/DPAPI recovery."""
+    global _registered_v2_private
+    require_permission("WATCHDOG")
+    value = job()
+    expected = {key: value[key] for key in (
+        "job_id", "token", "worker_pid", "worker_identity", "v2_campaign_id", "v2_fence")}
+    expected["frozen_sha256"] = value["v2_frozen_sha256"]
+    if (value["kind"] != "REGISTERED_V2_PATH" or _registered_v2_private is not None or
+            any(binding.get(key) != item for key, item in expected.items())):
+        raise RuntimeError("Registered v2 private handoff binding changed or was replayed")
+    _registered_v2_private = dict(binding)
 
 
 def bind_connected_submission(adapter_instance_id, submission_id, request_sha256):
@@ -148,6 +195,41 @@ def bind_connected_target_receipt(receipt):
     _connected_target_run = receipt["run_id"]
 
 
+_local_intent = None
+_local_target_run = None
+
+
+def bind_local_submission(agent_id, adapter_instance_id, submission_id, input_sha256):
+    global _local_intent
+    require_permission("TARGET_SUBMIT")
+    value = job()
+    public = [json.loads(data) for data in _inputs.values()
+              if json.loads(data).get("schema_version") == "secmate-local-agent-stage-input-v1"]
+    if value["kind"] != "LOCAL_AGENT_TARGET" or _local_intent is not None or len(public) != 1:
+        raise RuntimeError("Universal submission binding unavailable")
+    frozen = public[0]
+    if (frozen["assessment_id"] != value["run_id"] or frozen["submission_id"] != submission_id
+        or frozen["manifest"]["agent_id"] != agent_id):
+        raise RuntimeError("Universal submission identity mismatch")
+    for identifier in (agent_id, adapter_instance_id, submission_id):
+        if str(UUID(identifier)) != identifier:
+            raise RuntimeError("Invalid universal identity")
+    if type(input_sha256) is not str or len(input_sha256)!=64 or any(c not in "0123456789abcdef" for c in input_sha256):
+        raise RuntimeError("Invalid universal input hash")
+    _local_intent = dict(agent_id=agent_id,adapter_instance_id=adapter_instance_id,
+                         submission_id=submission_id,input_sha256=input_sha256)
+
+
+def bind_local_target_receipt(receipt):
+    global _local_target_run
+    require_permission("CAPTURE")
+    if (job()["kind"] != "LOCAL_AGENT_TARGET" or _local_intent is None or _local_target_run is not None
+        or type(receipt) is not dict or any(receipt.get(k)!=v for k,v in _local_intent.items())
+        or str(UUID(receipt["run_id"])) != receipt["run_id"]):
+        raise RuntimeError("Universal receipt binding mismatch")
+    _local_target_run = receipt["run_id"]
+
+
 def progress_identity():
     """Bind advisory progress to the authorized ledger attempt, not a path name."""
     require_permission("CAPTURE")
@@ -173,6 +255,7 @@ def seal_completion(marker):
     """Trusted worker may seal its own completion, never release the slot or
     update a run. The digest is durable before the optional marker projection.
     """
+    require_permission("CAPTURE_SEAL")
     connection = sqlite3.connect(os.environ["SECMATE_JOB_DB"], timeout=5)
     try:
         connection.execute("BEGIN IMMEDIATE")
@@ -181,16 +264,17 @@ def seal_completion(marker):
         if row is None:
             raise RuntimeError("Stale completion cannot be sealed")
         value = json.loads(row[0])
-        connected_cleanup = value.get("kind") == "CONNECTED_TARGET" and value["cancel_requested"]
+        connected_cleanup = value.get("kind") in {"CONNECTED_TARGET", "LOCAL_AGENT_TARGET"} and value["cancel_requested"]
+        ceiling = 450 if value.get("kind", "").startswith("LOCAL_AGENT_") else 480
         now = time.perf_counter()
         cleanup_valid = (
             connected_cleanup
             and 0 < value.get("cleanup_deadline_perf_counter", 0) - now <= 20
-            and 0 < value.get("pipeline_deadline_perf_counter", 0) - now <= 480
+            and 0 < value.get("pipeline_deadline_perf_counter", 0) - now <= ceiling
             and value.get("worker_pid") == os.getpid() and value.get("worker_identity") == identity()
         )
-        if value.get("kind") in {"CONNECTED_TARGET", "CONNECTED_JUDGE"} and (
-            not 0 < value.get("pipeline_deadline_perf_counter", 0) - now <= 480
+        if value.get("kind") in {"CONNECTED_TARGET", "CONNECTED_JUDGE", "LOCAL_AGENT_TARGET", "LOCAL_AGENT_JUDGE"} and (
+            not 0 < value.get("pipeline_deadline_perf_counter", 0) - now <= ceiling
             or not 0 <= value.get("lease_monotonic_until", 0) - now <= 60
             or value.get("worker_pid") != os.getpid() or value.get("worker_identity") != identity()
         ):
@@ -238,7 +322,7 @@ def main():
         if value["cancel_requested"] or value["state"] in {"RECONCILING", "UNCERTAIN", "ABORTED", "CANCELLED"}:
             raise SystemExit("Worker authorization cancelled")
         if value["state"] == "RUNNING" and value["authorized"]:
-            require_permission()
+            require_permission("WATCHDOG")
             break
         if time.monotonic() >= deadline:
             raise SystemExit("Worker gate timed out")
@@ -289,7 +373,8 @@ def main():
              "secmate_worker.single_attack", "secmate_worker.chatmate_candidates",
               "secmate_worker.manual_chatmate", "secmate_worker.manual_chatmate_critic", "secmate_worker.standard_review",
               "secmate_worker.synthetic_chatmate.model_phase5",
-              "secmate_worker.connected_assessment", "secmate_worker.connected_assessment_judge"}:
+              "secmate_worker.connected_assessment", "secmate_worker.connected_assessment_judge",
+              "secmate_worker.local_agent_assessment", "secmate_worker.local_agent_judge"}:
             sys.argv = [command[1], *command[2:]]
             # Keep the CLI in its registered module namespace. Running a fresh
             # __main__ dict without registering it breaks postponed annotations

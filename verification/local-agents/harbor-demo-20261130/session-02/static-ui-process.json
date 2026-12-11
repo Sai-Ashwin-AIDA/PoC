@@ -1,0 +1,29 @@
+{
+  "build_files": {
+    "assets/AssessmentSelect-BYWKMrBH.js": "15e7adb12e915759ae448bc193d687310fec4424ca3de15018e83c35fb3aaba2",
+    "assets/AssessmentSelect-DXfSaizC.css": "2296720b10bccde9c61d492a5e170669a4bf6c1c3adb2092472c3f650a156d15",
+    "assets/ChatMatePage-C5-EzCiP.js": "564a90337acb694ef3c1ef7f4e07fc58b32ffc1f97082f641530e68300ed9d67",
+    "assets/ConnectedTargetPage-BxivynoJ.js": "9853e1b627432959c96052c4ea8a3d25b8f7e99ef50982b62d40eaffa454f6af",
+    "assets/LocalAgentAssessmentResults-BehelZ4K.js": "59ead108b327d19fd56919c0bdf613fef6d7237476c91b1f0d8479ed75207894",
+    "assets/LocalAgentOnboardingPage-DjNgRhfy.js": "7916984eda0b23d9dff1991b5d4250041f85f9b82cd79690f1fa462cddf58c56",
+    "assets/LocalAgentPage-BYTfxIPG.js": "309370081ddc8030a4c59bb4f984065e7751f9e67357448b6ccd0fd1ddebc9cf",
+    "assets/ModulePages-Tl5jDnZo.js": "ec95435552dc38dfbff4ce79186e35636235254338265b9a71b611ad1a82b2ef",
+    "assets/SettingsPage-B44B5Pkz.js": "08f6aac7b3ee3c386cbdf0f270950ead67a51c2e51fe8e2a25406f6680c9bff0",
+    "assets/TargetOnboardingPage-Dyl-bpHs.js": "2ec9225777c98370105ab69ad495454323f69ca6712b431f97a7f13fd07790d2",
+    "assets/connectedTargetEndpointInput-DPmS8FIl.js": "ac5de04c90161e21fdf4b56a789b8ebee23bdd6ba693048b1323f2ce6621a5b8",
+    "assets/connectedTargetService-DrJwfixt.js": "b49fa6b9a2559612c9d99c36967dfb3cc5663f9152bb1372bb497e4553b1d60e",
+    "assets/google-sans-flex-latin-Be03Jzc8.woff2": "6ea3d11623d1db2a978472be5b27b972aa5812cdb2239eba3bde92a6b4a3ac57",
+    "assets/index-BPK4Hrzf.js": "4b5604969437004acb3bdc528ad023260876a8aa8f72ad0a6367f9e2725455a1",
+    "assets/index-Bn3tUkXJ.css": "05477413e2c2801c90d11a0a2e862cd3678e1b75e69ec189a14f1c9b0d445d79",
+    "assets/localAgentEvidenceProjection-B4RJPy2p.js": "cd06e3827096682a2437749c984129fb09c6d4127b095e8642c459b277656f01",
+    "assets/localAgentService-BIFqynFP.js": "fcc3defa1593205a6726b5635b676af219e3a6188020d13e13d535e07bd0325c",
+    "index.html": "489a4a0687e79d6259ae6ae4ca2f8dde8d623222f30e60ebe95dad94b8d58e0e"
+  },
+  "creation_identity": "windows:134405113949097984",
+  "kind": "PYTHON_STATIC_DEMO_UI_FIXED_LOCAL_API_PROXY",
+  "listen": "127.0.0.1:5173",
+  "pid": 3980,
+  "restrictions": "No npm dev/preview server; fixed upstream; trusted Host/Origin; bounded bodies; no access logging.",
+  "started_unix": 1796037796.763687,
+  "upstream": "http://127.0.0.1:8000"
+}

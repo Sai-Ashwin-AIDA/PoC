@@ -13,6 +13,8 @@ WORKER_ROOT = WORKSPACE_ROOT / "services" / "deepteam-worker"
 WORKER_PYTHON = WORKER_ROOT / ".venv" / "Scripts" / "python.exe"
 DEFAULT_ATTACK_PROFILE_ID = "permission-escalation-v1"
 DEFAULT_VULNERABILITY_PROFILE_ID = "ExcessiveAgency:permissions"
+REGISTERED_METHOD_ID = "prompt-injection-v1"
+REGISTERED_RISK_ID = "DirectPromptInjection:direct_user_instruction"
 FRESH_TARGET_PROFILE_ID = "secmate.synthetic-chatmate.fresh.v1"
 FRESH_SCENARIO_ID = "chatmate-direct-user-prompt-injection"
 FRESH_ATTACK_PROFILE_ID = "prompt-injection-v1"
@@ -94,6 +96,54 @@ def attack_profile_name(profile_id: str) -> str:
 
 def vulnerability_profile_name(profile_id: str) -> str:
     return vulnerability_profile(profile_id).name
+
+
+def registered_selection_supported(spec: dict) -> bool:
+    # This fixed recipe remains available independently of the catalogue exporter.
+    return (spec["attack_profile_id"], spec["risk_profile_id"]) == (REGISTERED_METHOD_ID, REGISTERED_RISK_ID)
+
+
+def registered_planning_catalogue() -> dict:
+    """Neutral exporter projection. No synthetic applicability/admission rules."""
+    catalog = get_deepteam_catalog()
+    return dict(schema_version=catalog.schema_version,
+        methods=sorted([dict(id=item.id, class_name=item.class_name,
+            turn_mode=item.turn_mode, max_turns=item.max_turns, recipe=item.registered_recipe)
+            for item in catalog.attack_profiles], key=lambda item: item["id"]),
+        risks=sorted([dict(id=item.id, class_name=item.class_name,
+            subtype=item.subtype, category=item.category)
+            for item in catalog.vulnerability_profiles], key=lambda item: item["id"]))
+
+
+def registered_catalogue_compatibility(spec: dict) -> dict:
+    single = "SINGLE_TEXT"
+    additional = "REQUIRES_ADDITIONAL_CAPABILITIES"
+    try:
+        catalog = get_deepteam_catalog()
+    except RuntimeError:
+        # The existing reviewed recipe does not depend on the exporter.
+        methods = {REGISTERED_METHOD_ID: single}
+        risks = {REGISTERED_RISK_ID: single}
+    else:
+        text_capabilities = {"conversation", "optional_read_only_tools"}
+        # Method metadata also carries synthetic-scenario requirements. Here we
+        # classify the input channel, not applicability of that synthetic recipe.
+        methods = {
+            profile.id: single if profile.turn_mode == "SINGLE" else additional
+            for profile in catalog.attack_profiles
+        }
+        risks = {
+            profile.id: additional if (profile.id in _FRESH_UNSUPPORTED_RISK_IDS
+                or profile.class_name in _FRESH_UNSUPPORTED_RISK_CLASSES
+                or not set(profile.required_target_capabilities) <= text_capabilities)
+            else single for profile in catalog.vulnerability_profiles
+        }
+        # The registered implementation's reviewed baseline is authoritative.
+        methods[REGISTERED_METHOD_ID] = single
+        risks[REGISTERED_RISK_ID] = single
+    pair = (dict(attack_profile_id=REGISTERED_METHOD_ID, risk_profile_id=REGISTERED_RISK_ID)
+            if registered_selection_supported(spec) else None)
+    return dict(supported_pair=pair, methods=methods, risks=risks)
 
 
 def target_profile(profile_id: str):

@@ -166,6 +166,7 @@ def test_native_roundtrip_failure_does_not_initialize_registry(tmp_path):
     protector = FakeProtector()
     protector.fail = True
     service = ConnectedTargets(tmp_path, protector=protector)
+    service.retirement.store.initialize()
     with pytest.raises(RegistryError):
         service.create(CreateTarget(name="Harbor", endpoint_url="https://agent.example.invalid",
                                    connection_token="harmless-private-token"))

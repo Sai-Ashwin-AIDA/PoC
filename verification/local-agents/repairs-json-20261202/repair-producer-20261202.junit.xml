@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="1.717" timestamp="2026-12-02T17:25:59.856203+05:30" hostname="CSN-IT-LAP-441"><testcase classname="" name="tests.test_harbor_binding" time="0.000"><error message="collection failure">ImportError while importing test module 'C:\Users\SaiAshwinPadmanaba\PoC\local-agent-adapter\tests\test_harbor_binding.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\AppData\Local\Programs\Python\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+local-agent-adapter\tests\test_harbor_binding.py:9: in &lt;module&gt;
+    from local_document_agent.agent import TurnResult
+local-document-agent\src\local_document_agent\agent.py:12: in &lt;module&gt;
+    from langchain.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+E   ModuleNotFoundError: No module named 'langchain'</error></testcase></testsuite></testsuites>

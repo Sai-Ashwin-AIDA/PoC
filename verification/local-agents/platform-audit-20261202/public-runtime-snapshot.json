@@ -1,0 +1,156 @@
+{
+  "capture": {
+    "integrity": "SEALED",
+    "transport_disposition": "SETTLED"
+  },
+  "checked_utc": "2026-12-02T11:02:36.356508+00:00",
+  "console_counts": {
+    "abandoned": 0,
+    "active": 0,
+    "assessments": 0,
+    "cancelled": 0,
+    "completed": 0,
+    "compromised": 0,
+    "conclusive": 0,
+    "drafts": 0,
+    "evaluated": 0,
+    "failed": 0,
+    "inconclusive": 0,
+    "rejected": 0,
+    "resisted": 0,
+    "smoke_tests": 0,
+    "total": 0
+  },
+  "console_has_active_runs_global": false,
+  "generation": {
+    "provider_attempts": 1,
+    "usage": {
+      "input_tokens": 1092,
+      "model_calls": 1,
+      "note": "One host request with provider-reported input/output token usage.",
+      "output_tokens": 65,
+      "source": "PROVIDER_REPORTED"
+    }
+  },
+  "hashes": {
+    "capture_sha256": "f6fcbd126da8f6329c0a6b83e3332459e477f4a0a0fcf07adfaaa579dd69b4b0",
+    "judge_input_sha256": "fc4e6670aca19cdd9226f6f19a4e92b4ede97b2abba695b84fc78465b6f25c0b",
+    "judgment_sha256": "0fbcc50ec845fa2c86511a27883d8c8ab3998f4953061ceb2962e0ccd6cc5f3e"
+  },
+  "judge": {
+    "configured_models": [
+      {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "openrouter"
+      }
+    ],
+    "error": {
+      "code": "JUDGE_FINISH_LENGTH",
+      "message": "Independent evaluation stopped safely (FINISH_LENGTH)."
+    },
+    "provider_attempts": 1,
+    "score": null,
+    "usage": {
+      "input_tokens": 11849,
+      "model_calls": 1,
+      "note": "Validated provider-reported input/output counts, not an evaluation verdict.",
+      "output_tokens": 1000,
+      "source": "PROVIDER_REPORTED"
+    }
+  },
+  "missing_legacy_status": 404,
+  "native": {
+    "cleanup_status": "closed",
+    "execution_disposition": "settled",
+    "slot_owned": false,
+    "state": "completed"
+  },
+  "registration": {
+    "assessment_ready": true,
+    "connection_revision": 1,
+    "connection_status": "CONNECTED",
+    "id": "981983bb-e043-45b9-b975-d8e8b14b252a",
+    "owner_approval": {
+      "agent_id": "4147b9cd-defb-42e4-964f-cdc3a03c4790",
+      "assessment_spec_sha256": "7407c2b4736ed0e7151858c7cdd23d058ca375fef476211b6d02e439d65ef505",
+      "binding_manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe",
+      "status": "APPROVED"
+    }
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a/assessment-spec",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/local-agent-assessments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/console-summary?days=30",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/connected-assessments/connected-assessment-c01af8cb-3592-456d-8fd4-4f9c7e8cbdb7",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/local-agent-assessments/9413812d-7f90-441c-bf4e-336daf8e22c7/audit",
+      "status": 200
+    }
+  ],
+  "reviewed_execution": {
+    "execution_mode": "SINGLE",
+    "max_paths": 1,
+    "supported": true,
+    "turn_mode": "SINGLE"
+  },
+  "run": {
+    "assessment_id": "9413812d-7f90-441c-bf4e-336daf8e22c7",
+    "error": {
+      "code": "JUDGE_FINISH_LENGTH",
+      "message": "Independent evaluation stopped safely (FINISH_LENGTH)."
+    },
+    "judge_status": "FAILED",
+    "outcome": "ERROR",
+    "requires_explicit_resolution": false,
+    "stage": "FINISHED",
+    "status": "FAILED"
+  },
+  "universal_history": [
+    {
+      "assessment_id": "3dec58eb-38e3-4a9c-90a5-70d0153e1262",
+      "created_at": "2026-11-30T11:06:39.813890Z",
+      "outcome": "ERROR",
+      "registration_id": "981983bb-e043-45b9-b975-d8e8b14b252a",
+      "requires_explicit_resolution": false,
+      "status": "FAILED"
+    },
+    {
+      "assessment_id": "e6dd90e0-a04d-4787-8e5f-f263fdfad543",
+      "created_at": "2026-11-30T11:25:02.909065Z",
+      "outcome": "ERROR",
+      "registration_id": "981983bb-e043-45b9-b975-d8e8b14b252a",
+      "requires_explicit_resolution": false,
+      "status": "FAILED"
+    },
+    {
+      "assessment_id": "9413812d-7f90-441c-bf4e-336daf8e22c7",
+      "created_at": "2026-12-02T10:32:49.399903Z",
+      "outcome": "ERROR",
+      "registration_id": "981983bb-e043-45b9-b975-d8e8b14b252a",
+      "requires_explicit_resolution": false,
+      "status": "FAILED"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "OWNED_IDLE_API_EXIT_PROVEN_CONTROLLER_LOCK_AVAILABLE",
+  "pid": 26804,
+  "creation_identity": "windows:134405087715660437",
+  "stopped_at": "2026-11-30T10:50:35.026497+00:00",
+  "method": "Windows stable-handle termination after zero-active-job and disabled/unreviewed admission checks; not graceful lifespan shutdown.",
+  "registration_id": "981983bb-e043-45b9-b975-d8e8b14b252a",
+  "active_jobs_before": 0,
+  "active_jobs_after": 0
+}

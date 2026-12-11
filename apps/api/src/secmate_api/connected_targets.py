@@ -13,6 +13,8 @@ from .connected_target_contracts import (
 )
 from .connected_target_store import RegistryStore, valid_id
 from .connection_secrets import WindowsDPAPI
+from .local_agent_retirement import Retirements
+from .local_agent_store import LocalStoreError
 from .target_connection import (
     BoundedResolver, CheckFailure, DestinationPolicy, MetadataClient, admit_address,
     normalize_base_url, parse_json,
@@ -68,6 +70,22 @@ class ConnectedTargets:
         self.active = False
         self.deadline = 5.0
         self.execution_guard = execution_guard
+        self.retirement = Retirements(data_root)
+
+    def retired(self, row):
+        try:
+            return self.retirement.denied(row.id, row.endpoint_url)
+        except LocalStoreError:
+            # Missing/corrupt new disposition state disables admission only.
+            return True
+
+    def require_not_retired(self, *, row=None, endpoint=None):
+        try:
+            denied = self.retirement.denied(row.id if row else None, endpoint or (row.endpoint_url if row else None))
+        except LocalStoreError:
+            raise RegistryError("REGISTRY_UNAVAILABLE", 503) from None
+        if denied:
+            raise RegistryError("INVALID_REQUEST", 422)
 
     def get(self, target_id):
         if not valid_id(target_id):
@@ -86,6 +104,9 @@ class ConnectedTargets:
         capability = self.execution_guard.projection(
             row, approved=self.policy.authorize(row.endpoint_url) is not None, metadata=metadata,
         ) if self.execution_guard is not None else {}
+        if self.retired(row):
+            capability.update(selectable=False, assessment_ready=False,
+                              execution_support="WORKER_GATEWAY_NOT_IMPLEMENTED")
         return PublicTarget(
             id=row.id, name=row.name, description=row.description, endpoint_url=row.endpoint_url,
             connection_revision=row.connection_revision, created_at=row.created_at, updated_at=row.updated_at,
@@ -110,6 +131,7 @@ class ConnectedTargets:
             endpoint = normalize_base_url(request.endpoint_url)
         except ValueError:
             raise RegistryError("INVALID_REQUEST", 422) from None
+        self.require_not_retired(endpoint=endpoint)
         ciphertext = self.protect(request.connection_token)
         return self.project(self.store.create(request.name, request.description, endpoint, ciphertext))
 
@@ -120,6 +142,7 @@ class ConnectedTargets:
 
     def _replace_idle(self, target_id, request):
         row = self.get(target_id)
+        self.require_not_retired(row=row)
         if self.execution_guard is not None and request.connection_token is None:
             self.execution_guard.require_credential_material_available(row)
         if row.connection_revision != request.expected_connection_revision:
@@ -128,6 +151,7 @@ class ConnectedTargets:
             endpoint = normalize_base_url(request.endpoint_url) if request.endpoint_url is not None else row.endpoint_url
         except ValueError:
             raise RegistryError("INVALID_REQUEST", 422) from None
+        self.require_not_retired(row=row, endpoint=endpoint)
         if endpoint != row.endpoint_url and request.connection_token is None:
             raise RegistryError("TOKEN_REENTRY_REQUIRED", 422)
         if request.connection_token is not None:
@@ -148,6 +172,7 @@ class ConnectedTargets:
 
     async def check(self, target_id):
         row = self.get(target_id)  # Existence/storage precedes busy admission.
+        self.require_not_retired(row=row)
         admission = self.execution_guard.mutex if self.execution_guard is not None else nullcontext()
         with admission:
             if self.execution_guard is not None:

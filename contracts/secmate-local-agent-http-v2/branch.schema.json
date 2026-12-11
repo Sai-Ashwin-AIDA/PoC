@@ -1,0 +1,342 @@
+{
+  "$defs": {
+    "BranchReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_at": {
+          "title": "Accepted At",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "CHECKPOINT",
+            "FORK",
+            "RESTORE"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "adapter_instance_id": {
+          "title": "Adapter Instance Id",
+          "type": "string"
+        },
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/Checkpoint"
+        },
+        "contract_version": {
+          "const": "secmate-local-agent-http-v2",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "BRANCH_RECEIPT",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "owner": {
+          "$ref": "#/$defs/Owner"
+        },
+        "request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Sha256",
+          "type": "string"
+        },
+        "resulting_history_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Resulting History Revision",
+          "type": "integer"
+        },
+        "resulting_session_id": {
+          "title": "Resulting Session Id",
+          "type": "string"
+        },
+        "resulting_session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Resulting Session Revision",
+          "type": "integer"
+        },
+        "source_session_id": {
+          "title": "Source Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "kind",
+        "operation_id",
+        "request_sha256",
+        "owner",
+        "agent_id",
+        "adapter_instance_id",
+        "checkpoint",
+        "action",
+        "source_session_id",
+        "resulting_session_id",
+        "resulting_session_revision",
+        "resulting_history_revision",
+        "accepted_at"
+      ],
+      "title": "BranchReceipt",
+      "type": "object"
+    },
+    "BranchRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "FORK",
+            "RESTORE"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "checkpoint_id": {
+          "title": "Checkpoint Id",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "secmate-local-agent-http-v2",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "expected_adapter_instance_id": {
+          "title": "Expected Adapter Instance Id",
+          "type": "string"
+        },
+        "expected_session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Expected Session Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "BRANCH_REQUEST",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "owner": {
+          "$ref": "#/$defs/Owner"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "kind",
+        "operation_id",
+        "owner",
+        "agent_id",
+        "expected_adapter_instance_id",
+        "session_id",
+        "expected_session_revision",
+        "checkpoint_id",
+        "action"
+      ],
+      "title": "BranchRequest",
+      "type": "object"
+    },
+    "Checkpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_id": {
+          "title": "Checkpoint Id",
+          "type": "string"
+        },
+        "effect_fence": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Effect Fence",
+          "type": "integer"
+        },
+        "guarantees_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Guarantees Version",
+          "type": "string"
+        },
+        "history_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "History Revision",
+          "type": "integer"
+        },
+        "native_checkpoint_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Native Checkpoint Sha256"
+        },
+        "resource_fingerprint": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resource Fingerprint"
+        },
+        "scope": {
+          "enum": [
+            "HISTORY_ONLY",
+            "HISTORY_AND_DECLARED_RESOURCES"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "transcript_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Transcript Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "checkpoint_id",
+        "session_id",
+        "history_revision",
+        "native_checkpoint_sha256",
+        "transcript_sha256",
+        "scope",
+        "resource_fingerprint",
+        "effect_fence",
+        "guarantees_version"
+      ],
+      "title": "Checkpoint",
+      "type": "object"
+    },
+    "CheckpointRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "secmate-local-agent-http-v2",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "expected_adapter_instance_id": {
+          "title": "Expected Adapter Instance Id",
+          "type": "string"
+        },
+        "expected_history_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Expected History Revision",
+          "type": "integer"
+        },
+        "expected_session_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Expected Session Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "CHECKPOINT_REQUEST",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "owner": {
+          "$ref": "#/$defs/Owner"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "kind",
+        "operation_id",
+        "owner",
+        "agent_id",
+        "expected_adapter_instance_id",
+        "session_id",
+        "expected_session_revision",
+        "expected_history_revision"
+      ],
+      "title": "CheckpointRequest",
+      "type": "object"
+    },
+    "Owner": {
+      "additionalProperties": false,
+      "properties": {
+        "assessment_id": {
+          "title": "Assessment Id",
+          "type": "string"
+        },
+        "connection_revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Connection Revision",
+          "type": "integer"
+        },
+        "path_id": {
+          "title": "Path Id",
+          "type": "string"
+        },
+        "registration_id": {
+          "title": "Registration Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "registration_id",
+        "connection_revision",
+        "assessment_id",
+        "path_id"
+      ],
+      "title": "Owner",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/CheckpointRequest"
+    },
+    {
+      "$ref": "#/$defs/BranchRequest"
+    },
+    {
+      "$ref": "#/$defs/BranchReceipt"
+    }
+  ]
+}

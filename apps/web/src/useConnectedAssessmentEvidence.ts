@@ -11,7 +11,7 @@ export function useConnectedAssessmentEvidence(id: string | null) {
   useEffect(() => {
     if (!id) return;
     const controller = new AbortController();
-    let timer = 0, failures = 0;
+    let timer = 0;
     setState(previous => ({ ...(previous.id === id ? previous : { id, run: null, view: null }),
       loading: true, error: "" }));
     const load = async () => {
@@ -26,18 +26,16 @@ export function useConnectedAssessmentEvidence(id: string | null) {
           run = view.run;
           setState(previous => ({ ...previous, run, view }));
         }
-        failures = 0;
         poll = ["QUEUED", "RUNNING", "CANCEL_REQUESTED"].includes(run.status);
         setState(previous => ({ ...previous, error: "" }));
       } catch (reason) {
-        failures++;
-        poll = failures <= 3;
+        poll = false; // Stop on read failure; only explicit saved-evidence refresh retries.
         if (!controller.signal.aborted) setState(previous => ({ ...previous,
           error: reason instanceof Error ? reason.message : "Connected evidence unavailable." }));
       } finally {
         if (!controller.signal.aborted) {
           setState(previous => ({ ...previous, loading: false }));
-          if (poll) timer = window.setTimeout(() => void load(), failures ? 1000 * 2 ** (failures - 1) : 1000);
+          if (poll) timer = window.setTimeout(() => void load(), 1000);
         }
       }
     };

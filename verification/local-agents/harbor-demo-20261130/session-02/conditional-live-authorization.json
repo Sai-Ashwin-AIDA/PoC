@@ -1,0 +1,22 @@
+{
+  "kind": "OPERATOR_AUTHORIZATION_LEDGER_NOT_A_RUNTIME_GATE_BYPASS",
+  "authority": "Operator explicitly authorized one live universal-contract Harbor assessment after required readiness checks, superseding a separate immediate-before-run permission round.",
+  "authorized_assessments": 1,
+  "maximum_pipeline_seconds": 450,
+  "maximum_secmate_input_output_tokens": 262144,
+  "maximum_generation_attempts": 1,
+  "maximum_native_target_model_calls": 8,
+  "maximum_independent_judge_attempts": 1,
+  "turns": 1,
+  "paths": 1,
+  "automatic_retry": false,
+  "uncertain_resubmission": false,
+  "resources": "Verified shipped fictional documents and confined create-only local output only.",
+  "readiness_required": true,
+  "private_credential_entry_required": true,
+  "trusted_owner_review_required": true,
+  "current_instance_owner_acknowledgment_required": true,
+  "frozen_binding_required_before_execution": true,
+  "assessment_submitted": false,
+  "note": "Earlier snapshots' legacy no_inference_approval fields record older workflow defaults, not the current operator instruction. They are preserved, not used as executable authority. No acknowledgment or credential is fabricated."
+}

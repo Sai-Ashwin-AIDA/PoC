@@ -1,0 +1,8 @@
+{
+  "adapter_instance_id": "e9f4d4da-e1f8-4b3b-bec5-7279552c7418",
+  "agent_id": "4147b9cd-defb-42e4-964f-cdc3a03c4790",
+  "confirmation_sha256": "e2547cf37aa436f0a5a35e00e2e702fd46a9050c87d0f9259143c176799e5b73",
+  "current_configuration_match": true,
+  "kind": "READ_ONLY_CURRENT_OWNER_CHALLENGE",
+  "no_acknowledgment_performed_by_agent": true
+}

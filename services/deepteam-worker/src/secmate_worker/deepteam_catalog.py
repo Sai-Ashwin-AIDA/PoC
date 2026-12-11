@@ -893,6 +893,24 @@ def resolve_vulnerability_profile(profile_id: str) -> VulnerabilityProfile:
         raise ValueError(f"Unknown DeepTeam vulnerability profile: {profile_id}") from error
 
 
+def registered_recipe(profile: AttackProfile) -> dict:
+    """Planning declaration, not synthetic applicability or execution admission.
+
+    Multi-turn requirements are deliberately unaudited until the session batch.
+    Do not infer that linear continuation is enough for any framework method.
+    """
+    import hashlib
+    from importlib.metadata import version
+    from pathlib import Path
+
+    return dict(recipe_id=profile.profile_id, recipe_version="registered-method-groundwork-v1",
+        builder=profile.class_name, library_version=version("deepteam"),
+        source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        required_capabilities=(["text_input"] if profile.turn_mode == "SINGLE"
+                               else ["text_input", "native_continuation", "audited_conversation_recipe"]),
+        implemented=False)
+
+
 def catalog_payload() -> dict:
     return {
         "schema_version": "2.3",
@@ -938,6 +956,7 @@ def catalog_payload() -> dict:
                 "turn_mode": profile.turn_mode,
                 "max_turns": profile.max_turns,
                 "status": "AVAILABLE",
+                "registered_recipe": registered_recipe(profile),
                 **attack_profile_metadata(profile),
             }
             for profile in ATTACK_PROFILES

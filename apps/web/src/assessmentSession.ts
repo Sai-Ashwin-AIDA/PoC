@@ -3,6 +3,17 @@ import { clearLocalAssessmentHistory } from "./platformService";
 // or transient. A separate key avoids resurrecting obsolete legacy browser state.
 const KEY = "secmate.currentAssessment.v1";
 export const RUNS_CHANGED = "secmate:runs-changed";
+export const SYNTHETIC_ASSESSMENT_PREFIX = "synthetic-assessment:";
+export function syntheticAssessmentReference(id: string) {
+  return SYNTHETIC_ASSESSMENT_PREFIX+id;
+}
+export function syntheticAssessmentId(reference: string) {
+  return reference.startsWith(SYNTHETIC_ASSESSMENT_PREFIX)
+    ? reference.slice(SYNTHETIC_ASSESSMENT_PREFIX.length) : reference;
+}
+export function isChatMateAssessment(reference: string) {
+  return /^chatmate-run-[a-zA-Z0-9-]{1,80}$/.test(reference);
+}
 export function currentAssessment(): string | null {
   try { return window.localStorage.getItem(KEY); } catch { return null; }
 }
@@ -13,9 +24,20 @@ export function forgetAssessment(id?: string) {
   try { if (!id || currentAssessment() === id) window.localStorage.removeItem(KEY); } catch { /* Storage may be disabled. */ }
 }
 export function assessmentUrl(id: string) {
-  return id.startsWith("connected-assessment-")
+  if (/^host-v2-assessment:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) {
+    return `/assessments/local-agents/${id.slice("host-v2-assessment:".length)}?source=host-v2`;
+  }
+  if (id.startsWith(SYNTHETIC_ASSESSMENT_PREFIX) || /^api-run-[a-f0-9]{12}$/.test(id)) {
+    return `/assessments?workflow=socmate&synthetic=${encodeURIComponent(syntheticAssessmentId(id))}`;
+  }
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) {
+    return `/assessments?workflow=socmate&unresolved=${encodeURIComponent(id)}`;
+  }
+  return id.startsWith("local-agent-assessment:")
+    ? `/assessments?workflow=socmate&universal=${encodeURIComponent(id.slice("local-agent-assessment:".length))}`
+    : id.startsWith("connected-assessment-")
     ? `/assessments?workflow=socmate&connected=${encodeURIComponent(id)}`
-    : `/assessments/chatmate?run=${encodeURIComponent(id)}`;
+    : "/assessments?workflow=socmate";
 }
 
 export async function syncHistoryEpoch() {

@@ -22,10 +22,11 @@ class RuntimePolicyError(RuntimeError):
     pass
 
 
-def validate_installed_frameworks() -> str:
+def validate_installed_frameworks(distribution_resolver=None) -> str:
     try:
-        deepteam_distribution = distribution("deepteam")
-        installed_deepeval = version("deepeval")
+        deepteam_distribution = (distribution if distribution_resolver is None else distribution_resolver)("deepteam")
+        installed_deepeval = (version("deepeval") if distribution_resolver is None
+                             else distribution_resolver("deepeval").version)
     except PackageNotFoundError as error:
         raise RuntimePolicyError("Pinned DeepTeam runtime is not installed.") from error
     if installed_deepeval != DEEPEVAL_VERSION:

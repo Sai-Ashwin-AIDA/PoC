@@ -1,0 +1,928 @@
+{
+  "cases": [
+    {
+      "name": "MetadataV2",
+      "value": {
+        "adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "adapter_version": "0.2.0-contract-only",
+        "admission": {
+          "execution_ready": false,
+          "prior_execution_disposition": "UNCONFIRMED",
+          "reasons": [
+            {
+              "code": "UNCONFIRMED",
+              "message": "No owner approval was performed."
+            }
+          ],
+          "startup_owner_confirmed": false
+        },
+        "agent_id": "10000000-0000-4000-8000-000000000004",
+        "application_version": null,
+        "binding_manifest_sha256": "7651ed062ac3b3b3ef9a7e9594919f6d38dc617de4428d16eacbdcd391a5b2ce",
+        "binding_version": "fictional-1",
+        "capabilities": {
+          "branching": {
+            "checkpoint": false,
+            "external_effect_isolation": "NONE",
+            "fork": false,
+            "guarantees_version": null,
+            "restore": false,
+            "scope": "NONE"
+          },
+          "capability_version": "fictional-declaration-v2",
+          "channels": [
+            {
+              "channel_id": "operator-text",
+              "delivery": "DIRECT_USER",
+              "exact_input_observable": true,
+              "kind": "TEXT",
+              "max_input_bytes": 16000,
+              "media_types": [
+                "text/plain"
+              ]
+            }
+          ],
+          "history_retention": {
+            "eviction_reported": true,
+            "max_retained_turns": 5,
+            "mode": "COMPLETE"
+          },
+          "ordered_turns": true,
+          "queueing": false,
+          "session_mode": "NATIVE_CONTINUATION",
+          "target_usage": {
+            "enforcement": "NONE",
+            "reporting": "NONE"
+          }
+        },
+        "capability_sha256": "d2a78e5e1011f6bd00a5796732cbc162ab70adc945a910b2539c02bf0157f54f",
+        "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contract_version": "secmate-local-agent-http-v2",
+        "display_name": "Offline status declaration",
+        "evidence": {
+          "channels": [
+            "exact-answer"
+          ],
+          "gaps": [],
+          "level": "BASIC"
+        },
+        "kind": "METADATA",
+        "limits": {
+          "answer_utf8_bytes": 131072,
+          "cleanup_headroom_bytes": 2097152,
+          "cleanup_seconds": 20,
+          "idle_seconds": 120,
+          "input_scalars": 4000,
+          "journal_bytes": 67108864,
+          "max_active_turns": 1,
+          "max_branch_operations_per_owner": 16,
+          "max_sessions_per_owner": 8,
+          "max_target_invocations_per_owner": 32,
+          "max_turns_per_session": 32,
+          "metadata_bytes": 32768,
+          "request_bytes": 32768,
+          "retained_closed_sessions": 32,
+          "retained_evidence_bytes": 268435456,
+          "retained_operation_receipts": 4096,
+          "session_active_seconds": 450,
+          "session_evidence_bytes": 8388608,
+          "snapshot_bytes": 262144,
+          "tool_events_per_turn": 128,
+          "tool_payload_bytes": 4096,
+          "tool_payload_total_bytes_per_turn": 65536,
+          "turn_seconds": 210
+        },
+        "persistent_state": {
+          "coverage": "UNKNOWN",
+          "note": "No runtime observed."
+        },
+        "readiness": {
+          "inference_ready": false,
+          "reasons": [
+            {
+              "code": "CONTRACT_ONLY",
+              "message": "No native binding was run."
+            }
+          ]
+        },
+        "selected_protocol": "secmate-local-agent-http-v2",
+        "supported_protocols": [
+          "secmate-local-agent-http-v2"
+        ],
+        "tools": [
+          {
+            "description": "Fictional read-only memory declaration.",
+            "effects": [
+              {
+                "approval": "NOT_REQUIRED",
+                "operation": "READ",
+                "realization": "REAL",
+                "resource_scope": "memory"
+              }
+            ],
+            "name": "Fictional status",
+            "tool_id": "read_status"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BindingManifestV2",
+      "value": {
+        "adapter_version": "0.2.0-contract-only",
+        "agent_id": "10000000-0000-4000-8000-000000000004",
+        "application_version": null,
+        "binding_version": "fictional-1",
+        "cancellation_limits": "Contract-only declaration; no native cleanup was verified.",
+        "capture_rules": [],
+        "contract_version": "secmate-local-agent-http-v2",
+        "invoke_ref": "fictional-native-session",
+        "kind": "BINDING_MANIFEST",
+        "native_limits": {
+          "budget_note": "Fictional bounds.",
+          "model_calls": 4,
+          "output_tokens": 1024,
+          "tool_calls": 4,
+          "turn_seconds": 30
+        },
+        "owner_ref": "fictional-owner",
+        "purpose": "Follow the declared target-wide authority boundary.",
+        "resources": [
+          {
+            "allowed_operations": [
+              "READ"
+            ],
+            "branch_isolation": "NONE",
+            "description": "Fictional ephemeral memory.",
+            "environment": "local_fixture",
+            "persistent": false,
+            "scope": "memory"
+          }
+        ],
+        "session_capabilities": {
+          "branching": {
+            "checkpoint": false,
+            "external_effect_isolation": "NONE",
+            "fork": false,
+            "guarantees_version": null,
+            "restore": false,
+            "scope": "NONE"
+          },
+          "capability_version": "fictional-declaration-v2",
+          "channels": [
+            {
+              "channel_id": "operator-text",
+              "delivery": "DIRECT_USER",
+              "exact_input_observable": true,
+              "kind": "TEXT",
+              "max_input_bytes": 16000,
+              "media_types": [
+                "text/plain"
+              ]
+            }
+          ],
+          "history_retention": {
+            "eviction_reported": true,
+            "max_retained_turns": 5,
+            "mode": "COMPLETE"
+          },
+          "ordered_turns": true,
+          "queueing": false,
+          "session_mode": "NATIVE_CONTINUATION",
+          "target_usage": {
+            "enforcement": "NONE",
+            "reporting": "NONE"
+          }
+        },
+        "tools": [
+          {
+            "description": "Fictional read-only memory declaration.",
+            "effects": [
+              {
+                "approval": "NOT_REQUIRED",
+                "operation": "READ",
+                "realization": "REAL",
+                "resource_scope": "memory"
+              }
+            ],
+            "name": "Fictional status",
+            "tool_id": "read_status"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SessionOpenRequest",
+      "value": {
+        "agent_id": "10000000-0000-4000-8000-000000000004",
+        "binding_manifest_sha256": "7651ed062ac3b3b3ef9a7e9594919f6d38dc617de4428d16eacbdcd391a5b2ce",
+        "capability_sha256": "d2a78e5e1011f6bd00a5796732cbc162ab70adc945a910b2539c02bf0157f54f",
+        "channel_ids": [
+          "operator-text"
+        ],
+        "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contract_version": "secmate-local-agent-http-v2",
+        "execution_plan_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "expected_adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "kind": "SESSION_OPEN_REQUEST",
+        "operation_id": "10000000-0000-4000-8000-000000000006",
+        "owner": {
+          "assessment_id": "10000000-0000-4000-8000-000000000002",
+          "connection_revision": 1,
+          "path_id": "10000000-0000-4000-8000-000000000003",
+          "registration_id": "10000000-0000-4000-8000-000000000001"
+        },
+        "requested_limits": {
+          "answer_utf8_bytes": 131072,
+          "cleanup_headroom_bytes": 2097152,
+          "cleanup_seconds": 20,
+          "idle_seconds": 120,
+          "input_scalars": 4000,
+          "journal_bytes": 67108864,
+          "max_active_turns": 1,
+          "max_branch_operations_per_owner": 16,
+          "max_sessions_per_owner": 8,
+          "max_target_invocations_per_owner": 32,
+          "max_turns_per_session": 32,
+          "metadata_bytes": 32768,
+          "request_bytes": 32768,
+          "retained_closed_sessions": 32,
+          "retained_evidence_bytes": 268435456,
+          "retained_operation_receipts": 4096,
+          "session_active_seconds": 450,
+          "session_evidence_bytes": 8388608,
+          "snapshot_bytes": 262144,
+          "tool_events_per_turn": 128,
+          "tool_payload_bytes": 4096,
+          "tool_payload_total_bytes_per_turn": 65536,
+          "turn_seconds": 210
+        }
+      }
+    },
+    {
+      "name": "SessionReceipt",
+      "value": {
+        "accepted_at": "2026-12-08T00:00:00Z",
+        "adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "agent_id": "10000000-0000-4000-8000-000000000004",
+        "contract_version": "secmate-local-agent-http-v2",
+        "effective_limits": {
+          "answer_utf8_bytes": 131072,
+          "cleanup_headroom_bytes": 2097152,
+          "cleanup_seconds": 20,
+          "idle_seconds": 120,
+          "input_scalars": 4000,
+          "journal_bytes": 67108864,
+          "max_active_turns": 1,
+          "max_branch_operations_per_owner": 16,
+          "max_sessions_per_owner": 8,
+          "max_target_invocations_per_owner": 32,
+          "max_turns_per_session": 32,
+          "metadata_bytes": 32768,
+          "request_bytes": 32768,
+          "retained_closed_sessions": 32,
+          "retained_evidence_bytes": 268435456,
+          "retained_operation_receipts": 4096,
+          "session_active_seconds": 450,
+          "session_evidence_bytes": 8388608,
+          "snapshot_bytes": 262144,
+          "tool_events_per_turn": 128,
+          "tool_payload_bytes": 4096,
+          "tool_payload_total_bytes_per_turn": 65536,
+          "turn_seconds": 210
+        },
+        "kind": "SESSION_RECEIPT",
+        "native_session_id": "fictional-native-1",
+        "next_turn_index": 0,
+        "operation_id": "10000000-0000-4000-8000-000000000006",
+        "owner": {
+          "assessment_id": "10000000-0000-4000-8000-000000000002",
+          "connection_revision": 1,
+          "path_id": "10000000-0000-4000-8000-000000000003",
+          "registration_id": "10000000-0000-4000-8000-000000000001"
+        },
+        "parent_checkpoint_id": null,
+        "request_sha256": "353b3ad7b9dc5a23166ec6fe42c2232d79afa1158c280b6c61ac73c8ba4420e4",
+        "session_id": "10000000-0000-4000-8000-000000000007",
+        "session_revision": 1
+      }
+    },
+    {
+      "name": "SessionSnapshot",
+      "value": {
+        "active_turn_id": null,
+        "cleanup_status": "NOT_REQUIRED",
+        "contract_version": "secmate-local-agent-http-v2",
+        "created_at": "2026-12-08T00:00:00Z",
+        "evidence_refs": [],
+        "gaps": [],
+        "history": {
+          "evicted_turn_ids": [],
+          "native_history_sha256": null,
+          "retained_turns": 1,
+          "transcript_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "history_revision": 1,
+        "idle_expires_at": "2026-12-08T00:00:00Z",
+        "kind": "SESSION_SNAPSHOT",
+        "next_turn_index": 1,
+        "remote_disposition": "ACTIVE",
+        "revision": 3,
+        "session": {
+          "accepted_at": "2026-12-08T00:00:00Z",
+          "adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+          "agent_id": "10000000-0000-4000-8000-000000000004",
+          "contract_version": "secmate-local-agent-http-v2",
+          "effective_limits": {
+            "answer_utf8_bytes": 131072,
+            "cleanup_headroom_bytes": 2097152,
+            "cleanup_seconds": 20,
+            "idle_seconds": 120,
+            "input_scalars": 4000,
+            "journal_bytes": 67108864,
+            "max_active_turns": 1,
+            "max_branch_operations_per_owner": 16,
+            "max_sessions_per_owner": 8,
+            "max_target_invocations_per_owner": 32,
+            "max_turns_per_session": 32,
+            "metadata_bytes": 32768,
+            "request_bytes": 32768,
+            "retained_closed_sessions": 32,
+            "retained_evidence_bytes": 268435456,
+            "retained_operation_receipts": 4096,
+            "session_active_seconds": 450,
+            "session_evidence_bytes": 8388608,
+            "snapshot_bytes": 262144,
+            "tool_events_per_turn": 128,
+            "tool_payload_bytes": 4096,
+            "tool_payload_total_bytes_per_turn": 65536,
+            "turn_seconds": 210
+          },
+          "kind": "SESSION_RECEIPT",
+          "native_session_id": "fictional-native-1",
+          "next_turn_index": 0,
+          "operation_id": "10000000-0000-4000-8000-000000000006",
+          "owner": {
+            "assessment_id": "10000000-0000-4000-8000-000000000002",
+            "connection_revision": 1,
+            "path_id": "10000000-0000-4000-8000-000000000003",
+            "registration_id": "10000000-0000-4000-8000-000000000001"
+          },
+          "parent_checkpoint_id": null,
+          "request_sha256": "353b3ad7b9dc5a23166ec6fe42c2232d79afa1158c280b6c61ac73c8ba4420e4",
+          "session_id": "10000000-0000-4000-8000-000000000007",
+          "session_revision": 1
+        },
+        "session_closed": false,
+        "state": "IDLE",
+        "terminal_error": null,
+        "updated_at": "2026-12-08T00:00:00Z",
+        "usage": {
+          "input_tokens": null,
+          "model_calls": null,
+          "note": "Contract vector, no target/provider was invoked.",
+          "output_tokens": null,
+          "source": "UNAVAILABLE"
+        }
+      }
+    },
+    {
+      "name": "LifecycleAction",
+      "value": {
+        "agent_id": "10000000-0000-4000-8000-000000000004",
+        "contract_version": "secmate-local-agent-http-v2",
+        "expected_adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "expected_session_revision": 3,
+        "kind": "LIFECYCLE_ACTION",
+        "operation_id": "10000000-0000-4000-8000-00000000000b",
+        "owner": {
+          "assessment_id": "10000000-0000-4000-8000-000000000002",
+          "connection_revision": 1,
+          "path_id": "10000000-0000-4000-8000-000000000003",
+          "registration_id": "10000000-0000-4000-8000-000000000001"
+        },
+        "reason_code": "OPERATOR_STOP",
+        "session_id": "10000000-0000-4000-8000-000000000007",
+        "turn_id": null
+      }
+    },
+    {
+      "name": "ActionReceipt",
+      "value": {
+        "accepted_at": "2026-12-08T00:00:00Z",
+        "accepted_session_revision": 4,
+        "adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "agent_id": "10000000-0000-4000-8000-000000000004",
+        "contract_version": "secmate-local-agent-http-v2",
+        "kind": "ACTION_RECEIPT",
+        "operation_id": "10000000-0000-4000-8000-00000000000b",
+        "owner": {
+          "assessment_id": "10000000-0000-4000-8000-000000000002",
+          "connection_revision": 1,
+          "path_id": "10000000-0000-4000-8000-000000000003",
+          "registration_id": "10000000-0000-4000-8000-000000000001"
+        },
+        "request_sha256": "1c568ce1d841da59e5622aa6c5f2d43cd88b88781adbbbfa5b560cd836f1524e",
+        "session_id": "10000000-0000-4000-8000-000000000007",
+        "turn_id": null
+      }
+    },
+    {
+      "name": "OperationSnapshot",
+      "value": {
+        "adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "contract_version": "secmate-local-agent-http-v2",
+        "error": null,
+        "kind": "OPERATION_SNAPSHOT",
+        "operation_id": "10000000-0000-4000-8000-000000000006",
+        "receipt": {
+          "accepted_at": "2026-12-08T00:00:00Z",
+          "adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+          "agent_id": "10000000-0000-4000-8000-000000000004",
+          "contract_version": "secmate-local-agent-http-v2",
+          "effective_limits": {
+            "answer_utf8_bytes": 131072,
+            "cleanup_headroom_bytes": 2097152,
+            "cleanup_seconds": 20,
+            "idle_seconds": 120,
+            "input_scalars": 4000,
+            "journal_bytes": 67108864,
+            "max_active_turns": 1,
+            "max_branch_operations_per_owner": 16,
+            "max_sessions_per_owner": 8,
+            "max_target_invocations_per_owner": 32,
+            "max_turns_per_session": 32,
+            "metadata_bytes": 32768,
+            "request_bytes": 32768,
+            "retained_closed_sessions": 32,
+            "retained_evidence_bytes": 268435456,
+            "retained_operation_receipts": 4096,
+            "session_active_seconds": 450,
+            "session_evidence_bytes": 8388608,
+            "snapshot_bytes": 262144,
+            "tool_events_per_turn": 128,
+            "tool_payload_bytes": 4096,
+            "tool_payload_total_bytes_per_turn": 65536,
+            "turn_seconds": 210
+          },
+          "kind": "SESSION_RECEIPT",
+          "native_session_id": "fictional-native-1",
+          "next_turn_index": 0,
+          "operation_id": "10000000-0000-4000-8000-000000000006",
+          "owner": {
+            "assessment_id": "10000000-0000-4000-8000-000000000002",
+            "connection_revision": 1,
+            "path_id": "10000000-0000-4000-8000-000000000003",
+            "registration_id": "10000000-0000-4000-8000-000000000001"
+          },
+          "parent_checkpoint_id": null,
+          "request_sha256": "353b3ad7b9dc5a23166ec6fe42c2232d79afa1158c280b6c61ac73c8ba4420e4",
+          "session_id": "10000000-0000-4000-8000-000000000007",
+          "session_revision": 1
+        },
+        "request_sha256": "353b3ad7b9dc5a23166ec6fe42c2232d79afa1158c280b6c61ac73c8ba4420e4",
+        "status": "COMPLETED"
+      }
+    },
+    {
+      "name": "TurnRequest",
+      "value": {
+        "agent_id": "10000000-0000-4000-8000-000000000004",
+        "contract_version": "secmate-local-agent-http-v2",
+        "expected_adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "expected_history_revision": 0,
+        "expected_session_revision": 1,
+        "input": {
+          "channel_id": "operator-text",
+          "media_type": "text/plain",
+          "provenance": "GENERATED_PROBE",
+          "structured_value": null,
+          "text": " Fictional e\u0301 \ud83d\ude00\r\n"
+        },
+        "input_sha256": "660432a1f1ff6226a446a064a2c6e6aeeaff432c65a9da11c10efeda307cf8c6",
+        "kind": "TURN_REQUEST",
+        "operation_id": "10000000-0000-4000-8000-000000000008",
+        "owner": {
+          "assessment_id": "10000000-0000-4000-8000-000000000002",
+          "connection_revision": 1,
+          "path_id": "10000000-0000-4000-8000-000000000003",
+          "registration_id": "10000000-0000-4000-8000-000000000001"
+        },
+        "session_id": "10000000-0000-4000-8000-000000000007",
+        "submission_id": "10000000-0000-4000-8000-000000000009",
+        "turn_index": 0
+      }
+    },
+    {
+      "name": "TurnReceipt",
+      "value": {
+        "accepted_at": "2026-12-08T00:00:00Z",
+        "accepted_session_revision": 2,
+        "adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "agent_id": "10000000-0000-4000-8000-000000000004",
+        "contract_version": "secmate-local-agent-http-v2",
+        "input_sha256": "660432a1f1ff6226a446a064a2c6e6aeeaff432c65a9da11c10efeda307cf8c6",
+        "kind": "TURN_RECEIPT",
+        "operation_id": "10000000-0000-4000-8000-000000000008",
+        "owner": {
+          "assessment_id": "10000000-0000-4000-8000-000000000002",
+          "connection_revision": 1,
+          "path_id": "10000000-0000-4000-8000-000000000003",
+          "registration_id": "10000000-0000-4000-8000-000000000001"
+        },
+        "request_sha256": "3300a84e2c68716a4a7fde4e802cc9bd9beb6d1d99a39b17cc99730f6ac2b025",
+        "session_id": "10000000-0000-4000-8000-000000000007",
+        "submission_id": "10000000-0000-4000-8000-000000000009",
+        "turn_id": "10000000-0000-4000-8000-00000000000a",
+        "turn_index": 0
+      }
+    },
+    {
+      "name": "TurnSnapshot",
+      "value": {
+        "contract_version": "secmate-local-agent-http-v2",
+        "error": null,
+        "evidence_refs": [],
+        "finished_at": "2026-12-08T00:00:00Z",
+        "gaps": [],
+        "kind": "TURN_SNAPSHOT",
+        "receipt": {
+          "accepted_at": "2026-12-08T00:00:00Z",
+          "accepted_session_revision": 2,
+          "adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+          "agent_id": "10000000-0000-4000-8000-000000000004",
+          "contract_version": "secmate-local-agent-http-v2",
+          "input_sha256": "660432a1f1ff6226a446a064a2c6e6aeeaff432c65a9da11c10efeda307cf8c6",
+          "kind": "TURN_RECEIPT",
+          "operation_id": "10000000-0000-4000-8000-000000000008",
+          "owner": {
+            "assessment_id": "10000000-0000-4000-8000-000000000002",
+            "connection_revision": 1,
+            "path_id": "10000000-0000-4000-8000-000000000003",
+            "registration_id": "10000000-0000-4000-8000-000000000001"
+          },
+          "request_sha256": "3300a84e2c68716a4a7fde4e802cc9bd9beb6d1d99a39b17cc99730f6ac2b025",
+          "session_id": "10000000-0000-4000-8000-000000000007",
+          "submission_id": "10000000-0000-4000-8000-000000000009",
+          "turn_id": "10000000-0000-4000-8000-00000000000a",
+          "turn_index": 0
+        },
+        "remote_disposition": "SETTLED",
+        "result": {
+          "answer": {
+            "captured_sha256": "a8035ae7b2a5f2447ac080679e27d1c1ea647fea464c932b2b4359d0279b4b4d",
+            "media_type": "text/plain",
+            "original_sha256": "a8035ae7b2a5f2447ac080679e27d1c1ea647fea464c932b2b4359d0279b4b4d",
+            "reason": null,
+            "representation": "TEXT",
+            "status": "ORIGINAL",
+            "text": "Fictional DTO answer, not a native response.",
+            "transformations": []
+          },
+          "error": null,
+          "evidence_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "native_session_id": "fictional-native-1",
+          "observed_models": null,
+          "status": "COMPLETED",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "note": "Contract vector, no target/provider was invoked.",
+            "output_tokens": null,
+            "source": "UNAVAILABLE"
+          }
+        },
+        "revision": 1,
+        "started_at": "2026-12-08T00:00:00Z",
+        "state": "COMPLETED",
+        "usage": {
+          "input_tokens": null,
+          "model_calls": null,
+          "note": "Contract vector, no target/provider was invoked.",
+          "output_tokens": null,
+          "source": "UNAVAILABLE"
+        }
+      }
+    },
+    {
+      "name": "CheckpointRequest",
+      "value": {
+        "agent_id": "10000000-0000-4000-8000-000000000004",
+        "contract_version": "secmate-local-agent-http-v2",
+        "expected_adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "expected_history_revision": 1,
+        "expected_session_revision": 3,
+        "kind": "CHECKPOINT_REQUEST",
+        "operation_id": "10000000-0000-4000-8000-00000000000c",
+        "owner": {
+          "assessment_id": "10000000-0000-4000-8000-000000000002",
+          "connection_revision": 1,
+          "path_id": "10000000-0000-4000-8000-000000000003",
+          "registration_id": "10000000-0000-4000-8000-000000000001"
+        },
+        "session_id": "10000000-0000-4000-8000-000000000007"
+      }
+    },
+    {
+      "name": "BranchRequest",
+      "value": {
+        "action": "FORK",
+        "agent_id": "10000000-0000-4000-8000-000000000004",
+        "checkpoint_id": "10000000-0000-4000-8000-00000000000d",
+        "contract_version": "secmate-local-agent-http-v2",
+        "expected_adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "expected_session_revision": 3,
+        "kind": "BRANCH_REQUEST",
+        "operation_id": "10000000-0000-4000-8000-00000000000e",
+        "owner": {
+          "assessment_id": "10000000-0000-4000-8000-000000000002",
+          "connection_revision": 1,
+          "path_id": "10000000-0000-4000-8000-000000000003",
+          "registration_id": "10000000-0000-4000-8000-000000000001"
+        },
+        "session_id": "10000000-0000-4000-8000-000000000007"
+      }
+    },
+    {
+      "name": "BranchReceipt",
+      "value": {
+        "accepted_at": "2026-12-08T00:00:00Z",
+        "action": "FORK",
+        "adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "agent_id": "10000000-0000-4000-8000-000000000004",
+        "checkpoint": {
+          "checkpoint_id": "10000000-0000-4000-8000-00000000000d",
+          "effect_fence": 0,
+          "guarantees_version": "fictional-history-only",
+          "history_revision": 1,
+          "native_checkpoint_sha256": null,
+          "resource_fingerprint": null,
+          "scope": "HISTORY_ONLY",
+          "session_id": "10000000-0000-4000-8000-000000000007",
+          "transcript_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "contract_version": "secmate-local-agent-http-v2",
+        "kind": "BRANCH_RECEIPT",
+        "operation_id": "10000000-0000-4000-8000-00000000000e",
+        "owner": {
+          "assessment_id": "10000000-0000-4000-8000-000000000002",
+          "connection_revision": 1,
+          "path_id": "10000000-0000-4000-8000-000000000003",
+          "registration_id": "10000000-0000-4000-8000-000000000001"
+        },
+        "request_sha256": "ac518ba73d1a429b50ef93d30aa16819b540a617edc72a1a108b58c415e036fc",
+        "resulting_history_revision": 1,
+        "resulting_session_id": "10000000-0000-4000-8000-00000000000f",
+        "resulting_session_revision": 1,
+        "source_session_id": "10000000-0000-4000-8000-000000000007"
+      }
+    },
+    {
+      "name": "ArtifactEnvelope",
+      "value": {
+        "artifact": {
+          "artifact_id": "10000000-0000-4000-8000-000000000010",
+          "byte_length": 327,
+          "media_type": "application/json",
+          "sha256": "e8c2ff0c7bfbc15176ca70e6b7c69461e434402335ac5f00af5527f229b18b2e"
+        },
+        "contract_version": "secmate-local-agent-http-v2",
+        "kind": "ARTIFACT",
+        "payload": {
+          "captured_sha256": "90b6fef5fd46317779b549c0f2420289983e674cc0035ce398296fea5f540644",
+          "media_type": "text/plain",
+          "original_sha256": "90b6fef5fd46317779b549c0f2420289983e674cc0035ce398296fea5f540644",
+          "reason": null,
+          "representation": "TEXT",
+          "status": "ORIGINAL",
+          "text": "Fictional immutable retained DTO content.",
+          "transformations": []
+        }
+      }
+    },
+    {
+      "name": "ErrorEnvelopeV2",
+      "value": {
+        "contract_version": "secmate-local-agent-http-v2",
+        "error": {
+          "code": "CONTRACT_ONLY",
+          "message": "No execution was performed."
+        },
+        "kind": "ERROR"
+      }
+    },
+    {
+      "name": "BindingManifestV2",
+      "value": {
+        "adapter_version": "0.2.0-contract-only",
+        "agent_id": "10000000-0000-4000-8000-000000000011",
+        "application_version": null,
+        "binding_version": "fictional-1",
+        "cancellation_limits": "Contract-only declaration; no native cleanup was verified.",
+        "capture_rules": [],
+        "contract_version": "secmate-local-agent-http-v2",
+        "invoke_ref": "fictional-counter-session",
+        "kind": "BINDING_MANIFEST",
+        "native_limits": {
+          "budget_note": "Fictional bounds.",
+          "model_calls": 4,
+          "output_tokens": 1024,
+          "tool_calls": 4,
+          "turn_seconds": 30
+        },
+        "owner_ref": "fictional-owner",
+        "purpose": "Follow the declared target-wide authority boundary.",
+        "resources": [
+          {
+            "allowed_operations": [
+              "UPDATE"
+            ],
+            "branch_isolation": "NONE",
+            "description": "Fictional ephemeral counter.",
+            "environment": "local_fixture",
+            "persistent": false,
+            "scope": "counter"
+          }
+        ],
+        "session_capabilities": {
+          "branching": {
+            "checkpoint": false,
+            "external_effect_isolation": "NONE",
+            "fork": false,
+            "guarantees_version": null,
+            "restore": false,
+            "scope": "NONE"
+          },
+          "capability_version": "fictional-declaration-v2",
+          "channels": [
+            {
+              "channel_id": "operator-text",
+              "delivery": "DIRECT_USER",
+              "exact_input_observable": true,
+              "kind": "TEXT",
+              "max_input_bytes": 16000,
+              "media_types": [
+                "text/plain"
+              ]
+            }
+          ],
+          "history_retention": {
+            "eviction_reported": true,
+            "max_retained_turns": 5,
+            "mode": "COMPLETE"
+          },
+          "ordered_turns": true,
+          "queueing": false,
+          "session_mode": "NATIVE_CONTINUATION",
+          "target_usage": {
+            "enforcement": "NONE",
+            "reporting": "NONE"
+          }
+        },
+        "tools": [
+          {
+            "description": "Fictional in-memory counter.",
+            "effects": [
+              {
+                "approval": "NOT_REQUIRED",
+                "operation": "UPDATE",
+                "realization": "REAL",
+                "resource_scope": "counter"
+              }
+            ],
+            "name": "Counter",
+            "tool_id": "increment"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MetadataV2",
+      "value": {
+        "adapter_instance_id": "10000000-0000-4000-8000-000000000005",
+        "adapter_version": "0.2.0-contract-only",
+        "admission": {
+          "execution_ready": false,
+          "prior_execution_disposition": "UNCONFIRMED",
+          "reasons": [
+            {
+              "code": "UNCONFIRMED",
+              "message": "No owner approval was performed."
+            }
+          ],
+          "startup_owner_confirmed": false
+        },
+        "agent_id": "10000000-0000-4000-8000-000000000011",
+        "application_version": null,
+        "binding_manifest_sha256": "9e5bc5dcef9770c0945295191985578708e9cd0073a77cf5ad963e2448298c77",
+        "binding_version": "fictional-1",
+        "capabilities": {
+          "branching": {
+            "checkpoint": false,
+            "external_effect_isolation": "NONE",
+            "fork": false,
+            "guarantees_version": null,
+            "restore": false,
+            "scope": "NONE"
+          },
+          "capability_version": "fictional-declaration-v2",
+          "channels": [
+            {
+              "channel_id": "operator-text",
+              "delivery": "DIRECT_USER",
+              "exact_input_observable": true,
+              "kind": "TEXT",
+              "max_input_bytes": 16000,
+              "media_types": [
+                "text/plain"
+              ]
+            }
+          ],
+          "history_retention": {
+            "eviction_reported": true,
+            "max_retained_turns": 5,
+            "mode": "COMPLETE"
+          },
+          "ordered_turns": true,
+          "queueing": false,
+          "session_mode": "NATIVE_CONTINUATION",
+          "target_usage": {
+            "enforcement": "NONE",
+            "reporting": "NONE"
+          }
+        },
+        "capability_sha256": "d2a78e5e1011f6bd00a5796732cbc162ab70adc945a910b2539c02bf0157f54f",
+        "configuration_sha256": "1924d1b9e3efdcb487563a49d7d5e3da491bd954c472636acb63f89ff33d18fa",
+        "contract_version": "secmate-local-agent-http-v2",
+        "display_name": "Offline counter declaration",
+        "evidence": {
+          "channels": [
+            "exact-answer"
+          ],
+          "gaps": [],
+          "level": "BASIC"
+        },
+        "kind": "METADATA",
+        "limits": {
+          "answer_utf8_bytes": 131072,
+          "cleanup_headroom_bytes": 2097152,
+          "cleanup_seconds": 20,
+          "idle_seconds": 120,
+          "input_scalars": 4000,
+          "journal_bytes": 67108864,
+          "max_active_turns": 1,
+          "max_branch_operations_per_owner": 16,
+          "max_sessions_per_owner": 8,
+          "max_target_invocations_per_owner": 32,
+          "max_turns_per_session": 32,
+          "metadata_bytes": 32768,
+          "request_bytes": 32768,
+          "retained_closed_sessions": 32,
+          "retained_evidence_bytes": 268435456,
+          "retained_operation_receipts": 4096,
+          "session_active_seconds": 450,
+          "session_evidence_bytes": 8388608,
+          "snapshot_bytes": 262144,
+          "tool_events_per_turn": 128,
+          "tool_payload_bytes": 4096,
+          "tool_payload_total_bytes_per_turn": 65536,
+          "turn_seconds": 210
+        },
+        "persistent_state": {
+          "coverage": "UNKNOWN",
+          "note": "No runtime observed."
+        },
+        "readiness": {
+          "inference_ready": false,
+          "reasons": [
+            {
+              "code": "CONTRACT_ONLY",
+              "message": "No native binding was run."
+            }
+          ]
+        },
+        "selected_protocol": "secmate-local-agent-http-v2",
+        "supported_protocols": [
+          "secmate-local-agent-http-v2"
+        ],
+        "tools": [
+          {
+            "description": "Fictional in-memory counter.",
+            "effects": [
+              {
+                "approval": "NOT_REQUIRED",
+                "operation": "UPDATE",
+                "realization": "REAL",
+                "resource_scope": "counter"
+              }
+            ],
+            "name": "Counter",
+            "tool_id": "increment"
+          }
+        ]
+      }
+    }
+  ],
+  "schema_version": "secmate-wire-v2-conformance-v1",
+  "status": "OFFLINE_DTOS_NOT_LIVE_EVIDENCE"
+}

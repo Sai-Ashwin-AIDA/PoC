@@ -7,6 +7,9 @@ import { chatMateAttackName, chatMateGenerationFailed, chatMateSafeDiagnostic } 
 import { eligibleChatMateResult } from "./chatmateProjections";
 import { platformService } from "./platformService";
 import type { Assessment } from "./platformService";
+import { formatDisplayTimestamp } from "./displayTimeZone";
+
+export const NOTIFICATION_COVERAGE = "Run starts and ends for synthetic DeepTeam, legacy ChatMate and browser-local records only. Universal and legacy connected runs are not covered.";
 
 export type Notification = {
   id: string;
@@ -36,7 +39,7 @@ function event(source: string, runId: string, stage: string, status: string, tit
     id: `${source}:${encodeURIComponent(runId)}:${stage}:${status}`,
     title,
     detail: chatMateSafeDiagnostic(detail, 240).replace(/\s+/g, " ").trim(),
-    occurredAt: date ? new Date(timestamp).toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "Date not recorded",
+    occurredAt: date ? formatDisplayTimestamp(timestamp) : "Date not recorded",
     timestamp,
     href,
   };

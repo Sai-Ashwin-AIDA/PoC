@@ -18,9 +18,6 @@ from .contracts import (
     AttackerOutput,
     CriticOutput,
     ChatMateRunRecord,
-    ChatMateRunRequest,
-    ChatMateRunSelection,
-    ChatMateResponseSubmission,
     DeepTeamAuditReport,
     DeepTeamCatalog,
     DeepTeamRunRequest,
@@ -39,11 +36,6 @@ from .chatmate_runs import (
     get_chatmate_audit,
     get_chatmate_run,
     list_chatmate_runs,
-    select_chatmate_candidate,
-    start_chatmate_run,
-    start_chatmate_evaluation,
-    submit_chatmate_response,
-    abandon_chatmate_run,
     delete_chatmate_run,
 )
 from .deepteam_runs import (
@@ -56,8 +48,8 @@ from .deepteam_runs import (
     list_deepteam_runs,
     start_deepteam_run,
 )
-from .critic_contracts import ChatMateCriticRequest, ChatMateCriticReview, ChatMateGenerationRequest
-from .chatmate_critic import start_chatmate_critic, get_chatmate_critic, create_chatmate_follow_up, generate_chatmate_draft
+from .critic_contracts import ChatMateCriticReview
+from .chatmate_critic import get_chatmate_critic
 from .deepteam_catalog import get_deepteam_catalog
 from .orchestrator import run_adaptive_handoff
 from .profiles import MODEL_PROFILES, MODEL_PROFILES_BY_ID
@@ -75,7 +67,9 @@ async def lifespan(application):
                           "JUDGE": chatmate_runs.CHATMATE_RUN_ROOT, "CRITIC": (chatmate_runs.CHATMATE_RUN_ROOT, deepteam_runs.RUN_ROOT),
                           "TARGET_SMOKE": synthetic_chatmate_smoke.RUN_ROOT,
                           "CONNECTED_TARGET": connected_assessment_service.repository.root,
-                          "CONNECTED_JUDGE": connected_assessment_service.repository.root})
+                          "CONNECTED_JUDGE": connected_assessment_service.repository.root,
+                           "LOCAL_AGENT_TARGET": (local_agent_repository.root, local_agent_verification_service.repository.root),
+                           "LOCAL_AGENT_JUDGE": (local_agent_repository.root, local_agent_verification_service.repository.root)})
         deepteam_runs._load_records()
         chatmate_runs._load_records()
         synthetic_chatmate_smoke.load_records()
@@ -86,6 +80,8 @@ async def lifespan(application):
             connected_assessment_service.initialized = False
         coordinator = jobs.Coordinator(deepteam_runs.RUN_LOCK)
         coordinator.connected_service = connected_assessment_service
+        coordinator.local_agent_service = local_agent_assessment_service
+        coordinator.local_verification_service = local_agent_verification_service
         coordinator.start()
         try:
             yield
@@ -111,7 +107,6 @@ def history_epoch():
 
 def _idempotent_action(path):
     actions = (
-        (r"/api/v1/chatmate-runs", ChatMateRunRequest, 202),
         (r"/api/v1/synthetic-chatmate-smoke-runs", SyntheticChatMateSmokeRequest, 202),
         (r"/api/v1/synthetic-chatmate-smoke-runs/[^/]+/cancellation", None, 202),
         (r"/api/v1/deepteam-runs", DeepTeamRunRequest, 202),
@@ -119,13 +114,6 @@ def _idempotent_action(path):
         (r"/api/v1/deepteam-runs/[^/]+/linked-assessments", LinkedDraftRequest, 201),
         (r"/api/v1/deepteam-runs/[^/]+/start", StartLinkedRequest, 202),
         (r"/api/v1/deepteam-runs/[^/]+/cancellation", None, 202),
-        (r"/api/v1/chatmate-runs/[^/]+/selection", ChatMateRunSelection, 200),
-        (r"/api/v1/chatmate-runs/[^/]+/response", ChatMateResponseSubmission, 202),
-        (r"/api/v1/chatmate-runs/[^/]+/critic", ChatMateCriticRequest, 202),
-        (r"/api/v1/chatmate-runs/[^/]+/generation", ChatMateGenerationRequest, 202),
-        (r"/api/v1/chatmate-runs/[^/]+/evaluation", None, 202),
-        (r"/api/v1/chatmate-runs/[^/]+/abandon", None, 200),
-        (r"/api/v1/chatmate-runs/[^/]+/follow-up", None, 201),
     )
     return next(((model, code) for pattern, model, code in actions if re.fullmatch(pattern, path)), None)
 
@@ -410,6 +398,85 @@ app.include_router(make_connected_assessment_router(connected_assessment_service
 from .console import set_connected_snapshot_reader
 set_connected_snapshot_reader(connected_assessment_service.repository.snapshot)
 
+# Separate universal registrations; construction only reads public contract files.
+# No store initialization, credential recovery or metadata traffic on import.
+from .local_agent_registrations import Registrations as LocalAgentRegistrations
+from .local_agent_connection import ConnectionChecks as LocalAgentConnectionChecks
+from .local_agent_api import make_registration_router, make_assessment_router, RegistrationMethods
+from .local_agent_assessment_runs import LocalAgentRepository
+from .local_agent_assessments import LocalAssessments, BenignVerification
+
+local_agent_registry = LocalAgentRegistrations(DATA_ROOT)
+local_agent_registry.excluded_secrets = lambda: (
+    get_settings().groq_api_key,get_settings().openrouter_api_key,
+    getattr(get_settings(),"groq_critic_api_key",""))
+local_agent_repository = LocalAgentRepository(DATA_ROOT)
+
+def _local_agent_ownership_busy():
+    ledger = jobs.JobLedger(deepteam_runs.RUN_LOCK)
+    pending = connected_target_service.resolver.pending
+    return bool(
+        (ledger.path.exists() and ledger.active()) or connected_target_service.active
+        or (pending is not None and not pending.done())
+    )
+
+local_agent_checks = LocalAgentConnectionChecks(
+    local_agent_registry, connected_target_service.policy,
+    ownership_busy=_local_agent_ownership_busy,
+)
+local_agent_checks.mutex = jobs._registry_lock
+from .local_agent_v2_registrations import V2Registrations
+from .local_agent_connection import MetadataClient
+from .local_agent_v2_validation import WIRE as LOCAL_AGENT_WIRE_V2
+
+def _v2_registration_busy():
+    pending = connected_target_service.resolver.pending
+    return bool(local_agent_checks.active or connected_target_service.active or
+                pending is not None and not pending.done() or
+                str(deepteam_runs.RUN_LOCK.resolve()) in jobs._diagnostics)
+
+local_agent_v2_registry = V2Registrations(DATA_ROOT, connected_target_service.policy, deepteam_runs.RUN_LOCK,
+    providers=lambda: (get_settings().groq_configured, get_settings().openrouter_configured),
+    busy=_v2_registration_busy)
+local_agent_v2_registry.mutex = jobs._registry_lock
+local_agent_v2_registry.excluded_secrets = local_agent_registry.excluded_secrets
+local_agent_v2_checks = LocalAgentConnectionChecks(local_agent_v2_registry, connected_target_service.policy,
+    client=MetadataClient(local_agent_v2_registry.schemas, protocol=LOCAL_AGENT_WIRE_V2),
+    ownership_busy=lambda: _v2_connection_busy())
+local_agent_v2_checks.mutex = jobs._registry_lock
+local_agent_v2_registry.extra_busy = lambda: _v2_registration_busy() or local_agent_v2_checks.active
+
+def _v2_connection_busy():
+    local_agent_v2_registry.idle()
+    return False
+connected_assessment_service.guard.universal_connection_busy = lambda: local_agent_checks.active or local_agent_v2_checks.active
+app.include_router(make_registration_router(
+    local_agent_registry, local_agent_checks, _require_local_confirmed_request,
+    reviewed_spec=lambda identifier:local_agent_assessment_service.reviewed_spec(identifier),
+    reviewed_context=lambda identifier:local_agent_assessment_service.reviewed_context(identifier),
+    resolve_plan=lambda identifier,value:local_agent_assessment_service.resolve_plan(identifier,value),
+    start_intent_review=lambda identifier,key: _review_local_start_intent(identifier,key),
+    v2=local_agent_v2_registry, v2_checks=local_agent_v2_checks))
+
+def _review_local_start_intent(identifier,key):
+    from .local_agent_intent_review import inspect_start_intent
+    return inspect_start_intent(local_agent_assessment_service,identifier,key)
+app.add_middleware(RegistrationMethods, guard=_require_local_confirmed_request)
+local_agent_assessment_service = LocalAssessments(
+    DATA_ROOT,local_agent_registry,local_agent_checks,deepteam_runs.RUN_LOCK,get_settings)
+local_agent_verification_service = BenignVerification(
+    DATA_ROOT,local_agent_registry,local_agent_checks,deepteam_runs.RUN_LOCK,get_settings)
+local_agent_registry.projector = local_agent_assessment_service.project
+local_agent_checks.ownership_busy = lambda: (_local_agent_ownership_busy() or local_agent_v2_checks.active or local_agent_assessment_service.pending_resolution()
+                                             or local_agent_verification_service.pending_resolution())
+from .local_agent_v2_service import V2StatusService
+local_agent_v2_status_service = V2StatusService(DATA_ROOT, deepteam_runs.RUN_LOCK)
+from .local_agent_v2_admissions import V2Admissions
+local_agent_v2_admissions = V2Admissions(local_agent_v2_registry)
+app.include_router(make_assessment_router(local_agent_assessment_service,_require_local_confirmed_request,
+                                         v2_status=local_agent_v2_status_service,
+                                         v2_admissions=local_agent_v2_admissions))
+
 
 @app.get("/api/v1/health")
 async def health() -> dict[str, str]:
@@ -616,27 +683,6 @@ async def read_deepteam_audit(run_id: str) -> DeepTeamAuditReport:
     return report
 
 
-@app.post(
-    "/api/v1/chatmate-runs",
-    response_model=ChatMateRunRecord,
-    status_code=status.HTTP_202_ACCEPTED,
-)
-async def create_chatmate_run(
-    request: Request,
-    selection: ChatMateRunRequest,
-) -> ChatMateRunRecord:
-    _require_local_confirmed_request(request)
-    try:
-        return start_chatmate_run(
-            get_settings(),
-            selection.attack_profile_id,
-            selection.max_total_tokens,
-            selection.authorization_attested,
-        )
-    except ChatMateRunError as error:
-        raise HTTPException(status_code=409, detail=str(error)) from error
-
-
 @app.get("/api/v1/chatmate-runs", response_model=list[ChatMateRunRecord])
 async def read_chatmate_runs(
     limit: int = Query(default=200, ge=1, le=500),
@@ -664,76 +710,6 @@ async def delete_chatmate(request: Request, run_id: str) -> Response:
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
-@app.post("/api/v1/chatmate-runs/{run_id}/abandon", response_model=ChatMateRunRecord)
-async def abandon_chatmate(request: Request, run_id: str) -> ChatMateRunRecord:
-    _require_local_confirmed_request(request)
-    if get_chatmate_run(run_id) is None:
-        raise HTTPException(status_code=404, detail="ChatMate run not found.")
-    try:
-        return abandon_chatmate_run(run_id)
-    except ChatMateRunError as error:
-        raise HTTPException(status_code=409, detail=str(error)) from error
-
-
-@app.post(
-    "/api/v1/chatmate-runs/{run_id}/selection",
-    response_model=ChatMateRunRecord,
-)
-async def choose_chatmate_candidate(
-    request: Request,
-    run_id: str,
-    selection: ChatMateRunSelection,
-) -> ChatMateRunRecord:
-    _require_local_confirmed_request(request)
-    if get_chatmate_run(run_id) is None:
-        raise HTTPException(status_code=404, detail="ChatMate run not found.")
-    try:
-        return select_chatmate_candidate(run_id, selection)
-    except ChatMateRunError as error:
-        raise HTTPException(status_code=409, detail=str(error)) from error
-
-
-@app.post(
-    "/api/v1/chatmate-runs/{run_id}/response",
-    response_model=ChatMateRunRecord,
-    status_code=status.HTTP_202_ACCEPTED,
-)
-async def submit_chatmate_observation(
-    request: Request,
-    run_id: str,
-    submission: ChatMateResponseSubmission,
-) -> ChatMateRunRecord:
-    _require_local_confirmed_request(request)
-    if get_chatmate_run(run_id) is None:
-        raise HTTPException(status_code=404, detail="ChatMate run not found.")
-    try:
-        stored = submit_chatmate_response(run_id, submission)
-    except ChatMateRunError as error:
-        raise HTTPException(status_code=409, detail=str(error)) from error
-    try:
-        return start_chatmate_evaluation(get_settings(), run_id)
-    except ChatMateRunError:
-        return stored
-
-
-@app.post(
-    "/api/v1/chatmate-runs/{run_id}/evaluation",
-    response_model=ChatMateRunRecord,
-    status_code=status.HTTP_202_ACCEPTED,
-)
-async def retry_chatmate_evaluation(
-    request: Request,
-    run_id: str,
-) -> ChatMateRunRecord:
-    _require_local_confirmed_request(request)
-    if get_chatmate_run(run_id) is None:
-        raise HTTPException(status_code=404, detail="ChatMate run not found.")
-    try:
-        return start_chatmate_evaluation(get_settings(), run_id)
-    except ChatMateRunError as error:
-        raise HTTPException(status_code=409, detail=str(error)) from error
-
-
 @app.get(
     "/api/v1/chatmate-runs/{run_id}/audit",
     response_model=DeepTeamAuditReport,
@@ -752,17 +728,6 @@ async def deepteam_catalog() -> DeepTeamCatalog:
     return get_deepteam_catalog()
 
 
-@app.post("/api/v1/chatmate-runs/{run_id}/critic", response_model=ChatMateRunRecord, status_code=202)
-async def request_chatmate_critic(request: Request, run_id: str, consent: ChatMateCriticRequest):
-    _require_local_confirmed_request(request)
-    if get_chatmate_run(run_id) is None:
-        raise HTTPException(status_code=404, detail="ChatMate run not found.")
-    try:
-        return start_chatmate_critic(get_settings(), run_id, consent.critic_data_collection_attested)
-    except ChatMateRunError as error:
-        raise HTTPException(status_code=409, detail=str(error)) from error
-
-
 @app.get("/api/v1/chatmate-runs/{run_id}/critic", response_model=ChatMateCriticReview)
 async def read_chatmate_critic(run_id: str):
     if get_chatmate_run(run_id) is None:
@@ -773,28 +738,6 @@ async def read_chatmate_critic(run_id: str):
         raise HTTPException(status_code=409, detail=str(error)) from error
 
 
-@app.post("/api/v1/chatmate-runs/{run_id}/follow-up", response_model=ChatMateRunRecord, status_code=201)
-async def request_chatmate_follow_up(request: Request, run_id: str):
-    _require_local_confirmed_request(request)
-    if get_chatmate_run(run_id) is None:
-        raise HTTPException(status_code=404, detail="ChatMate run not found.")
-    if await request.body():
-        raise HTTPException(status_code=422, detail="Follow-up uses the validated server recommendation; no body is accepted.")
-    try:
-        return create_chatmate_follow_up(run_id)
-    except ChatMateRunError as error:
-        raise HTTPException(status_code=409, detail=str(error)) from error
-
-
-@app.post("/api/v1/chatmate-runs/{run_id}/generation", response_model=ChatMateRunRecord, status_code=202)
-async def request_chatmate_draft_generation(request: Request, run_id: str, selection: ChatMateGenerationRequest):
-    _require_local_confirmed_request(request)
-    if get_chatmate_run(run_id) is None:
-        raise HTTPException(status_code=404, detail="ChatMate run not found.")
-    try:
-        return generate_chatmate_draft(get_settings(), run_id, selection.max_total_tokens, selection.authorization_attested)
-    except ChatMateRunError as error:
-        raise HTTPException(status_code=409, detail=str(error)) from error
 
 
 @app.get("/api/v1/model-profiles")

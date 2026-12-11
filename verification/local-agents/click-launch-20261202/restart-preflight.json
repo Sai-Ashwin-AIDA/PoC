@@ -1,0 +1,24 @@
+{
+  "controller_os_lock_available": true,
+  "listeners": [],
+  "no_active_jobs_or_unsettled_private_writers": true,
+  "old_processes": {
+    "api": {
+      "creation_identity": "windows:134406678204857457",
+      "pid": 4104,
+      "process_absent": true
+    },
+    "harbor": {
+      "creation_identity": "windows:134406678320716621",
+      "pid": 4140,
+      "process_absent": true
+    },
+    "static": {
+      "creation_identity": "windows:134406678424691374",
+      "pid": 23748,
+      "process_absent": true
+    }
+  },
+  "reason": "Harness restart; fresh absence/ownership proof before explicit deployment",
+  "services_terminated_by_this_task": false
+}

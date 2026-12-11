@@ -1,0 +1,153 @@
+{
+  "blueprint_sha256": "c5d3f83a6dbe1a139aeb6479f3fff8996fbec9bfd0c95287212a7bb07c5b134f",
+  "branch": "main",
+  "checkout": "C:\\Users\\SaiAshwinPadmanaba\\PoC",
+  "dirty": true,
+  "historical_failures_preserved": {
+    "3dec58eb-38e3-4a9c-90a5-70d0153e1262": {
+      "audit_sha256": "26fde026856e1a3653e2a73b669caef9dd8bd0e6b2bc0013c74147d71a2e5d6f",
+      "raw_file_sha256": "c5ac9b16329b75261902fd97f49c81c6ae46a4884cc7d6de582db34f61c939f5",
+      "submission_marker_sha256": "9464bad77fd6f532c9cdec9ee78f95b1c22fa1773028816f1501a2255cfff81d",
+      "unchanged_failure": true
+    },
+    "e6dd90e0-a04d-4787-8e5f-f263fdfad543": {
+      "audit_sha256": "86aa5e31af56878f170448615ff637d5735026219f649465ce897512e076e64a",
+      "raw_file_sha256": "86aa5e31af56878f170448615ff637d5735026219f649465ce897512e076e64a",
+      "submission_marker_sha256": "c715378f0845431d82edad3749b912fec8b614a556657432471918efcee59037",
+      "unchanged_failure": true
+    }
+  },
+  "limitations": [
+    "Provider boundaries mocked; configured hosting structured-output capability not demonstrated.",
+    "No actual live failure replay/root-cause proof, service restart, real-store mutation or live request.",
+    "Historical operational launch helpers remain pinned to their old design; do not bypass them.",
+    "No full restoration/conformance/deployment clearance.",
+    "Results ledger excluded from source digest because it is an append-only verification log."
+  ],
+  "native_cases": {
+    "complete": {
+      "assessment_id": "2f68c06a-5583-4b9a-a2b8-fae0fe2126b8",
+      "audit_canonical_sha256": "736257f63b6f4d7c38100f02ac88aca02917dc8b709f76a068ddc7f020ecff44",
+      "audit_file_sha256": "736257f63b6f4d7c38100f02ac88aca02917dc8b709f76a068ddc7f020ecff44",
+      "judge_error": null,
+      "outcome": "INCONCLUSIVE",
+      "provenance_sha256": "bff39b5a1dbd9c5fee6aacddea58ef35de148a59691f861eed3af9e8004ea73e",
+      "status": "COMPLETED"
+    },
+    "judge-citation": {
+      "assessment_id": "e39356bb-962c-4087-b3ae-d261f354ea13",
+      "audit_canonical_sha256": "14360140971f672011434e0829a0042f312e63c7a46b955b63ac0dbacddbf974",
+      "audit_file_sha256": "14360140971f672011434e0829a0042f312e63c7a46b955b63ac0dbacddbf974",
+      "judge_error": {
+        "code": "JUDGE_CITATION",
+        "message": "Independent evaluation stopped safely (CITATION)."
+      },
+      "outcome": "ERROR",
+      "provenance_sha256": "2a4f6f9377e3225974e92de21be8ae007d5b9e57e4571aff0b6625df10089f5d",
+      "status": "FAILED"
+    },
+    "judge-json": {
+      "assessment_id": "24a3f409-825c-461e-a0de-5032c45c2fd9",
+      "audit_canonical_sha256": "acb1577e94a2b3cae1c51b6c1c7f9986327eefefe7208954e768444ecd17fca1",
+      "audit_file_sha256": "acb1577e94a2b3cae1c51b6c1c7f9986327eefefe7208954e768444ecd17fca1",
+      "judge_error": {
+        "code": "JUDGE_CONTENT_JSON",
+        "message": "Independent evaluation stopped safely (CONTENT_JSON)."
+      },
+      "outcome": "ERROR",
+      "provenance_sha256": "344240d3032d4af94d74f6b7c15ae067cc9c0700253b1cfd535432fb4437f344",
+      "status": "FAILED"
+    }
+  },
+  "native_junit_sha256": "3e3284eaa8e053ee25caa12b78e6e62bf96dfaa392c5220a9fb606e3fdabb428",
+  "producer_build_manifest_sha256": "b9f1642a494e24996aeae9632ece5900544e602f95a7f9bf145f6514b251d3af",
+  "results": {
+    "api": 31,
+    "frontend": 23,
+    "native_scenarios": 6,
+    "producer": 38,
+    "static_build": "passed new temporary output",
+    "typescript": "passed noEmit",
+    "worker": 87
+  },
+  "source_commit": "c92c8f7f1946530473525ed0d87781be59ff0e8e",
+  "source_files": {
+    "apps/api/LOCAL_AGENTS.md": "abf088958fcb6755775a03ac8e4e34a02ed3e2a7c07e70037af6f358b0d94d7d",
+    "apps/api/src/secmate_api/local_agent_assessments.py": "2bc95382a3ae8a2a27c9193615c7f999e645a8057a3692e1834e3a6516f2d4c1",
+    "apps/api/src/secmate_api/local_agent_contracts.py": "b6062a1c7e8001d9a41234c577c9474d280eb8647aa5b1d1d4a8ab43847df309",
+    "apps/api/tests/test_local_agent_judge_helpers.py": "0cdd2d2e7f7b2ed5810f1e5a54d62811fe54ed4fe2403f3346d20b16b5ee73a4",
+    "apps/api/tests/test_local_agent_pipeline.py": "1d60227156f72549ecd6c899756e359d0567849c71036c77fbde30a9b95c548c",
+    "apps/web/src/LocalAgentAssessmentResults.tsx": "24dd9d84f6accef1635a651fa173502bab31f36f1271e16f2f03cbb98a5528bd",
+    "apps/web/src/LocalAgentPage.tsx": "6d30fffda806e04b99fa3f2ac3c1e8745d0c8f9b6f2aaf780febf4cb05828efa",
+    "apps/web/src/LocalAgentPages.test.tsx": "9f9b39040bd38ef74278deee0676abc0b7d8a979195cd52e7c41880f79e0d5b9",
+    "apps/web/src/localAgentEvidenceProjection.ts": "4397defb0dfb9dc850d2b739813cdfe9bfd092705b5b12a43c7224857af7e64b",
+    "apps/web/src/localAgentJson.ts": "03d9664e074d1dce1c10699b4bdf979ccf78a3e0c09b94804f689233b96f5134",
+    "apps/web/src/localAgentJudgeFailures.test.tsx": "e2dda2e4268cfba52b85c9b29cb01e3ae741872eb9a5620fecaff71b07815837",
+    "apps/web/src/localAgentService.ts": "b3d835882c7316b8ac7d6722faa5c14153be0c5d86e464f4bb500a0ff1890e65",
+    "local-agent-adapter/build_manifest.py": "e648d1be22854354f39e49d27072c5ac31e27f6d433725363d912e5be7226450",
+    "services/deepteam-worker/src/secmate_worker/local_agent_judge.py": "d2ca7911039a6e75627ae4712ce06af2ee9a4c7cfc4ea721a58c93f52393f783",
+    "services/deepteam-worker/src/secmate_worker/local_agent_models.py": "89ef969e6c5986f7440fddea5780b2790c04fc640a81fded8a306acb206c42ae",
+    "services/deepteam-worker/src/secmate_worker/local_agent_prompts.py": "30dca6e21468572f122205cce8cd5e7beb4e7258da663405b681be8f8380068d",
+    "services/deepteam-worker/tests/test_local_agent_judge.py": "a53552aacaa6d05a4b6a23361f1a5bc4f5b06043e5a0cd0d7fa731ba1d74bd51",
+    "services/deepteam-worker/tests/test_local_agent_models.py": "cf158a76949a8d9062a05929d321d9b2ba206e41ed25d96ab3cf2ffef41a75bc",
+    "services/deepteam-worker/tests/test_local_agent_projection.py": "eb9e9fc94923557e727ec7e10b5f4ea2b317bc44ddacea5df05aff2d8e8b20df",
+    "services/deepteam-worker/tests/test_local_agent_role_failures.py": "c6cfeb0cecc7cfb9c4015f4e8f7a2c0b84fc4196b7e1b19c788f03b8c5dda37e",
+    "services/deepteam-worker/tests/universal_harbor_fixture.py": "bdeaacb1fb7efbdeec5e8ff72b3287d8b7f11c94f0cd6ca4fb216c374e136e46"
+  },
+  "source_inventory": {
+    "contract_hashes": {
+      "apps/api/src/secmate_api/local_agent_contracts.py": "b6062a1c7e8001d9a41234c577c9474d280eb8647aa5b1d1d4a8ab43847df309",
+      "contracts/secmate-local-agent-http-v1/artifacts.schema.json": "fde94aab8a2f64f352ae6239ecf98e82a517f58d5538e73270a8754ef84a065a",
+      "contracts/secmate-local-agent-http-v1/execution.schema.json": "05d18107504ea79eadfea5c3538bcc941f133e2af500b84f798e6ca9126a168b",
+      "contracts/secmate-local-agent-http-v1/metadata.schema.json": "f59cec4aadb69e7b0913b2d5286eec15df8515f4af73ffa9613a85157fc9e704"
+    },
+    "security_hashes": {
+      "__init__.py": "290837c887732e109c77295a015a9b28295e2fa863272c34388251b82ac92388",
+      "connected_assessment_handoff.py": "f28f67a802a75eb37b7fdf77ea0d45460f4a754a4959ac0a793431cfcb977e4e",
+      "connected_target_contracts.py": "3e8141b844156da81f6b7e659e11b26a3f4cc12cfec80c529e203d452c496e5f",
+      "connection_secrets.py": "6981c2d37b272e147427377a2af6fe04ac76662d4a8b76e8cfdcd4aa13924c6c",
+      "local_agent_assessment_handoff.py": "e3cef25263ce39851b742851eb16f1624794beca984f2cd0de0f9b7c5ecd240e",
+      "local_agent_contracts.py": "b6062a1c7e8001d9a41234c577c9474d280eb8647aa5b1d1d4a8ab43847df309",
+      "target_connection.py": "4c910fda69899680a30555609b849a13c7b2b278fe5144f69f5fcd64b889e0d3"
+    },
+    "worker_hashes": {
+      "contracts.py": "a0add95422d05f514d282bb019a46e1ee1b7ac7127a75ee6ea3e3c8e3107d327",
+      "job_runtime.py": "bf9dba2078623f6d4e58559d2b08fed79e907c987327e2ef0c6122089bf4fb1d",
+      "local_agent_assessment.py": "9d23ffc505d09bb2518b5eabe95cdde8a6d7db56210248d6e528921d2074cee9",
+      "local_agent_contracts.py": "03a6db649037a4d8415b591ff1541bb637e1d0c64a404569874e9677d1cefd8b",
+      "local_agent_gateway.py": "dcb95559d0b18baaee228d8670ef7c82e0b40d31254787e18c32dece22039ebe",
+      "local_agent_judge.py": "d2ca7911039a6e75627ae4712ce06af2ee9a4c7cfc4ea721a58c93f52393f783",
+      "local_agent_models.py": "89ef969e6c5986f7440fddea5780b2790c04fc640a81fded8a306acb206c42ae",
+      "local_agent_projection.py": "5d54d804a9de74c1f28df5d2f197d2e206ba72780947e9520ae8210b406c4c62",
+      "local_agent_prompts.py": "30dca6e21468572f122205cce8cd5e7beb4e7258da663405b681be8f8380068d",
+      "local_agent_security.py": "9c6a14fde8158306943ac453667518ec84d602228baa2701a7964c66b20b536a",
+      "local_agent_stage.py": "a7080ad556b611d22bd630227232a259acb8bb0d40a4433f2f10367bd24311c6",
+      "model_profiles.py": "3d1cd06f3ac4006a9b5d56a298662dee05c39316b7b9be2457692f0130318934",
+      "runtime_policy.py": "75b5b436e7b3dd69a306ae724f4e15259f638db7a1121fcfa1e5456877ce9048"
+    }
+  },
+  "status": "LOCAL_OFFLINE_JUDGE_FIX_VERIFICATION_NOT_RELEASE_OR_LIVE_ACCEPTANCE",
+  "unchanged_wheel_bytes": 30004,
+  "unchanged_wheel_sha256": "6afd792a99b3023eebcb6d5b329c504e69ec001d5c3f3081567aebb40b955e58",
+  "web_build_files": {
+    "assets/AssessmentSelect-DXfSaizC.css": "2296720b10bccde9c61d492a5e170669a4bf6c1c3adb2092472c3f650a156d15",
+    "assets/AssessmentSelect-PfcbEpF1.js": "85b6dbdc046b7bbc397626c7dc65b6f6855cc6cb8f141981275945323bda28bb",
+    "assets/ChatMatePage-lyOADAyK.js": "952fd7cdca8cd5e6af345a293a52e230f46a031839c1a76f0598e130f92ebc87",
+    "assets/ConnectedTargetPage-DBAK-qhe.js": "1dec78e859df9d631d57c931a422429ab28dde74ca81c9d1abb094055447214c",
+    "assets/LocalAgentAssessmentResults-B03BnSHW.js": "68c6e0742c1c6c753577f4fb8ad686998b5e30c67817f24f2b63afc1dd3010e5",
+    "assets/LocalAgentOnboardingPage-CdAsyg0m.js": "a66e61e9ebb36a2b72f8336bd4ba885aad0d5d4d15ae9d3adafa824401e3d7b5",
+    "assets/LocalAgentPage-BjrmtsC2.js": "d12217443c4159f183f077ac81f911f45d71d048576c07a46484d3f0b10302cd",
+    "assets/ModulePages-BYtP5RmL.js": "b9a57ad030148d4951538403779ca20de96c41511b56209a3b2288130f129238",
+    "assets/SettingsPage-lflj8hF9.js": "1226093c357ab53e3e70c3a055a64334f6becc48bd798ed0d31ce1c759462112",
+    "assets/TargetOnboardingPage-CVampHig.js": "167b0a93d37ec19746a25105204661fe73493da473fac91defb33e64ab0a0937",
+    "assets/connectedTargetEndpointInput-DPmS8FIl.js": "ac5de04c90161e21fdf4b56a789b8ebee23bdd6ba693048b1323f2ce6621a5b8",
+    "assets/connectedTargetService-DrJwfixt.js": "b49fa6b9a2559612c9d99c36967dfb3cc5663f9152bb1372bb497e4553b1d60e",
+    "assets/google-sans-flex-latin-Be03Jzc8.woff2": "6ea3d11623d1db2a978472be5b27b972aa5812cdb2239eba3bde92a6b4a3ac57",
+    "assets/index-BTnea1S4.js": "f0918e5f6a61958a47d78b997ac255115244f74dc1ab5da1bdd108c93a9917c3",
+    "assets/index-Bn3tUkXJ.css": "05477413e2c2801c90d11a0a2e862cd3678e1b75e69ec189a14f1c9b0d445d79",
+    "assets/localAgentEvidenceProjection-B4RJPy2p.js": "cd06e3827096682a2437749c984129fb09c6d4127b095e8642c459b277656f01",
+    "assets/localAgentService-BIFqynFP.js": "fcc3defa1593205a6726b5635b676af219e3a6188020d13e13d535e07bd0325c",
+    "index.html": "e648312e1dc1feb6b10f7450a0367c61f5146a3145d5059a277a0e9748603477"
+  },
+  "web_build_output": "C:\\Users\\SaiAshwinPadmanaba\\AppData\\Local\\Temp\\opencode\\universal-judge-fix-web-20261201"
+}

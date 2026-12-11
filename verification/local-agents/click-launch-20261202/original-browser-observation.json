@@ -1,0 +1,21 @@
+{
+  "source": "User-supplied screenshot in this conversation, after reporting original-tab inspection unavailable",
+  "observed_heading": "Saved historical assessment requires review",
+  "observed_error": "Connected assessment not found.",
+  "observed_disabled_reason": "Saved historical assessment is unresolved; review its protocol/history. This is separate from current registration readiness.",
+  "start_button_observed_disabled": true,
+  "diagnosis": "The launcher is blocked by historical connected-assessment readback, not by the removed authorization checkbox. Backend current Harbor readiness is independently true.",
+  "not_established_by_screenshot": [
+    "Exact URL or browser origin",
+    "Values or presence of original-tab pending/uncertain intent markers",
+    "Original-tab success after explicit history and current-registration review"
+  ],
+  "required_safe_review": [
+    "Review saved universal server history and ownership without replaying an old run.",
+    "Use the existing current universal registration review link for a distinct assessment.",
+    "Enter a valid finite budget; retain any pending/uncertain intent hold for explicit server history/ownership review.",
+    "Do not delete markers, clear UNKNOWN, reinterpret the historical connected ID or automatically retry."
+  ],
+  "original_profile_storage_read_or_modified_by_agent": false,
+  "attachment_note": "Original user screenshot remains in the conversation; no local screenshot path or digest is fabricated."
+}

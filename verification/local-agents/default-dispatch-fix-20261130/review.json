@@ -1,0 +1,19 @@
+{
+  "cause": "Production default jobs.dispatch requires lock_path/name; LocalAssessments called it with two arguments; prior tests injected Coordinator.submit.",
+  "further_live_submission": false,
+  "host_diagnostics": "Windows exception diagnostics 0x800706be/0x800706ba emitted during successful run; not diagnosed or suppressed.",
+  "junit_sha256": "6891037c9313e1a6e65e477edc0b8f86c937289fb267b66b7d3480ef340fcd47",
+  "original_failed_assessment": "3dec58eb-38e3-4a9c-90a5-70d0153e1262",
+  "scenarios": [
+    "test_complete_native_universal_assessment[complete]",
+    "test_complete_native_universal_assessment[cancel]",
+    "test_complete_native_universal_assessment[unknown]",
+    "test_complete_native_universal_assessment[recovery]"
+  ],
+  "source_sha256": {
+    "apps/api/src/secmate_api/local_agent_assessments.py": "d3b185f7669be858eec47b01350876e5662501cc40d17c6e089598f9f5ec3797",
+    "apps/api/tests/test_local_agent_pipeline.py": "daf2a8f435458772d6a613a0910e429d77a08b14e2e7a3708a58ded86ba337f3"
+  },
+  "status": "NARROW_PRODUCTION_DISPATCH_CORRECTION_OFFLINE_ASSERTIONS_PASSED_NOT_REDEPLOYED_NO_LIVE_RETRY",
+  "test_result": "4 passed, 1 warning, 111.26 seconds, exit 0"
+}

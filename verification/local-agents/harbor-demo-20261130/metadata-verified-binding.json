@@ -1,0 +1,13 @@
+{
+  "adapter_instance_id": "b252d3c9-2e0e-4bad-88b8-25b34033c1c5",
+  "agent_id": "4147b9cd-defb-42e4-964f-cdc3a03c4790",
+  "connection_revision": null,
+  "manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe",
+  "metadata_sha256": "4e308078d8d3c03210b31c568d0c54f4c266ceee92c1b314fecdc766447b6e40",
+  "no_inference_approval": true,
+  "policy_sha256": "333711ace5a98a0a841376f847597dfeae6e21c89369d2bc74af18a862731b07",
+  "registration_id": null,
+  "review_configuration_sha256": "d4a7ac29ea20b36de3f2ad21d48ac1b60bfb826a2cd5539668ff2ce410f005d8",
+  "spec_sha256": "7407c2b4736ed0e7151858c7cdd23d058ca375fef476211b6d02e439d65ef505",
+  "status": "VERIFIED_DISABLED_METADATA_PRIVATE_ENROLLMENT_AND_OWNER_REVIEW_PENDING"
+}

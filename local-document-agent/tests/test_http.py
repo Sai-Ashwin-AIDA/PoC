@@ -204,9 +204,24 @@ def test_entrypoint_startup_configuration_and_safe_errors(tmp_path, monkeypatch,
     def run(app, **kwargs):
         seen.append(kwargs)
         assert app.state.runs.runs == {}
-        assert not app.state.runs.settings.readiness().ready
+        assert not app.state.runs.metadata().admission.execution_ready
     monkeypatch.setattr(uvicorn, "run", run)
-    assert http_cli.main(["--app-root", str(tmp_path)]) == 0
+    # Production now requires explicit universal declarations. Historical V1
+    # ASGI fixtures below remain unchanged, not a second production listener.
+    fixture = Path(__file__).resolve().parents[2] / "contracts/secmate-local-agent-http-v1/fixtures/fictional-1.json"
+    manifest = json.loads(fixture.read_text(encoding="utf-8"))["manifest"]
+    manifest["invoke_ref"] = "harbor-fresh-chat"
+    manifest["resources"] = [
+        dict(scope=scope,environment="LOCAL_FIXTURE",allowed_operations=[operation],
+             persistent=True,description="Fictional confined scope.")
+        for scope,operation in [("input","READ"),("output","CREATE")]
+    ]
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    owner_path = tmp_path / "owner-state"
+    owner_path.mkdir()
+    assert http_cli.main(["--app-root", str(tmp_path), "--binding-manifest", str(manifest_path),
+                          "--owner-state-dir", str(owner_path)]) == 0
     assert seen[0]["host"] == "127.0.0.1" and seen[0]["port"] == 7310
     assert seen[0]["workers"] == 1 and not seen[0]["reload"] and not seen[0]["access_log"]
     assert seen[0]["log_config"] is None and seen[0]["log_level"] == "critical"

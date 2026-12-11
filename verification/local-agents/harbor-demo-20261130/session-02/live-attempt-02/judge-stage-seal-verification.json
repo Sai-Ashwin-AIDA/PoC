@@ -1,0 +1,9 @@
+{
+  "completion_hash": "e2590e2c4bd33b9ca1be2c776de29c11f8e179854367d4403a9e8865ff9a107c",
+  "final_conservative_charge": 36121,
+  "generation_provider_reported_usage": 1157,
+  "job_id": "job-fe9b029ca468495b8c25d3ea10178fd2",
+  "judge_charge_without_valid_usage": 34964,
+  "provider_reported_aggregate_usage_known": false,
+  "stage_verified": true
+}

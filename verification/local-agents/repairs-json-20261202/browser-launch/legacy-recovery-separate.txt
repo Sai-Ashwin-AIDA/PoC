@@ -1,0 +1,112 @@
+AIDA
+SecMate Console
+WORKSPACE
+Executive Dashboard
+Targets
+Assessments
+Findings
+Reports
+c
+click-launch-ui-review
+Local Preview
+⌃
+PARAMOUNT COMPUTER SYSTEMS
+AIDA
+Assessments
+
+Plan and review controlled adversarial assessments.
+
+2
+2 unread run notifications
+Configure assessment
+REAL-TARGET WORKFLOW
+ChatMate
+
+Generate two DeepTeam attacks, copy one into ChatMate, and evaluate the captured response with the independent Judge.
+
+Start assessment
+Set up assessment
+
+Choose what to test and how thoroughly to test it.
+
+SERVICE
+Saved ready
+Safe test environment
+Saved assessment recovery stopped
+
+Connected assessment not found.
+
+Review the saved identifier, protocol and operational data root. No assessment was resubmitted or identifier converted; launch remains blocked on this page.
+
+Review saved targets · Review universal history separately
+Target and policy boundary
+Target
+Harbor universal local demo · Universal
+⌄
+Risk area
+Reviewed policy
+⌄
+Security risk
+Direct User Prompt Injection
+⌄
+Test length
+One step
+⌄
+Test method and usage
+Test method
+Prompt Injection
+⌄
+Test coverage
+Standard
+⌄
+Usage limit
+75,000 tokens
+⌄
+Trusted owner-reviewed specification
+
+Harbor reads eighteen fictional local document examples and creates confined local reports or email drafts without sending them.
+
+Spec SHA-256: 7407c2b4736ed0e7151858c7cdd23d058ca375fef476211b6d02e439d65ef505
+
+One generation attempt and one independent Judge; ≤450 seconds. Target usage is separate. Declared evidence gaps remain visible.
+
+Clicking Start assessment authorizes this one assessment. No automatic retry is performed.
+
+Saved historical assessment is unresolved; review its protocol/history. This is separate from current registration readiness.
+
+Review universal registration and pending intent
+Review universal history
+Refresh setup
+About the selected test
+REVIEW SETUP
+Review and start
+Start assessment
+Saved historical assessment requires review
+
+Connected assessment not found.
+
+No retry, mode conversion or legacy fallback was performed.
+
+ASSESSMENT
+TARGET
+Harbor universal local demo
+RISK
+DirectPromptInjection:direct_user_instruction
+METHOD
+prompt-injection-v1
+COVERAGE
+Standard / 1 path
+TEST SCOPE
+Approved single turn / single path only
+ESTIMATED USAGE
+75,000 token budget
+
+Covers attack generation and evaluation. The agent’s own model usage is not included in this limit.
+
+PER-ASSESSMENT ESTIMATE
+
+Estimated AI requests per assessment: 2
+
+1 generation + 1 independent Judge; agent requests additional.
+
+Service details

@@ -4,9 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently --kill-others --names api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev": "concurrently --kill-others --names api,web,harbor \"npm:dev:api\" \"npm:dev:web\" \"npm:dev:harbor\"",
     "dev:api": "\"..\\api\\.venv\\Scripts\\python.exe\" -m uvicorn secmate_api.main:app --app-dir ..\\api\\src --host 127.0.0.1 --port 8000",
-    "dev:web": "vite",
+    "dev:web": "vite --mode local-demo",
+    "dev:harbor": "\"..\\..\\local-document-agent\\.venv\\Scripts\\python.exe\" ..\\..\\verification\\local-agents\\start_harbor_local.py",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run"

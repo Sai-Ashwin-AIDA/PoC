@@ -1,0 +1,9 @@
+{
+  "service": "api",
+  "pid": 24908,
+  "creation_identity": "windows:134406740879784333",
+  "terminal_jobs_checked": 5,
+  "exit_proven": true,
+  "method": "Stable-handle idle termination; not graceful shutdown",
+  "stopped_utc": "2026-12-02T11:31:14.394753+00:00"
+}

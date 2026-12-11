@@ -1,0 +1,8 @@
+{
+  "kind": "READ_ONLY_CURRENT_OWNER_SID_CHALLENGE_VERIFIED",
+  "agent_id": "4147b9cd-defb-42e4-964f-cdc3a03c4790",
+  "adapter_instance_id": "2dd699d6-1aef-48cf-af35-6227cd81e5ac",
+  "confirmation_sha256": "ae1ae3e5ea9bc03b668b8f316afb31b3450612bc4d4f06fccfbfa66ccb13a069",
+  "current_instance_configuration_match": true,
+  "acknowledgment_is_operator_assertion_not_technical_stop_proof": true
+}

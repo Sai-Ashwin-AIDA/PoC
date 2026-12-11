@@ -88,7 +88,9 @@ describe("ExecutiveDashboard refresh behavior", () => {
     expect([...container.querySelectorAll(".chart-y-axis span")].map((node) => node.textContent)).toEqual(["10", "5", "0"]);
     expect(container.querySelector(".activity-line")).toBeInTheDocument();
     expect(screen.queryByText(/Server snapshot|Generated .* UTC|dashed line is total activity/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/smoke tests|rejected|abandoned/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Universal local-agent activity and failures are excluded/)).toBeInTheDocument();
+    expect(screen.getByRole("button",{name:"Universal local-agent history"})).toBeInTheDocument();
+    expect(screen.queryByText(/^rejected$|^abandoned$/i)).not.toBeInTheDocument();
   });
 
   it("shows only three recent activities and a compact four-column target table", async () => {

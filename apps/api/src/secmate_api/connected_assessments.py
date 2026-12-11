@@ -259,6 +259,8 @@ class ConnectedAssessments:
                 raise ConnectedAssessmentError("WORKER_UNAVAILABLE", 503)
             connected_artifact_models(self.source_hashes)
             row = self.registry.get(request.registration_id)
+            if self.registry.retired(row):
+                raise ConnectedAssessmentError("ASSESSMENT_NOT_READY", 503)
             if row.connection_revision != request.expected_connection_revision:
                 raise ConnectedAssessmentError("REVISION_CONFLICT", 409)
             self.guard.require_credential_material_available(row)
@@ -271,7 +273,8 @@ class ConnectedAssessments:
             if os.name != "nt" or not self.worker_python.is_file() or not settings.groq_configured or not settings.openrouter_configured:
                 raise ConnectedAssessmentError("WORKER_UNAVAILABLE", 503)
             pending = self.registry.resolver.pending
-            if self.registry.active or pending is not None and not pending.done():
+            if (self.registry.active or pending is not None and not pending.done()
+                or getattr(self.guard, "universal_connection_busy", lambda:False)()):
                 raise ConnectedAssessmentError("CONNECTION_CHECK_BUSY", 409)
             if self.ledger.active():
                 raise ConnectedAssessmentError("ASSESSMENT_BUSY", 409)

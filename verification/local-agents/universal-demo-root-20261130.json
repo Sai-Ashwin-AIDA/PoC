@@ -1,0 +1,10 @@
+{
+  "label": "EXPLICIT_FRESH_UNIVERSAL_DEMO_ROOT_NO_STORE_INITIALIZED",
+  "selected_data_root": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\apps\\api\\data",
+  "preferred_root_existed_before_selection": false,
+  "empty_verified_after_exclusive_creation": true,
+  "legacy_harbor_ids_selected": [],
+  "selection_scope": "This fresh root only; no statement that old execution/history is absent elsewhere.",
+  "configuration_mode": "Dedicated demo process environment only; previous dotenv/user/machine configuration unchanged.",
+  "service_start_authorized_after": "Explicit scoped historical-risk disposition and immediate-before-start ownership/listener recheck."
+}

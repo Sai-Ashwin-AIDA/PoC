@@ -81,6 +81,5 @@ not emitted. This event is an integration point, not a server monitoring service
   temporary work directory; they are not a committed browser test harness. Unit
   regressions live in `apps/web/src/*test.tsx` and `notificationService.test.ts`.
 
-Read the [ChatMate workflow](./CHATMATE-WORKFLOW-PRODUCT-INTEGRATION.md),
-[current handoff](./TRD-4.md) and [API operations](./TRD-4.md#safe-agent-procedures) for evidence
+Read the [current handoff](./TRD-4.md) and [API operations](./TRD-4.md#safe-agent-procedures) for evidence
 and durable execution boundaries.

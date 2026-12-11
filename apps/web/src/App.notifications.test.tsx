@@ -10,7 +10,6 @@ import { notificationReadKey, notificationClearedKey } from "./notificationServi
 import { saveTheme } from "./theme";
 
 vi.mock("./ModulePages", () => ({ TargetsPage: () => <p>Targets content</p>, AssessmentsPage: () => <p>Assessments content</p>, FindingsPage: () => <p>Findings content</p>, ReportsPage: () => <p>Reports content</p> }));
-vi.mock("./ChatMatePage", () => ({ ChatMatePage: () => <p>ChatMate content</p> }));
 vi.mock("./SettingsPage", () => ({ SettingsPage: () => <p>Settings content</p> }));
 const settle = () => act(async () => { await Promise.resolve(); });
 const bell = (count: number) => screen.getByRole("button", { name: `Notifications, ${count} unread` });

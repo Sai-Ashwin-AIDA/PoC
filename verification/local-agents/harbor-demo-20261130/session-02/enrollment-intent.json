@@ -1,0 +1,6 @@
+{
+  "kind": "PRIVATE_ENROLLMENT_CLIENT_INTENT_NOT_EXECUTION_APPROVAL",
+  "id": "290e0e08-641d-4143-86a0-db7f4e6f2183",
+  "endpoint_url": "http://127.0.0.1:7310",
+  "adapter_instance_id": "01b273ed-b0d8-47c6-be0e-b6dc2e56d23d"
+}

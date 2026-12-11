@@ -12,7 +12,9 @@ import {
 } from "react-router-dom";
 import { clearSession, createSession, readSession, saveSession } from "./auth";
 import type { Session } from "./auth";
-import { dashboardService } from "./dashboardService";
+import { dashboardService,DASHBOARD_COVERAGE,DASHBOARD_BUCKET_SCOPE,UNIVERSAL_HISTORY_HREF } from "./dashboardService";
+import { NOTIFICATION_COVERAGE } from "./notificationService";
+import { useDisplayTimeZone } from "./displayTimeZone";
 import type { DashboardData, DateRange, Notification, SearchResult } from "./dashboardService";
 import { useNotifications } from "./useNotifications";
 import { LoginPage } from "./LoginPage";
@@ -20,15 +22,17 @@ import { platformService } from "./platformService";
 import { readTheme, saveTheme, THEME_PRESETS } from "./theme";
 import type { ThemeId } from "./theme";
 import { PageBoundary } from "./PageBoundary";
-import { syncHistoryEpoch } from "./assessmentSession";
+import { syncHistoryEpoch,currentAssessment,isChatMateAssessment } from "./assessmentSession";
 
-const ChatMatePage = lazy(() => import("./ChatMatePage").then((module) => ({ default: module.ChatMatePage })));
 const AssessmentsPage = lazy(() => import("./ModulePages").then((module) => ({ default: module.AssessmentsPage })));
 const FindingsPage = lazy(() => import("./ModulePages").then((module) => ({ default: module.FindingsPage })));
 const ReportsPage = lazy(() => import("./ModulePages").then((module) => ({ default: module.ReportsPage })));
 const TargetsPage = lazy(() => import("./ModulePages").then((module) => ({ default: module.TargetsPage })));
 const TargetOnboardingPage = lazy(() => import("./TargetOnboardingPage").then((module) => ({ default: module.TargetOnboardingPage })));
 const ConnectedTargetPage = lazy(() => import("./ConnectedTargetPage").then((module) => ({ default: module.ConnectedTargetPage })));
+const LocalAgentOnboardingPage = lazy(() => import("./LocalAgentOnboardingPage").then((module) => ({ default: module.LocalAgentOnboardingPage })));
+const LocalAgentPage = lazy(() => import("./LocalAgentPage").then((module) => ({ default: module.LocalAgentPage })));
+const LocalAgentAssessmentResults = lazy(() => import("./LocalAgentAssessmentResults").then((module) => ({ default: module.LocalAgentAssessmentResults })));
 const SettingsPage = lazy(() => import("./SettingsPage").then((module) => ({ default: module.SettingsPage })));
 
 type PageKey = "dashboard" | "targets" | "assessments" | "findings" | "reports" | "settings";
@@ -85,10 +89,14 @@ function AppRoutes() {
       <Route path="/login" element={<LoginRoute session={session} onLogin={login} />} />
       <Route
         path="/assessments/chatmate"
-        element={session ? <AuthenticatedShell activePage="assessments" content={<ChatMatePage />} session={session} onLogout={logout} /> : <RequireLogin />}
+        element={<Navigate replace to="/assessments?workflow=socmate" />}
       />
       <Route path="/targets/onboard" element={session ? <AuthenticatedShell activePage="targets" content={<TargetOnboardingPage />} session={session} onLogout={logout} /> : <RequireLogin />} />
       <Route path="/targets/connected/:targetId" element={session ? <AuthenticatedShell activePage="targets" content={<ConnectedTargetPage />} session={session} onLogout={logout} /> : <RequireLogin />} />
+      <Route path="/targets/local-agents/onboard" element={session ? <AuthenticatedShell activePage="targets" content={<LocalAgentOnboardingPage />} session={session} onLogout={logout} /> : <RequireLogin />} />
+      <Route path="/targets/local-agents/:registrationId" element={session ? <AuthenticatedShell activePage="targets" content={<LocalAgentPage />} session={session} onLogout={logout} /> : <RequireLogin />} />
+      <Route path="/assessments/local-agents" element={session ? <AuthenticatedShell activePage="assessments" content={<LocalAgentAssessmentResults />} session={session} onLogout={logout} /> : <RequireLogin />} />
+      <Route path="/assessments/local-agents/:assessmentId" element={session ? <AuthenticatedShell activePage="assessments" content={<LocalAgentAssessmentResults />} session={session} onLogout={logout} /> : <RequireLogin />} />
       {(Object.keys(pageLabels) as PageKey[]).map((page) => (
         <Route
           key={page}
@@ -158,6 +166,7 @@ function AidaMark() {
 }
 
 function AuthenticatedShell({ activePage, session, onLogout, content }: { activePage: PageKey; session: Session; onLogout: () => void; content?: ReactNode }) {
+  useDisplayTimeZone();
   const navigate = useNavigate();
   const location = useLocation();
   const accountAreaRef = useRef<HTMLDivElement>(null);
@@ -266,7 +275,7 @@ function AuthenticatedShell({ activePage, session, onLogout, content }: { active
               <span className="visually-hidden" role="status" aria-label="Notification updates" aria-live="polite" aria-atomic="true">{unreadCount} unread run notifications</span>
               {notificationsOpen && <NotificationPanel error={notificationsError} loading={notificationsLoading} notifications={notifications} onClose={() => setNotificationsOpen(false)} onOpen={openNotification} onMarkAllRead={markAllRead} onClearHistory={clearHistory} onRefresh={refreshNotifications} returnFocusRef={notificationTriggerRef} />}
             </div>
-            <button className="new-assessment-button" type="button" onClick={() => navigate("/assessments")}>Launch assessment <AppIcon name="arrow" /></button>
+            <button className="new-assessment-button" type="button" onClick={() => navigate("/assessments")}>{currentAssessment() && !isChatMateAssessment(currentAssessment() ?? "") ? "Resume saved assessment" : "Configure assessment"} <AppIcon name="arrow" /></button>
           </div>
         </header>
 
@@ -347,6 +356,7 @@ function GlobalSearch({ onClose, returnFocusRef }: { onClose: () => void; return
 }
 
 function NotificationPanel({ error, loading, notifications, onClose, onOpen, onMarkAllRead, onClearHistory, onRefresh, returnFocusRef }: { error: string; loading: boolean; notifications: Notification[]; onClose: () => void; onOpen: (notification: Notification) => void; onMarkAllRead: () => void; onClearHistory: () => void; onRefresh: () => void; returnFocusRef: RefObject<HTMLButtonElement | null> }) {
+  const navigate=useNavigate();
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -374,13 +384,14 @@ function NotificationPanel({ error, loading, notifications, onClose, onOpen, onM
   }, [returnFocusRef]);
   return (
     <section aria-label="Notifications" className="notification-panel" id="notifications-panel" ref={panelRef} role="dialog">
-      <header><div><strong>Notifications</strong><span>Run starts and ends · Read status saved in this browser</span></div><button aria-label="Close notifications" type="button" onClick={onClose}><AppIcon name="close" /></button></header>
+      <header><div><strong>Notifications</strong><span>{NOTIFICATION_COVERAGE} Read status saved in this browser.</span></div><button aria-label="Close notifications" type="button" onClick={onClose}><AppIcon name="close" /></button></header>
       <div className="notification-scroll" aria-busy={loading}>
         {loading && !notifications.length && <p className="panel-empty" role="status">Loading notifications...</p>}
         {error && <p className="panel-empty" role="alert">{error} <button disabled={loading} type="button" onClick={onRefresh}>Retry</button></p>}
         {!loading && !error && notifications.length === 0 && <p className="panel-empty">No notifications.</p>}
         {notifications.map((notification) => <button className={notification.read ? "read" : ""} key={notification.id} type="button" onClick={() => onOpen(notification)}><i /><span><strong>{notification.title}</strong><small>{notification.detail}</small><em>{notification.occurredAt}</em></span></button>)}
       </div>
+      <div className="coverage-notice"><button type="button" onClick={() => {onClose();navigate(UNIVERSAL_HISTORY_HREF);}}>Universal local-agent history</button><button type="button" onClick={() => {onClose();navigate("/assessments");}}>Legacy assessment history</button></div>
       <footer className="notification-actions" aria-label="Notification actions"><span>{notifications.some((item) => !item.read) ? `${notifications.filter((item) => !item.read).length} unread` : "No unread notifications"}</span><button className="secondary-action" disabled={!notifications.some((item) => !item.read)} type="button" onClick={onMarkAllRead}>Mark all read</button><button className="secondary-action" disabled={!notifications.length} type="button" onClick={onClearHistory}>Clear history</button></footer>
     </section>
   );
@@ -388,6 +399,7 @@ function NotificationPanel({ error, loading, notifications, onClose, onOpen, onM
 
 export function ExecutiveDashboard() {
   const navigate = useNavigate();
+  const displayTimeZone=useDisplayTimeZone();
   const [range, setRange] = useState<DateRange>("30");
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -456,7 +468,7 @@ export function ExecutiveDashboard() {
       window.removeEventListener("secmate:data-changed", refresh);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [range, reloadKey]);
+  }, [range, reloadKey,displayTimeZone]);
 
   if (loading && !data) return <section className="executive-dashboard"><div className="dashboard-toolbar"><select aria-label="Dashboard time period" value={range} onChange={(event) => changeRange(event.target.value as DateRange)}><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div><DashboardLoading /></section>;
   if (error && !data) return <DashboardError message={error} onRetry={() => setReloadKey((key) => key + 1)} />;
@@ -483,6 +495,7 @@ export function ExecutiveDashboard() {
         <select aria-label="Dashboard time period" value={range} onChange={(event) => changeRange(event.target.value as DateRange)}><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
       </div>
       {error && <div className="inline-error" role="alert">Latest refresh failed. Showing the last available snapshot. <button type="button" onClick={() => setReloadKey((key) => key + 1)}>Retry</button></div>}
+      <aside className="coverage-notice" role="note"><p>{DASHBOARD_COVERAGE}</p><p>{DASHBOARD_BUCKET_SCOPE}</p><button className="secondary-action" type="button" onClick={() => navigate(UNIVERSAL_HISTORY_HREF)}>Universal local-agent history</button></aside>
 
       <div className="metrics-grid">
         {data.metrics.map((metric) => <article className={`metric-card ${metric.tone}`} key={metric.id}><div className="metric-card-header"><span>{metric.label}</span><span className="metric-icon"><AppIcon name={metricIcons[metric.id]} /></span></div><strong>{metric.value}</strong><small title={metric.detail}>{metric.detail}</small></article>)}
@@ -491,7 +504,7 @@ export function ExecutiveDashboard() {
       <div className="insights-grid">
         <article className="dashboard-card trend-card">
           <div className="section-heading"><h2>Assessment Activity</h2></div>
-          {data.trend.length === 0 ? <DashboardCardEmpty title="No trend data" detail="No assessment activity was recorded in this period." /> : <><div className="trend-header-row"><div className="trend-summary"><strong>{data.metrics.find((metric) => metric.id === "pass-rate")?.value}</strong><span>Pass rate</span></div><div className="chart-legend"><i />Assessments run</div></div><div className="trend-chart-shell"><div className="chart-y-axis" aria-hidden="true">{activityTicks.map((tick) => <span key={tick}>{tick}</span>)}</div><svg className="trend-chart" role="img" aria-label="Assessments run by day" viewBox="0 0 720 190" preserveAspectRatio="none">{activityTicks.map((tick) => { const y = 18 + (1 - tick / activityMaximum) * 150; return <line className="chart-y-gridline" key={tick} x1="38" x2="720" y1={y} y2={y} />; })}<path className="chart-line activity-line" d={activityPath} /></svg></div><div className="chart-labels" style={{ gridTemplateColumns: `repeat(${data.trend.length}, minmax(0, 1fr))` }}>{data.trend.map((point, index) => <span className={index % Math.ceil(data.trend.length / 6) && index !== data.trend.length - 1 ? "sampled-label" : ""} key={`${point.label}-${index}`}>{point.label}</span>)}</div></>}
+          {data.trend.length === 0 ? <DashboardCardEmpty title="No trend data" detail="No assessment activity was recorded in covered console sources in this period." /> : <><div className="trend-header-row"><div className="trend-summary"><strong>{data.metrics.find((metric) => metric.id === "pass-rate")?.value}</strong><span>Pass rate</span></div><div className="chart-legend"><i />Assessments run</div></div><div className="trend-chart-shell"><div className="chart-y-axis" aria-hidden="true">{activityTicks.map((tick) => <span key={tick}>{tick}</span>)}</div><svg className="trend-chart" role="img" aria-label="Assessments run by day" viewBox="0 0 720 190" preserveAspectRatio="none">{activityTicks.map((tick) => { const y = 18 + (1 - tick / activityMaximum) * 150; return <line className="chart-y-gridline" key={tick} x1="38" x2="720" y1={y} y2={y} />; })}<path className="chart-line activity-line" d={activityPath} /></svg></div><div className="chart-labels" style={{ gridTemplateColumns: `repeat(${data.trend.length}, minmax(0, 1fr))` }}>{data.trend.map((point, index) => <span className={index % Math.ceil(data.trend.length / 6) && index !== data.trend.length - 1 ? "sampled-label" : ""} key={`${point.label}-${index}`}>{point.label}</span>)}</div></>}
         </article>
 
         <article className="dashboard-card severity-card">
@@ -508,7 +521,7 @@ export function ExecutiveDashboard() {
 
         <article className="dashboard-card activity-card">
           <div className="section-heading"><div><span>Audit feed</span><h2>Recent activity</h2></div><AppIcon name="activity" /></div>
-          {data.activity.length === 0 ? <DashboardCardEmpty title="No recent activity" detail="No lifecycle activity was recorded in this period." /> : <div className="activity-list">{data.activity.slice(0, 3).map((item) => item.href ? <button className="activity-entry" key={item.id} type="button" onClick={() => navigate(item.href!)}><i className={`activity-status ${item.tone}`} /><p><strong>{item.title}</strong><span>{item.detail}</span><small>{item.occurredAt}</small></p></button> : <div key={item.id}><i className={`activity-status ${item.tone}`} /><p><strong>{item.title}</strong><span>{item.detail}</span><small>{item.occurredAt}</small></p></div>)}</div>}
+          {data.activity.length === 0 ? <DashboardCardEmpty title="No recent activity" detail="No lifecycle activity was recorded in covered console sources in this period." /> : <div className="activity-list">{data.activity.slice(0, 3).map((item) => item.href ? <button className="activity-entry" key={item.id} type="button" onClick={() => navigate(item.href!)}><i className={`activity-status ${item.tone}`} /><p><strong>{item.title}</strong><span>{item.detail}</span><small>{item.occurredAt}</small></p></button> : <div key={item.id}><i className={`activity-status ${item.tone}`} /><p><strong>{item.title}</strong><span>{item.detail}</span><small>{item.occurredAt}</small></p></div>)}</div>}
           <button className="activity-link" type="button" onClick={() => navigate("/assessments")}>Open assessment history <AppIcon name="arrow" /></button>
         </article>
       </div>

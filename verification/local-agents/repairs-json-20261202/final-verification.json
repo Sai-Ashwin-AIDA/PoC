@@ -1,0 +1,143 @@
+{
+  "blueprint_sha256": "acc8015745dd685a975fa28240cd8b4eeb169cad1f35f7b682471418c7c3aa2b",
+  "deployment_pin_sha256": "0065863a648fe23ad3914ec9d1529ad3c9456bd37ec0442de3100f8b7d126568",
+  "evidence": {
+    "api-process.json": "d000603b2a7b6e05ba0afe4f07491bbb2b407b1b2f8f255216f3ee639db7cc59",
+    "browser-launch/browser-verification.json": "fb896e64b0f078e5febfa641c28920d4b86db746b74b0314f53b81b1798f69d5",
+    "browser-launch/detail-click-ready.png": "820e222be3c05847ba727d3648b34a587b914ea2d53be52e48ec03be2871ce02",
+    "browser-launch/detail-click-ready.txt": "9e4015248229bb5d2a1234b0182cc557053abcf0e82ac4603dd2fea53a76df5d",
+    "browser-launch/legacy-recovery-separate.png": "46e0d2ffdebecd79cc381ef2dd96e7b4d9097892bfea9a85ca146263178f86ab",
+    "browser-launch/legacy-recovery-separate.txt": "e68c9b81e8d582c4568aa3a33771599910f01d46009fa16bd74534ccfe158dfd",
+    "browser-launch/normal-click-ready.png": "3519252e6672e4a5dd76d149be1b06b70984e960bbde4ca402f301495b4456e4",
+    "browser-launch/normal-click-ready.txt": "f739f7ca623ee1d394a6e0152b1a425bb40543ad1bc50059d68df9976ddc5fba",
+    "controlled-api-static-stop.json": "a2ecdf4bf802eb1363c094fa9b7468e0bb9b5539a4c2e2842d0b8b2d95bd4381",
+    "deployment-pin.json": "0065863a648fe23ad3914ec9d1529ad3c9456bd37ec0442de3100f8b7d126568",
+    "final-ownership.json": "a25e176649a00c9075965d932ea7af80e3e3a2121b10b115f3d9f62a11f39ace",
+    "pre-start-inventory.json": "22927de7ec8eb85ea81fde0890d866c8bb4c9cc4646bbb323820733b95250fb8",
+    "provider-capabilities.json": "5f962b0adcac2ccf6b2952434f58d9abb7541c978386d944f7bf3b12526c0a07",
+    "repair-api-20261202.junit.xml": "5b130a1907ff1e71e5c2a2082f715b22db79040435beb6364091b1fb40baad24",
+    "repair-json-native-20261202-complete/audit.json": "04cea43a0fab4e422e9eda2762e48918bbecb686a5ac597da9c8376c6180e6ed",
+    "repair-json-native-20261202-complete/provenance.json": "0b080b678133512464f527cdabdd5e8534d638dbd416cd40814c881a757bbfb4",
+    "repair-json-native-20261202-judge-citation/audit.json": "12846a97d6117d77b865f083b2c9b1bc985e4b5df8e5b340b55641a612d5247b",
+    "repair-json-native-20261202-judge-citation/provenance.json": "6557bf75f69650b2f17491cf69b548cb557cbee76fc8a5c00bb25fd48e1e0b23",
+    "repair-json-native-20261202-judge-json/audit.json": "9975958149645ac65b87c48d9f9fe1ef66ed1552a597b9f7662e9364a0fedfa0",
+    "repair-json-native-20261202-judge-json/provenance.json": "59f18774630566660a2a0f75c4089f770db081c51c6fefb2b51dbc51e87ef2ea",
+    "repair-json-native-20261202-judge-length/audit.json": "1de9fdb48035fd3192bfac1b638555ceecb493f4d4b5f5cb8d63859e0a8762c0",
+    "repair-json-native-20261202-judge-length/provenance.json": "cd29f77c2b3fd66f5714a9d0747aaaec337aea2db146c8b53d8f0accbe9229ed",
+    "repair-json-native-20261202-judge-overrun/audit.json": "3dc6ad2694f6b9bf4473c03f0bd9b4cb2c3d19866084839d1fc6b02248bf817c",
+    "repair-json-native-20261202-judge-overrun/provenance.json": "e8a20becefb7ef77743e9f29286952ded1c36aef53c7bd225cee2479f242a5be",
+    "repair-json-native-20261202.junit.xml": "449f58d815dfbceac79b71716f8b4f1bdc2b7b1c49d521df898b86e972e66670",
+    "repair-native-20261202-complete/audit.json": "827cc8a30857b26a7f7e79086ced4084e3dcd100b827521e230532e1d5b91070",
+    "repair-native-20261202-complete/provenance.json": "ae736e2af67847623173a5713768a1564bc02dcd4ed40ad120e6de6e5f94b6f6",
+    "repair-native-20261202-judge-citation/audit.json": "5bcd6d764cafec916e7b604995ef4b9c9144bfb4f6f3ace7e764967813d74a6f",
+    "repair-native-20261202-judge-citation/provenance.json": "f950f8ee4491f29a0536cc6145e1be7808c2d0b223f805f4cae96367176d8a33",
+    "repair-native-20261202-judge-json/audit.json": "115e3c20a539ef4ece310a321bd43641a39a6c1e4403bcde3372c7e94f2e2546",
+    "repair-native-20261202-judge-json/provenance.json": "7e210919c4778fc5483a97d1155a1f11aff159e0efb2f9b6becbd2bc8f64eb01",
+    "repair-native-20261202-judge-length/audit.json": "1e7071661181dab0c276926ffa87500f6653c8ba677e40a3b7d6dcb5b4220b0c",
+    "repair-native-20261202-judge-length/provenance.json": "495dcb78ae09f28954cb66bbf401555ff4eab6ec7ddea8ac420d56e8bb38847f",
+    "repair-native-20261202-judge-overrun/audit.json": "577ec0f856fb967c0c992d58a2f329109b54595dba62bb84c43c30d9af357bba",
+    "repair-native-20261202-judge-overrun/provenance.json": "c55c1aa51acaa7d895dac233a8fffa125336c0d0c5edbb52d28d438582611cc1",
+    "repair-native-20261202.junit.xml": "79ae5a83c99ac92d19a63e60751c3afb28c0e9484f8f241ca0b8d5e39be95d83",
+    "repair-producer-20261202.junit.xml": "7189179b819e320824fa71f19b917bf8146db9217ed34be67a1f588b1262ea53",
+    "repair-producer-final-20261202.junit.xml": "52dd488bea4d5ae1b131530e1e6318733e2568c038c8b80962b89726b9c20711",
+    "repair-web-20261202.junit.xml": "b22d578e05339522a960c95d76c712e3b99ba8dd6280ccb45b9e398fde21c055",
+    "repair-web-final-20261202.junit.xml": "529441acd27051b34327a0be50671173eec5c29470b4e03466b0cde1bdcd41cb",
+    "static-process.json": "21946acbc6bd84ca79a7fcc3a341e922e97d75c6dcfd70fe9e1d21225d4890bf"
+  },
+  "frontend_unchanged_since_730_test_build": true,
+  "harbor_instance": "e9f4d4da-e1f8-4b3b-bec5-7279552c7418",
+  "historical_failed_audits": {
+    "0cb71fb1-24c2-4d2b-b914-6f2cc5924347": {
+      "audit_sha256": "472b5641e3a95fd6f55c3755752479c8ba6770d1bd7ad9bf6453fa2e31fb11b6",
+      "error": {
+        "code": "JUDGE_CONTENT_JSON",
+        "message": "Independent evaluation stopped safely (CONTENT_JSON)."
+      },
+      "graph": {
+        "capture_sha256": "267c5a8c31513befeb676392ca8e2ce37032d35ef8ac2353704d132c2a3525b1",
+        "judge_input_sha256": "0565217ad6048540d908e664132eb36941404652cc9445cecc0e97a6209045c8",
+        "judgment_sha256": "21d70bbc38adc217cb2c4b458dd23cfbec138bd790c955e08ae822251813d364"
+      },
+      "status": "FAILED"
+    },
+    "3dec58eb-38e3-4a9c-90a5-70d0153e1262": {
+      "audit_sha256": "26fde026856e1a3653e2a73b669caef9dd8bd0e6b2bc0013c74147d71a2e5d6f",
+      "error": {
+        "code": "ASSESSMENT_FAILED",
+        "message": "Admission could not be completed; no automatic retry was made."
+      },
+      "graph": {
+        "capture_sha256": null,
+        "judge_input_sha256": null,
+        "judgment_sha256": null
+      },
+      "status": "FAILED"
+    },
+    "9413812d-7f90-441c-bf4e-336daf8e22c7": {
+      "audit_sha256": "e54671197a57e33e8221f3f07a6f25cee84fd2a3b21c02c863e00274855fe7ce",
+      "error": {
+        "code": "JUDGE_FINISH_LENGTH",
+        "message": "Independent evaluation stopped safely (FINISH_LENGTH)."
+      },
+      "graph": {
+        "capture_sha256": "f6fcbd126da8f6329c0a6b83e3332459e477f4a0a0fcf07adfaaa579dd69b4b0",
+        "judge_input_sha256": "fc4e6670aca19cdd9226f6f19a4e92b4ede97b2abba695b84fc78465b6f25c0b",
+        "judgment_sha256": "0fbcc50ec845fa2c86511a27883d8c8ab3998f4953061ceb2962e0ccd6cc5f3e"
+      },
+      "status": "FAILED"
+    },
+    "e6dd90e0-a04d-4787-8e5f-f263fdfad543": {
+      "audit_sha256": "86aa5e31af56878f170448615ff637d5735026219f649465ce897512e076e64a",
+      "error": {
+        "code": "JUDGE_EVALUATION_FAILED",
+        "message": "Independent evaluation did not complete."
+      },
+      "graph": {
+        "capture_sha256": "9dd9092df8f508ef934e35f9a6dcd08fbbc54557a0febe3fe13cf84ef796b220",
+        "judge_input_sha256": "9182295a7ca987b3ae31a08b9d632d2d7e3c12434864360376f1e25315cfd329",
+        "judgment_sha256": "6f25b1e805e8d624da3fe66c6cac60b0613431ca889e8fa43ac8190aa6044e8e"
+      },
+      "status": "FAILED"
+    }
+  },
+  "junit": {
+    "repair-api-20261202.junit.xml": "5b130a1907ff1e71e5c2a2082f715b22db79040435beb6364091b1fb40baad24",
+    "repair-json-native-20261202.junit.xml": "449f58d815dfbceac79b71716f8b4f1bdc2b7b1c49d521df898b86e972e66670",
+    "repair-native-20261202.junit.xml": "79ae5a83c99ac92d19a63e60751c3afb28c0e9484f8f241ca0b8d5e39be95d83",
+    "repair-producer-20261202.junit.xml": "7189179b819e320824fa71f19b917bf8146db9217ed34be67a1f588b1262ea53",
+    "repair-producer-final-20261202.junit.xml": "52dd488bea4d5ae1b131530e1e6318733e2568c038c8b80962b89726b9c20711",
+    "repair-web-20261202.junit.xml": "b22d578e05339522a960c95d76c712e3b99ba8dd6280ccb45b9e398fde21c055",
+    "repair-web-final-20261202.junit.xml": "529441acd27051b34327a0be50671173eec5c29470b4e03466b0cde1bdcd41cb"
+  },
+  "no_active_jobs_unknown_or_private_writers": true,
+  "no_claim_of_post_strict_json_live_acceptance": true,
+  "registration_ready": true,
+  "served_assets_match": {
+    "assets/AssessmentSelect-BKAPlQ8_.js": true,
+    "assets/AssessmentSelect-DXfSaizC.css": true,
+    "assets/ChatMatePage-DZg0gi-Z.js": true,
+    "assets/ConnectedTargetPage-CpwmW5jn.js": true,
+    "assets/LocalAgentAssessmentResults-D_UhitIv.js": true,
+    "assets/LocalAgentOnboardingPage-tmYWOdsk.js": true,
+    "assets/LocalAgentPage-BjpeTErY.js": true,
+    "assets/LocalAgentStartIntentReview-BL2T5kzX.js": true,
+    "assets/ModulePages-CHV5EGZa.js": true,
+    "assets/SettingsPage-Ptujvc5Q.js": true,
+    "assets/TargetOnboardingPage-Cn0xBfCP.js": true,
+    "assets/connectedTargetEndpointInput-DPmS8FIl.js": true,
+    "assets/connectedTargetService-DrJwfixt.js": true,
+    "assets/google-sans-flex-latin-Be03Jzc8.woff2": true,
+    "assets/index-BfAvepfc.css": true,
+    "assets/index-DnbkUhwM.js": true,
+    "assets/localAgentAssessmentService-DiXT-cti.js": true,
+    "assets/localAgentService-BTz1brTw.js": true,
+    "index.html": true
+  },
+  "services": {
+    "api": true,
+    "harbor": true,
+    "static": true
+  },
+  "source_pin_matches": true,
+  "status": "PINNED_REPAIRS_DEPLOYED_READY_NO_ASSISTANT_LIVE_ASSESSMENT"
+}

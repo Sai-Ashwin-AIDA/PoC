@@ -1,0 +1,28 @@
+{
+  "attempts": 1,
+  "error_keyword_flags": {
+    "$defs": false,
+    "$ref": false,
+    "additionalProperties": false,
+    "json_schema": false,
+    "maxItems": false,
+    "minItems": false,
+    "no endpoints": false,
+    "not supported": false,
+    "provider": true,
+    "response_format": false,
+    "strict": false,
+    "uniqueItems": true,
+    "unsupported": false
+  },
+  "http_status": 400,
+  "kind": "AUTHORIZED_SINGLE_LIVE_FICTIONAL_TRANSPORT_PROBE",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "output_cap": 256,
+  "provider_error_numeric_code": 400,
+  "real_assessment_or_target_invocation": false,
+  "reservation_upper_bound": 2802,
+  "response_body_not_retained": true,
+  "started_utc": "2026-12-02T13:56:00.505076+00:00",
+  "usage": null
+}

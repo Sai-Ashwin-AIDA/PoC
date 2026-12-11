@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "ErrorEnvelopeV2": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "secmate-local-agent-http-v2",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "error": {
+          "$ref": "#/$defs/ErrorV2"
+        },
+        "kind": {
+          "const": "ERROR",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "kind",
+        "error"
+      ],
+      "title": "ErrorEnvelopeV2",
+      "type": "object"
+    },
+    "ErrorV2": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ErrorV2",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/ErrorEnvelopeV2"
+    }
+  ]
+}

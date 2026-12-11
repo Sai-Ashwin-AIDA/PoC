@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { formatDisplayTimestamp, useDisplayTimeZone } from "./displayTimeZone";
 import { modelConnectivityService } from "./modelConnectivityService";
 import type {
   AdaptiveHandoffResult,
@@ -32,6 +33,14 @@ function providerState(status: ProviderStatus) {
 }
 
 export function ModelConnectivitySection() {
+  useDisplayTimeZone();
+  const diagnosticSlot = useRef<string | null>(null);
+  const [diagnosticOwner, setDiagnosticOwner] = useState<string | null>(null);
+  const acquireDiagnostic = (owner: string) => {
+    if (diagnosticSlot.current) return false;
+    diagnosticSlot.current = owner; setDiagnosticOwner(owner); return true;
+  };
+  const releaseDiagnostic = () => { diagnosticSlot.current = null; setDiagnosticOwner(null); };
   const [capabilities, setCapabilities] = useState<PlatformCapabilities | null>(null);
   const [profiles, setProfiles] = useState<ModelProfile[]>([]);
   const [providers, setProviders] = useState<ProviderStatus[]>([]);
@@ -74,7 +83,7 @@ export function ModelConnectivitySection() {
     void load();
   }, []);
 
-  const testProfile = async (profile: ModelProfile) => {
+  const runProfile = async (profile: ModelProfile) => {
     setTesting((current) => [...current, profile.id]);
     setErrors((current) => ({ ...current, [profile.id]: "" }));
     setResults((current) => { const next = { ...current }; delete next[profile.id]; return next; });
@@ -91,16 +100,23 @@ export function ModelConnectivitySection() {
     }
   };
 
-  const diagnosticsAvailable = capabilities
+  const testProfile = async (profile: ModelProfile) => {
+    if (!acquireDiagnostic(`Profile: ${roleLabels[profile.role]}`)) return;
+    try { await runProfile(profile); } finally { releaseDiagnostic(); }
+  };
+
+  const diagnosticsAvailable = !diagnosticOwner && (capabilities
     ? capabilities.model_connectivity.state === "AVAILABLE" && capabilities.model_connectivity.live_tests_supported
-    : profiles.length > 0 && providers.length > 0 && !loadError;
+    : profiles.length > 0 && providers.length > 0 && !loadError);
 
   const testAll = async () => {
-    for (const profile of profiles) await testProfile(profile);
-    void load();
+    if (!acquireDiagnostic("All API profiles")) return;
+    try { for (const profile of profiles) await runProfile(profile); void load(); }
+    finally { releaseDiagnostic(); }
   };
 
   const testAdaptiveHandoff = async () => {
+    if (!acquireDiagnostic("Routing handoff")) return;
     setWorkflowTesting(true);
     setWorkflowError("");
     setWorkflowResult(null);
@@ -111,6 +127,7 @@ export function ModelConnectivitySection() {
       setWorkflowError(reason instanceof Error ? reason.message : "Adaptive handoff test failed.");
     } finally {
       setWorkflowTesting(false);
+      releaseDiagnostic();
     }
   };
 
@@ -121,6 +138,7 @@ export function ModelConnectivitySection() {
         <h2>AI runtime and provider health</h2>
         <p>Inspect provider reachability, approved model profiles, worker capability metadata, and adaptive routing diagnostics.</p>
       </header>
+      {diagnosticOwner && <p role="status">Diagnostic in progress: {diagnosticOwner}. Other diagnostic operations are blocked.</p>}
 
       {loading && profiles.length === 0 && <div className="model-connectivity-state" aria-live="polite">Connecting to the local SecMate API...</div>}
       {loadError && <div className="model-connectivity-state warning" role="alert"><strong>Diagnostics partially unavailable</strong><span>{loadError}</span><button type="button" onClick={() => void load()}>Retry</button></div>}
@@ -143,7 +161,7 @@ export function ModelConnectivitySection() {
       {capabilities && <details><summary>Worker details</summary><section className="worker-verification-card" aria-label="DeepTeam worker health">
         <header><div><span>Worker capability summary</span><h3>DeepTeam assessment runtime</h3><p>Review the installed engine, verified bounds, and last known outcome. Campaign selection and launch controls are available in Assessments.</p></div><strong className={`worker-result ${capabilities.deepteam_worker.last_verified_result.toLowerCase()}`}>{capabilities.deepteam_worker.last_verified_result}</strong></header>
         <dl>
-          <div><dt>Verified</dt><dd>{new Date(capabilities.deepteam_worker.verified_at).toLocaleString()}</dd></div>
+          <div><dt>Verified</dt><dd>{formatDisplayTimestamp(capabilities.deepteam_worker.verified_at)}</dd></div>
           <div><dt>Engine</dt><dd>DeepTeam {capabilities.deepteam_worker.deepteam_version} / DeepEval {capabilities.deepteam_worker.deepeval_version}</dd></div>
           <div><dt>Revision</dt><dd>{capabilities.deepteam_worker.deepteam_commit.slice(0, 12)}</dd></div>
           <div><dt>Coverage</dt><dd>{capabilities.deepteam_worker.supported_vulnerabilities.join(", ")} / {capabilities.deepteam_worker.supported_attacks.length} attack profiles</dd></div>

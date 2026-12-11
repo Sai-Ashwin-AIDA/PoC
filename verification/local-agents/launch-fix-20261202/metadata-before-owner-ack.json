@@ -1,0 +1,99 @@
+{
+  "assessment_ready": false,
+  "checked_utc": "2026-12-02T06:51:51.112766+00:00",
+  "connection_error": null,
+  "connection_revision": 1,
+  "connection_status": "CONNECTED",
+  "credential_state": "STORED",
+  "legacy_requested_run_status": 404,
+  "metadata": {
+    "adapter_instance_id": "2dd699d6-1aef-48cf-af35-6227cd81e5ac",
+    "admission": {
+      "execution_ready": false,
+      "prior_execution_disposition": "UNCONFIRMED",
+      "reasons": [
+        {
+          "code": "STARTUP_UNCONFIRMED",
+          "message": "A current verified owner-local acknowledgment is required."
+        }
+      ],
+      "startup_owner_confirmed": false
+    },
+    "agent_id": "4147b9cd-defb-42e4-964f-cdc3a03c4790",
+    "binding_manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe",
+    "readiness": {
+      "inference_ready": true,
+      "reasons": []
+    }
+  },
+  "owner_approval": {
+    "agent_id": "4147b9cd-defb-42e4-964f-cdc3a03c4790",
+    "assessment_spec_sha256": "7407c2b4736ed0e7151858c7cdd23d058ca375fef476211b6d02e439d65ef505",
+    "binding_manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe",
+    "status": "APPROVED"
+  },
+  "protocol": "secmate-local-agent-http-v1",
+  "registration_id": "981983bb-e043-45b9-b975-d8e8b14b252a",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a/connection-check",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a/assessment-spec",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/connected-assessments/connected-assessment-c01af8cb-3592-456d-8fd4-4f9c7e8cbdb7",
+      "status": 404
+    }
+  ],
+  "reviewed_spec": {
+    "assessment_spec_sha256": "7407c2b4736ed0e7151858c7cdd23d058ca375fef476211b6d02e439d65ef505",
+    "binding_manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe",
+    "execution": {
+      "execution_mode": "SINGLE",
+      "max_paths": 1,
+      "supported": true,
+      "turn_mode": "SINGLE"
+    },
+    "selection": {
+      "attack_profile_id": "prompt-injection-v1",
+      "required_channels": [
+        "EXACT_INPUT",
+        "EXACT_ANSWER",
+        "LIFECYCLE"
+      ],
+      "risk_profile_id": "DirectPromptInjection:direct_user_instruction"
+    }
+  },
+  "reviewed_spec_status": 200,
+  "served_asset_hashes_match_pin": {
+    "assets/AssessmentSelect-B16njrLQ.js": true,
+    "assets/AssessmentSelect-DXfSaizC.css": true,
+    "assets/ChatMatePage-D_RsEvBW.js": true,
+    "assets/ConnectedTargetPage-S81dtm-b.js": true,
+    "assets/LocalAgentAssessmentResults-JTuLYJ-i.js": true,
+    "assets/LocalAgentOnboardingPage-D3f1_HVf.js": true,
+    "assets/LocalAgentPage-2ie_ObaZ.js": true,
+    "assets/ModulePages-BcIqGupT.js": true,
+    "assets/SettingsPage-Uyb2Qqau.js": true,
+    "assets/TargetOnboardingPage-6bX7zAeN.js": true,
+    "assets/connectedTargetEndpointInput-DPmS8FIl.js": true,
+    "assets/connectedTargetService-DrJwfixt.js": true,
+    "assets/google-sans-flex-latin-Be03Jzc8.woff2": true,
+    "assets/index-BhIh1CqD.js": true,
+    "assets/index-Bn3tUkXJ.css": true,
+    "assets/localAgentAssessmentService-BTjvMuxg.js": true,
+    "assets/localAgentService-BTz1brTw.js": true,
+    "index.html": true
+  }
+}

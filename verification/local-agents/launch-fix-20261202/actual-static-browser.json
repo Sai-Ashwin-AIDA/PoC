@@ -1,0 +1,114 @@
+{
+  "actual_browser": "Microsoft Edge headless, fresh owned profile",
+  "all_browser_mutations_blocked_by_harness": true,
+  "attempted_mutations": [],
+  "budget_control_test": 262144,
+  "consent_reset_on_budget_change": true,
+  "legacy_read_count": 1,
+  "legacy_recovery_stopped": true,
+  "legacy_start_disabled": true,
+  "mode": "SINGLE turn / SINGLE path",
+  "normal_login": true,
+  "responses": [
+    {
+      "path": "/api/v1/history-epoch",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/chatmate-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/connected-targets",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-catalog",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/platform-capabilities",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/connected-assessments/connected-assessment-c01af8cb-3592-456d-8fd4-4f9c7e8cbdb7",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/deepteam-linked-drafts",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/chatmate-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/providers/status",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/history-epoch",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/chatmate-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/connected-targets",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/platform-capabilities",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-linked-drafts",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-catalog",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a/assessment-spec",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/providers/status",
+      "status": 200
+    }
+  ],
+  "reviewed_spec_verified": true,
+  "start_disabled_without_consent": true,
+  "start_enabled_with_transient_test_consent": true,
+  "start_never_clicked": true,
+  "static_origin": "http://127.0.0.1:5173",
+  "storage_injection": false,
+  "transient_checkbox_test_not_live_permission": true,
+  "universal_visible": true
+}

@@ -1,0 +1,20 @@
+{
+  "checked_utc": "2026-12-02T06:50:12.816828+00:00",
+  "controller_lock_available": true,
+  "idle_verified": true,
+  "method": "Stable Windows handles; idle checks before each termination. Not graceful shutdown.",
+  "stopped": [
+    {
+      "already_exited_wait_probe": true,
+      "creation_identity": "windows:134406655882412400",
+      "no_further_termination": true,
+      "pid": 18536
+    },
+    {
+      "already_exited_wait_probe": true,
+      "creation_identity": "windows:134406655882107110",
+      "no_further_termination": true,
+      "pid": 21044
+    }
+  ]
+}

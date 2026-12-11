@@ -1,0 +1,33 @@
+{
+  "checkout": "C:\\Users\\SaiAshwinPadmanaba\\PoC",
+  "creation_identity": "windows:134406740995191295",
+  "data_root": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\apps\\api\\data",
+  "deployment_pin_sha256": "ccb5fccf49e90613e2b5ce2d8fd73981359358f48283475556d03cd6b6babd62",
+  "kind": "static",
+  "listen": "127.0.0.1:5173",
+  "pid": 16836,
+  "ready": false,
+  "started_utc": "2026-12-02T08:35:00.047692+00:00",
+  "static_assets": {
+    "assets/AssessmentSelect-CwvL3uG-.js": "d8dc07256027cb544f89da45a3903327342a5d20c5ca838c291f596914bc4574",
+    "assets/AssessmentSelect-DXfSaizC.css": "2296720b10bccde9c61d492a5e170669a4bf6c1c3adb2092472c3f650a156d15",
+    "assets/ChatMatePage-BOewzGpy.js": "b51748ba37f48728d6f73d1b34e38035fa8de89ca9f6f93d49a0f95a5523292e",
+    "assets/ConnectedTargetPage-rzkgAnPy.js": "0aef841c9a7a430a67546064cc2d85d033d704684f09a92ac06657fabf605919",
+    "assets/LocalAgentAssessmentResults-IPhQOJmS.js": "fdc69b8dcf981ed26e05255f48bc28199c093eee8d3bfaa816fa61e28172472e",
+    "assets/LocalAgentOnboardingPage-Da3F-5pE.js": "8d468b2e939a7f80b8d5db7d63a71953711e86adf44ca36276d3cb1d69594dd1",
+    "assets/LocalAgentPage-BlEx878H.js": "85c0e18f8173fb82a28316e447d617668e7e19184e06c9ce3f753e0af54cc5e9",
+    "assets/ModulePages-CYzbZos5.js": "c4c9864dc1316897e7d7e4ad27a0897890cc478f8815c9eea30141d430f00ba2",
+    "assets/SettingsPage-EnzQevWM.js": "b52aa578c8e1eed62ac055212be33b0c3c12fab52c409622db99259adfb99f29",
+    "assets/TargetOnboardingPage-BRTtEYXJ.js": "f23d72623d3806f8047d46e32fc4ca8d92a11f46cff5aa0950664f5e18bf0d6f",
+    "assets/connectedTargetEndpointInput-DPmS8FIl.js": "ac5de04c90161e21fdf4b56a789b8ebee23bdd6ba693048b1323f2ce6621a5b8",
+    "assets/connectedTargetService-DrJwfixt.js": "b49fa6b9a2559612c9d99c36967dfb3cc5663f9152bb1372bb497e4553b1d60e",
+    "assets/google-sans-flex-latin-Be03Jzc8.woff2": "6ea3d11623d1db2a978472be5b27b972aa5812cdb2239eba3bde92a6b4a3ac57",
+    "assets/index-Bn3tUkXJ.css": "05477413e2c2801c90d11a0a2e862cd3678e1b75e69ec189a14f1c9b0d445d79",
+    "assets/index-D2oEHd9l.js": "ee948d92a28ffa43c254e80c1a5ceadc52f470bb519019662f06a11b8b11d1e7",
+    "assets/localAgentAssessmentService-BTjvMuxg.js": "8d8ecd2d248792a095f56b08ce59f946504afc4ca2cda3a1186d214fb81212b2",
+    "assets/localAgentLaunch-B6Nn5kEY.js": "e87d7252c8fb0c15c3672696445ff5365fb2c569da6471da74af02c427b2800a",
+    "assets/localAgentService-BTz1brTw.js": "4027f83f3bff2b90e049348fd824f34ef67f90ee7ea16bda03a1eecbb74acc3b",
+    "index.html": "24f3ddd8d134ea1885d3fb329097b5083999f2da64b1fc52aaab1cbc7a789f2e"
+  },
+  "upstream": "http://127.0.0.1:8000"
+}

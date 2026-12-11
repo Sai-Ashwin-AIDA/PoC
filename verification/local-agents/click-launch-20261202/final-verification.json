@@ -1,0 +1,62 @@
+{
+  "current_process_identity_matches": {
+    "api": true,
+    "harbor": true,
+    "static": true
+  },
+  "current_source_design_pin_matches": true,
+  "deployment_pin_sha256": "ccb5fccf49e90613e2b5ce2d8fd73981359358f48283475556d03cd6b6babd62",
+  "evidence": {
+    "after-ack.json": "0fb19b2d6a0ff5605b31accfaaf72ce7e92bc515854fb692e985f8bea4a76287",
+    "api-process.json": "d549d2f341495ec5792036296bbfcbdf55124371566d918d9c48642aaeee3a0c",
+    "before-ack.json": "e6edc5577070bdbd4082ab3da1657248cb0355d6ac338e1af57c0ed5645ef4cd",
+    "browser-verification.json": "6244179c27a1c4fc05cf77cff3b2482a7386fccd93ae95939e89b4503ef93ceb",
+    "click-launch-focused-20261202.junit.xml": "0e62562cf45bf38ab7cd4a62e806612b54004426b76fba7272753bdd26587a9c",
+    "click-launch-web-20261202.junit.xml": "eedb8938f345568120aae274140c577276071779514128851eca735523a32a5e",
+    "click-native-20261202.junit.xml": "0b0cb4ba32c0dca76b99f59697fdda54328ec8606dae477e3442059d92e237b3",
+    "deployment-pin.json": "ccb5fccf49e90613e2b5ce2d8fd73981359358f48283475556d03cd6b6babd62",
+    "detail-click-ready.png": "aaa1807187bbaabba7d1d6bac3c475047362ddaa3fdba7454c134a0bb9be1aea",
+    "detail-click-ready.txt": "80bb2de756ea5e5f9209fd34c7e1af5c074cafd82c4a6df990b7f8aadb4e552e",
+    "final-ownership.json": "eb3e1ce7755a6353bf2d5ae318180e2d6982dbe2af99f53f07faf242ce43d272",
+    "harbor-process.json": "e35561bc67cdf8f51ca0f16a55384832552b84f163775f3adeff0098c8d4fbd9",
+    "legacy-recovery-separate.png": "dfb1b6ecbeac848316f7bc5ede163cd94611fbce15e3e4c650c02123f32b5b98",
+    "legacy-recovery-separate.txt": "ed654b3832fd4d23bfff300460b5071e182f943b368acc9a4bbb4c5fe21cdbcd",
+    "normal-click-ready.png": "6fd8290c6e35f74e8c9305e5befe492906a905e48f3745208cdcd5d7bf2b0451",
+    "normal-click-ready.txt": "6ac5497a3c20a6bb5900275b744700a5ddef3e214e66a5ce10fee28da306664c",
+    "restart-preflight.json": "5830eb52f9a66c77b560e3abeb760c2cbce2526ad8ad9b27eed64a92ef788208",
+    "static-process.json": "e6f57fe4430a023d650738aac644e6c72c9fcd07f21f434400bedb0c2cbe65e1",
+    "verified-owner.json": "8f2ac773999eab1124599a95a73669eaca6dab5172a460afe20c35d16d6aec27"
+  },
+  "helpers": {
+    "browser_click_launch_20261202.py": "c88a0754a9abee395ad2d6eb1bbc7ab58decd400cb70a7956b2c09df6d9eb653",
+    "deploy_click_launch_20261202.py": "d2129c87c317a5224838b1f06ad2ddea72ffa9dac1c6937c3c93ee94fa34ff9c",
+    "verify_click_runtime_20261202.py": "d5718021894e8c735eec62a3c9795f7a29141fe91dd29db3b025ed839134e62c"
+  },
+  "historical_operational_audits_unchanged": {
+    "3dec58eb-38e3-4a9c-90a5-70d0153e1262": true,
+    "e6dd90e0-a04d-4787-8e5f-f263fdfad543": true
+  },
+  "no_active_jobs_unknown_or_unsettled_private_writers": true,
+  "original_files_and_intent_markers_unchanged": true,
+  "served_asset_hashes_match": {
+    "assets/AssessmentSelect-CwvL3uG-.js": true,
+    "assets/AssessmentSelect-DXfSaizC.css": true,
+    "assets/ChatMatePage-BOewzGpy.js": true,
+    "assets/ConnectedTargetPage-rzkgAnPy.js": true,
+    "assets/LocalAgentAssessmentResults-IPhQOJmS.js": true,
+    "assets/LocalAgentOnboardingPage-Da3F-5pE.js": true,
+    "assets/LocalAgentPage-BlEx878H.js": true,
+    "assets/ModulePages-CYzbZos5.js": true,
+    "assets/SettingsPage-EnzQevWM.js": true,
+    "assets/TargetOnboardingPage-BRTtEYXJ.js": true,
+    "assets/connectedTargetEndpointInput-DPmS8FIl.js": true,
+    "assets/connectedTargetService-DrJwfixt.js": true,
+    "assets/google-sans-flex-latin-Be03Jzc8.woff2": true,
+    "assets/index-Bn3tUkXJ.css": true,
+    "assets/index-D2oEHd9l.js": true,
+    "assets/localAgentAssessmentService-BTjvMuxg.js": true,
+    "assets/localAgentLaunch-B6Nn5kEY.js": true,
+    "assets/localAgentService-BTz1brTw.js": true,
+    "index.html": true
+  }
+}

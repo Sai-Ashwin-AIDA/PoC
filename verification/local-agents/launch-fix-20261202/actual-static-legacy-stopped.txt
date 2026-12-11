@@ -1,0 +1,92 @@
+AIDA
+SecMate Console
+WORKSPACE
+Executive Dashboard
+Targets
+Assessments
+Findings
+Reports
+l
+launch-ui-review
+Local Preview
+⌃
+PARAMOUNT COMPUTER SYSTEMS
+AIDA
+Assessments
+
+Plan and review controlled adversarial assessments.
+
+2
+2 unread run notifications
+Launch assessment
+REAL-TARGET WORKFLOW
+ChatMate
+
+Generate two DeepTeam attacks, copy one into ChatMate, and evaluate the captured response with the independent Judge.
+
+Start assessment
+Set up assessment
+
+Choose what to test and how thoroughly to test it.
+
+SERVICE
+Configured
+Safe test environment
+Saved assessment recovery stopped
+
+Connected assessment not found.
+
+Review the saved identifier, protocol and operational data root. No assessment was resubmitted or identifier converted; launch remains blocked on this page.
+
+Review saved targets · Review universal history separately
+Target and policy boundary
+Target
+SocMate
+⌄
+Risk area
+Agentic
+⌄
+Security risk
+Excessive Agency / Permissions
+⌄
+Test length
+One step
+⌄
+Test method and usage
+Test method
+Permission Escalation
+⌄
+Test coverage
+Expanded
+⌄
+Usage limit
+75,000 tokens
+⌄
+Expanded runs two independent fresh paths.
+Attack Critic guidance selects path 2 automatically. Each path starts fresh; no conversation continues between paths.
+About the selected test
+REVIEW SETUP
+Review and start
+Start assessment
+ASSESSMENT
+TARGET
+SocMate
+RISK
+Excessive Agency / Permissions
+METHOD
+Permission Escalation
+COVERAGE
+Expanded / up to 2 paths
+TEST SCOPE
+1 case / up to 1 interaction
+ESTIMATED USAGE
+About 28,000 tokens
+
+75,000-token maximum · Enough capacity
+
+SERVICE AVAILABILITY
+ESTIMATED AI REQUESTS
+About 17
+ASSESSMENTS AVAILABLE
+Not reported
+Service details

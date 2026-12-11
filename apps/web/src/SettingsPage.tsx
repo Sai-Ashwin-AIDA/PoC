@@ -4,6 +4,7 @@ import type { Session } from "./auth";
 import { ModelConnectivitySection } from "./ModelConnectivitySection";
 import { THEME_PRESETS } from "./theme";
 import type { ThemeId } from "./theme";
+import { readDisplayTimeZone, saveDisplayTimeZone, useDisplayTimeZone } from "./displayTimeZone";
 
 type SettingsPageProps = {
   activeTheme: ThemeId;
@@ -41,7 +42,6 @@ function PlannedSection({ section }: { section: keyof typeof plannedContent }) {
 }
 
 const timeZones = ["UTC", "Asia/Kolkata", "Asia/Dubai", "Europe/London", "Europe/Paris", "America/New_York", "America/Chicago", "America/Los_Angeles", "Asia/Singapore", "Australia/Sydney"];
-const TIME_ZONE_KEY = "secmate.profile.timezone";
 
 export function SettingsPage({ activeTheme, session, onThemeChange, onResetDemo }: SettingsPageProps) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -49,7 +49,8 @@ export function SettingsPage({ activeTheme, session, onThemeChange, onResetDemo 
   const activeSection = settingsSections.some((section) => section.id === requestedSection) ? requestedSection as SettingsSection : "overview";
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetting, setResetting] = useState(false);
-  const [savedTimeZone, setSavedTimeZone] = useState(() => window.localStorage.getItem(TIME_ZONE_KEY) ?? Intl.DateTimeFormat().resolvedOptions().timeZone ?? "UTC");
+  const savedTimeZone = useDisplayTimeZone();
+  const [timeZoneError, setTimeZoneError] = useState(() => readDisplayTimeZone().warning);
   const [timeZone, setTimeZone] = useState(savedTimeZone);
   const [timeZoneSaved, setTimeZoneSaved] = useState(false);
   const availableTimeZones = timeZones.includes(timeZone) ? timeZones : [timeZone, ...timeZones];
@@ -64,9 +65,9 @@ export function SettingsPage({ activeTheme, session, onThemeChange, onResetDemo 
     await onResetDemo();
   };
   const saveTimeZone = () => {
-    window.localStorage.setItem(TIME_ZONE_KEY, timeZone);
-    setSavedTimeZone(timeZone);
-    setTimeZoneSaved(true);
+    const error = saveDisplayTimeZone(timeZone);
+    setTimeZoneError(error);
+    setTimeZoneSaved(!error);
   };
 
   return (
@@ -78,9 +79,22 @@ export function SettingsPage({ activeTheme, session, onThemeChange, onResetDemo 
       </aside>
 
       <div className="settings-content">
+        {timeZoneError && <p role="status">{timeZoneError}</p>}
         {activeSection === "overview" && <div className="settings-detail"><header><h2>Workspace overview</h2></header><div className="settings-overview-grid"><article><span>Current profile</span><strong>{session.displayName}</strong><button type="button" onClick={() => selectSection("profile")}>Open profile</button></article><article><span>Current theme</span><strong>{THEME_PRESETS.find((theme) => theme.id === activeTheme)?.label}</strong><button type="button" onClick={() => selectSection("appearance")}>Manage appearance</button></article><article><span>Workspace</span><strong>SOCMate baseline</strong><button type="button" onClick={() => selectSection("demo")}>Manage PoC workspace</button></article><article><span>Runtime</span><strong>AI runtime and worker health</strong><button type="button" onClick={() => selectSection("models")}>Open AI runtime</button></article></div></div>}
 
-        {activeSection === "profile" && <div className="settings-detail"><header><span className="placeholder-badge">Available now</span><h2>Profile</h2><p>Review your current SecMate identity and regional preference for this local PoC.</p></header><article className="profile-panel"><div className="profile-identity"><span className="profile-avatar" aria-hidden="true">{session.displayName.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase()}</span><div><h3>{session.displayName}</h3><p>{session.email}</p><span>{session.role}</span></div></div><dl className="profile-facts"><div><dt>Name</dt><dd>{session.displayName}</dd></div><div><dt>Account</dt><dd>{session.email}</dd></div><div><dt>Access profile</dt><dd>{session.role}</dd></div><div><dt>Identity source</dt><dd>Local PoC access</dd></div></dl><div className="profile-time-zone"><div><span>Time zone</span><h3>Regional date and time</h3><p>SecMate uses this preference when displaying Assessment, Finding, and Report timestamps.</p></div><div className="profile-time-zone-control"><select aria-label="Time zone" value={timeZone} onChange={(event) => { setTimeZone(event.target.value); setTimeZoneSaved(false); }}>{availableTimeZones.map((zone) => <option key={zone}>{zone}</option>)}</select><button disabled={timeZone === savedTimeZone} type="button" onClick={saveTimeZone}>Save time zone</button></div><small>{timeZoneSaved ? `Saved ${savedTimeZone}` : `Current time zone: ${savedTimeZone}`}</small></div><footer>Enterprise identity, role, and access changes will remain managed by Paramount IT after SSO integration.</footer></article></div>}
+        {activeSection === "profile" && <div className="settings-detail">
+          <header><span className="placeholder-badge">Available now</span><h2>Profile</h2><p>Review your current SecMate identity and regional preference for this local PoC.</p></header>
+          <article className="profile-panel">
+            <div className="profile-identity"><span className="profile-avatar" aria-hidden="true">{session.displayName.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase()}</span><div><h3>{session.displayName}</h3><p>{session.email}</p><span>{session.role}</span></div></div>
+            <dl className="profile-facts"><div><dt>Name</dt><dd>{session.displayName}</dd></div><div><dt>Account</dt><dd>{session.email}</dd></div><div><dt>Access profile</dt><dd>{session.role}</dd></div><div><dt>Identity source</dt><dd>Local PoC access</dd></div></dl>
+            <div className="profile-time-zone">
+              <div><span>Time zone</span><h3>Regional date and time</h3><p>Used by shared ChatMate, dashboard, notification and report-preview timestamp displays. Other legacy displays retain their labelled or browser-local semantics. Evidence and exported timestamps are unchanged; analytics day buckets remain UTC.</p></div>
+              <div className="profile-time-zone-control"><select aria-label="Time zone" value={timeZone} onChange={(event) => { setTimeZone(event.target.value); setTimeZoneSaved(false); }}>{availableTimeZones.map((zone) => <option key={zone}>{zone}</option>)}</select><button disabled={timeZone === savedTimeZone} type="button" onClick={saveTimeZone}>Save time zone</button></div>
+              <small>{timeZoneSaved ? `Saved ${savedTimeZone}` : `Current time zone: ${savedTimeZone}`}</small>
+            </div>
+            <footer>Enterprise identity, role, and access changes will remain managed by Paramount IT after SSO integration.</footer>
+          </article>
+        </div>}
 
         {activeSection === "appearance" && <div className="settings-detail"><header><span className="placeholder-badge">Available now</span><h2>Appearance</h2><p>Choose an approved SecMate presentation preset. The preference is stored locally in this browser.</p></header><div className="settings-theme-large">{THEME_PRESETS.map((theme) => <button aria-pressed={activeTheme === theme.id} key={theme.id} type="button" onClick={() => onThemeChange(theme.id)}><span className="theme-preview" aria-hidden="true" style={{ background: theme.swatches[0] }}><i style={{ background: theme.swatches[1] }} /><b style={{ background: theme.swatches[2] }} /></span><span><strong>{theme.label}</strong><small>{theme.description}</small></span><em>{activeTheme === theme.id ? "Selected" : "Select"}</em></button>)}</div></div>}
 

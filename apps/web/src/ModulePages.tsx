@@ -1,5 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
-import type { FormEvent, ReactNode } from "react";
+import { LocalAgentInventory } from "./LocalAgentInventory";
+import { LocalAgentAssessmentResults } from "./LocalAgentAssessmentResults";
+import { formatDisplayTimestamp, useDisplayTimeZone } from "./displayTimeZone";
+import type { FormEvent, ReactNode, ReactElement } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { assessmentUrl, currentAssessment, RUNS_CHANGED, forgetAssessment } from "./assessmentSession";
 import { AssessmentResultsPanel } from "./AssessmentResultsPanel";
@@ -344,12 +347,13 @@ export function TargetsPage() {
       <div className="module-toolbar">
         <div>
           <span className="record-count">
-            {visibleTargets.length} of {inventory.length} Targets
+            {visibleTargets.length} of {inventory.length} synthetic / legacy connected targets
           </span>
           <p>Review available test systems, data boundaries, and capabilities.</p>
         </div>
         <Link className="primary-action" to="/targets/onboard">Onboard target</Link>
       </div>
+      <LocalAgentInventory query={targetSearch} />
       <label className="console-search-field"><span>Find a target</span><input type="search" value={targetSearch} onChange={(event) => setTargetSearch(event.target.value)} placeholder="Search by name, purpose or environment" /></label>
       {requestedId && targets !== null && !loading && !selected && (
         <EmptyModule
@@ -377,8 +381,8 @@ export function TargetsPage() {
             </Link>)}
         </div>
       )}
-      {!loading && !registryLoading && !error && !registryError && inventory.length === 0 && <EmptyModule compact title="No targets available" detail="The server returned no target profiles." />}
-      {inventory.length > 0 && visibleTargets.length === 0 && <EmptyModule compact title="No matching targets" detail="Try a different name, purpose or environment." />}
+      {!loading && !registryLoading && !error && !registryError && inventory.length === 0 && <EmptyModule compact title="No synthetic or legacy connected targets available" detail="Universal registrations are listed separately above." />}
+      {inventory.length > 0 && visibleTargets.length === 0 && <EmptyModule compact title="No matching synthetic or legacy connected targets" detail="Universal search results are listed separately above." />}
       {selected && (
         <ProjectedTargetDialog key={selected.id} summary={selected} onClose={() => updateTargetId()} />
       )}
@@ -783,18 +787,29 @@ function TargetDetail({
 }
 
 export function AssessmentsPage() {
+  const [params]=useSearchParams();
+  if (params.has("source")) return <section className="module-page"><LocalAgentAssessmentResults
+    source="host-v2" assessmentId={params.get("assessment") ?? undefined} /></section>;
+  return <LegacyAssessmentsPage />;
+}
+function LegacyAssessmentsPage() {
   const [params] = useSearchParams();
   const linkedId = params.get("linked");
   if (linkedId) return <section className="module-page"><LinkedAssessmentDraft key={linkedId} runId={linkedId} /></section>;
   const current = currentAssessment();
-  if (current && params.get("workflow") !== "socmate" && !params.get("connected")) return <Navigate to={assessmentUrl(current)} replace />;
+  const distinctNew=params.get("intent")==="new";
+  const restoreId=params.has("universal")
+    ? "local-agent-assessment:"+(params.get("universal") ?? "")
+    : params.has("synthetic")
+    ? "synthetic-assessment:"+(params.get("synthetic") ?? "")
+    : params.get("unresolved") ?? params.get("connected");
+  if (current && !distinctNew && params.get("workflow") !== "socmate" && !params.get("connected") && !params.get("universal") && !params.has("synthetic")) return <Navigate to={assessmentUrl(current)} replace />;
   return (
     <section className="module-page">
-      <article className="chatmate-entry">
-        <div><span>Real-target workflow</span><h2>ChatMate</h2><p>Generate two DeepTeam attacks, copy one into ChatMate, and evaluate the captured response with the independent Judge.</p></div>
-        <Link className="primary-action" to="/assessments/chatmate">Start assessment</Link>
-      </article>
-      <DeepTeamAssessmentPanel key={params.get("connected") ?? "managed"} restoreRunId={params.get("connected")} />
+      <p><Link to="/assessments/local-agents?source=host-v2">Read published v2 assessment history</Link> · Live v2 launching is not implemented.</p>
+      <DeepTeamAssessmentPanel key={`${distinctNew ? "distinct:"+params.get("registration") : "resume"}:${restoreId ?? "managed"}`}
+        restoreRunId={restoreId} configureNew={distinctNew}
+        initialRegistrationId={distinctNew ? params.get("registration") : null} />
       <LinkedAssessmentDraftList />
     </section>
   );
@@ -811,6 +826,7 @@ const findingTransitions: Record<FindingStatus, FindingStatus[]> = {
 };
 
 export function FindingsPage() {
+  useDisplayTimeZone();
   const chatmateHistory = useChatMateFindings();
   const {
     data: allFindings,
@@ -839,6 +855,7 @@ export function FindingsPage() {
   return (
     <section className="module-page">
       <RefreshNotice error={error} />
+      <p>Findings cover browser-local, synthetic DeepTeam and legacy ChatMate evidence, not universal local-agent assessments. <Link to="/assessments/local-agents">Open universal assessment history and evidence</Link>.</p>
       <div className="module-toolbar filters">
         <div>
           <span className="record-count">
@@ -1103,7 +1120,14 @@ function reportResultLabel(value: string | null) {
   return value?.replaceAll("_", " ").toLowerCase() ?? "Result pending";
 }
 
-export function ReportsPage() {
+export function ReportsPage(): ReactElement | null {
+  const [params]=useSearchParams();
+  if (params.has("source")) return <section className="module-page"><LocalAgentAssessmentResults
+    source="host-v2" assessmentId={params.get("assessment") ?? undefined} reportMode /></section>;
+  return <LegacyReportsPage />;
+}
+function LegacyReportsPage() {
+  useDisplayTimeZone();
   const [selectionOrder, setSelectionOrder] = useState<ReportSelection[]>([]);
   const [activeManagementReport, setActiveManagementReport] = useState<ReportSelection[] | null>(null);
   const chatmateHistory = useResource(async () => {
@@ -1314,6 +1338,7 @@ export function ReportsPage() {
   return (
     <section className="module-page reports-layout">
       <RefreshNotice error={error} />
+      <p>Legacy reports and management exports are shown below. <Link to="/reports?source=host-v2">Read verified v2 assessment reports</Link> · <Link to="/assessments/local-agents">Legacy universal evidence</Link>.</p>
       {(activeManagementReport || requestedChatMateId !== null || selectedLiveId || requestedId) && <div className="report-detail" ref={reportDetailRef} tabIndex={-1}>
         {activeManagementReport || (searchParams.get("management") === "1" && requestedChatMateId) ? <ManagementReportPanel
           selections={activeManagementReport ?? [{ source: "ChatMate", runId: requestedChatMateId! }]}
@@ -1345,7 +1370,7 @@ export function ReportsPage() {
             </div>
             <span className="report-kicker">Summary report</span>
             <h2>{selected.title}</h2>
-            <p className="report-meta">Generated {new Date(selected.generatedAt).toLocaleString()}</p>
+            <p className="report-meta">Generated {formatDisplayTimestamp(selected.generatedAt)}</p>
             <div className="report-result">
               <span>Result</span>
               <strong>{reportResultLabel(selected.advisoryResult)}</strong>

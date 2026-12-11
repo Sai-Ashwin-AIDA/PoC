@@ -108,7 +108,7 @@ def decode_private_frame(raw, expected, *, now=None):
         raise HandoffError() from None
 
 
-def read_worker_frame(stream, expected, *, deadline, permission):
+def read_worker_frame(stream, expected, *, deadline, permission, decoder=None):
     """Poll a real anonymous Windows pipe without a blocking read past deadline.
 
     `permission` is trusted own-code gate injection, not a CLI/environment switch.
@@ -153,7 +153,7 @@ def read_worker_frame(stream, expected, *, deadline, permission):
             else:
                 time.sleep(.01)
         permission()
-        return decode_private_frame(bytes(raw), expected)
+        return (decoder or decode_private_frame)(bytes(raw), expected)
     except Exception:
         raise HandoffError() from None
 

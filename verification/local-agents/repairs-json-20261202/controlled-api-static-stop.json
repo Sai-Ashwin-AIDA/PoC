@@ -1,0 +1,20 @@
+{
+  "stopped": [
+    {
+      "service": "static",
+      "pid": 11032,
+      "creation_identity": "windows:134406864975812556",
+      "exit_proven": true
+    },
+    {
+      "service": "api",
+      "pid": 14844,
+      "creation_identity": "windows:134406864161793795",
+      "exit_proven": true
+    }
+  ],
+  "harbor_unchanged": true,
+  "harbor_creation_identity": "windows:134406864162522065",
+  "checked_utc": "2026-12-02T12:57:35.265958+00:00",
+  "no_active_jobs_unknown_or_private_writer": true
+}

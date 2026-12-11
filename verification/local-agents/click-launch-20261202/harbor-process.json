@@ -1,0 +1,16 @@
+{
+  "approved_input_files": 18,
+  "checkout": "C:\\Users\\SaiAshwinPadmanaba\\PoC",
+  "creation_identity": "windows:134406740880955635",
+  "data_root": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\apps\\api\\data",
+  "deployment_pin_sha256": "ccb5fccf49e90613e2b5ce2d8fd73981359358f48283475556d03cd6b6babd62",
+  "kind": "harbor",
+  "listen": "127.0.0.1:7310",
+  "manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe",
+  "outputs_present": false,
+  "owner_state_dir": "C:\\Users\\SaiAshwinPadmanaba\\AppData\\Local\\Temp\\opencode\\harbor-demo-owner-b9e97e6791ba4a6a86092ad5dc35bddb",
+  "pid": 13928,
+  "ready": false,
+  "started_utc": "2026-12-02T08:34:48.974952+00:00",
+  "startup_acknowledged": false
+}

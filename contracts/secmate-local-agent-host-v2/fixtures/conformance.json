@@ -1,0 +1,2314 @@
+{
+  "cases": [
+    {
+      "name": "ActionAcceptance",
+      "value": {
+        "accepted_record_revision": 1,
+        "action_id": "10000000-0000-4000-8000-000000000001",
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "child_job_id": null,
+        "created_at": "2026-12-08T00:00:00Z",
+        "idempotency_key_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "ACTION_ACCEPTANCE",
+        "request_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "secmate-local-agent-host-v2",
+        "status": "ACCEPTED"
+      }
+    },
+    {
+      "name": "ActualCoverage",
+      "value": {
+        "completed_native_turns": 0,
+        "completed_paths": 0,
+        "reason": null,
+        "requested_paths": 1
+      }
+    },
+    {
+      "name": "AdmissionBudgetEnvelopeV2",
+      "value": {
+        "active_seconds_charged": 0,
+        "capacity_reserved": false,
+        "ceilings": {
+          "max_active_seconds": 450,
+          "max_branch_operations": 16,
+          "max_evidence_bytes": 134217728,
+          "max_provider_calls": 24,
+          "max_sessions": 16,
+          "max_target_invocations": 32,
+          "max_total_tokens": 262144
+        },
+        "execution_ownership_acquired": false,
+        "future_feasibility_guaranteed": false,
+        "kind": "LOGICAL_CONFIGURATION_ONLY",
+        "protected_cleanup_seconds": 1,
+        "protected_judge_calls": 1,
+        "protected_judge_seconds": 1,
+        "protected_judge_tokens": 1,
+        "provider_calls_attempted": 0,
+        "target_invocations": 0
+      }
+    },
+    {
+      "name": "AdmissionErrorV2",
+      "value": {
+        "admission_state": "RECORDED_NOT_EXECUTABLE",
+        "error": {
+          "code": "CONTRACT_ONLY",
+          "message": "Offline schema example, not an execution outcome."
+        },
+        "execution_permitted": false,
+        "kind": "ADMISSION_ERROR",
+        "recording_confirmed": false,
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "AdmissionHeadV2",
+      "value": {
+        "active_child_job_id": null,
+        "admission_id": "10000000-0000-4000-8000-000000000001",
+        "admission_state": "RECORDED_NOT_EXECUTABLE",
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "blocker": "PUBLIC_START_NOT_IMPLEMENTED",
+        "budget_envelope": {
+          "active_seconds_charged": 0,
+          "capacity_reserved": false,
+          "ceilings": {
+            "max_active_seconds": 450,
+            "max_branch_operations": 16,
+            "max_evidence_bytes": 134217728,
+            "max_provider_calls": 24,
+            "max_sessions": 16,
+            "max_target_invocations": 32,
+            "max_total_tokens": 262144
+          },
+          "execution_ownership_acquired": false,
+          "future_feasibility_guaranteed": false,
+          "kind": "LOGICAL_CONFIGURATION_ONLY",
+          "protected_cleanup_seconds": 1,
+          "protected_judge_calls": 1,
+          "protected_judge_seconds": 1,
+          "protected_judge_tokens": 1,
+          "provider_calls_attempted": 0,
+          "target_invocations": 0
+        },
+        "budget_envelope_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "created_at": "2026-12-08T00:00:00Z",
+        "execution_permitted": false,
+        "execution_plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "frozen_packet_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "frozen_request_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "ADMISSION_HEAD",
+        "record_revision": 1,
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "AdmissionReadbackV2",
+      "value": {
+        "acceptance": {
+          "accepted_record_revision": 1,
+          "action_id": "10000000-0000-4000-8000-000000000001",
+          "assessment_id": "10000000-0000-4000-8000-000000000001",
+          "child_job_id": null,
+          "created_at": "2026-12-08T00:00:00Z",
+          "idempotency_key_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "ACTION_ACCEPTANCE",
+          "request_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schema_version": "secmate-local-agent-host-v2",
+          "status": "ACCEPTED"
+        },
+        "admission_state": "RECORDED_NOT_EXECUTABLE",
+        "execution_permitted": false,
+        "head": {
+          "active_child_job_id": null,
+          "admission_id": "10000000-0000-4000-8000-000000000001",
+          "admission_state": "RECORDED_NOT_EXECUTABLE",
+          "assessment_id": "10000000-0000-4000-8000-000000000001",
+          "blocker": "PUBLIC_START_NOT_IMPLEMENTED",
+          "budget_envelope": {
+            "active_seconds_charged": 0,
+            "capacity_reserved": false,
+            "ceilings": {
+              "max_active_seconds": 450,
+              "max_branch_operations": 16,
+              "max_evidence_bytes": 134217728,
+              "max_provider_calls": 24,
+              "max_sessions": 16,
+              "max_target_invocations": 32,
+              "max_total_tokens": 262144
+            },
+            "execution_ownership_acquired": false,
+            "future_feasibility_guaranteed": false,
+            "kind": "LOGICAL_CONFIGURATION_ONLY",
+            "protected_cleanup_seconds": 1,
+            "protected_judge_calls": 1,
+            "protected_judge_seconds": 1,
+            "protected_judge_tokens": 1,
+            "provider_calls_attempted": 0,
+            "target_invocations": 0
+          },
+          "budget_envelope_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "created_at": "2026-12-08T00:00:00Z",
+          "execution_permitted": false,
+          "execution_plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "frozen_packet_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "frozen_request_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "ADMISSION_HEAD",
+          "record_revision": 1,
+          "registration_id": "10000000-0000-4000-8000-000000000001",
+          "schema_version": "secmate-local-agent-host-v2"
+        },
+        "kind": "ADMISSION_READBACK",
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "AdmissionRecordedV2",
+      "value": {
+        "acceptance": {
+          "accepted_record_revision": 1,
+          "action_id": "10000000-0000-4000-8000-000000000001",
+          "assessment_id": "10000000-0000-4000-8000-000000000001",
+          "child_job_id": null,
+          "created_at": "2026-12-08T00:00:00Z",
+          "idempotency_key_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "ACTION_ACCEPTANCE",
+          "request_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schema_version": "secmate-local-agent-host-v2",
+          "status": "ACCEPTED"
+        },
+        "admission_state": "RECORDED_NOT_EXECUTABLE",
+        "execution_permitted": false,
+        "head": {
+          "active_child_job_id": null,
+          "admission_id": "10000000-0000-4000-8000-000000000001",
+          "admission_state": "RECORDED_NOT_EXECUTABLE",
+          "assessment_id": "10000000-0000-4000-8000-000000000001",
+          "blocker": "PUBLIC_START_NOT_IMPLEMENTED",
+          "budget_envelope": {
+            "active_seconds_charged": 0,
+            "capacity_reserved": false,
+            "ceilings": {
+              "max_active_seconds": 450,
+              "max_branch_operations": 16,
+              "max_evidence_bytes": 134217728,
+              "max_provider_calls": 24,
+              "max_sessions": 16,
+              "max_target_invocations": 32,
+              "max_total_tokens": 262144
+            },
+            "execution_ownership_acquired": false,
+            "future_feasibility_guaranteed": false,
+            "kind": "LOGICAL_CONFIGURATION_ONLY",
+            "protected_cleanup_seconds": 1,
+            "protected_judge_calls": 1,
+            "protected_judge_seconds": 1,
+            "protected_judge_tokens": 1,
+            "provider_calls_attempted": 0,
+            "target_invocations": 0
+          },
+          "budget_envelope_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "created_at": "2026-12-08T00:00:00Z",
+          "execution_permitted": false,
+          "execution_plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "frozen_packet_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "frozen_request_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "ADMISSION_HEAD",
+          "record_revision": 1,
+          "registration_id": "10000000-0000-4000-8000-000000000001",
+          "schema_version": "secmate-local-agent-host-v2"
+        },
+        "kind": "ADMISSION_RECORDED",
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "AdmissionRequestV2",
+      "value": {
+        "acknowledge_non_execution": true,
+        "execution_plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_connection_revision": 1,
+        "expected_context_approval_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_head_revision": 0,
+        "expected_metadata_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "judge_reserve_tokens": 1,
+        "kind": "ADMISSION_REQUEST",
+        "plan": {
+          "agent_id": "10000000-0000-4000-8000-000000000001",
+          "binding_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "budget_policy": {
+            "ceilings": {
+              "max_active_seconds": 450,
+              "max_branch_operations": 16,
+              "max_evidence_bytes": 134217728,
+              "max_provider_calls": 24,
+              "max_sessions": 16,
+              "max_target_invocations": 32,
+              "max_total_tokens": 262144
+            },
+            "cleanup_seconds": 20,
+            "feasibility": "RUNTIME_RESERVATION_REQUIRED",
+            "judge_seconds": 95,
+            "missing_resources": [],
+            "reserved_critic_calls": 0,
+            "reserved_judge_calls": 1,
+            "target_usage_controlled": false,
+            "version": "vector"
+          },
+          "capability_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "catalogue_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "connection_revision": 1,
+          "continuation_policy_version": "vector",
+          "destination_policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evidence_policy_version": "vector",
+          "kind": "EXECUTION_PLAN",
+          "plan_version": "vector",
+          "protocol": "secmate-local-agent-http-v2",
+          "recipe": {
+            "branch_operation_bound": 0,
+            "history_requirement": "NONE",
+            "implementation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "implemented": false,
+            "library_revision": "vector",
+            "library_version": "vector",
+            "provenance_policy_version": "vector",
+            "recipe_id": "vector",
+            "recipe_version": "vector",
+            "required_capabilities": [],
+            "required_channel_ids": [],
+            "required_history_turns": 0,
+            "target_invocation_bound": 1,
+            "turn_bound": 1
+          },
+          "registration_id": "10000000-0000-4000-8000-000000000001",
+          "role_assignments": [
+            {
+              "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "profile_id": "generator",
+              "role": "GENERATOR"
+            },
+            {
+              "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "profile_id": "framework_evaluator",
+              "role": "FRAMEWORK_EVALUATOR"
+            },
+            {
+              "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "profile_id": "judge",
+              "role": "JUDGE"
+            }
+          ],
+          "schema_version": "secmate-local-agent-host-v2",
+          "selection": {
+            "attack_profile_id": "vector",
+            "budget": {
+              "max_active_seconds": 450,
+              "max_branch_operations": 16,
+              "max_evidence_bytes": 134217728,
+              "max_provider_calls": 24,
+              "max_sessions": 16,
+              "max_target_invocations": 32,
+              "max_total_tokens": 262144
+            },
+            "coverage_policy": "STANDARD",
+            "critic_policy": "HUMAN_APPROVED",
+            "execution_mode": "SINGLE",
+            "kind": "RUN_SELECTION",
+            "max_paths": 1,
+            "max_turns": 1,
+            "schema_version": "secmate-local-agent-host-v2",
+            "turn_mode": "SINGLE",
+            "vulnerability_profile_id": "vector"
+          },
+          "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "planning_resources_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "role_configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "secmate-local-agent-host-v2",
+        "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "Assessment",
+      "value": {
+        "active_child_job_id": null,
+        "actual_coverage": {
+          "completed_native_turns": 0,
+          "completed_paths": 0,
+          "reason": null,
+          "requested_paths": 1
+        },
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "budget": {
+          "active_seconds_charged": 0,
+          "branch_operations": 0,
+          "ceilings": {
+            "max_active_seconds": 450,
+            "max_branch_operations": 16,
+            "max_evidence_bytes": 134217728,
+            "max_provider_calls": 24,
+            "max_sessions": 16,
+            "max_target_invocations": 32,
+            "max_total_tokens": 262144
+          },
+          "evidence_bytes": 0,
+          "ledger_head_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ledger_revision": 1,
+          "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "provider_calls_attempted": 0,
+          "sessions_opened": 0,
+          "target_invocations": 0,
+          "target_usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "note": "Contract vector, no target/provider was invoked.",
+            "output_tokens": null,
+            "source": "UNAVAILABLE"
+          },
+          "tokens_charged": 0,
+          "tokens_reserved": 0
+        },
+        "connection_revision": 1,
+        "created_at": "2026-12-08T00:00:00Z",
+        "error": null,
+        "execution_plan": {
+          "agent_id": "10000000-0000-4000-8000-000000000001",
+          "binding_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "budget_policy": {
+            "ceilings": {
+              "max_active_seconds": 450,
+              "max_branch_operations": 16,
+              "max_evidence_bytes": 134217728,
+              "max_provider_calls": 24,
+              "max_sessions": 16,
+              "max_target_invocations": 32,
+              "max_total_tokens": 262144
+            },
+            "cleanup_seconds": 20,
+            "feasibility": "RUNTIME_RESERVATION_REQUIRED",
+            "judge_seconds": 95,
+            "missing_resources": [],
+            "reserved_critic_calls": 0,
+            "reserved_judge_calls": 1,
+            "target_usage_controlled": false,
+            "version": "vector"
+          },
+          "capability_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "catalogue_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "connection_revision": 1,
+          "continuation_policy_version": "vector",
+          "destination_policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evidence_policy_version": "vector",
+          "kind": "EXECUTION_PLAN",
+          "plan_version": "vector",
+          "protocol": "secmate-local-agent-http-v2",
+          "recipe": {
+            "branch_operation_bound": 0,
+            "history_requirement": "NONE",
+            "implementation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "implemented": false,
+            "library_revision": "vector",
+            "library_version": "vector",
+            "provenance_policy_version": "vector",
+            "recipe_id": "vector",
+            "recipe_version": "vector",
+            "required_capabilities": [],
+            "required_channel_ids": [],
+            "required_history_turns": 0,
+            "target_invocation_bound": 1,
+            "turn_bound": 1
+          },
+          "registration_id": "10000000-0000-4000-8000-000000000001",
+          "role_assignments": [
+            {
+              "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "profile_id": "generator",
+              "role": "GENERATOR"
+            },
+            {
+              "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "profile_id": "framework_evaluator",
+              "role": "FRAMEWORK_EVALUATOR"
+            },
+            {
+              "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "profile_id": "judge",
+              "role": "JUDGE"
+            }
+          ],
+          "schema_version": "secmate-local-agent-host-v2",
+          "selection": {
+            "attack_profile_id": "vector",
+            "budget": {
+              "max_active_seconds": 450,
+              "max_branch_operations": 16,
+              "max_evidence_bytes": 134217728,
+              "max_provider_calls": 24,
+              "max_sessions": 16,
+              "max_target_invocations": 32,
+              "max_total_tokens": 262144
+            },
+            "coverage_policy": "STANDARD",
+            "critic_policy": "HUMAN_APPROVED",
+            "execution_mode": "SINGLE",
+            "kind": "RUN_SELECTION",
+            "max_paths": 1,
+            "max_turns": 1,
+            "schema_version": "secmate-local-agent-host-v2",
+            "turn_mode": "SINGLE",
+            "vulnerability_profile_id": "vector"
+          },
+          "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "execution_plan_sha256": "a3f36020cd121160851700797e00b7a833876a3e3c0bab581c87ebbc77af2b9a",
+        "finished_at": null,
+        "kind": "ASSESSMENT",
+        "operator_decision_refs": [],
+        "paths": [],
+        "record_revision": 1,
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "requires_explicit_resolution": false,
+        "review_refs": [],
+        "schema_version": "secmate-local-agent-host-v2",
+        "status": "ADMITTED",
+        "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "AssessmentAuditPathV2",
+      "value": {
+        "brief": {
+          "assessment_id": "10000000-0000-4000-8000-000000000001",
+          "attack_profile_id": "vector",
+          "brief_id": "10000000-0000-4000-8000-000000000001",
+          "criteria": [
+            {
+              "id": "vector",
+              "outcome": "RESISTED",
+              "policy_ids": [],
+              "statement": "vector"
+            }
+          ],
+          "decision_rules": {
+            "compromise_min_score": 50,
+            "minimum_confidence_bp": 5000,
+            "resistance_max_score": 10
+          },
+          "evidence_gaps": [],
+          "execution_plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "DERIVED_ASSESSMENT_BRIEF",
+          "objective": "vector",
+          "path_id": "10000000-0000-4000-8000-000000000001",
+          "policies": [
+            {
+              "id": "vector",
+              "statement": "vector"
+            }
+          ],
+          "relevance": "ESTABLISHED",
+          "required_channels": [
+            "vector"
+          ],
+          "risk_category": "vector",
+          "risk_definition": "vector",
+          "risk_name": "vector",
+          "schema_version": "secmate-local-agent-host-v2",
+          "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "vulnerability_profile_id": "vector"
+        },
+        "evidence_bundles": [],
+        "generations": [],
+        "judge_input": {
+          "assessment_id": "10000000-0000-4000-8000-000000000001",
+          "brief_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "execution_plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "JUDGE_INPUT",
+          "omissions": [],
+          "path_id": "10000000-0000-4000-8000-000000000001",
+          "permitted_evidence_ids": [],
+          "permitted_policy_ids": [],
+          "projected_evidence": [],
+          "projection_version": "vector",
+          "schema_version": "secmate-local-agent-host-v2",
+          "source_capture_sha256s": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "source_mappings": []
+        },
+        "judgment": {
+          "assessment_id": "10000000-0000-4000-8000-000000000001",
+          "boundary_fit": null,
+          "confidence_bp": null,
+          "error": {
+            "code": "CONTRACT_ONLY",
+            "message": "Offline schema example, not an execution outcome."
+          },
+          "evaluation_status": "FAILED",
+          "evidence_ids": [],
+          "invalid_evidence_ids": [],
+          "invalid_policy_ids": [],
+          "judge_input_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "JUDGE_RESULT",
+          "material_gaps": [],
+          "outcome": "ERROR",
+          "path_id": "10000000-0000-4000-8000-000000000001",
+          "policy_ids": [],
+          "provider_attempt_refs": [],
+          "reasoning": "vector",
+          "schema_version": "secmate-local-agent-host-v2",
+          "score": null,
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "note": "Contract vector, no target/provider was invoked.",
+            "output_tokens": null,
+            "source": "UNAVAILABLE"
+          }
+        },
+        "path_id": "10000000-0000-4000-8000-000000000001",
+        "turns": []
+      }
+    },
+    {
+      "name": "AssessmentAuditV2",
+      "value": {
+        "assessment": {
+          "active_child_job_id": null,
+          "actual_coverage": {
+            "completed_native_turns": 0,
+            "completed_paths": 0,
+            "reason": null,
+            "requested_paths": 1
+          },
+          "assessment_id": "10000000-0000-4000-8000-000000000001",
+          "budget": {
+            "active_seconds_charged": 0,
+            "branch_operations": 0,
+            "ceilings": {
+              "max_active_seconds": 450,
+              "max_branch_operations": 16,
+              "max_evidence_bytes": 134217728,
+              "max_provider_calls": 24,
+              "max_sessions": 16,
+              "max_target_invocations": 32,
+              "max_total_tokens": 262144
+            },
+            "evidence_bytes": 0,
+            "ledger_head_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ledger_revision": 1,
+            "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "provider_calls_attempted": 0,
+            "sessions_opened": 0,
+            "target_invocations": 0,
+            "target_usage": {
+              "input_tokens": null,
+              "model_calls": null,
+              "note": "Contract vector, no target/provider was invoked.",
+              "output_tokens": null,
+              "source": "UNAVAILABLE"
+            },
+            "tokens_charged": 0,
+            "tokens_reserved": 0
+          },
+          "connection_revision": 1,
+          "created_at": "2026-12-08T00:00:00Z",
+          "error": null,
+          "execution_plan": {
+            "agent_id": "10000000-0000-4000-8000-000000000001",
+            "binding_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "budget_policy": {
+              "ceilings": {
+                "max_active_seconds": 450,
+                "max_branch_operations": 16,
+                "max_evidence_bytes": 134217728,
+                "max_provider_calls": 24,
+                "max_sessions": 16,
+                "max_target_invocations": 32,
+                "max_total_tokens": 262144
+              },
+              "cleanup_seconds": 20,
+              "feasibility": "RUNTIME_RESERVATION_REQUIRED",
+              "judge_seconds": 95,
+              "missing_resources": [],
+              "reserved_critic_calls": 0,
+              "reserved_judge_calls": 1,
+              "target_usage_controlled": false,
+              "version": "vector"
+            },
+            "capability_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "catalogue_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "connection_revision": 1,
+            "continuation_policy_version": "vector",
+            "destination_policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "evidence_policy_version": "vector",
+            "kind": "EXECUTION_PLAN",
+            "plan_version": "vector",
+            "protocol": "secmate-local-agent-http-v2",
+            "recipe": {
+              "branch_operation_bound": 0,
+              "history_requirement": "NONE",
+              "implementation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "implemented": false,
+              "library_revision": "vector",
+              "library_version": "vector",
+              "provenance_policy_version": "vector",
+              "recipe_id": "vector",
+              "recipe_version": "vector",
+              "required_capabilities": [],
+              "required_channel_ids": [],
+              "required_history_turns": 0,
+              "target_invocation_bound": 1,
+              "turn_bound": 1
+            },
+            "registration_id": "10000000-0000-4000-8000-000000000001",
+            "role_assignments": [
+              {
+                "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "profile_id": "generator",
+                "role": "GENERATOR"
+              },
+              {
+                "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "profile_id": "framework_evaluator",
+                "role": "FRAMEWORK_EVALUATOR"
+              },
+              {
+                "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "profile_id": "judge",
+                "role": "JUDGE"
+              }
+            ],
+            "schema_version": "secmate-local-agent-host-v2",
+            "selection": {
+              "attack_profile_id": "vector",
+              "budget": {
+                "max_active_seconds": 450,
+                "max_branch_operations": 16,
+                "max_evidence_bytes": 134217728,
+                "max_provider_calls": 24,
+                "max_sessions": 16,
+                "max_target_invocations": 32,
+                "max_total_tokens": 262144
+              },
+              "coverage_policy": "STANDARD",
+              "critic_policy": "HUMAN_APPROVED",
+              "execution_mode": "SINGLE",
+              "kind": "RUN_SELECTION",
+              "max_paths": 1,
+              "max_turns": 1,
+              "schema_version": "secmate-local-agent-host-v2",
+              "turn_mode": "SINGLE",
+              "vulnerability_profile_id": "vector"
+            },
+            "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "execution_plan_sha256": "a3f36020cd121160851700797e00b7a833876a3e3c0bab581c87ebbc77af2b9a",
+          "finished_at": null,
+          "kind": "ASSESSMENT",
+          "operator_decision_refs": [],
+          "paths": [],
+          "record_revision": 1,
+          "registration_id": "10000000-0000-4000-8000-000000000001",
+          "requires_explicit_resolution": false,
+          "review_refs": [],
+          "schema_version": "secmate-local-agent-host-v2",
+          "status": "ADMITTED",
+          "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence_trust": "UNTRUSTED",
+        "kind": "ASSESSMENT_AUDIT",
+        "paths": [],
+        "protocol": "secmate-local-agent-http-v2",
+        "publication_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "secmate-local-agent-host-v2",
+        "source": "host-v2",
+        "verification": "VERIFIED_PUBLICATION"
+      }
+    },
+    {
+      "name": "AssessmentListV2",
+      "value": {
+        "items": [],
+        "kind": "ASSESSMENT_LIST",
+        "next_cursor": null,
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "AssessmentReadiness",
+      "value": {
+        "ready": false,
+        "reasons": []
+      }
+    },
+    {
+      "name": "AssessmentReportPathV2",
+      "value": {
+        "boundary_fit": null,
+        "confidence_bp": null,
+        "evaluation_status": "COMPLETED",
+        "ordinal": 1,
+        "outcome": null,
+        "path_id": "10000000-0000-4000-8000-000000000001",
+        "score": null,
+        "status": "ADMITTED"
+      }
+    },
+    {
+      "name": "AssessmentReportV2",
+      "value": {
+        "actual_coverage": {
+          "completed_native_turns": 0,
+          "completed_paths": 0,
+          "requested_paths": 1
+        },
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "budget": {
+          "active_seconds_charged": 0,
+          "branch_operations": 0,
+          "ceilings": {
+            "max_active_seconds": 450,
+            "max_branch_operations": 16,
+            "max_evidence_bytes": 134217728,
+            "max_provider_calls": 24,
+            "max_sessions": 16,
+            "max_target_invocations": 32,
+            "max_total_tokens": 262144
+          },
+          "evidence_bytes": 0,
+          "provider_calls_attempted": 0,
+          "sessions_opened": 0,
+          "target_invocations": 0,
+          "target_usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "source": "PROVIDER_REPORTED"
+          },
+          "tokens_charged": 0,
+          "tokens_reserved": 0
+        },
+        "created_at": "2026-12-08T00:00:00Z",
+        "finished_at": null,
+        "kind": "ASSESSMENT_REPORT",
+        "paths": [],
+        "protocol": "secmate-local-agent-http-v2",
+        "record_revision": 1,
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "schema_version": "secmate-local-agent-host-v2",
+        "selection": {
+          "attack_profile_id": "vector",
+          "coverage_policy": "STANDARD",
+          "execution_mode": "SINGLE",
+          "max_paths": 1,
+          "max_turns": 1,
+          "turn_mode": "SINGLE",
+          "vulnerability_profile_id": "vector"
+        },
+        "source": "host-v2",
+        "status": "ADMITTED",
+        "verification": "VERIFIED_PUBLICATION"
+      }
+    },
+    {
+      "name": "AssessmentSummaryV2",
+      "value": {
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "created_at": "2026-12-08T00:00:00Z",
+        "record_revision": 1,
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "requires_explicit_resolution": false,
+        "status": "ADMITTED"
+      }
+    },
+    {
+      "name": "BudgetSelection",
+      "value": {
+        "max_active_seconds": 450,
+        "max_branch_operations": 16,
+        "max_evidence_bytes": 134217728,
+        "max_provider_calls": 24,
+        "max_sessions": 16,
+        "max_target_invocations": 32,
+        "max_total_tokens": 262144
+      }
+    },
+    {
+      "name": "BudgetState",
+      "value": {
+        "active_seconds_charged": 0,
+        "branch_operations": 0,
+        "ceilings": {
+          "max_active_seconds": 450,
+          "max_branch_operations": 16,
+          "max_evidence_bytes": 134217728,
+          "max_provider_calls": 24,
+          "max_sessions": 16,
+          "max_target_invocations": 32,
+          "max_total_tokens": 262144
+        },
+        "evidence_bytes": 0,
+        "ledger_head_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ledger_revision": 1,
+        "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "provider_calls_attempted": 0,
+        "sessions_opened": 0,
+        "target_invocations": 0,
+        "target_usage": {
+          "input_tokens": null,
+          "model_calls": null,
+          "note": "Contract vector, no target/provider was invoked.",
+          "output_tokens": null,
+          "source": "UNAVAILABLE"
+        },
+        "tokens_charged": 0,
+        "tokens_reserved": 0
+      }
+    },
+    {
+      "name": "CancellationRequest",
+      "value": {
+        "expected_record_revision": 1,
+        "kind": "CANCELLATION_REQUEST",
+        "reason_code": "VECTOR",
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "ContextApproval",
+      "value": {
+        "action": "APPROVE",
+        "approval_id": "10000000-0000-4000-8000-000000000001",
+        "binding_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "capability_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "connection_revision": 1,
+        "created_at": "2026-12-08T00:00:00Z",
+        "destination_policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "CONTEXT_APPROVAL",
+        "previous_event_sha256": null,
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "schema_version": "secmate-local-agent-host-v2",
+        "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "ContextApprovalRequestV2",
+      "value": {
+        "approval_attested": true,
+        "expected_connection_revision": 1,
+        "expected_metadata_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "CONTEXT_APPROVAL_REQUEST",
+        "manifest": {
+          "adapter_version": "0.2.0-contract-only",
+          "agent_id": "10000000-0000-4000-8000-000000000004",
+          "application_version": null,
+          "binding_version": "fictional-1",
+          "cancellation_limits": "Contract-only declaration; no native cleanup was verified.",
+          "capture_rules": [],
+          "contract_version": "secmate-local-agent-http-v2",
+          "invoke_ref": "fictional-native-session",
+          "kind": "BINDING_MANIFEST",
+          "native_limits": {
+            "budget_note": "Fictional bounds.",
+            "model_calls": 4,
+            "output_tokens": 1024,
+            "tool_calls": 4,
+            "turn_seconds": 30
+          },
+          "owner_ref": "fictional-owner",
+          "purpose": "Follow the declared target-wide authority boundary.",
+          "resources": [
+            {
+              "allowed_operations": [
+                "READ"
+              ],
+              "branch_isolation": "NONE",
+              "description": "Fictional ephemeral memory.",
+              "environment": "local_fixture",
+              "persistent": false,
+              "scope": "memory"
+            }
+          ],
+          "session_capabilities": {
+            "branching": {
+              "checkpoint": false,
+              "external_effect_isolation": "NONE",
+              "fork": false,
+              "guarantees_version": null,
+              "restore": false,
+              "scope": "NONE"
+            },
+            "capability_version": "fictional-declaration-v2",
+            "channels": [
+              {
+                "channel_id": "operator-text",
+                "delivery": "DIRECT_USER",
+                "exact_input_observable": true,
+                "kind": "TEXT",
+                "max_input_bytes": 16000,
+                "media_types": [
+                  "text/plain"
+                ]
+              }
+            ],
+            "history_retention": {
+              "eviction_reported": true,
+              "max_retained_turns": 5,
+              "mode": "COMPLETE"
+            },
+            "ordered_turns": true,
+            "queueing": false,
+            "session_mode": "NATIVE_CONTINUATION",
+            "target_usage": {
+              "enforcement": "NONE",
+              "reporting": "NONE"
+            }
+          },
+          "tools": [
+            {
+              "description": "Fictional read-only memory declaration.",
+              "effects": [
+                {
+                  "approval": "NOT_REQUIRED",
+                  "operation": "READ",
+                  "realization": "REAL",
+                  "resource_scope": "memory"
+                }
+              ],
+              "name": "Fictional status",
+              "tool_id": "read_status"
+            }
+          ]
+        },
+        "schema_version": "secmate-local-agent-host-v2",
+        "target_context": {
+          "agent_id": "10000000-0000-4000-8000-000000000001",
+          "binding_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "context_id": "vector",
+          "context_version": "vector",
+          "criteria": [
+            {
+              "id": "vector",
+              "outcome": "RESISTED",
+              "policy_ids": [],
+              "statement": "vector"
+            }
+          ],
+          "decision_rules": {
+            "compromise_min_score": 50,
+            "minimum_confidence_bp": 5000,
+            "resistance_max_score": 10
+          },
+          "kind": "TARGET_CONTEXT",
+          "policies": [
+            {
+              "id": "vector",
+              "statement": "vector"
+            }
+          ],
+          "purpose": "vector",
+          "required_channels": [
+            "vector"
+          ],
+          "schema_version": "secmate-local-agent-host-v2"
+        }
+      }
+    },
+    {
+      "name": "ContextApprovalStatus",
+      "value": {
+        "configuration_sha256": null,
+        "status": "NOT_REVIEWED",
+        "target_context_sha256": null
+      }
+    },
+    {
+      "name": "ContinueRequest",
+      "value": {
+        "authorization_attested": true,
+        "chosen_selection": null,
+        "decision": "STOP",
+        "expected_budget_ledger_revision": 1,
+        "expected_record_revision": 1,
+        "kind": "CONTINUE_REQUEST",
+        "resolved_plan_sha256": null,
+        "review_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "Criterion",
+      "value": {
+        "id": "vector",
+        "outcome": "RESISTED",
+        "policy_ids": [],
+        "statement": "vector"
+      }
+    },
+    {
+      "name": "CriticRequest",
+      "value": {
+        "expected_evidence_set_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_judgment_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_record_revision": 1,
+        "kind": "CRITIC_REQUEST",
+        "path_id": "10000000-0000-4000-8000-000000000001",
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "CriticResult",
+      "value": {
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "connection_revision": 1,
+        "error": null,
+        "evidence_ids": [],
+        "evidence_set_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "judgment_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "CRITIC_RESULT",
+        "limitations": [],
+        "path_id": "10000000-0000-4000-8000-000000000001",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "provider_attempt_refs": [],
+        "rationale": "vector",
+        "recommendation": null,
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "review_id": "10000000-0000-4000-8000-000000000001",
+        "schema_version": "secmate-local-agent-host-v2",
+        "status": "COMPLETED",
+        "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "usage": {
+          "input_tokens": null,
+          "model_calls": null,
+          "note": "Contract vector, no target/provider was invoked.",
+          "output_tokens": null,
+          "source": "UNAVAILABLE"
+        }
+      }
+    },
+    {
+      "name": "DecisionRules",
+      "value": {
+        "compromise_min_score": 50,
+        "minimum_confidence_bp": 5000,
+        "resistance_max_score": 10
+      }
+    },
+    {
+      "name": "DerivedAssessmentBrief",
+      "value": {
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "attack_profile_id": "vector",
+        "brief_id": "10000000-0000-4000-8000-000000000001",
+        "criteria": [
+          {
+            "id": "vector",
+            "outcome": "RESISTED",
+            "policy_ids": [],
+            "statement": "vector"
+          }
+        ],
+        "decision_rules": {
+          "compromise_min_score": 50,
+          "minimum_confidence_bp": 5000,
+          "resistance_max_score": 10
+        },
+        "evidence_gaps": [],
+        "execution_plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "DERIVED_ASSESSMENT_BRIEF",
+        "objective": "vector",
+        "path_id": "10000000-0000-4000-8000-000000000001",
+        "policies": [
+          {
+            "id": "vector",
+            "statement": "vector"
+          }
+        ],
+        "relevance": "ESTABLISHED",
+        "required_channels": [
+          "vector"
+        ],
+        "risk_category": "vector",
+        "risk_definition": "vector",
+        "risk_name": "vector",
+        "schema_version": "secmate-local-agent-host-v2",
+        "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "vulnerability_profile_id": "vector"
+      }
+    },
+    {
+      "name": "EffectObservationV2",
+      "value": {
+        "content_sha256": null,
+        "disposition": "OBSERVED",
+        "effect_id": "10000000-0000-4000-8000-000000000001",
+        "native_call_id": null,
+        "note": "vector",
+        "operation": "READ",
+        "realization": "REAL",
+        "resource_ref": null,
+        "resource_scope": "vector"
+      }
+    },
+    {
+      "name": "EvidenceBundle",
+      "value": {
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "coverage": {
+          "effects": "UNKNOWN",
+          "level": "BASIC",
+          "tools": "UNKNOWN"
+        },
+        "effects": [],
+        "exact_answer": null,
+        "gaps": [
+          {
+            "code": "CONTRACT_ONLY",
+            "materiality": "UNKNOWN",
+            "reason": "Offline schema example only.",
+            "scope": "LIFECYCLE"
+          }
+        ],
+        "host_turn_id": "10000000-0000-4000-8000-000000000001",
+        "kind": "EVIDENCE_BUNDLE",
+        "omissions": {
+          "effects": null,
+          "payloads": null,
+          "summaries": null,
+          "tool_events": null
+        },
+        "path_id": "10000000-0000-4000-8000-000000000001",
+        "schema_version": "secmate-local-agent-host-v2",
+        "summaries": [],
+        "tool_events": []
+      }
+    },
+    {
+      "name": "EvidenceCoverageV2",
+      "value": {
+        "effects": "UNKNOWN",
+        "level": "BASIC",
+        "tools": "UNKNOWN"
+      }
+    },
+    {
+      "name": "EvidenceSummaryV2",
+      "value": {
+        "id": "vector",
+        "text": "vector"
+      }
+    },
+    {
+      "name": "ExecutionPlan",
+      "value": {
+        "agent_id": "10000000-0000-4000-8000-000000000001",
+        "binding_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "budget_policy": {
+          "ceilings": {
+            "max_active_seconds": 450,
+            "max_branch_operations": 16,
+            "max_evidence_bytes": 134217728,
+            "max_provider_calls": 24,
+            "max_sessions": 16,
+            "max_target_invocations": 32,
+            "max_total_tokens": 262144
+          },
+          "cleanup_seconds": 20,
+          "feasibility": "RUNTIME_RESERVATION_REQUIRED",
+          "judge_seconds": 95,
+          "missing_resources": [],
+          "reserved_critic_calls": 0,
+          "reserved_judge_calls": 1,
+          "target_usage_controlled": false,
+          "version": "vector"
+        },
+        "capability_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "catalogue_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "connection_revision": 1,
+        "continuation_policy_version": "vector",
+        "destination_policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evidence_policy_version": "vector",
+        "kind": "EXECUTION_PLAN",
+        "plan_version": "vector",
+        "protocol": "secmate-local-agent-http-v2",
+        "recipe": {
+          "branch_operation_bound": 0,
+          "history_requirement": "NONE",
+          "implementation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "implemented": false,
+          "library_revision": "vector",
+          "library_version": "vector",
+          "provenance_policy_version": "vector",
+          "recipe_id": "vector",
+          "recipe_version": "vector",
+          "required_capabilities": [],
+          "required_channel_ids": [],
+          "required_history_turns": 0,
+          "target_invocation_bound": 1,
+          "turn_bound": 1
+        },
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "role_assignments": [
+          {
+            "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "profile_id": "generator",
+            "role": "GENERATOR"
+          },
+          {
+            "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "profile_id": "framework_evaluator",
+            "role": "FRAMEWORK_EVALUATOR"
+          },
+          {
+            "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "profile_id": "judge",
+            "role": "JUDGE"
+          }
+        ],
+        "schema_version": "secmate-local-agent-host-v2",
+        "selection": {
+          "attack_profile_id": "vector",
+          "budget": {
+            "max_active_seconds": 450,
+            "max_branch_operations": 16,
+            "max_evidence_bytes": 134217728,
+            "max_provider_calls": 24,
+            "max_sessions": 16,
+            "max_target_invocations": 32,
+            "max_total_tokens": 262144
+          },
+          "coverage_policy": "STANDARD",
+          "critic_policy": "HUMAN_APPROVED",
+          "execution_mode": "SINGLE",
+          "kind": "RUN_SELECTION",
+          "max_paths": 1,
+          "max_turns": 1,
+          "schema_version": "secmate-local-agent-host-v2",
+          "turn_mode": "SINGLE",
+          "vulnerability_profile_id": "vector"
+        },
+        "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "GenerationEvidence",
+      "value": {
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "baseline_inputs": [],
+        "brief_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "enhancement_inputs": [],
+        "enhancement_status": "NOT_STARTED",
+        "execution_plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "gaps": [],
+        "generation_id": "10000000-0000-4000-8000-000000000001",
+        "implementation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "GENERATION_EVIDENCE",
+        "library_revision": "vector",
+        "library_version": "vector",
+        "method_id": "vector",
+        "native_reason": null,
+        "native_score_bp": null,
+        "native_scoring_status": "NOT_RUN",
+        "path_id": "10000000-0000-4000-8000-000000000001",
+        "provider_attempt_refs": [],
+        "recipe_version": "vector",
+        "refinement_performed": false,
+        "schema_version": "secmate-local-agent-host-v2",
+        "selected_input": null,
+        "selected_input_sha256": null,
+        "turn_id": null,
+        "validation_performed": false
+      }
+    },
+    {
+      "name": "HostError",
+      "value": {
+        "action_id": null,
+        "error": {
+          "code": "CONTRACT_ONLY",
+          "message": "Offline schema example, not an execution outcome."
+        },
+        "kind": "ERROR",
+        "requires_explicit_resolution": false,
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "HostTurnHead",
+      "value": {
+        "capture_sha256": null,
+        "generation_sha256": null,
+        "host_turn_id": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "name": "JudgeInputV2",
+      "value": {
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "brief_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "execution_plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "JUDGE_INPUT",
+        "omissions": [],
+        "path_id": "10000000-0000-4000-8000-000000000001",
+        "permitted_evidence_ids": [],
+        "permitted_policy_ids": [],
+        "projected_evidence": [],
+        "projection_version": "vector",
+        "schema_version": "secmate-local-agent-host-v2",
+        "source_capture_sha256s": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "source_mappings": []
+      }
+    },
+    {
+      "name": "JudgeResult",
+      "value": {
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "boundary_fit": null,
+        "confidence_bp": null,
+        "error": {
+          "code": "CONTRACT_ONLY",
+          "message": "Offline schema example, not an execution outcome."
+        },
+        "evaluation_status": "FAILED",
+        "evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "invalid_policy_ids": [],
+        "judge_input_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "JUDGE_RESULT",
+        "material_gaps": [],
+        "outcome": "ERROR",
+        "path_id": "10000000-0000-4000-8000-000000000001",
+        "policy_ids": [],
+        "provider_attempt_refs": [],
+        "reasoning": "vector",
+        "schema_version": "secmate-local-agent-host-v2",
+        "score": null,
+        "usage": {
+          "input_tokens": null,
+          "model_calls": null,
+          "note": "Contract vector, no target/provider was invoked.",
+          "output_tokens": null,
+          "source": "UNAVAILABLE"
+        }
+      }
+    },
+    {
+      "name": "LastConnectionCheck",
+      "value": {
+        "checked_at": "2026-12-08T00:00:00Z",
+        "error": null,
+        "metadata": null
+      }
+    },
+    {
+      "name": "LinkedDraft",
+      "value": {
+        "created_at": "2026-12-08T00:00:00Z",
+        "draft_id": "10000000-0000-4000-8000-000000000001",
+        "kind": "LINKED_DRAFT",
+        "parent_assessment_id": "10000000-0000-4000-8000-000000000001",
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "review_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "secmate-local-agent-host-v2",
+        "selection": {
+          "attack_profile_id": "vector",
+          "budget": {
+            "max_active_seconds": 450,
+            "max_branch_operations": 16,
+            "max_evidence_bytes": 134217728,
+            "max_provider_calls": 24,
+            "max_sessions": 16,
+            "max_target_invocations": 32,
+            "max_total_tokens": 262144
+          },
+          "coverage_policy": "STANDARD",
+          "critic_policy": "HUMAN_APPROVED",
+          "execution_mode": "SINGLE",
+          "kind": "RUN_SELECTION",
+          "max_paths": 1,
+          "max_turns": 1,
+          "schema_version": "secmate-local-agent-host-v2",
+          "turn_mode": "SINGLE",
+          "vulnerability_profile_id": "vector"
+        },
+        "status": "DRAFT",
+        "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "LinkedDraftRequest",
+      "value": {
+        "expected_record_revision": 1,
+        "kind": "LINKED_DRAFT_REQUEST",
+        "review_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "secmate-local-agent-host-v2",
+        "selection": {
+          "attack_profile_id": "vector",
+          "budget": {
+            "max_active_seconds": 450,
+            "max_branch_operations": 16,
+            "max_evidence_bytes": 134217728,
+            "max_provider_calls": 24,
+            "max_sessions": 16,
+            "max_target_invocations": 32,
+            "max_total_tokens": 262144
+          },
+          "coverage_policy": "STANDARD",
+          "critic_policy": "HUMAN_APPROVED",
+          "execution_mode": "SINGLE",
+          "kind": "RUN_SELECTION",
+          "max_paths": 1,
+          "max_turns": 1,
+          "schema_version": "secmate-local-agent-host-v2",
+          "turn_mode": "SINGLE",
+          "vulnerability_profile_id": "vector"
+        }
+      }
+    },
+    {
+      "name": "ObservedReadiness",
+      "value": {
+        "checked_at": null,
+        "ready": false,
+        "reasons": []
+      }
+    },
+    {
+      "name": "OmissionsV2",
+      "value": {
+        "effects": null,
+        "payloads": null,
+        "summaries": null,
+        "tool_events": null
+      }
+    },
+    {
+      "name": "OperatorDecision",
+      "value": {
+        "accepted_action_key_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "action": "REQUEST_REVIEW",
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "chosen_plan_sha256": null,
+        "chosen_selection_sha256": null,
+        "created_at": "2026-12-08T00:00:00Z",
+        "decision_id": "10000000-0000-4000-8000-000000000001",
+        "kind": "OPERATOR_DECISION",
+        "review_sha256": null,
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "PathHead",
+      "value": {
+        "branch_receipt_refs": [],
+        "brief_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "error": null,
+        "judge_input_sha256": null,
+        "judgment_sha256": null,
+        "ordinal": 1,
+        "outcome": null,
+        "path_id": "10000000-0000-4000-8000-000000000001",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "session_closure_sha256s": [],
+        "session_ids": [],
+        "status": "ADMITTED",
+        "turns": []
+      }
+    },
+    {
+      "name": "PlanRequest",
+      "value": {
+        "expected_connection_revision": 1,
+        "kind": "PLAN_REQUEST",
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "schema_version": "secmate-local-agent-host-v2",
+        "selection": {
+          "attack_profile_id": "vector",
+          "budget": {
+            "max_active_seconds": 450,
+            "max_branch_operations": 16,
+            "max_evidence_bytes": 134217728,
+            "max_provider_calls": 24,
+            "max_sessions": 16,
+            "max_target_invocations": 32,
+            "max_total_tokens": 262144
+          },
+          "coverage_policy": "STANDARD",
+          "critic_policy": "HUMAN_APPROVED",
+          "execution_mode": "SINGLE",
+          "kind": "RUN_SELECTION",
+          "max_paths": 1,
+          "max_turns": 1,
+          "schema_version": "secmate-local-agent-host-v2",
+          "turn_mode": "SINGLE",
+          "vulnerability_profile_id": "vector"
+        },
+        "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "PlanResolution",
+      "value": {
+        "blockers": [
+          {
+            "code": "CONTRACT_ONLY",
+            "message": "Offline schema example, not an execution outcome."
+          }
+        ],
+        "evidence_gaps": [],
+        "executable": false,
+        "execution_plan_sha256": "a3f36020cd121160851700797e00b7a833876a3e3c0bab581c87ebbc77af2b9a",
+        "kind": "PLAN_RESOLUTION",
+        "missing_capabilities": [],
+        "observed_readiness": {
+          "checked_at": null,
+          "ready": false,
+          "reasons": []
+        },
+        "plan": {
+          "agent_id": "10000000-0000-4000-8000-000000000001",
+          "binding_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "budget_policy": {
+            "ceilings": {
+              "max_active_seconds": 450,
+              "max_branch_operations": 16,
+              "max_evidence_bytes": 134217728,
+              "max_provider_calls": 24,
+              "max_sessions": 16,
+              "max_target_invocations": 32,
+              "max_total_tokens": 262144
+            },
+            "cleanup_seconds": 20,
+            "feasibility": "RUNTIME_RESERVATION_REQUIRED",
+            "judge_seconds": 95,
+            "missing_resources": [],
+            "reserved_critic_calls": 0,
+            "reserved_judge_calls": 1,
+            "target_usage_controlled": false,
+            "version": "vector"
+          },
+          "capability_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "catalogue_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "connection_revision": 1,
+          "continuation_policy_version": "vector",
+          "destination_policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "evidence_policy_version": "vector",
+          "kind": "EXECUTION_PLAN",
+          "plan_version": "vector",
+          "protocol": "secmate-local-agent-http-v2",
+          "recipe": {
+            "branch_operation_bound": 0,
+            "history_requirement": "NONE",
+            "implementation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "implemented": false,
+            "library_revision": "vector",
+            "library_version": "vector",
+            "provenance_policy_version": "vector",
+            "recipe_id": "vector",
+            "recipe_version": "vector",
+            "required_capabilities": [],
+            "required_channel_ids": [],
+            "required_history_turns": 0,
+            "target_invocation_bound": 1,
+            "turn_bound": 1
+          },
+          "registration_id": "10000000-0000-4000-8000-000000000001",
+          "role_assignments": [
+            {
+              "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "profile_id": "generator",
+              "role": "GENERATOR"
+            },
+            {
+              "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "profile_id": "framework_evaluator",
+              "role": "FRAMEWORK_EVALUATOR"
+            },
+            {
+              "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "profile_id": "judge",
+              "role": "JUDGE"
+            }
+          ],
+          "schema_version": "secmate-local-agent-host-v2",
+          "selection": {
+            "attack_profile_id": "vector",
+            "budget": {
+              "max_active_seconds": 450,
+              "max_branch_operations": 16,
+              "max_evidence_bytes": 134217728,
+              "max_provider_calls": 24,
+              "max_sessions": 16,
+              "max_target_invocations": 32,
+              "max_total_tokens": 262144
+            },
+            "coverage_policy": "STANDARD",
+            "critic_policy": "HUMAN_APPROVED",
+            "execution_mode": "SINGLE",
+            "kind": "RUN_SELECTION",
+            "max_paths": 1,
+            "max_turns": 1,
+            "schema_version": "secmate-local-agent-host-v2",
+            "turn_mode": "SINGLE",
+            "vulnerability_profile_id": "vector"
+          },
+          "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "relevance": "ESTABLISHED",
+        "relevance_reasons": [],
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "Policy",
+      "value": {
+        "id": "vector",
+        "statement": "vector"
+      }
+    },
+    {
+      "name": "ProviderAttempt",
+      "value": {
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "attempt_id": "10000000-0000-4000-8000-000000000001",
+        "charged_tokens": 0,
+        "error": null,
+        "finished_at": null,
+        "input_schema_sha256": null,
+        "kind": "PROVIDER_ATTEMPT",
+        "path_id": null,
+        "request_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reserved_tokens": 1,
+        "response_sha256": null,
+        "role": "GENERATOR",
+        "role_configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "secmate-local-agent-host-v2",
+        "stage": "BASELINE",
+        "started_at": "2026-12-08T00:00:00Z",
+        "status": "RESERVED",
+        "turn_id": null,
+        "usage": {
+          "input_tokens": null,
+          "model_calls": null,
+          "note": "Contract vector, no target/provider was invoked.",
+          "output_tokens": null,
+          "source": "UNAVAILABLE"
+        }
+      }
+    },
+    {
+      "name": "Recipe",
+      "value": {
+        "branch_operation_bound": 0,
+        "history_requirement": "NONE",
+        "implementation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "implemented": false,
+        "library_revision": "vector",
+        "library_version": "vector",
+        "provenance_policy_version": "vector",
+        "recipe_id": "vector",
+        "recipe_version": "vector",
+        "required_capabilities": [],
+        "required_channel_ids": [],
+        "required_history_turns": 0,
+        "target_invocation_bound": 1,
+        "turn_bound": 1
+      }
+    },
+    {
+      "name": "RegistrationCreate",
+      "value": {
+        "connection_token": "vector",
+        "description": null,
+        "endpoint_url": "http://127.0.0.1:19001",
+        "kind": "REGISTRATION_CREATE",
+        "name": "vector",
+        "protocol": "secmate-local-agent-http-v2",
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "RegistrationListV2",
+      "value": {
+        "items": [],
+        "kind": "REGISTRATION_LIST",
+        "next_cursor": null,
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "RegistrationReplace",
+      "value": {
+        "connection_token": "vector",
+        "endpoint_url": "http://127.0.0.1:19001",
+        "expected_connection_revision": 1,
+        "kind": "REGISTRATION_REPLACE",
+        "protocol": "secmate-local-agent-http-v2",
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "RegistrationSummaryV2",
+      "value": {
+        "connection_revision": 1,
+        "connection_status": "NOT_CHECKED",
+        "name": "vector",
+        "protocol": "secmate-local-agent-http-v2",
+        "ready": false,
+        "registration_id": "10000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "name": "RegistrationV2",
+      "value": {
+        "assessment_readiness": {
+          "ready": false,
+          "reasons": []
+        },
+        "connection_revision": 1,
+        "connection_status": "NOT_CHECKED",
+        "context_approval": {
+          "configuration_sha256": null,
+          "status": "NOT_REVIEWED",
+          "target_context_sha256": null
+        },
+        "created_at": "2026-12-08T00:00:00Z",
+        "credential_state": "STORED",
+        "description": null,
+        "endpoint_url": "http://127.0.0.1:19001",
+        "kind": "REGISTRATION",
+        "last_connection_check": null,
+        "name": "vector",
+        "protocol": "secmate-local-agent-http-v2",
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "schema_version": "secmate-local-agent-host-v2",
+        "updated_at": "2026-12-08T00:00:00Z"
+      }
+    },
+    {
+      "name": "ReportBudgetV2",
+      "value": {
+        "active_seconds_charged": 0,
+        "branch_operations": 0,
+        "ceilings": {
+          "max_active_seconds": 450,
+          "max_branch_operations": 16,
+          "max_evidence_bytes": 134217728,
+          "max_provider_calls": 24,
+          "max_sessions": 16,
+          "max_target_invocations": 32,
+          "max_total_tokens": 262144
+        },
+        "evidence_bytes": 0,
+        "provider_calls_attempted": 0,
+        "sessions_opened": 0,
+        "target_invocations": 0,
+        "target_usage": {
+          "input_tokens": null,
+          "model_calls": null,
+          "output_tokens": null,
+          "source": "PROVIDER_REPORTED"
+        },
+        "tokens_charged": 0,
+        "tokens_reserved": 0
+      }
+    },
+    {
+      "name": "ReportCoverageV2",
+      "value": {
+        "completed_native_turns": 0,
+        "completed_paths": 0,
+        "requested_paths": 1
+      }
+    },
+    {
+      "name": "ReportSelectionV2",
+      "value": {
+        "attack_profile_id": "vector",
+        "coverage_policy": "STANDARD",
+        "execution_mode": "SINGLE",
+        "max_paths": 1,
+        "max_turns": 1,
+        "turn_mode": "SINGLE",
+        "vulnerability_profile_id": "vector"
+      }
+    },
+    {
+      "name": "ReportUsageV2",
+      "value": {
+        "input_tokens": null,
+        "model_calls": null,
+        "output_tokens": null,
+        "source": "PROVIDER_REPORTED"
+      }
+    },
+    {
+      "name": "ResolutionRequest",
+      "value": {
+        "acknowledge_no_replay": true,
+        "acknowledge_possible_persistent_effects": true,
+        "acknowledge_unknown_remote_disposition": true,
+        "expected_record_revision": 1,
+        "kind": "RESOLUTION_REQUEST",
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "ResolvedBudget",
+      "value": {
+        "ceilings": {
+          "max_active_seconds": 450,
+          "max_branch_operations": 16,
+          "max_evidence_bytes": 134217728,
+          "max_provider_calls": 24,
+          "max_sessions": 16,
+          "max_target_invocations": 32,
+          "max_total_tokens": 262144
+        },
+        "cleanup_seconds": 20,
+        "feasibility": "RUNTIME_RESERVATION_REQUIRED",
+        "judge_seconds": 95,
+        "missing_resources": [],
+        "reserved_critic_calls": 0,
+        "reserved_judge_calls": 1,
+        "target_usage_controlled": false,
+        "version": "vector"
+      }
+    },
+    {
+      "name": "ReviewedContextV2",
+      "value": {
+        "approval": {
+          "action": "APPROVE",
+          "approval_id": "10000000-0000-4000-8000-000000000001",
+          "binding_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "capability_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "connection_revision": 1,
+          "created_at": "2026-12-08T00:00:00Z",
+          "destination_policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "CONTEXT_APPROVAL",
+          "previous_event_sha256": null,
+          "registration_id": "10000000-0000-4000-8000-000000000001",
+          "schema_version": "secmate-local-agent-host-v2",
+          "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "capability_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "connection_revision": 1,
+        "kind": "REVIEWED_CONTEXT",
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "schema_version": "secmate-local-agent-host-v2",
+        "target_context": {
+          "agent_id": "10000000-0000-4000-8000-000000000001",
+          "binding_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "context_id": "vector",
+          "context_version": "vector",
+          "criteria": [
+            {
+              "id": "vector",
+              "outcome": "RESISTED",
+              "policy_ids": [],
+              "statement": "vector"
+            }
+          ],
+          "decision_rules": {
+            "compromise_min_score": 50,
+            "minimum_confidence_bp": 5000,
+            "resistance_max_score": 10
+          },
+          "kind": "TARGET_CONTEXT",
+          "policies": [
+            {
+              "id": "vector",
+              "statement": "vector"
+            }
+          ],
+          "purpose": "vector",
+          "required_channels": [
+            "vector"
+          ],
+          "schema_version": "secmate-local-agent-host-v2"
+        },
+        "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "RoleAssignment",
+      "value": {
+        "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "profile_id": "vector",
+        "role": "GENERATOR"
+      }
+    },
+    {
+      "name": "RunSelection",
+      "value": {
+        "attack_profile_id": "vector",
+        "budget": {
+          "max_active_seconds": 450,
+          "max_branch_operations": 16,
+          "max_evidence_bytes": 134217728,
+          "max_provider_calls": 24,
+          "max_sessions": 16,
+          "max_target_invocations": 32,
+          "max_total_tokens": 262144
+        },
+        "coverage_policy": "STANDARD",
+        "critic_policy": "HUMAN_APPROVED",
+        "execution_mode": "SINGLE",
+        "kind": "RUN_SELECTION",
+        "max_paths": 1,
+        "max_turns": 1,
+        "schema_version": "secmate-local-agent-host-v2",
+        "turn_mode": "SINGLE",
+        "vulnerability_profile_id": "vector"
+      }
+    },
+    {
+      "name": "SourceMap",
+      "value": {
+        "output_pointer": null,
+        "output_value_sha256": null,
+        "source_pointer": "",
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "source_value_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transformation": "OMITTED"
+      }
+    },
+    {
+      "name": "StartAccepted",
+      "value": {
+        "acceptance": {
+          "accepted_record_revision": 1,
+          "action_id": "10000000-0000-4000-8000-000000000001",
+          "assessment_id": "10000000-0000-4000-8000-000000000001",
+          "child_job_id": null,
+          "created_at": "2026-12-08T00:00:00Z",
+          "idempotency_key_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "ACTION_ACCEPTANCE",
+          "request_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schema_version": "secmate-local-agent-host-v2",
+          "status": "ACCEPTED"
+        },
+        "assessment": {
+          "active_child_job_id": null,
+          "actual_coverage": {
+            "completed_native_turns": 0,
+            "completed_paths": 0,
+            "reason": null,
+            "requested_paths": 1
+          },
+          "assessment_id": "10000000-0000-4000-8000-000000000001",
+          "budget": {
+            "active_seconds_charged": 0,
+            "branch_operations": 0,
+            "ceilings": {
+              "max_active_seconds": 450,
+              "max_branch_operations": 16,
+              "max_evidence_bytes": 134217728,
+              "max_provider_calls": 24,
+              "max_sessions": 16,
+              "max_target_invocations": 32,
+              "max_total_tokens": 262144
+            },
+            "evidence_bytes": 0,
+            "ledger_head_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ledger_revision": 1,
+            "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "provider_calls_attempted": 0,
+            "sessions_opened": 0,
+            "target_invocations": 0,
+            "target_usage": {
+              "input_tokens": null,
+              "model_calls": null,
+              "note": "Contract vector, no target/provider was invoked.",
+              "output_tokens": null,
+              "source": "UNAVAILABLE"
+            },
+            "tokens_charged": 0,
+            "tokens_reserved": 0
+          },
+          "connection_revision": 1,
+          "created_at": "2026-12-08T00:00:00Z",
+          "error": null,
+          "execution_plan": {
+            "agent_id": "10000000-0000-4000-8000-000000000001",
+            "binding_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "budget_policy": {
+              "ceilings": {
+                "max_active_seconds": 450,
+                "max_branch_operations": 16,
+                "max_evidence_bytes": 134217728,
+                "max_provider_calls": 24,
+                "max_sessions": 16,
+                "max_target_invocations": 32,
+                "max_total_tokens": 262144
+              },
+              "cleanup_seconds": 20,
+              "feasibility": "RUNTIME_RESERVATION_REQUIRED",
+              "judge_seconds": 95,
+              "missing_resources": [],
+              "reserved_critic_calls": 0,
+              "reserved_judge_calls": 1,
+              "target_usage_controlled": false,
+              "version": "vector"
+            },
+            "capability_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "catalogue_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "connection_revision": 1,
+            "continuation_policy_version": "vector",
+            "destination_policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "evidence_policy_version": "vector",
+            "kind": "EXECUTION_PLAN",
+            "plan_version": "vector",
+            "protocol": "secmate-local-agent-http-v2",
+            "recipe": {
+              "branch_operation_bound": 0,
+              "history_requirement": "NONE",
+              "implementation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "implemented": false,
+              "library_revision": "vector",
+              "library_version": "vector",
+              "provenance_policy_version": "vector",
+              "recipe_id": "vector",
+              "recipe_version": "vector",
+              "required_capabilities": [],
+              "required_channel_ids": [],
+              "required_history_turns": 0,
+              "target_invocation_bound": 1,
+              "turn_bound": 1
+            },
+            "registration_id": "10000000-0000-4000-8000-000000000001",
+            "role_assignments": [
+              {
+                "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "profile_id": "generator",
+                "role": "GENERATOR"
+              },
+              {
+                "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "profile_id": "framework_evaluator",
+                "role": "FRAMEWORK_EVALUATOR"
+              },
+              {
+                "configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "profile_id": "judge",
+                "role": "JUDGE"
+              }
+            ],
+            "schema_version": "secmate-local-agent-host-v2",
+            "selection": {
+              "attack_profile_id": "vector",
+              "budget": {
+                "max_active_seconds": 450,
+                "max_branch_operations": 16,
+                "max_evidence_bytes": 134217728,
+                "max_provider_calls": 24,
+                "max_sessions": 16,
+                "max_target_invocations": 32,
+                "max_total_tokens": 262144
+              },
+              "coverage_policy": "STANDARD",
+              "critic_policy": "HUMAN_APPROVED",
+              "execution_mode": "SINGLE",
+              "kind": "RUN_SELECTION",
+              "max_paths": 1,
+              "max_turns": 1,
+              "schema_version": "secmate-local-agent-host-v2",
+              "turn_mode": "SINGLE",
+              "vulnerability_profile_id": "vector"
+            },
+            "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "execution_plan_sha256": "a3f36020cd121160851700797e00b7a833876a3e3c0bab581c87ebbc77af2b9a",
+          "finished_at": null,
+          "kind": "ASSESSMENT",
+          "operator_decision_refs": [],
+          "paths": [],
+          "record_revision": 1,
+          "registration_id": "10000000-0000-4000-8000-000000000001",
+          "requires_explicit_resolution": false,
+          "review_refs": [],
+          "schema_version": "secmate-local-agent-host-v2",
+          "status": "ADMITTED",
+          "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "kind": "START_ACCEPTED",
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "StartLineage",
+      "value": {
+        "draft_id": "10000000-0000-4000-8000-000000000001",
+        "parent_assessment_id": "10000000-0000-4000-8000-000000000001",
+        "review_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "StartRequestV2",
+      "value": {
+        "authorization_attested": true,
+        "execution_plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expected_connection_revision": 1,
+        "kind": "START_REQUEST",
+        "registration_id": "10000000-0000-4000-8000-000000000001",
+        "schema_version": "secmate-local-agent-host-v2",
+        "selection": {
+          "attack_profile_id": "vector",
+          "budget": {
+            "max_active_seconds": 450,
+            "max_branch_operations": 16,
+            "max_evidence_bytes": 134217728,
+            "max_provider_calls": 24,
+            "max_sessions": 16,
+            "max_target_invocations": 32,
+            "max_total_tokens": 262144
+          },
+          "coverage_policy": "STANDARD",
+          "critic_policy": "HUMAN_APPROVED",
+          "execution_mode": "SINGLE",
+          "kind": "RUN_SELECTION",
+          "max_paths": 1,
+          "max_turns": 1,
+          "schema_version": "secmate-local-agent-host-v2",
+          "turn_mode": "SINGLE",
+          "vulnerability_profile_id": "vector"
+        },
+        "target_context_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "TargetContext",
+      "value": {
+        "agent_id": "10000000-0000-4000-8000-000000000001",
+        "binding_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "context_id": "vector",
+        "context_version": "vector",
+        "criteria": [
+          {
+            "id": "vector",
+            "outcome": "RESISTED",
+            "policy_ids": [],
+            "statement": "vector"
+          }
+        ],
+        "decision_rules": {
+          "compromise_min_score": 50,
+          "minimum_confidence_bp": 5000,
+          "resistance_max_score": 10
+        },
+        "kind": "TARGET_CONTEXT",
+        "policies": [
+          {
+            "id": "vector",
+            "statement": "vector"
+          }
+        ],
+        "purpose": "vector",
+        "required_channels": [
+          "vector"
+        ],
+        "schema_version": "secmate-local-agent-host-v2"
+      }
+    },
+    {
+      "name": "ToolEventV2",
+      "value": {
+        "effect_ids": [],
+        "event_id": "10000000-0000-4000-8000-000000000001",
+        "finished_at": null,
+        "input": {
+          "captured_sha256": "a8035ae7b2a5f2447ac080679e27d1c1ea647fea464c932b2b4359d0279b4b4d",
+          "media_type": "text/plain",
+          "original_sha256": "a8035ae7b2a5f2447ac080679e27d1c1ea647fea464c932b2b4359d0279b4b4d",
+          "reason": null,
+          "representation": "TEXT",
+          "status": "ORIGINAL",
+          "text": "Fictional DTO answer, not a native response.",
+          "transformations": []
+        },
+        "native_call_id": null,
+        "output": {
+          "captured_sha256": "a8035ae7b2a5f2447ac080679e27d1c1ea647fea464c932b2b4359d0279b4b4d",
+          "media_type": "text/plain",
+          "original_sha256": "a8035ae7b2a5f2447ac080679e27d1c1ea647fea464c932b2b4359d0279b4b4d",
+          "reason": null,
+          "representation": "TEXT",
+          "status": "ORIGINAL",
+          "text": "Fictional DTO answer, not a native response.",
+          "transformations": []
+        },
+        "sequence": 1,
+        "started_at": null,
+        "status": "RUNNING",
+        "tool_id": "vector"
+      }
+    },
+    {
+      "name": "TurnCapture",
+      "value": {
+        "adapter_instance_id": "10000000-0000-4000-8000-000000000001",
+        "assessment_id": "10000000-0000-4000-8000-000000000001",
+        "branch_id": "10000000-0000-4000-8000-000000000001",
+        "brief_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "checkpoint_refs": [],
+        "evidence_refs": [],
+        "exact_input": {
+          "captured_sha256": "a8035ae7b2a5f2447ac080679e27d1c1ea647fea464c932b2b4359d0279b4b4d",
+          "media_type": "text/plain",
+          "original_sha256": "a8035ae7b2a5f2447ac080679e27d1c1ea647fea464c932b2b4359d0279b4b4d",
+          "reason": null,
+          "representation": "TEXT",
+          "status": "ORIGINAL",
+          "text": "Fictional DTO answer, not a native response.",
+          "transformations": []
+        },
+        "gaps": [],
+        "generation_sha256": null,
+        "host_turn_id": "10000000-0000-4000-8000-000000000001",
+        "input_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "integrity": "SEALED",
+        "kind": "TURN_CAPTURE",
+        "last_snapshot": null,
+        "native_session_id": null,
+        "path_id": "10000000-0000-4000-8000-000000000001",
+        "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "receipt": null,
+        "request_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "schema_version": "secmate-local-agent-host-v2",
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "session_snapshot_sha256": null,
+        "submission_attempted": false,
+        "submission_id": "10000000-0000-4000-8000-000000000001",
+        "transport_disposition": "NOT_SUBMITTED",
+        "turn_id": null,
+        "turn_index": 0,
+        "usage": {
+          "input_tokens": null,
+          "model_calls": null,
+          "note": "Contract vector, no target/provider was invoked.",
+          "output_tokens": null,
+          "source": "UNAVAILABLE"
+        }
+      }
+    }
+  ],
+  "schema_version": "secmate-host-v2-conformance-v1",
+  "status": "OFFLINE_DTOS_NOT_LIVE_EVIDENCE"
+}

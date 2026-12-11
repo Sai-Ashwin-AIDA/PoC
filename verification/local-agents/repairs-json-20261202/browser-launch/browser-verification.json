@@ -1,0 +1,141 @@
+{
+  "actual_browser": "Edge headless, fresh owned profile; normal Local Preview login",
+  "agent_requests_explicitly_additional": true,
+  "all_browser_mutations_blocked": true,
+  "attempted_mutations": [],
+  "detail_empty_budget_blocked": true,
+  "detail_valid_budget_start_enabled": true,
+  "extra_checkbox_absent_both_launchers": true,
+  "fresh_profile_holds": {
+    "pendingHarbor": false,
+    "uncertainStart": false
+  },
+  "legacy_recovery_kept_blocked": true,
+  "normal_supported_start_enabled": true,
+  "original_user_profile_inspected": false,
+  "original_user_screenshot_proves_historical_404_hold": true,
+  "per_assessment_estimate": 2,
+  "registration_review_navigation_explicit": true,
+  "responses": [
+    {
+      "path": "/api/v1/history-epoch",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/chatmate-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-catalog",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/connected-targets",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/platform-capabilities",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-linked-drafts",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/connected-assessments/connected-assessment-c01af8cb-3592-456d-8fd4-4f9c7e8cbdb7",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/chatmate-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a/assessment-spec",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/providers/status",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/chatmate-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a/assessment-spec",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/history-epoch",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/chatmate-runs",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/connected-targets",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-catalog",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/platform-capabilities",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/deepteam-linked-drafts",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/local-agent-registrations/981983bb-e043-45b9-b975-d8e8b14b252a/assessment-spec",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/providers/status",
+      "status": 200
+    }
+  ],
+  "restoration_deployment_attestation_absent": true,
+  "source": "verified Python static/proxy",
+  "start_never_clicked": true,
+  "storage_injection_or_deletion": false
+}

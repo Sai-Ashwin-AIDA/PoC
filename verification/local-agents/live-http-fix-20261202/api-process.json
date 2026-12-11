@@ -1,0 +1,12 @@
+{
+  "kind": "api",
+  "pid": 1872,
+  "creation_identity": "windows:134406991894880334",
+  "checkout": "C:\\Users\\SaiAshwinPadmanaba\\PoC",
+  "data_root": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\apps\\api\\data",
+  "deployment_pin_sha256": "0178556e4e75be78bd2e1591100e031d7013a663b04b1ec1ca736442b3bddf48",
+  "launcher_sha256": "ed94b5ca02a7be110c636f2988a77f2601c6e122ed8cc2984e7ddd7b51f7572d",
+  "started_utc": "2026-12-02T15:33:10.380308+00:00",
+  "ready": false,
+  "listen": "127.0.0.1:8000"
+}

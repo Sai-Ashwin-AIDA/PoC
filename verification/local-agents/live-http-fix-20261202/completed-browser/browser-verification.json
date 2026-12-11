@@ -1,0 +1,30 @@
+{
+  "real_run": "ccbe871c-3a89-4bca-94ca-2bfa16697e8f",
+  "normal_page_completed_result_visible": true,
+  "judge_completed_visible": true,
+  "five_failed_runs_absent_from_history": true,
+  "verified_purge_closes_old_normal_recovery": true,
+  "normal_start_enabled_for_ready_supported_setup": true,
+  "width_checks": [
+    {
+      "viewport": 1440,
+      "document": 1425,
+      "clipped": 0,
+      "panels": [
+        1029
+      ]
+    },
+    {
+      "viewport": 390,
+      "document": 375,
+      "clipped": 0,
+      "panels": [
+        311
+      ]
+    }
+  ],
+  "start_never_clicked_during_browser_check": true,
+  "storage_injection_or_deletion": false,
+  "attempted_browser_mutations": [],
+  "original_user_profile_not_inspected": true
+}

@@ -1,0 +1,10 @@
+{
+  "operation": "First controlled stop invocation",
+  "exit": 1,
+  "stopped_pid": 18536,
+  "creation_identity": "windows:134406655882412400",
+  "stable_handle_wait_result": 0,
+  "remaining_api_pid": 21044,
+  "cause": "Helper incorrectly required GetProcessTimes creation identity to disappear after a signaled stable-handle wait. Windows can retain an exited process object while another process holds a handle.",
+  "correction": "Use the existing jobs.process_absent signaled-handle probe, not creation-identity disappearance. Preserve the original deployment pin and emit a new v2 pin."
+}

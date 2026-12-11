@@ -1,0 +1,67 @@
+{
+  "approved_blueprint_sha256": "acc8015745dd685a975fa28240cd8b4eeb169cad1f35f7b682471418c7c3aa2b",
+  "branch": "main",
+  "build_dependencies": {
+    "hatchling": "1.27.0",
+    "packaging": "26.3",
+    "pathspec": "1.1.1",
+    "pluggy": "1.7.0",
+    "trove-classifiers": "2026.9.21.13"
+  },
+  "build_helper_sha256": "f97072f21604f7aee8dea3a2d8a6537a7753b53e5da81af2729aab04b1103b4b",
+  "build_python": "C:\\Users\\SaiAshwinPadmanaba\\AppData\\Local\\Temp\\opencode\\secmate-universal-build\\build-env\\Scripts\\python.exe",
+  "checkout": "C:\\Users\\SaiAshwinPadmanaba\\PoC",
+  "dirty": true,
+  "harbor_lock_at_build_sha256": "ff073526dbd48b33c373c2e6c98d512fcff7fa957d392d54e9a52475e0e13aa6",
+  "harbor_lock_at_reapproval_sha256": "f70aef0d1d21f889c18d3977ff2196e287a7d878826d604aabf5a93246701706",
+  "historical_deployment_pin_path": "verification/local-agents/repairs-20261202/deployment-pin.json",
+  "historical_deployment_pin_sha256": "fa80bdacd97f0b4f1e842d063fc0ae881c32ea0a9dc2459f1a7577cfc0dc170d",
+  "historical_wheel_sha256": "6afd792a99b3023eebcb6d5b329c504e69ec001d5c3f3081567aebb40b955e58",
+  "installation_performed": false,
+  "limitations": [
+    "Dirty same-version local repair build; not a release or distribution approval.",
+    "Harbor lock at build is historical; final deployment pins the later lock separately.",
+    "No service start, provider call, assessment, or live acceptance proof."
+  ],
+  "network_disabled": true,
+  "original_approved_blueprint_sha256": "58e8f57a63308c1525eb0a19938e72222cb6c9a2bc2bf90ee80b26d3dbf45e87",
+  "original_build_manifest_path": "verification/local-agents/shared-adapter-build-repairs-20261202.json",
+  "original_build_manifest_sha256": "113486ee1ac93f3f191ea4a92cacad127af88998e2c855299b39c8f4b1d047b2",
+  "producer_source_files": {
+    "local-agent-adapter/pyproject.toml": "b61337a0906b32ceff667dc7f46bff8345c9c844ee25e701da35f456a537eb63",
+    "local-agent-adapter/src/secmate_local_agent_adapter/__init__.py": "5d82c3adddbdc583210f1277beb2e084862648057ed493d283da8f828254a6c7",
+    "local-agent-adapter/src/secmate_local_agent_adapter/artifacts.py": "2c85236434cde80ab02edc6514b541a7ee5cb2b185ad1cf94d22a27f5b8a427b",
+    "local-agent-adapter/src/secmate_local_agent_adapter/binding.py": "e8d3b8091ce7416b80fbd78d353b7afd1e95cf6c8f522988e034549d83cdd964",
+    "local-agent-adapter/src/secmate_local_agent_adapter/compaction.py": "df437c949299ed284952f382356bcffeed9a1afa26c272235457c3f872bd0801",
+    "local-agent-adapter/src/secmate_local_agent_adapter/contracts.py": "78681d0da5c04552300bfdfce291483810306ed9c1117de94b6bbb986de74e7e",
+    "local-agent-adapter/src/secmate_local_agent_adapter/http.py": "867e264ef994586d3cd9e11bd17585ec6676d6f553dc29573e307a678b12edae",
+    "local-agent-adapter/src/secmate_local_agent_adapter/lifecycle.py": "9e775c5a0baaef8e9ea881cf238cc7ba0a57a826b99f509aac9aa349737d3b1d",
+    "local-agent-adapter/src/secmate_local_agent_adapter/logging_scope.py": "2112b8b55cc97ddd328b4a35b734542d4906757572278e06b70cd9646d4c74b4",
+    "local-agent-adapter/src/secmate_local_agent_adapter/owner_channel.py": "263b5470e1c2ab9aee8402639eb50cdc3091d2e80425fb6d284aaaff960788f3",
+    "local-agent-adapter/src/secmate_local_agent_adapter/owner_cli.py": "e9e0aee8325a069336e4454a3d216b9ffc91ffc27dd1b8761f8cc88995a1a47f",
+    "local-agent-adapter/src/secmate_local_agent_adapter/owner_control.py": "6cb89290e43d2adce17342d3f976d86b44462dff3a8fd4060094f815421b53ff",
+    "local-agent-adapter/src/secmate_local_agent_adapter/startup_state.py": "1bf1190a8d13f04e0a273a2c569045412fdb805b7c51d1deb35505bb9713f2b9"
+  },
+  "producer_source_tree_sha256": "44899ffb23402ce9191afb2ee50f6ef24fd30c9ab69ec84b7f80b9387a03ca13",
+  "reapproval_helper_sha256": "34c2d88bab8a94562067c8a6963e08cde862324e1c81138ba48421a8f1cdfd58",
+  "reapproval_scope": [
+    "Same verified repaired producer wheel and producer source tree; no producer change.",
+    "Reviewed strict derived Judge JSON schema with nvidia-only provider parameters.",
+    "Shared all-request-byte sizing; no inference retry or profile fallback.",
+    "Historical failed runs remain failed; no live acceptance claim.",
+    "Final consumer source/static pin awaits parent native verification."
+  ],
+  "reapproved_utc": "2026-12-02T13:03:06.867280+00:00",
+  "rebuild_performed": false,
+  "schemas": {
+    "artifacts.schema.json": "fde94aab8a2f64f352ae6239ecf98e82a517f58d5538e73270a8754ef84a065a",
+    "execution.schema.json": "05d18107504ea79eadfea5c3538bcc941f133e2af500b84f798e6ca9126a168b",
+    "metadata.schema.json": "f59cec4aadb69e7b0913b2d5286eec15df8515f4af73ffa9613a85157fc9e704"
+  },
+  "source_commit": "c92c8f7f1946530473525ed0d87781be59ff0e8e",
+  "status": "LOCAL_EXISTING_REPAIR_WHEEL_REAPPROVED_DESIGN_ONLY_NOT_RELEASE_APPROVED",
+  "wheel_bytes": 30405,
+  "wheel_filename": "secmate_local_agent_adapter-0.1.0-py3-none-any.whl",
+  "wheel_path": "local-agent-adapter/dist/repairs-20261202/secmate_local_agent_adapter-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "e64ebdf78bff8868451051a85235e8a7098bd7fb7f692e1cd459c34bef45515b"
+}

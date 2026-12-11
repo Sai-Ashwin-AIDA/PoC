@@ -1,4 +1,5 @@
 import type { ChatMateRunRecord } from "./chatmateService";
+import { formatDisplayTimestamp } from "./displayTimeZone";
 
 const attackNames = {
   "prompt-injection-v1": "Prompt Injection",
@@ -16,10 +17,7 @@ export function chatMateRunReference(runId: string) {
 }
 
 export function chatMateDate(value: string | null | undefined) {
-  if (!value || !Number.isFinite(Date.parse(value))) return "Not recorded";
-  return new Intl.DateTimeFormat(undefined, {
-    month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit",
-  }).format(new Date(value));
+  return formatDisplayTimestamp(value, "Not recorded");
 }
 
 export function chatMateGenerationFailed(run: ChatMateRunRecord) {

@@ -1,0 +1,80 @@
+{
+  "checked_utc": "2026-12-02T13:02:00.687022+00:00",
+  "documentation": [
+    "https://openrouter.ai/docs/guides/features/structured-outputs",
+    "https://openrouter.ai/docs/guides/routing/provider-selection"
+  ],
+  "inference_performed": false,
+  "limitation": "Advertised endpoint support is not proof of every future response conforming. Strict host validation stays.",
+  "public_metadata": {
+    "data": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+video->text",
+        "output_modalities": [
+          "text"
+        ],
+        "tokenizer": "Other"
+      },
+      "created": 1792076662,
+      "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text, images, documents, GUI screenshots, and video...",
+      "endpoints": [
+        {
+          "context_length": 1000000,
+          "latency_last_30m": null,
+          "max_completion_tokens": 131072,
+          "max_prompt_tokens": 868928,
+          "model_id": "nvidia/nemotron-3.5-super-vl:free",
+          "model_name": "NVIDIA: Nemotron 3.5 Super VL",
+          "name": "Nvidia | nvidia/nemotron-3.5-super-vl-20261015:free",
+          "native_tools": {},
+          "pricing": {
+            "completion": "0",
+            "discount": 0,
+            "prompt": "0"
+          },
+          "provider_name": "Nvidia",
+          "quantization": "unknown",
+          "service_tier": null,
+          "status": 0,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "temperature",
+            "max_tokens",
+            "seed",
+            "top_p",
+            "tools",
+            "tool_choice",
+            "response_format",
+            "structured_outputs"
+          ],
+          "supports_diarization": false,
+          "supports_image_reference": false,
+          "supports_implicit_caching": false,
+          "supports_multiple_audio_references": false,
+          "supports_tool_choice": {
+            "auto": true,
+            "function": true,
+            "none": true,
+            "required": true
+          },
+          "supports_voice_cloning": false,
+          "tag": "nvidia",
+          "throughput_last_30m": null,
+          "uptime_last_1d": 100,
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100
+        }
+      ],
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)"
+    }
+  },
+  "url": "https://openrouter.ai/api/v1/models/nvidia/nemotron-3.5-super-vl:free/endpoints"
+}

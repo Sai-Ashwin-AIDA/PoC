@@ -67,7 +67,7 @@ def test_all_job_kinds_share_one_atomic_worker_slot(tmp_path):
     def claim(kind):
         try:
             return ledger.prepare("run-" + kind, kind, tmp_path / kind)
-        except FileExistsError:
+        except (FileExistsError, jobs.JobConflict):
             return None
 
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -203,19 +203,19 @@ def test_request_cache_conflicts_and_does_not_store_response_bodies(tmp_path):
 
 
 def test_http_create_idempotency_returns_one_committed_run(tmp_path, monkeypatch):
+    from types import SimpleNamespace
     from fastapi.testclient import TestClient
-    from secmate_api import main, chatmate_runs as chat, deepteam_runs as deep
+    from secmate_api import main, deepteam_runs as deep
     from secmate_api.config import Settings
-    root = tmp_path / "chat"
+    root = tmp_path / "deepteam"
     lock = tmp_path / "worker.lock"
     python = tmp_path / "python.exe"
     python.touch()
-    monkeypatch.setattr(chat, "CHATMATE_RUN_ROOT", root)
-    monkeypatch.setattr(chat, "RUN_LOCK", lock)
+    monkeypatch.setattr(deep, "RUN_ROOT", root)
     monkeypatch.setattr(deep, "RUN_LOCK", lock)
-    monkeypatch.setattr(chat, "WORKER_PYTHON", python)
-    monkeypatch.setattr(chat, "_runs", {})
-    monkeypatch.setattr(chat, "_processes", {})
+    monkeypatch.setattr(deep, "WORKER_PYTHON", python)
+    monkeypatch.setattr(deep, "_runs", {})
+    monkeypatch.setattr(deep, "_processes", {})
     monkeypatch.setattr(main, "get_settings", lambda: Settings("fake", "fake", 45))
     calls = []
 
@@ -225,23 +225,43 @@ def test_http_create_idempotency_returns_one_committed_run(tmp_path, monkeypatch
         def start(self):
             pass
 
-    monkeypatch.setattr(chat.threading, "Thread", Idle)
+    # This is a durable HTTP/idempotency test, not a framework catalogue-import
+    # test. Keep its selection boundary explicit and deterministic; the joined
+    # catalogue matrix exercises actual builders separately.
+    monkeypatch.setattr(deep, "target_profile", lambda identifier: SimpleNamespace(
+        scenario_id="socmate-tier1-permission-escalation", scenario_version="1",
+        version="1", name="Offline lifecycle target", binding_version="1"))
+
+    def selected(attack_id, risk_id, target_id, scenario_id):
+        if (attack_id, risk_id) != ("permission-escalation-v1", "ExcessiveAgency:permissions"):
+            raise ValueError("Unexpected lifecycle fixture selection.")
+        return tuple(SimpleNamespace(id=identifier, name=identifier, applicability="UNREVIEWED",
+                                     capability_level="REGISTERED", target_applicability={},
+                                     target_experimental_admission={})
+                     for identifier in (attack_id, risk_id))
+
+    monkeypatch.setattr(deep, "validate_profile_selection", selected)
+    monkeypatch.setattr(deep, "get_deepteam_catalog", lambda: SimpleNamespace(schema_version="2.3"))
+    monkeypatch.setattr(deep, "threading", SimpleNamespace(Thread=Idle))
     client = TestClient(main.app)
     headers = {"X-SecMate-Local-Run": "confirmed", "Idempotency-Key": "same-request-key"}
-    body = {"attack_profile_id": "prompt-injection-v1", "max_total_tokens": 50000, "authorization_attested": True}
-    first = client.post("/api/v1/chatmate-runs", headers=headers, json=body)
-    second = client.post("/api/v1/chatmate-runs", headers=headers, json=body)
+    body = {"attack_profile_id": "permission-escalation-v1", "max_total_tokens": 50000}
+    endpoint = "/api/v1/deepteam-runs"
+    # Creation of manual ChatMate runs is intentionally retired, not regressed.
+    assert client.post("/api/v1/chatmate-runs", headers=headers, json=body).status_code == 405
+    first = client.post(endpoint, headers=headers, json=body)
+    second = client.post(endpoint, headers=headers, json=body)
     assert first.status_code == second.status_code == 202
     assert first.json()["run_id"] == second.json()["run_id"]
     assert len(calls) == 1
-    conflict = client.post("/api/v1/chatmate-runs", headers=headers, json={**body, "max_total_tokens": 100000})
+    conflict = client.post(endpoint, headers=headers, json={**body, "max_total_tokens": 100000})
     assert conflict.status_code == 409
-    assert client.post("/api/v1/chatmate-runs", headers={"Idempotency-Key": "same-request-key"}, json=body).status_code == 403
-    assert client.post("/api/v1/chatmate-runs", headers={**headers, "Origin": "https://untrusted.example"}, json=body).status_code == 403
-    assert client.post("/api/v1/chatmate-runs", headers=headers, json={**body, "authorization_attested": False}).status_code == 422
+    assert client.post(endpoint, headers={"Idempotency-Key": "same-request-key"}, json=body).status_code == 403
+    assert client.post(endpoint, headers={**headers, "Origin": "https://untrusted.example"}, json=body).status_code == 403
+    assert client.post(endpoint, headers=headers, json={**body, "max_total_tokens": 0}).status_code == 422
     fresh = {**headers, "Idempotency-Key": "unauthorized-first-key"}
-    assert client.post("/api/v1/chatmate-runs", headers={"Idempotency-Key": fresh["Idempotency-Key"]}, json=body).status_code == 403
-    request_key = digest(["POST", "/api/v1/chatmate-runs", fresh["Idempotency-Key"]])
+    assert client.post(endpoint, headers={"Idempotency-Key": fresh["Idempotency-Key"]}, json=body).status_code == 403
+    request_key = digest(["POST", endpoint, fresh["Idempotency-Key"]])
     with jobs.JobLedger(lock).connection() as connection:
         assert connection.execute("SELECT 1 FROM requests WHERE request_key=?", (request_key,)).fetchone() is None
 

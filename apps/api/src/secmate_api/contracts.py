@@ -364,6 +364,7 @@ class DeepTeamAttackProfile(BaseModel):
     evidence_references: list[str]
     target_applicability: dict[str, dict[str, str]] = Field(default_factory=dict)
     target_experimental_admission: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    registered_recipe: dict[str, Any] | None = None
 
 
 class DeepTeamVulnerabilityProfile(BaseModel):

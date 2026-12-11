@@ -1,0 +1,10 @@
+{
+  "service": "UNIVERSAL_HARBOR_DEMO",
+  "status": "START_REQUESTED_NOT_ADMISSION_PROOF",
+  "pid": 9300,
+  "creation_identity": "windows:134405041655839902",
+  "executable": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\local-document-agent\\.venv\\Scripts\\python.exe",
+  "port": 7310,
+  "owner_state_dir": "C:\\Users\\SaiAshwinPadmanaba\\AppData\\Local\\Temp\\opencode\\harbor-demo-owner-8d9bfdd33db84ee6a089e83d718aacc1",
+  "manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe"
+}

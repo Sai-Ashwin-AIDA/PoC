@@ -1,0 +1,32 @@
+{
+  "checkout": "C:\\Users\\SaiAshwinPadmanaba\\PoC",
+  "creation_identity": "windows:134406678424691374",
+  "data_root": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\apps\\api\\data",
+  "deployment_pin_sha256": "942f8b9da537a03725ec1731a4d6ce421ebfdc27dcda0bfb0434fc0a557ffe21",
+  "kind": "static",
+  "listen": "127.0.0.1:5173",
+  "pid": 23748,
+  "ready": false,
+  "started_utc": "2026-12-02T06:50:42.876432+00:00",
+  "static_assets": {
+    "assets/AssessmentSelect-B16njrLQ.js": "14635373ce1474674b76ff65823337eacd49cb67c6f428dc537fe627a32f0f03",
+    "assets/AssessmentSelect-DXfSaizC.css": "2296720b10bccde9c61d492a5e170669a4bf6c1c3adb2092472c3f650a156d15",
+    "assets/ChatMatePage-D_RsEvBW.js": "23d2fa6ffa43ce3445a2a45f1f870f4577565521407f42383d855d064be49b8f",
+    "assets/ConnectedTargetPage-S81dtm-b.js": "786b751685f23becb559b5dc71707fbd24bd9060b20a2e496de6a3bab288130e",
+    "assets/LocalAgentAssessmentResults-JTuLYJ-i.js": "54c3e68f68f49d094c7942b3587688928785ddd566bd11e2472867ca21db7939",
+    "assets/LocalAgentOnboardingPage-D3f1_HVf.js": "58aafbe2b735f7fb407f4b2fa4efdb8943306ee5a09f221c832e6a312bab5da2",
+    "assets/LocalAgentPage-2ie_ObaZ.js": "7458a391ccb31b9986a6f8b47988245d997b7f83fb233e862f4a83aaa686e2d9",
+    "assets/ModulePages-BcIqGupT.js": "21fd7dcbf214488122a39981cc4611af586b18ac08dc4faead46fa884915fc42",
+    "assets/SettingsPage-Uyb2Qqau.js": "a2cfb52efaec366fc495f0467f000d321bb0c12a70dd1fbc12138d07924cc125",
+    "assets/TargetOnboardingPage-6bX7zAeN.js": "3cfd5e74804a3e6896bec0715f4e4077e4b2d898e5100a22c418d6d2a6987134",
+    "assets/connectedTargetEndpointInput-DPmS8FIl.js": "ac5de04c90161e21fdf4b56a789b8ebee23bdd6ba693048b1323f2ce6621a5b8",
+    "assets/connectedTargetService-DrJwfixt.js": "b49fa6b9a2559612c9d99c36967dfb3cc5663f9152bb1372bb497e4553b1d60e",
+    "assets/google-sans-flex-latin-Be03Jzc8.woff2": "6ea3d11623d1db2a978472be5b27b972aa5812cdb2239eba3bde92a6b4a3ac57",
+    "assets/index-BhIh1CqD.js": "19224b3f1b704bb356babd73df63baaf522fe8d130ee92b05716cff9de466940",
+    "assets/index-Bn3tUkXJ.css": "05477413e2c2801c90d11a0a2e862cd3678e1b75e69ec189a14f1c9b0d445d79",
+    "assets/localAgentAssessmentService-BTjvMuxg.js": "8d8ecd2d248792a095f56b08ce59f946504afc4ca2cda3a1186d214fb81212b2",
+    "assets/localAgentService-BTz1brTw.js": "4027f83f3bff2b90e049348fd824f34ef67f90ee7ea16bda03a1eecbb74acc3b",
+    "index.html": "54dbdbe0139035ee957795453ed78fd82c555ac05a2ebdee9c70f4272554eabc"
+  },
+  "upstream": "http://127.0.0.1:8000"
+}

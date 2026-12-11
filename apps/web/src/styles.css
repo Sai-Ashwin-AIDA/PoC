@@ -3959,12 +3959,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 2px;
 }
 
-.chatmate-entry { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 22px; overflow: hidden; border: 1px solid var(--accent-border); border-radius: 10px; background: linear-gradient(110deg, var(--accent-softer), var(--panel)); box-shadow: var(--shadow); }
-.chatmate-entry > div { min-width: 0; }
-.chatmate-entry span, .chatmate-section-heading > span, .chatmate-result > span { color: var(--accent); font-size: 9px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
-.chatmate-entry h2 { margin: 4px 0; color: var(--heading); font-size: 22px; }
-.chatmate-entry p { max-width: 820px; margin: 0; color: var(--body-text); font-size: 11px; line-height: 1.55; }
-.chatmate-entry a { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.chatmate-section-heading > span, .chatmate-result > span { color: var(--accent); font-size: 9px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
 
 .chatmate-page { min-width: 0; display: grid; gap: 18px; }
 .chatmate-loading { min-height: 280px; place-items: center; color: var(--muted-text); }
@@ -4229,18 +4224,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .chatmate-report .inline-error .secondary-action, .report-history .inline-error .secondary-action { border: 1px solid var(--panel-border); background: var(--control-bg); color: var(--body-text); }
 
 /* Shared report and manual-assessment hierarchy, scoped to console surfaces. */
-:is(.chatmate-page, .chatmate-panel, .chatmate-entry, .report-preview, .report-history) {
+:is(.chatmate-page, .chatmate-panel, .report-preview, .report-history) {
   font-size: var(--console-body-size);
   font-weight: 400;
   line-height: 1.6;
 }
-.app-shell :is(.chatmate-page, .chatmate-panel, .chatmate-entry, .report-preview) p {
+.app-shell :is(.chatmate-page, .chatmate-panel, .report-preview) p {
   color: var(--body-text);
   font-size: var(--console-body-size);
   font-weight: 400;
   line-height: 1.6;
 }
-:is(.chatmate-page, .chatmate-panel, .chatmate-entry, .report-preview, .report-history, .assessment-results-panel) :is(.primary-action, .secondary-action, .danger-action, .chatmate-tertiary-action) {
+:is(.chatmate-page, .chatmate-panel, .report-preview, .report-history, .assessment-results-panel) :is(.primary-action, .secondary-action, .danger-action, .chatmate-tertiary-action) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4381,8 +4376,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .live-findings-actions a { flex: 1; }
   .live-findings-metrics { grid-template-columns: 1fr 1fr; }
   .report-preview { padding: 24px 20px; }
-  .chatmate-entry, .chatmate-hero { align-items: stretch; flex-direction: column; }
-  .chatmate-entry a { width: 100%; }
+  .chatmate-hero { align-items: stretch; flex-direction: column; }
   .chatmate-mode { align-self: flex-start; }
   .chatmate-steps { grid-template-columns: 1fr 1fr; }
   .chatmate-method-grid { grid-template-columns: 1fr; }
@@ -4486,6 +4480,136 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .connected-target-page .target-tool { padding: 16px; font-size: 13px; }
 .connected-target-form { max-width: 720px; }
 .connected-target-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 16px; }
+
+/* Universal readers retain exact strings; containment is presentation-only. */
+.module-page:has(.universal-evidence),
+.deepteam-assessment:has(.universal-evidence),
+.assessment-run-panel:has(.universal-evidence) {
+  min-width: 0;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+.universal-evidence,
+.universal-registration,
+.universal-onboarding {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--body-text);
+}
+.universal-evidence > *,
+.universal-registration > *,
+.universal-onboarding > * { min-width: 0; max-width: 100%; }
+.universal-evidence pre {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  max-height: 28rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel-muted);
+  color: var(--body-text);
+  font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.universal-evidence details {
+  min-width: 0;
+  max-width: 100%;
+  margin-block: 10px;
+  padding: 12px;
+  border: 1px solid var(--table-line);
+  border-radius: 8px;
+}
+.universal-evidence summary { cursor: pointer; color: var(--heading); }
+.coverage-notice {
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--table-line);
+  border-radius: 8px;
+  color: var(--muted-text);
+  background: var(--panel-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.coverage-notice p { margin: 0 0 8px; }
+.coverage-notice button { margin: 4px 10px 0 0; max-width: 100%; white-space: normal; }
+.universal-evidence pre:focus-visible,
+.universal-evidence summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.universal-registration,
+.universal-onboarding {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 2.5vw, 28px);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.universal-registration h1,
+.universal-onboarding h1 { margin: 0; color: var(--heading); font-size: clamp(24px, 3vw, 32px); }
+.universal-registration p,
+.universal-onboarding p { margin: 0; line-height: 1.6; }
+.universal-onboarding form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+.universal-registration label,
+.universal-onboarding label { display: grid; gap: 7px; min-width: 0; font-size: 13px; }
+.universal-registration input:not([type="checkbox"]),
+.universal-onboarding input,
+.universal-onboarding select {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 7px;
+  background: var(--control-bg);
+  color: var(--heading);
+  font: inherit;
+}
+.universal-registration button,
+.universal-onboarding button,
+.universal-intent-review button,
+.universal-evidence > button {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 7px;
+  background: var(--accent-softer);
+  color: var(--heading);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: normal;
+}
+.universal-registration button:disabled,
+.universal-onboarding button:disabled,
+.universal-evidence > button:disabled { opacity: .55; cursor: not-allowed; }
+.universal-onboarding form > button { grid-column: 1 / -1; }
+.universal-intent-review { display: grid; gap: 10px; min-width: 0; padding: 14px; border: 1px solid var(--table-line); border-radius: 8px; overflow-wrap: anywhere; }
+.universal-intent-review p { margin: 0; line-height: 1.6; }
+.deepteam-boundary > p { min-width: 0; overflow-wrap: anywhere; }
+.connected-setup-status { min-width: 0; max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; }
+.console-config-group { min-inline-size: 0; }
+@media (max-width: 640px) {
+  .universal-onboarding form { grid-template-columns: minmax(0, 1fr); }
+  .universal-registration,
+  .universal-onboarding { padding: 16px; }
+  .universal-evidence pre { padding: 10px; max-height: 22rem; }
+}
 .connected-target-form label { display: grid; gap: 8px; font-weight: 600; }
 .connected-target-form input, .connected-target-form textarea { width: 100%; min-width: 0; box-sizing: border-box; padding: 12px; font: inherit; }
 .connected-target-form textarea { min-height: 100px; resize: vertical; }

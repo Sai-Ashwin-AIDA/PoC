@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="86" failures="0" errors="0" time="15.5643316">
+    <testsuite name="src/DeepTeamAssessmentPanel.test.tsx" timestamp="2026-12-02T08:03:29.779Z" hostname="CSN-IT-LAP-441" tests="25" failures="0" errors="0" skipped="0" time="4.8193653">
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; dispatches a saved registration through the connected namespace using existing controls" time="0.552041">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; leaves demo modes visible and submits Expanded unchanged for safe backend rejection" time="0.29196">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; filters dropdowns, selects profiles, and submits both selected IDs" time="0.7015707">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; renders local configuration while provider diagnostics remain pending" time="0.0287245">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; hides out-of-scope profiles" time="0.1791616">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; offers SocMate and fresh Synthetic ChatMate while keeping old RAG targets hidden" time="0.2596573">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; guards a double launch synchronously and sends one stable idempotency key" time="0.092217">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 320px" time="0.0237758">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 375px" time="0.0258832">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 390px" time="0.0275626">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 1440px" time="0.0209948">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; offers the complete fresh experimental catalog and allows an incompatible exact selection" time="1.0486432">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; reconciles setup coherently on terminal refresh (removed profiles: false)" time="0.6629338">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; reconciles setup coherently on terminal refresh (removed profiles: true)" time="0.6292902">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; silently forgets only the confirmed missing saved run (HTTP 404)" time="0.0182403">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; silently forgets only the confirmed missing saved run (HTTP 410)" time="0.0183008">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 401 error" time="0.016363">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 403 error" time="0.0133214">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 500 error" time="0.0160565">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 502 error" time="0.0153113">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; retains the pointer through a network failure and restores status on retry" time="0.0327329">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; stops polling and restores setup if the current run disappears from the API" time="0.0348639">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not associate a mismatched response or missing audit with a missing source run" time="0.0362664">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; ignores a late missing response from a disposed StrictMode recovery" time="0.0466965">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; blocks launch while a saved run is unresolved and releases only after confirmed missing" time="0.0252069">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/LocalAgentPages.test.tsx" timestamp="2026-12-02T08:03:29.787Z" hostname="CSN-IT-LAP-441" tests="6" failures="0" errors="0" skipped="0" time="1.9443621">
+        <testcase classname="src/LocalAgentPages.test.tsx" name="re-reads readiness after metadata checking without starting or retrying execution" time="0.3457305">
+        </testcase>
+        <testcase classname="src/LocalAgentPages.test.tsx" name="clears old ready state and does not retry a failed post-check GET" time="0.0961018">
+        </testcase>
+        <testcase classname="src/LocalAgentPages.test.tsx" name="rejects above the finite ceiling and submits the explicitly approved PoC ceiling once" time="0.4036425">
+        </testcase>
+        <testcase classname="src/LocalAgentPages.test.tsx" name="requires explicit protocol and saves once without checking/executing; clears token" time="1.0431748">
+        </testcase>
+        <testcase classname="src/LocalAgentPages.test.tsx" name="reads and verifies originals; treats model markup as escaped data" time="0.0347348">
+        </testcase>
+        <testcase classname="src/LocalAgentPages.test.tsx" name="does not display a security conclusion from changed original evidence" time="0.0198718">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/UniversalAssessmentSelector.test.tsx" timestamp="2026-12-02T08:03:29.789Z" hostname="CSN-IT-LAP-441" tests="18" failures="0" errors="0" skipped="0" time="8.7861381">
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="lists paginated Harbor-like and unrelated generic registrations and posts exactly once [0]" time="0.5921536">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="lists paginated Harbor-like and unrelated generic registrations and posts exactly once [1]" time="0.3704255">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="does not make universal inventory/spec readiness depend on legacy catalog success" time="0.2638116">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="keeps a previous multi-step choice blocked until explicitly changed, without losing the reviewed method" time="0.7398998">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="fails safely for not-ready" time="0.2634704">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="fails safely for unsupported-spec" time="0.2378741">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="fails safely for bad-spec" time="0.2459152">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="fails safely for inventory-error" time="0.0680353">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="does not retry a rejected/uncertain universal POST after refresh" time="0.4973665">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="never sends an unnamespaced saved UUID to a legacy reader" time="0.0171498">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="stops failed legacy restoration without retry, marker removal or protocol conversion" time="1.4776868">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="stops failed universal restoration without retry, marker removal or protocol conversion" time="1.5039514">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="uses click authorization without a checkbox and reports two requests per assessment, not quota" time="0.449945">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="displays only reliably reported provider requests remaining [true]" time="0.3381965">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="displays only reliably reported provider requests remaining [false]" time="0.3462594">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="rejects cyclic registration pagination rather than looping or fabricating an empty inventory" time="0.0018086">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="polls saved progress and sends only an owned universal cancellation" time="1.309323">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="restores explicit universal references through GET/audit only, never legacy APIs" time="0.0614026">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/localAgentLaunch.test.ts" timestamp="2026-12-02T08:03:29.791Z" hostname="CSN-IT-LAP-441" tests="37" failures="0" errors="0" skipped="0" time="0.0144661">
+        <testcase classname="src/localAgentLaunch.test.ts" name="constructs exactly the five existing authorization fields for a deliberate click" time="0.004405">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps starting blocked with a specific observed reason" time="0.0005673">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps historical error blocked with a specific observed reason" time="0.0003833">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps recovery in progress blocked with a specific observed reason" time="0.000311">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps unresolved saved run blocked with a specific observed reason" time="0.000254">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps uncertain outcome blocked with a specific observed reason" time="0.000298">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps pending intent blocked with a specific observed reason" time="0.0002554">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps active ownership blocked with a specific observed reason" time="0.0002341">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps loading blocked with a specific observed reason" time="0.0002837">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps inventory unavailable blocked with a specific observed reason" time="0.0003072">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps registration absent blocked with a specific observed reason" time="0.0002966">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps identity mismatch blocked with a specific observed reason" time="0.0002888">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps revision mismatch blocked with a specific observed reason" time="0.0001967">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps credential unavailable blocked with a specific observed reason" time="0.0001634">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps unchecked blocked with a specific observed reason" time="0.000156">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps failed check blocked with a specific observed reason" time="0.0001613">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps metadata absent blocked with a specific observed reason" time="0.0001716">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps review stale blocked with a specific observed reason" time="0.0001559">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps inference not ready blocked with a specific observed reason" time="0.0001428">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps startup unconfirmed blocked with a specific observed reason" time="0.0002347">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps agent admission blocked blocked with a specific observed reason" time="0.0002584">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps server admission blocked blocked with a specific observed reason" time="0.0002181">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps spec fetch failed blocked with a specific observed reason" time="0.0001712">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps spec absent blocked with a specific observed reason" time="0.0002054">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps spec revision mismatch blocked with a specific observed reason" time="0.0001859">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps spec hash mismatch blocked with a specific observed reason" time="0.0001479">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps unsupported spec blocked with a specific observed reason" time="0.0001289">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps unsupported mode blocked with a specific observed reason" time="0.0001262">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps risk/method changed blocked with a specific observed reason" time="0.0001356">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget NaN" time="0.0007211">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget 0" time="0.0003084">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget -1" time="0.0002197">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget 1.5" time="0.0002043">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget 262145" time="0.0002248">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget Infinity" time="0.0003138">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="allows the unchanged contract budget boundary 1" time="0.0002647">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="allows the unchanged contract budget boundary 262144" time="0.0001782">
+        </testcase>
+    </testsuite>
+</testsuites>

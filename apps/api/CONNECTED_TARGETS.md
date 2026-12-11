@@ -1,5 +1,13 @@
 # Connected targets — Phase 2
 
+> **Historical, document-V1 guide.** The instructions below describe the original
+> Phase 2 boundary, not current Harbor startup authority. Harbor's production HTTP
+> command now composes universal-only routes; V1 serializers/fixtures and historical
+> readers remain for evidence compatibility. See [LOCAL_AGENTS.md](LOCAL_AGENTS.md).
+> Legacy admissions require an explicitly initialized owner-local retirement
+> disposition store; selected Harbor IDs/endpoints cannot check/change/start after
+> retirement. No real retirement, startup or cutover is authorized by this guide.
+
 This is save-first, metadata-only onboarding of independently operated agents.
 It does not implement a worker gateway or enable assessments. The adapter wire
 contract is `secmate-agent-http-v1`, independent of target OS or hosting location.

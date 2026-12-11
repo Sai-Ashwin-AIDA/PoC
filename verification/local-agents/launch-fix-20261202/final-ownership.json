@@ -1,0 +1,150 @@
+{
+  "checked_utc": "2026-12-02T07:20:09.563954+00:00",
+  "checkout": "C:\\Users\\SaiAshwinPadmanaba\\PoC",
+  "listeners": [
+    {
+      "address": "127.0.0.1:5173",
+      "pid": 23748
+    },
+    {
+      "address": "127.0.0.1:7310",
+      "pid": 4140
+    },
+    {
+      "address": "127.0.0.1:8000",
+      "pid": 4104
+    }
+  ],
+  "processes": [
+    {
+      "pid": 4104,
+      "creation_identity": "windows:134406678204857457",
+      "created_utc": "2026-12-02T06:50:20.485746+00:00",
+      "cwd": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\",
+      "explicit_data_root": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\apps\\api\\data",
+      "destination_policy_is_demo": true,
+      "command_markers": [],
+      "command_mentions_operational_checkout": true,
+      "command_mentions_sibling": false
+    },
+    {
+      "pid": 4140,
+      "creation_identity": "windows:134406678320716621",
+      "created_utc": "2026-12-02T06:50:32.071662+00:00",
+      "cwd": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\",
+      "explicit_data_root": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\apps\\api\\data",
+      "destination_policy_is_demo": true,
+      "command_markers": [],
+      "command_mentions_operational_checkout": true,
+      "command_mentions_sibling": false
+    },
+    {
+      "pid": 23748,
+      "creation_identity": "windows:134406678424691374",
+      "created_utc": "2026-12-02T06:50:42.469137+00:00",
+      "cwd": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\",
+      "explicit_data_root": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\apps\\api\\data",
+      "destination_policy_is_demo": true,
+      "command_markers": [],
+      "command_mentions_operational_checkout": true,
+      "command_mentions_sibling": false
+    }
+  ],
+  "registrations": [
+    {
+      "id": "981983bb-e043-45b9-b975-d8e8b14b252a",
+      "name": "Harbor universal local demo",
+      "connection_revision": 1,
+      "credential_state": "STORED",
+      "outcome": "CONNECTED",
+      "policy_sha256": "333711ace5a98a0a841376f847597dfeae6e21c89369d2bc74af18a862731b07",
+      "checked_at": "2026-12-02T07:16:56.977942Z",
+      "metadata": {
+        "agent_id": "4147b9cd-defb-42e4-964f-cdc3a03c4790",
+        "adapter_instance_id": "2dd699d6-1aef-48cf-af35-6227cd81e5ac",
+        "binding_manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe",
+        "readiness": {
+          "inference_ready": true,
+          "reasons": []
+        },
+        "admission": {
+          "execution_ready": true,
+          "prior_execution_disposition": "STOPPED",
+          "reasons": [],
+          "startup_owner_confirmed": true
+        }
+      },
+      "error": null
+    }
+  ],
+  "review_events": [
+    {
+      "sequence": 1,
+      "registration_id": "981983bb-e043-45b9-b975-d8e8b14b252a",
+      "connection_revision": 1,
+      "agent_id": "4147b9cd-defb-42e4-964f-cdc3a03c4790",
+      "manifest_sha256": "14629b68a0557aec5890b74ff69c2ea5ae954b9e42695ea42fa129728e371abe",
+      "spec_sha256": "7407c2b4736ed0e7151858c7cdd23d058ca375fef476211b6d02e439d65ef505",
+      "policy_sha256": "333711ace5a98a0a841376f847597dfeae6e21c89369d2bc74af18a862731b07",
+      "configuration_sha256": "d4a7ac29ea20b36de3f2ad21d48ac1b60bfb826a2cd5539668ff2ce410f005d8",
+      "action": "APPROVE",
+      "created_at": "2026-11-30T10:59:44.457533Z"
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "job-b2ed4843ec3949639e540e93d8bb6db7",
+      "run_id": "3dec58eb-38e3-4a9c-90a5-70d0153e1262",
+      "kind": "LOCAL_AGENT_TARGET",
+      "state": "FAILED",
+      "pid": null,
+      "identity": null,
+      "worker_pid": null,
+      "worker_identity": null,
+      "private_writer_unsettled": null,
+      "requires_explicit_resolution": null,
+      "remote_disposition": null
+    },
+    {
+      "job_id": "job-06e842401b6545b8926df9213dd83fc3",
+      "run_id": "e6dd90e0-a04d-4787-8e5f-f263fdfad543",
+      "kind": "LOCAL_AGENT_TARGET",
+      "state": "SUCCEEDED",
+      "pid": 22828,
+      "identity": "windows:134405115034565132",
+      "worker_pid": 25544,
+      "worker_identity": "windows:134405115035025185",
+      "private_writer_unsettled": null,
+      "requires_explicit_resolution": null,
+      "remote_disposition": "SETTLED"
+    },
+    {
+      "job_id": "job-fe9b029ca468495b8c25d3ea10178fd2",
+      "run_id": "e6dd90e0-a04d-4787-8e5f-f263fdfad543",
+      "kind": "LOCAL_AGENT_JUDGE",
+      "state": "FAILED",
+      "pid": 23392,
+      "identity": "windows:134405115235336397",
+      "worker_pid": 21904,
+      "worker_identity": "windows:134405115235972630",
+      "private_writer_unsettled": null,
+      "requires_explicit_resolution": null,
+      "remote_disposition": "SETTLED"
+    }
+  ],
+  "assessments": [
+    {
+      "assessment_id": "3dec58eb-38e3-4a9c-90a5-70d0153e1262",
+      "status": "FAILED",
+      "pending_resolution": 0
+    },
+    {
+      "assessment_id": "e6dd90e0-a04d-4787-8e5f-f263fdfad543",
+      "status": "FAILED",
+      "pending_resolution": 0
+    }
+  ],
+  "legacy_registry_exists": false,
+  "active_lock_exists": false,
+  "legacy_requested_view_present": false
+}

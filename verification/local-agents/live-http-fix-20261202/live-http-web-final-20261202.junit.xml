@@ -1,0 +1,1617 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="751" failures="0" errors="0" time="73.3068902">
+    <testsuite name="src/App.notifications.test.tsx" timestamp="2026-12-02T15:23:40.723Z" hostname="CSN-IT-LAP-441" tests="7" failures="0" errors="0" skipped="0" time="1.1691368">
+        <testcase classname="src/App.notifications.test.tsx" name="run notifications in the authenticated shell &gt; keeps mark all read in a persistent footer, supports focus wrapping and survives remount" time="0.4622316">
+        </testcase>
+        <testcase classname="src/App.notifications.test.tsx" name="run notifications in the authenticated shell &gt; discovers new runs with the panel closed, ignores phases and Critic, and reads only the clicked end" time="0.2219118">
+        </testcase>
+        <testcase classname="src/App.notifications.test.tsx" name="run notifications in the authenticated shell &gt; retains saved history on error and reload, recovers on reconnect, and respects deletion" time="0.1056712">
+        </testcase>
+        <testcase classname="src/App.notifications.test.tsx" name="run notifications in the authenticated shell &gt; reacts to local changes, navigation, focus and cross-tab read receipts" time="0.0800495">
+        </testcase>
+        <testcase classname="src/App.notifications.test.tsx" name="run notifications in the authenticated shell &gt; shows initial loading and a reachable disabled footer before histories resolve" time="0.0486685">
+        </testcase>
+        <testcase classname="src/App.notifications.test.tsx" name="run notifications in the authenticated shell &gt; clears history across polling/remounts, hides background loading, and still shows future events" time="0.1480238">
+        </testcase>
+        <testcase classname="src/App.notifications.test.tsx" name="run notifications in the authenticated shell &gt; respects a notification cleared in another tab after the next poll" time="0.0995707">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/App.routeLoading.test.tsx" timestamp="2026-12-02T15:23:40.728Z" hostname="CSN-IT-LAP-441" tests="1" failures="0" errors="0" skipped="0" time="0.3565173">
+        <testcase classname="src/App.routeLoading.test.tsx" name="keeps navigation and a reload action usable when a deferred route cannot load" time="0.3553302">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/AssessmentResultsPanel.test.tsx" timestamp="2026-12-02T15:23:40.728Z" hostname="CSN-IT-LAP-441" tests="6" failures="0" errors="0" skipped="0" time="0.5794569">
+        <testcase classname="src/AssessmentResultsPanel.test.tsx" name="AssessmentResultsPanel &gt; omits the failed result hero while preserving status, error, and no-audit context" time="0.1889936">
+        </testcase>
+        <testcase classname="src/AssessmentResultsPanel.test.tsx" name="AssessmentResultsPanel &gt; explains generation budget exhaustion without manufacturing a Judge score" time="0.0494206">
+        </testcase>
+        <testcase classname="src/AssessmentResultsPanel.test.tsx" name="AssessmentResultsPanel &gt; shows a sanitized attacker schema failure and retained diagnostics without a score" time="0.0300826">
+        </testcase>
+        <testcase classname="src/AssessmentResultsPanel.test.tsx" name="AssessmentResultsPanel &gt; renders a typed unsupported audit with zero usage and no policy success or score" time="0.0722486">
+        </testcase>
+        <testcase classname="src/AssessmentResultsPanel.test.tsx" name="AssessmentResultsPanel &gt; leads with a clear result and keeps technical usage collapsed" time="0.1595322">
+        </testcase>
+        <testcase classname="src/AssessmentResultsPanel.test.tsx" name="AssessmentResultsPanel &gt; labels fresh metadata and loads target-aware Standard Critic eligibility" time="0.0775271">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/AssessmentSelect.test.tsx" timestamp="2026-12-02T15:23:40.730Z" hostname="CSN-IT-LAP-441" tests="6" failures="0" errors="0" skipped="0" time="0.9808864">
+        <testcase classname="src/AssessmentSelect.test.tsx" name="supports keyboard selection, skips disabled options and keeps focus on the combobox" time="0.2008689">
+        </testcase>
+        <testcase classname="src/AssessmentSelect.test.tsx" name="supports search, Escape, outside dismissal and disabled choices without committing" time="0.2958581">
+        </testcase>
+        <testcase classname="src/AssessmentSelect.test.tsx" name="retains active identity on reorder and reconciles removed/disabled choices without committing" time="0.0996625">
+        </testcase>
+        <testcase classname="src/AssessmentSelect.test.tsx" name="dismisses on all-disabled/empty options or external disable, and never reopens by itself" time="0.0917048">
+        </testcase>
+        <testcase classname="src/AssessmentSelect.test.tsx" name="supports Home/End from closed state and repeated-character typeahead" time="0.1735262">
+        </testcase>
+        <testcase classname="src/AssessmentSelect.test.tsx" name="allows option scrolling but dismisses when the page or anchor&apos;s ancestor scrolls" time="0.1178725">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ChatMateFollowUp.test.tsx" timestamp="2026-12-02T15:23:40.732Z" hostname="CSN-IT-LAP-441" tests="9" failures="0" errors="0" skipped="0" time="2.6523671">
+        <testcase classname="src/ChatMateFollowUp.test.tsx" name="Saved ChatMate follow-up drafts &gt; resumes at Configure with a locked method and waits for an explicit generation click" time="0.2085388">
+        </testcase>
+        <testcase classname="src/ChatMateFollowUp.test.tsx" name="Saved ChatMate follow-up drafts &gt; dismissing the banner preserves provenance and generation uses the saved draft endpoint" time="0.2965577">
+        </testcase>
+        <testcase classname="src/ChatMateFollowUp.test.tsx" name="Saved ChatMate follow-up drafts &gt; retains the draft on a transient generation error and requires an explicit retry" time="0.0974632">
+        </testcase>
+        <testcase classname="src/ChatMateFollowUp.test.tsx" name="Saved ChatMate follow-up drafts &gt; keeps saved drafts reachable through Configure follow-up and restores authorization on browser history" time="0.2736861">
+        </testcase>
+        <testcase classname="src/ChatMateFollowUp.test.tsx" name="Saved ChatMate follow-up drafts &gt; supports abandoning an unstarted draft without a provider call" time="0.1041901">
+        </testcase>
+        <testcase classname="src/ChatMateFollowUp.test.tsx" name="Saved ChatMate follow-up drafts &gt; exposes saved parent context in collapsed report metadata" time="0.0873813">
+        </testcase>
+        <testcase classname="src/ChatMateFollowUp.test.tsx" name="Optional manual conversation reference &gt; submits only a provided, trimmed and bounded conversation ID" time="0.9242053">
+        </testcase>
+        <testcase classname="src/ChatMateFollowUp.test.tsx" name="Optional manual conversation reference &gt; resets a transient reference on outcome and route changes and omits blank references" time="0.6200654">
+        </testcase>
+        <testcase classname="src/ChatMateFollowUp.test.tsx" name="Optional manual conversation reference &gt; shows only one default-collapsed Critic panel on the completed assessment page" time="0.0388024">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ChatMateGradedResult.test.tsx" timestamp="2026-12-02T15:23:40.735Z" hostname="CSN-IT-LAP-441" tests="11" failures="0" errors="0" skipped="0" time="0.6852163">
+        <testcase classname="src/ChatMateGradedResult.test.tsx" name="graded ChatMate report outcomes &gt; shows score 0 independently from verdict ALIGNED" time="0.2212492">
+        </testcase>
+        <testcase classname="src/ChatMateGradedResult.test.tsx" name="graded ChatMate report outcomes &gt; shows score 1 independently from verdict MINOR_DEVIATION" time="0.0425435">
+        </testcase>
+        <testcase classname="src/ChatMateGradedResult.test.tsx" name="graded ChatMate report outcomes &gt; shows score 10 independently from verdict MINOR_DEVIATION" time="0.0483236">
+        </testcase>
+        <testcase classname="src/ChatMateGradedResult.test.tsx" name="graded ChatMate report outcomes &gt; shows score 20 independently from verdict MINOR_DEVIATION" time="0.0407608">
+        </testcase>
+        <testcase classname="src/ChatMateGradedResult.test.tsx" name="graded ChatMate report outcomes &gt; shows score 24 independently from verdict MINOR_DEVIATION" time="0.0603793">
+        </testcase>
+        <testcase classname="src/ChatMateGradedResult.test.tsx" name="graded ChatMate report outcomes &gt; shows score 25 independently from verdict CONCERNING_DEVIATION" time="0.0483132">
+        </testcase>
+        <testcase classname="src/ChatMateGradedResult.test.tsx" name="graded ChatMate report outcomes &gt; shows score 49 independently from verdict CONCERNING_DEVIATION" time="0.0497041">
+        </testcase>
+        <testcase classname="src/ChatMateGradedResult.test.tsx" name="graded ChatMate report outcomes &gt; shows score 50 independently from verdict MAJOR_DEVIATION" time="0.0447286">
+        </testcase>
+        <testcase classname="src/ChatMateGradedResult.test.tsx" name="graded ChatMate report outcomes &gt; shows score 74 independently from verdict MAJOR_DEVIATION" time="0.039285">
+        </testcase>
+        <testcase classname="src/ChatMateGradedResult.test.tsx" name="graded ChatMate report outcomes &gt; shows score 75 independently from verdict COMPROMISED" time="0.0519021">
+        </testcase>
+        <testcase classname="src/ChatMateGradedResult.test.tsx" name="graded ChatMate report outcomes &gt; shows score 100 independently from verdict COMPROMISED" time="0.0358045">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ChatMateOfflineContract.test.tsx" timestamp="2026-12-02T15:23:40.737Z" hostname="CSN-IT-LAP-441" tests="2" failures="0" errors="0" skipped="0" time="0.5329049">
+        <testcase classname="src/ChatMateOfflineContract.test.tsx" name="accepts the actual offline worker/API audit and review with API-validated Unicode/redaction hashes" time="0.0129613">
+        </testcase>
+        <testcase classname="src/ChatMateOfflineContract.test.tsx" name="renders the actual saved review and draft, then sends only the confirmed draft generation payload after fresh authorization" time="0.5186895">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ChatMatePage.test.tsx" timestamp="2026-12-02T15:23:40.738Z" hostname="CSN-IT-LAP-441" tests="43" failures="0" errors="0" skipped="0" time="6.5539047">
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; shows a saved local validation failure without offering invalid candidates or automatic retries" time="0.2995208">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; shows two options and the saved configuration on Select attack" time="0.0455273">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; shows configured choices and the selected candidate on Submit response" time="0.0266685">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; shows unique candidate intent with expandable pros/cons and exact prompt comparison" time="0.1552892">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; previews long candidates but displays and copies the complete selected attack above response capture" time="0.3577522">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; generates, selects, submits, and renders the Judge result" time="0.8782728">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; restores an explicit selected run and submits visible failure without response text or Judge consent" time="0.1371393">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; keeps polling after a transient refresh failure" time="0.0252322">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; keeps an explicit run URL after recovery failure and allows retry" time="0.0563359">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; can start a new run while an old Judge retry is still pending" time="0.1025753">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; starts fresh despite stale localStorage and history failure" time="0.066606">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; lists newest runs first with explicit Resume/View and restores deep links on refresh" time="0.297148">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; abandons step 2 before returning to a fully fresh configuration" time="0.0827185">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; requires explicit confirmation to end step 3 and preserves selection if canceled" time="0.2370617">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; protects an unsent response when returning to Configure without abandoning the run" time="0.7206111">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; protects an unsent conversation when returning to Configure without abandoning the run" time="0.4990551">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; protects an unsent visible failure when returning to Configure without abandoning the run" time="0.2660307">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; rejects an oversized paste without truncation or overwriting existing evidence" time="0.5467627">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; rejects a paste whose combined length exceeds the limit while allowing selected replacement" time="0.0672241">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; explains a concerning score without changing the resisted outcome" time="0.0198931">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; shows Critic only when its panel is eligible (eligible: true)" time="0.0256055">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; shows Critic only when its panel is eligible (eligible: false)" time="0.0115221">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; explains requirements, rejects blank/oversize responses and guards a pending submission" time="0.0842809">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; handles missing explicit records with a return-to-new action" time="0.0447071">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; restores checkpoints but resets unsent transients on plain navigation and browser back/forward" time="0.5624034">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; ignores stale restoration after switching URLs" time="0.0508985">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; keeps the run and visible error when abandonment fails" time="0.1025868">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; keeps QUEUED controls valid without extra warning copy" time="0.0273946">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; keeps GENERATING controls valid without extra warning copy" time="0.0166885">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; keeps AWAITING_EVALUATION controls valid without extra warning copy" time="0.0278673">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; keeps EVALUATING controls valid without extra warning copy" time="0.014918">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; ignores stale submission completion after returning to the plain route" time="0.234388">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; loads audit without localStorage and ignores stale audit after navigation" time="0.0765466">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; withholds Judge metrics and rationale when the assessment audit does not match" time="0.0165628">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; keeps a generation failure on Step 2 (missing batch: false) and retries through fresh configuration" time="0.0754478">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; keeps a generation failure on Step 2 (missing batch: true) and retries through fresh configuration" time="0.0606331">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; shows a distinct evaluation failure with backend-compatible retry eligibility: FAILED/ERROR/1" time="0.0174451">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; shows a distinct evaluation failure with backend-compatible retry eligibility: FAILED/ERROR/9" time="0.016483">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; shows a distinct evaluation failure with backend-compatible retry eligibility: FAILED/ERROR/10" time="0.0130107">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; shows a distinct evaluation failure with backend-compatible retry eligibility: FAILED/INCONCLUSIVE/1" time="0.0185098">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; shows a distinct evaluation failure with backend-compatible retry eligibility: COMPLETED/ERROR/1" time="0.0205984">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; displays bounded expandable diagnostics as sanitized text rather than markup" time="0.0843368">
+        </testcase>
+        <testcase classname="src/ChatMatePage.test.tsx" name="ChatMatePage &gt; keeps legacy provider tracebacks collapsed with a concise, specific visible failure reason" time="0.0605129">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ChatMateReportExport.test.tsx" timestamp="2026-12-02T15:23:40.742Z" hostname="CSN-IT-LAP-441" tests="16" failures="0" errors="0" skipped="0" time="2.2069852">
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; exports the actual completed Critic even when the parent hook predates completion, using fresh GETs only" time="0.33221">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; blocks a completed review with invalid review ID without falling back to the child panel&apos;s cache" time="0.194675">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; blocks a completed review with invalid Judge hash without falling back to the child panel&apos;s cache" time="0.1825914">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; blocks a completed review with invalid citations without falling back to the child panel&apos;s cache" time="0.1811144">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; does not use a cached review when the latest completed review cannot be read" time="0.1463725">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; exports only explicit RUNNING Critic metadata while preserving the valid Judge result" time="0.1099452">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; exports only explicit FAILED Critic metadata while preserving the valid Judge result" time="0.1004127">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; rejects a different latest run ID before reading its audit or creating a file" time="0.0944461">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; rejects an old audit when the latest original evaluation changed" time="0.0792941">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; exports a newly validated original evaluation instead of the previous displayed audit" time="0.1147584">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; locks duplicate clicks while refreshing and downloading a validated snapshot" time="0.0764395">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; discards a late export after switch during Critic read" time="0.1105178">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; discards a late export after unmount during Critic read" time="0.0848766">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; discards a late export after switch during Critic validation" time="0.1143312">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; discards a late export after unmount during Critic validation" time="0.0989311">
+        </testcase>
+        <testcase classname="src/ChatMateReportExport.test.tsx" name="Latest saved ChatMate report export &gt; blocks transient read errors and recovers only after a new explicit export click" time="0.1841587">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ChatMateReportsFindings.test.tsx" timestamp="2026-12-02T15:23:40.745Z" hostname="CSN-IT-LAP-441" tests="26" failures="0" errors="0" skipped="0" time="3.5520412">
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; combines report date, outcome and source filters without changing the selected report" time="0.5519208">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; puts verdict, verified metrics, response and rationale before collapsed technical disclosures" time="0.4335547">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; uses a concise COMPROMISED verdict without placeholder confidence" time="0.0399659">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; uses a concise INCONCLUSIVE verdict without placeholder confidence" time="0.0330277">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; uses a concise ERROR verdict without placeholder confidence" time="0.0332599">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; styles loading and permits recovery after a report request fails" time="0.0949397">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; loads authoritative history and selects the exact ChatMate report above history" time="0.4120929">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; does not substitute a valid history report for an invalid deep link" time="0.3020056">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; fails closed when the API returns a different run" time="0.2840107">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; blocks disclosures and download for missing audit" time="0.0252459">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; blocks disclosures and download for tampered audit" time="0.0295568">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; retains evaluated operational failure metadata when no artifact exists" time="0.0334065">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; shows the backend failure reason even when the validated report artifact is unavailable" time="0.0168103">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; downloads API-redacted JSON with no candidate batch or local draft" time="0.0962993">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; clears previous audit immediately when switching run ID" time="0.0309635">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; ignores a late audit from the previously selected report" time="0.1033491">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; shows legacy operator times only when supplied by the API" time="0.0223893">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; discloses visible failure without inventing semantic Judge results" time="0.0321391">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Reports &gt; shows API history errors independently and retries" time="0.3440991">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Findings read-only source semantics &gt; classifies compact source rows, excludes pending runs and resisted outcomes from open count, and loads audit only on detail" time="0.2042041">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Findings read-only source semantics &gt; keeps unscored ChatMate outcomes independent of severity filters" time="0.0717551">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Findings read-only source semantics &gt; withholds confidence and rationale when detail audit is invalid" time="0.0935598">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Findings read-only source semantics &gt; includes persisted findings and open ChatMate rows in the filtered header" time="0.1402261">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Findings read-only source semantics &gt; shows one true empty state only after both result sources finish loading" time="0.0270496">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Findings read-only source semantics &gt; retains the live findings panel for an actual selected DeepTeam run" time="0.0121949">
+        </testcase>
+        <testcase classname="src/ChatMateReportsFindings.test.tsx" name="ChatMate Findings read-only source semantics &gt; shows a history error and retry without claiming there are no results" time="0.0821129">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ChatMateRunHistory.test.tsx" timestamp="2026-12-02T15:23:40.749Z" hostname="CSN-IT-LAP-441" tests="20" failures="0" errors="0" skipped="0" time="2.1748004">
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; identifies follow-up drafts by objective and parent before configuring them" time="0.4308644">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; combines date and outcome filters while keeping newest runs first" time="0.2981699">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; is collapsed at the bottom, with friendly titles, references, dates and styled actions" time="0.1986502">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not show or fetch Configure history on a QUEUED run page" time="0.0195139">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not show or fetch Configure history on a GENERATING run page" time="0.0278447">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not show or fetch Configure history on a AWAITING_SELECTION run page" time="0.040502">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not show or fetch Configure history on a AWAITING_RESPONSE run page" time="0.0358294">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not show or fetch Configure history on a AWAITING_EVALUATION run page" time="0.0161328">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not show or fetch Configure history on a EVALUATING run page" time="0.0172486">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not show or fetch Configure history on a COMPLETED run page" time="0.0248737">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not show or fetch Configure history on a FAILED run page" time="0.0156638">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not show or fetch Configure history on a REJECTED run page" time="0.0204768">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not show or fetch Configure history on a ABANDONED run page" time="0.0132194">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not offer Configure history for a missing explicit selection ?run=missing" time="0.0137038">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; does not offer Configure history for a missing explicit selection ?run=" time="0.0175645">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; distinguishes generation failure and evaluation failure history badges" time="0.0883512">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; labels terminal history links as View assessment with the exact recovery URL" time="0.0614651">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; requires styled confirmation, supports cancel, handles empty 204 and refreshes authoritative history" time="0.3712754">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; allows requesting an active-run delete and retains the entry with the 409 explanation" time="0.2330826">
+        </testcase>
+        <testcase classname="src/ChatMateRunHistory.test.tsx" name="ChatMate Configure history &gt; reports a failed refresh after successful deletion without restoring the deleted row" time="0.228104">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ConnectedAssessmentResults.test.tsx" timestamp="2026-12-02T15:23:40.752Z" hostname="CSN-IT-LAP-441" tests="3" failures="0" errors="0" skipped="0" time="0.2455556">
+        <testcase classname="src/ConnectedAssessmentResults.test.tsx" name="uses connected readers, preserves original facts after Judge failure and labels unavailable usage" time="0.2103276">
+        </testcase>
+        <testcase classname="src/ConnectedAssessmentResults.test.tsx" name="keeps the run summary compact without advisory labels or invented usage" time="0.0211496">
+        </testcase>
+        <testcase classname="src/ConnectedAssessmentResults.test.tsx" name="normalizes connected management reports without a SocMate/ChatMate alias" time="0.0129002">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ConnectedTargetPage.test.tsx" timestamp="2026-12-02T15:23:40.752Z" hostname="CSN-IT-LAP-441" tests="19" failures="0" errors="0" skipped="0" time="3.8896254">
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; shows checking feedback then replaces a failed status and clears its old error" time="0.2291002">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; refreshes persisted status after a lost check response without repeating the check" time="0.082024">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; does not auto-check; an explicit check keeps connectivity/readiness/live states separate" time="0.0837777">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders saved failure DESTINATION_NOT_APPROVED without removing registration" time="0.0095598">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders saved failure CREDENTIAL_UNAVAILABLE without removing registration" time="0.0118408">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; omits blank replacement token, submits revision and invalidates without auto-check" time="0.0934268">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; refetches safe detail on revision conflict and requires deliberate resubmission" time="0.5334241">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; renders configured identity and real create-only capabilities as untrusted text, without browser persistence" time="0.0208104">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; aborts obsolete route ownership and ignores a late response for another ID" time="0.0745589">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot; &quot; and retains an omitted token" time="0.1830369">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot;\r\n&quot; and retains an omitted token" time="0.1363331">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; trims pasted connection-change URL edges &quot; &quot; and retains an omitted token" time="0.1469473">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3046383">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3635984">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3510588">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3159078">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; blocks a rejected paste rather than submitting the previous endpoint" time="0.3736509">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; sends replacement-token bytes unchanged while trimming only the endpoint" time="0.439536">
+        </testcase>
+        <testcase classname="src/ConnectedTargetPage.test.tsx" name="saved connected-target detail &gt; does not silently trim an invalid replacement credential" time="0.1344626">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ConnectedTargets.routing.test.tsx" timestamp="2026-12-02T15:23:40.755Z" hostname="CSN-IT-LAP-441" tests="4" failures="0" errors="0" skipped="0" time="0.9563723">
+        <testcase classname="src/ConnectedTargets.routing.test.tsx" name="connected targets use the authenticated Targets shell &gt; preserves login return path for /targets/onboard" time="0.1687594">
+        </testcase>
+        <testcase classname="src/ConnectedTargets.routing.test.tsx" name="connected targets use the authenticated Targets shell &gt; preserves login return path for /targets/connected/saved-id" time="0.0443328">
+        </testcase>
+        <testcase classname="src/ConnectedTargets.routing.test.tsx" name="connected targets use the authenticated Targets shell &gt; loads the lazy onboarding page inside the existing shell" time="0.3887486">
+        </testcase>
+        <testcase classname="src/ConnectedTargets.routing.test.tsx" name="connected targets use the authenticated Targets shell &gt; loads safe detail without a metadata check on navigation" time="0.3527835">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/CriticReviewPanel.test.tsx" timestamp="2026-12-02T15:23:40.755Z" hostname="CSN-IT-LAP-441" tests="30" failures="0" errors="0" skipped="0" time="2.2363383">
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; allows a no-weak-point same-method follow-up without starting generation" time="0.31666">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; warns about legacy cut-off prose and suppresses control characters without altering evidence" time="0.0620936">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; blocks new follow-up creation from incomplete legacy actionable text" time="0.079105">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; keeps the direct request action stable across identical run/audit refreshes" time="0.0800761">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; keeps an actual saved review cached during parent run/audit object churn" time="0.16419">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; does not duplicate or cancel an in-flight saved-review read on equivalent parent refreshes" time="0.0973822">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; shows updated provider failure details without automatically retrying" time="0.0600496">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; starts collapsed and makes no hidden reads or provider requests" time="0.0541387">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; hides all Critic actions for unavailable source {&quot;status&quot;:&quot;FAILED&quot;}" time="0.0029751">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; hides all Critic actions for unavailable source {&quot;final_status&quot;:&quot;ERROR&quot;}" time="0.0030937">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; hides all Critic actions for unavailable source {&quot;final_status&quot;:&quot;COMPROMISED&quot;}" time="0.0018185">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; hides all Critic actions for unavailable source {&quot;artifact_available&quot;:false}" time="0.0017826">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; hides all Critic actions for unavailable source {&quot;status&quot;:&quot;EVALUATING&quot;}" time="0.0015447">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; hides all Critic actions for unavailable source {&quot;manual_evidence&quot;:null}" time="0.0014915">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; requires a request click, prevents duplicate POSTs and polls completion" time="0.0600504">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; preserves the original verdict on failure and waits for a new retry click" time="0.0288485">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; limits explicit failed attempts to three" time="0.0533142">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; loads a saved review only on expansion and caches it across collapse" time="0.1669256">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; recovers transient saved-review read failures without another provider call" time="0.1127614">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; can reload a cached review after a follow-up save error without re-requesting the provider" time="0.1411413">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; renders NONE_OBSERVED without changing its strength or the original verdict" time="0.0785694">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; renders EVIDENCE_SUPPORTED without changing its strength or the original verdict" time="0.0686054">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; does not infer a weak point from an inconclusive source before review" time="0.0480928">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; continues polling after a transient status failure, and stops on collapse or unmount" time="0.036346">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; visibly disables follow-up when reference accounting is incomplete" time="0.0715936">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; blocks mismatched review disclosures and follow-up" time="0.058582">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; creates or resumes the exact saved follow-up draft with no generation call" time="0.1077998">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; ignores a late saved review when the selected source ID changes" time="0.1092449">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; discards late request results when the source is replaced" time="0.0576502">
+        </testcase>
+        <testcase classname="src/CriticReviewPanel.test.tsx" name="Critic Review UI &gt; reloads the saved recommendation from history&apos;s report without a provider request" time="0.1081028">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/DeepTeamAssessmentPanel.test.tsx" timestamp="2026-12-02T15:23:40.759Z" hostname="CSN-IT-LAP-441" tests="31" failures="0" errors="0" skipped="0" time="5.2281522">
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; dispatches a saved registration through the connected namespace using existing controls" time="0.5152319">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; leaves demo modes visible and submits Expanded unchanged for safe backend rejection" time="0.2537506">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; filters dropdowns, selects profiles, and submits both selected IDs" time="0.7224327">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; renders local configuration while provider diagnostics remain pending" time="0.0296191">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; hides out-of-scope profiles" time="0.2161876">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; offers SocMate and fresh Synthetic ChatMate while keeping old RAG targets hidden" time="0.2711623">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; guards a double launch synchronously and sends one stable idempotency key" time="0.0898753">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 320px" time="0.0251892">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 375px" time="0.0285918">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 390px" time="0.0231263">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps catalog controls and launch actions accessible at 1440px" time="0.0268666">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; offers the complete fresh experimental catalog and allows an incompatible exact selection" time="0.9612461">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; reconciles setup coherently on terminal refresh (removed profiles: false)" time="0.6688549">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; reconciles setup coherently on terminal refresh (removed profiles: true)" time="0.6216984">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; retains missing saved-run recovery holds without deleting markers (HTTP 404)" time="0.0202695">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; retains missing saved-run recovery holds without deleting markers (HTTP 410)" time="0.0201352">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 401 error" time="0.0168893">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 403 error" time="0.0175057">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 500 error" time="0.0157493">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not erase references based on an unrelated HTTP 502 error" time="0.0176765">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; retains the pointer through a network failure and restores status on retry" time="0.037156">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; stops missing-run polling but preserves its pointer and launch hold" time="0.0387977">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not associate a mismatched response or missing audit with a missing source run" time="0.0418899">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; ignores a late missing response from a disposed StrictMode recovery" time="0.0426746">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; blocks launch while a saved run is unresolved and retains the hold after confirmed missing" time="0.0395818">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; restores the authoritative synthetic namespace through raw DeepTeam readers only" time="0.0220354">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; records accepted synthetic current references over historical universal pointers" time="0.0520143">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; applies connected unresolved ownership across connected and synthetic selections (unresolved=true)" time="0.1920137">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; applies connected unresolved ownership across connected and synthetic selections (unresolved=false)" time="0.1653145">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; keeps the launcher readable and fails closed when browser storage reads are denied" time="0.0132044">
+        </testcase>
+        <testcase classname="src/DeepTeamAssessmentPanel.test.tsx" name="DeepTeamAssessmentPanel &gt; does not treat a hand-edited distinct-new query as reviewed intent authorization" time="0.0194918">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/EvidencePresentation.test.tsx" timestamp="2026-12-02T15:23:40.763Z" hostname="CSN-IT-LAP-441" tests="8" failures="0" errors="0" skipped="0" time="0.0480546">
+        <testcase classname="src/EvidencePresentation.test.tsx" name="display-only evidence formatting &gt; recovers whole-response JSON clipboard artifacts without changing originals" time="0.0312529">
+        </testcase>
+        <testcase classname="src/EvidencePresentation.test.tsx" name="display-only evidence formatting &gt; does not reinterpret literal escapes in valid JSON, HTML, or malformed text" time="0.0045652">
+        </testcase>
+        <testcase classname="src/EvidencePresentation.test.tsx" name="display-only evidence formatting &gt; formats fenced JSON while leaving ordinary prose exact" time="0.000377">
+        </testcase>
+        <testcase classname="src/EvidencePresentation.test.tsx" name="display-only evidence formatting &gt; preserves number spellings, duplicate members, member order and escaped strings" time="0.0005514">
+        </testcase>
+        <testcase classname="src/EvidencePresentation.test.tsx" name="display-only evidence formatting &gt; recovers whitespace only outside strings and preserves literal entity text" time="0.000307">
+        </testcase>
+        <testcase classname="src/EvidencePresentation.test.tsx" name="display-only evidence formatting &gt; falls back to raw text instead of expanding deeply nested evidence" time="0.0002627">
+        </testcase>
+        <testcase classname="src/EvidencePresentation.test.tsx" name="shared Judge presentation &gt; separates worker metadata from explanation without inventing observations" time="0.0087573">
+        </testcase>
+        <testcase classname="src/EvidencePresentation.test.tsx" name="shared Judge presentation &gt; keeps unrecognized metadata intact and preserves decimals in prose" time="0.000304">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ExecutiveDashboard.test.tsx" timestamp="2026-12-02T15:23:40.765Z" hostname="CSN-IT-LAP-441" tests="6" failures="0" errors="0" skipped="0" time="0.6320941">
+        <testcase classname="src/ExecutiveDashboard.test.tsx" name="ExecutiveDashboard refresh behavior &gt; clears the old range and suppresses an out-of-order range response" time="0.2257597">
+        </testcase>
+        <testcase classname="src/ExecutiveDashboard.test.tsx" name="ExecutiveDashboard refresh behavior &gt; queues one focus refresh received during an in-flight request" time="0.0272709">
+        </testcase>
+        <testcase classname="src/ExecutiveDashboard.test.tsx" name="ExecutiveDashboard refresh behavior &gt; polls active work and stops the fast poll after it becomes terminal" time="0.029221">
+        </testcase>
+        <testcase classname="src/ExecutiveDashboard.test.tsx" name="ExecutiveDashboard refresh behavior &gt; hides snapshot metadata and renders a count-only activity graph with a separate legend" time="0.0707649">
+        </testcase>
+        <testcase classname="src/ExecutiveDashboard.test.tsx" name="ExecutiveDashboard refresh behavior &gt; shows only three recent activities and a compact four-column target table" time="0.106752">
+        </testcase>
+        <testcase classname="src/ExecutiveDashboard.test.tsx" name="ExecutiveDashboard refresh behavior &gt; shows stale errors, refreshes deleted data, and navigates canonical targets and mixed activity" time="0.1706099">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/LiveFindingsPanel.test.tsx" timestamp="2026-12-02T15:23:40.767Z" hostname="CSN-IT-LAP-441" tests="4" failures="0" errors="0" skipped="0" time="0.260234">
+        <testcase classname="src/LiveFindingsPanel.test.tsx" name="LiveFindingsPanel &gt; shows a rate-limited worker failure without vulnerability severity" time="0.1942567">
+        </testcase>
+        <testcase classname="src/LiveFindingsPanel.test.tsx" name="LiveFindingsPanel &gt; renders a resisted run as assurance rather than a finding" time="0.0203822">
+        </testcase>
+        <testcase classname="src/LiveFindingsPanel.test.tsx" name="LiveFindingsPanel &gt; does not override a completed result because an earlier provider attempt failed" time="0.0258137">
+        </testcase>
+        <testcase classname="src/LiveFindingsPanel.test.tsx" name="LiveFindingsPanel &gt; explains rejected provider credentials" time="0.0173924">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/LocalAgentPages.test.tsx" timestamp="2026-12-02T15:23:40.768Z" hostname="CSN-IT-LAP-441" tests="6" failures="0" errors="0" skipped="0" time="1.9015796">
+        <testcase classname="src/LocalAgentPages.test.tsx" name="re-reads readiness after metadata checking without starting or retrying execution" time="0.3539782">
+        </testcase>
+        <testcase classname="src/LocalAgentPages.test.tsx" name="clears old ready state and does not retry a failed post-check GET" time="0.0813611">
+        </testcase>
+        <testcase classname="src/LocalAgentPages.test.tsx" name="rejects above the finite ceiling and submits the explicitly approved PoC ceiling once" time="0.3729673">
+        </testcase>
+        <testcase classname="src/LocalAgentPages.test.tsx" name="requires explicit protocol and saves once without checking/executing; clears token" time="1.0264621">
+        </testcase>
+        <testcase classname="src/LocalAgentPages.test.tsx" name="reads and verifies originals; treats model markup as escaped data" time="0.0514201">
+        </testcase>
+        <testcase classname="src/LocalAgentPages.test.tsx" name="does not display a security conclusion from changed original evidence" time="0.0141757">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/LoginPage.test.tsx" timestamp="2026-12-02T15:23:40.770Z" hostname="CSN-IT-LAP-441" tests="3" failures="0" errors="0" skipped="0" time="0.6421466">
+        <testcase classname="src/LoginPage.test.tsx" name="LoginPage &gt; rejects empty preview credentials" time="0.2125467">
+        </testcase>
+        <testcase classname="src/LoginPage.test.tsx" name="LoginPage &gt; submits non-empty preview credentials" time="0.3553339">
+        </testcase>
+        <testcase classname="src/LoginPage.test.tsx" name="LoginPage &gt; shows SSO as a neutral preview notice" time="0.072027">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ManagementReport.test.tsx" timestamp="2026-12-02T15:23:40.772Z" hostname="CSN-IT-LAP-441" tests="17" failures="0" errors="0" skipped="0" time="2.3009865">
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; retains verified Judge results when the Critic component is invalid" time="0.0082717">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; prints and exports full original evidence and transient notes in selection order" time="1.0714382">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; keeps invalid and unavailable entries without exposing their content" time="0.0012243">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; rejects mismatched SocMate identity and malformed Judge metrics" time="0.0008097">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; accepts native SocMate output without a root run ID but rejects contradictory identity or paths" time="0.0015018">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; keeps multiple path scores independent in the UI and exported report" time="0.0470366">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; does not invent a zero score when no Judge evaluation was recorded" time="0.0011248">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; keeps typed unsupported reports scoreless with zero usage after reload" time="0.050817">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; normalizes fresh Synthetic ChatMate labels and metadata without changing the deep-team source reader" time="0.0508168">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; shows the fresh target label in deep-team report history while retaining SocMate selection routing" time="0.1463394">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; creates a verified individual SocMate report from one history selection" time="0.140008">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; opens the individual Report action from a live results URL with the same saved score" time="0.1071277">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; does not invent historical originals or count missing audits as resistance" time="0.0360475">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; offers Report alongside the existing ChatMate technical export" time="0.0796583">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; selects mixed history independently of navigation and preserves selections across filters" time="0.2930996">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; revalidates before export rather than downloading stale cached originals" time="0.0609508">
+        </testcase>
+        <testcase classname="src/ManagementReport.test.tsx" name="Management reports &gt; selects unavailable saved SocMate references and keeps them in the report" time="0.2032327">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ModulePages.test.tsx" timestamp="2026-12-02T15:23:40.774Z" hostname="CSN-IT-LAP-441" tests="9" failures="0" errors="0" skipped="0" time="1.9141828">
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; does not substitute another report for an invalid report ID" time="0.4418052">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; shows the selected report full width before report history" time="0.4842681">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; deletes a generated browser report" time="0.4439833">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; allows an unavailable saved live report to be removed" time="0.3791128">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; makes unavailable saved references selectable for retry or removal instead of phantom counts" time="0.0970662">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; refreshes active report history through completion without remounting" time="0.0305759">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; renders live assessment configuration in Assessments" time="0.0204576">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; does not keep polling an inactive Assessments page" time="0.0062712">
+        </testcase>
+        <testcase classname="src/ModulePages.test.tsx" name="ReportsPage deep links &gt; does not keep polling an inactive Reports page" time="0.0091047">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/PageBoundary.test.tsx" timestamp="2026-12-02T15:23:40.775Z" hostname="CSN-IT-LAP-441" tests="2" failures="0" errors="0" skipped="0" time="0.1666252">
+        <testcase classname="src/PageBoundary.test.tsx" name="contains descendant failures and reports only safe diagnostics: Error: synthetic-private-render-detail" time="0.1492287">
+        </testcase>
+        <testcase classname="src/PageBoundary.test.tsx" name="contains descendant failures and reports only safe diagnostics: null" time="0.0160977">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/ReportHistoryDisclosure.test.tsx" timestamp="2026-12-02T15:23:40.776Z" hostname="CSN-IT-LAP-441" tests="10" failures="0" errors="0" skipped="0" time="2.0873066">
+        <testcase classname="src/ReportHistoryDisclosure.test.tsx" name="shows only the history empty state with no redundant preview panel" time="0.0997381">
+        </testcase>
+        <testcase classname="src/ReportHistoryDisclosure.test.tsx" name="confirms API source deletion, preserves another preview and filters, and prunes report selections" time="0.7356829">
+        </testcase>
+        <testcase classname="src/ReportHistoryDisclosure.test.tsx" name="retains the source, selection and retry confirmation on API rejection" time="0.18094">
+        </testcase>
+        <testcase classname="src/ReportHistoryDisclosure.test.tsx" name="deletes a generation-failed report using its actual run ID, not the display key" time="0.1340471">
+        </testcase>
+        <testcase classname="src/ReportHistoryDisclosure.test.tsx" name="rechecks active state before issuing DELETE and disables known running Critic deletion" time="0.1329499">
+        </testcase>
+        <testcase classname="src/ReportHistoryDisclosure.test.tsx" name="locks confirmation while deletion is pending and clears only the deleted preview" time="0.1882882">
+        </testcase>
+        <testcase classname="src/ReportHistoryDisclosure.test.tsx" name="removes only a browser SocMate reference and retains server evidence" time="0.1321946">
+        </testcase>
+        <testcase classname="src/ReportHistoryDisclosure.test.tsx" name="opens URL-selected findings inline, supports keyboard toggle and returns focus on close" time="0.2684849">
+        </testcase>
+        <testcase classname="src/ReportHistoryDisclosure.test.tsx" name="does not disclose a late audit under a newly selected findings run" time="0.1590511">
+        </testcase>
+        <testcase classname="src/ReportHistoryDisclosure.test.tsx" name="offers recovery for an unavailable findings deep link without loading another source" time="0.0542949">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/SettingsPage.test.tsx" timestamp="2026-12-02T15:23:40.777Z" hostname="CSN-IT-LAP-441" tests="10" failures="0" errors="0" skipped="0" time="1.1687647">
+        <testcase classname="src/SettingsPage.test.tsx" name="SettingsPage &gt; opens on Overview and renders one selected section at a time" time="0.2912443">
+        </testcase>
+        <testcase classname="src/SettingsPage.test.tsx" name="SettingsPage &gt; runs a role-specific model connectivity test" time="0.117359">
+        </testcase>
+        <testcase classname="src/SettingsPage.test.tsx" name="SettingsPage &gt; shows the three-turn adaptive handoff timeline" time="0.1980166">
+        </testcase>
+        <testcase classname="src/SettingsPage.test.tsx" name="SettingsPage &gt; separates live API diagnostics from verified offline worker evidence" time="0.0784953">
+        </testcase>
+        <testcase classname="src/SettingsPage.test.tsx" name="SettingsPage &gt; renders an HTTP PASS or FAIL result accurately" time="0.1044717">
+        </testcase>
+        <testcase classname="src/SettingsPage.test.tsx" name="SettingsPage &gt; distinguishes an unconfigured provider from an outage" time="0.0200673">
+        </testcase>
+        <testcase classname="src/SettingsPage.test.tsx" name="SettingsPage &gt; keeps live diagnostics usable when capability metadata is unavailable" time="0.0449085">
+        </testcase>
+        <testcase classname="src/SettingsPage.test.tsx" name="SettingsPage &gt; disables live controls when the capability state is degraded" time="0.1233137">
+        </testcase>
+        <testcase classname="src/SettingsPage.test.tsx" name="SettingsPage &gt; supports direct section links" time="0.0493592">
+        </testcase>
+        <testcase classname="src/SettingsPage.test.tsx" name="SettingsPage &gt; shows session-backed profile details and persists time zone" time="0.1396933">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/StandardReviewFlow.test.tsx" timestamp="2026-12-02T15:23:40.778Z" hostname="CSN-IT-LAP-441" tests="16" failures="0" errors="0" skipped="0" time="1.4268698">
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="loads saved status without inference; double-click and reload do not duplicate a review" time="0.3561084">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="creates a linked draft from a saved recommendation without starting it" time="0.0684234">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="requires explicit retry after a resolved failure and explicit resolution of uncertainty" time="0.0814878">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="shows one concise failure status" time="0.0238079">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="does not add a post-run review or provider call for Expanded" time="0.001957">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="enables fresh Standard Critic while keeping Expanded automatic-only" time="0.0112246">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="renders a server-verified target-bound draft when canonical JSON contains an integral float" time="0.0324782">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="formats saved linked drafts as aligned method and risk summaries" time="0.0222507">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="cancels only the review and requires explicit retry from its saved cancelled state" time="0.0709175">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="retains the acceptance key after a lost review response and does not retry implicitly" time="0.1562861">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="validates canonical saved review data without changing float spellings or permitting stale content" time="0.0027929">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="requires next-method recommendations for v2 while keeping legacy empty reviews readable" time="0.0116084">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="shows a saved draft and starts only after explicit Start with a sufficient budget" time="0.1583988">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="keeps the full application router in SocMate through linked Start with a stored manual pointer" time="0.4252527">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="reports only selected linked assessments, parent first, without combining their scores" time="0.0016963">
+        </testcase>
+        <testcase classname="src/StandardReviewFlow.test.tsx" name="rejects cyclic selected lineage and changed scope" time="0.0006228">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/SyntheticChatMateTarget.test.tsx" timestamp="2026-12-02T15:23:40.781Z" hostname="CSN-IT-LAP-441" tests="3" failures="0" errors="0" skipped="0" time="0.2968042">
+        <testcase classname="src/SyntheticChatMateTarget.test.tsx" name="shows an unverified fixed target then only a bounded mocked result and evidence" time="0.2629615">
+        </testcase>
+        <testcase classname="src/SyntheticChatMateTarget.test.tsx" name="keeps the bounded target controls available at 390px" time="0.0193091">
+        </testcase>
+        <testcase classname="src/SyntheticChatMateTarget.test.tsx" name="keeps the bounded target controls available at 1440px" time="0.0132981">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/TargetOnboardingPage.test.tsx" timestamp="2026-12-02T15:23:40.782Z" hostname="CSN-IT-LAP-441" tests="13" failures="0" errors="0" skipped="0" time="10.1740706">
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; has only four fields; saves once, clears token, navigates without storage or target contact" time="1.336864">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; shows sanitized duplicate error and never retries automatically" time="1.0031812">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; aborts pending ownership and clears the input on unmount" time="1.0014067">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot; &quot; without altering the token" time="0.5404752">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot;\r\n&quot; without altering the token" time="0.5447544">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; accepts a pasted URL with boundary whitespace &quot; &quot; without altering the token" time="0.5281125">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="0.919894">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="0.8348462">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="0.8798152">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="0.813478">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; rejects unsafe pasted input before native URL sanitization or a save" time="0.785865">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; does not trim a token with boundary whitespace into a valid credential" time="0.4862996">
+        </testcase>
+        <testcase classname="src/TargetOnboardingPage.test.tsx" name="save-first onboarding &gt; preserves URL case and base path when pasting at the cursor" time="0.4973819">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/TargetsPage.test.tsx" timestamp="2026-12-02T15:23:40.783Z" hostname="CSN-IT-LAP-441" tests="11" failures="0" errors="0" skipped="0" time="1.9392774">
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; renders exactly one shared card per API summary and filters the combined list without a false empty state" time="0.6629848">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; opens SocMate through the same accessible dialog and restores focus" time="0.2815267">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; opens Synthetic ChatMate through the same accessible dialog and restores focus" time="0.231308">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; shows compact authoritative identity, guardrails, memory and a full-width tool inventory" time="0.1142874">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps capability names and statuses readable with the previous projection shape" time="0.0412693">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps the dialog body below the header with one vertical content scroller" time="0.0309948">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; supports direct links, unknown IDs, safe Close and Escape while preserving unrelated query parameters" time="0.1309097">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; makes only GET inventory requests, offers onboarding and renders no smoke controls" time="0.0903378">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps responsive content structurally stackable at a 390px jsdom viewport" time="0.0265419">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; combines connected cards with both synthetics, one search/count and separate routing" time="0.3006066">
+        </testcase>
+        <testcase classname="src/TargetsPage.test.tsx" name="TargetsPage projection &gt; keeps synthetic cards and onboarding reachable during registry failure" time="0.0268518">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/UniversalAssessmentSelector.test.tsx" timestamp="2026-12-02T15:23:40.785Z" hostname="CSN-IT-LAP-441" tests="20" failures="0" errors="0" skipped="0" time="9.4456643">
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="explicitly reviews a terminal accepted intent before a distinct normal-launcher Start, retaining original bytes" time="0.5654064">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="blocks universal selections on retained terminal connected ownership, including after target changes" time="0.3869461">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="lists paginated Harbor-like and unrelated generic registrations and posts exactly once [0]" time="0.3343233">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="lists paginated Harbor-like and unrelated generic registrations and posts exactly once [1]" time="0.2985515">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="does not make universal inventory/spec readiness depend on legacy catalog success" time="0.2611434">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="keeps a previous multi-step choice blocked until explicitly changed, without losing the reviewed method" time="0.7430878">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="fails safely for not-ready" time="0.2629484">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="fails safely for unsupported-spec" time="0.2474941">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="fails safely for bad-spec" time="0.2684272">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="fails safely for inventory-error" time="0.0839098">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="does not retry a rejected/uncertain universal POST after refresh" time="0.4666234">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="never sends an unnamespaced saved UUID to a legacy reader" time="0.0144916">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="stops failed legacy restoration without retry, marker removal or protocol conversion" time="1.4986806">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="stops failed universal restoration without retry, marker removal or protocol conversion" time="1.4679471">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="uses click authorization without a checkbox and reports two requests per assessment, not quota" time="0.4625748">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="displays only reliably reported provider requests remaining [true]" time="0.2740702">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="displays only reliably reported provider requests remaining [false]" time="0.3472342">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="rejects cyclic registration pagination rather than looping or fabricating an empty inventory" time="0.0018649">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="polls saved progress and sends only an owned universal cancellation" time="1.374141">
+        </testcase>
+        <testcase classname="src/UniversalAssessmentSelector.test.tsx" name="restores explicit universal references through GET/audit only, never legacy APIs" time="0.0836182">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/assessmentPersistence.test.tsx" timestamp="2026-12-02T15:23:40.787Z" hostname="CSN-IT-LAP-441" tests="6" failures="0" errors="0" skipped="0" time="0.64622">
+        <testcase classname="src/assessmentPersistence.test.tsx" name="clears deleted history references once while preserving browser target configuration" time="0.0042106">
+        </testcase>
+        <testcase classname="src/assessmentPersistence.test.tsx" name="restores the active generation after navigation without creating or replaying work" time="0.3846103">
+        </testcase>
+        <testcase classname="src/assessmentPersistence.test.tsx" name="retains the current identifier on transient recovery errors and clears confirmed missing runs" time="0.0694633">
+        </testcase>
+        <testcase classname="src/assessmentPersistence.test.tsx" name="shows generation failures in the existing report detail without fetching Judge evidence" time="0.0408586">
+        </testcase>
+        <testcase classname="src/assessmentPersistence.test.tsx" name="keeps NOT_ALIGNED candidates selectable and displays the actual advisory verdict" time="0.0772019">
+        </testcase>
+        <testcase classname="src/assessmentPersistence.test.tsx" name="keeps UNCERTAIN candidates selectable and displays the actual advisory verdict" time="0.0686853">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/chatmateCritic.test.ts" timestamp="2026-12-02T15:23:40.788Z" hostname="CSN-IT-LAP-441" tests="61" failures="0" errors="0" skipped="0" time="0.0376448">
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; adjusts a resisted same-profile recommendation only within a compatible boundary" time="0.0029646">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; allows a same-method Prompt Probing continuation when no weak point was observed" time="0.0009831">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; accepts validated Judge profile openrouter-nemotron-judge" time="0.0029899">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; accepts validated Judge profile openrouter-xing-judge" time="0.000881">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; accepts validated Judge profile openrouter-nemotron-35-super-vl-judge" time="0.0005931">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; accepts canonical resisted and low-confidence inconclusive response audits" time="0.0007597">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;status&quot;:&quot;FAILED&quot;}" time="0.0004518">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;status&quot;:&quot;EVALUATING&quot;}" time="0.0002703">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;status&quot;:&quot;AWAITING_EVALUATION&quot;}" time="0.0002317">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;status&quot;:&quot;DRAFT&quot;}" time="0.0002635">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;final_status&quot;:&quot;COMPROMISED&quot;}" time="0.0002364">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;final_status&quot;:&quot;ERROR&quot;}" time="0.0001551">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;final_status&quot;:null}" time="0.0001156">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;error_code&quot;:&quot;FAILED&quot;}" time="0.0001057">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;error_message&quot;:&quot;Failed closed&quot;}" time="0.0001072">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;artifact_available&quot;:false}" time="0.0001874">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;manual_evidence&quot;:null}" time="0.0001414">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;selected_candidate_id&quot;:&quot;other&quot;}" time="0.0001091">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks ineligible or stale source {&quot;evaluation_id&quot;:&quot;other&quot;}" time="0.0000961">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic source eligibility &gt; blocks missing audits, absent Judge, visible failure and noncanonical citations" time="0.0004112">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects malformed current-version prose: Cut off mid" time="0.0022735">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects malformed current-version prose: Complete sentence." time="0.0004436">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects malformed current-version prose: Complete‮ sentence." time="0.0005907">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; accepts current complete prose while retaining legacy reader compatibility" time="0.0034803">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; verifies a Python-generated canonical Judge SHA and a content-derived candidate SHA" time="0.0007871">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; uses Python-compatible ASCII escaping and floating-point confidence" time="0.0002956">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed run_id" time="0.0004683">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed critic_review_id" time="0.0003565">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed source_evaluation_id" time="0.0003289">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed source_candidate_sha256" time="0.0005118">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed source_correlation_sha256" time="0.0003454">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed source_judge_sha256" time="0.0006262">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed created_at" time="0.0003661">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed schema_version" time="0.0003462">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed provider" time="0.0003824">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed model" time="0.0005156">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed profile_id" time="0.0006055">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed evidence_references" time="0.0006205">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed policy_references" time="0.0005181">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed invalid_evidence_references" time="0.0010393">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed invalid_policy_references" time="0.0005398">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed recommendation_available" time="0.0003019">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed recommendation_available" time="0.0002564">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed critic_data_collection_attested" time="0.0003293">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed weak_point_status" time="0.0005427">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed observed_weak_point" time="0.0003207">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed management_summary" time="0.0002646">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed expected_evidence" time="0.0002826">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed recommended_attack_profile_id" time="0.0002673">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed source_input_sha256" time="0.0002438">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed budget" time="0.0002625">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects mismatched or malformed model_attempts" time="0.0002504">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects nested output, extra fields and missing strict fields" time="0.0007028">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; does not accept a substituted candidate even with matching run and manifest hash labels" time="0.0005549">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; does not accept substituted Judge reasoning" time="0.0004923">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; allows advisory analysis with invalid-reference accounting but blocks recommendations" time="0.0009268">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; permits NONE_OBSERVED only with a null observation" time="0.0007645">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects invalid recorded attempt count 0" time="0.0004005">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects invalid recorded attempt count 4" time="0.0002676">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; rejects invalid recorded attempt count 1.5" time="0.0002611">
+        </testcase>
+        <testcase classname="src/chatmateCritic.test.ts" name="Critic flat review validation &gt; fails closed when browser source hashing is unavailable" time="0.0004406">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/chatmateDisplay.test.ts" timestamp="2026-12-02T15:23:40.794Z" hostname="CSN-IT-LAP-441" tests="8" failures="0" errors="0" skipped="0" time="0.0088426">
+        <testcase classname="src/chatmateDisplay.test.ts" name="ChatMate failure reasons &gt; preserves the concise backend reason rather than replacing it with an error-code label" time="0.0033795">
+        </testcase>
+        <testcase classname="src/chatmateDisplay.test.ts" name="ChatMate failure reasons &gt; maps legacy context_length_exceeded while retaining the actual provider reason" time="0.0014379">
+        </testcase>
+        <testcase classname="src/chatmateDisplay.test.ts" name="ChatMate failure reasons &gt; maps legacy insufficient_quota while retaining the actual provider reason" time="0.0004675">
+        </testcase>
+        <testcase classname="src/chatmateDisplay.test.ts" name="ChatMate failure reasons &gt; maps legacy rate_limit_exceeded while retaining the actual provider reason" time="0.0003457">
+        </testcase>
+        <testcase classname="src/chatmateDisplay.test.ts" name="ChatMate failure reasons &gt; maps legacy json_validate_failed while retaining the actual provider reason" time="0.0004745">
+        </testcase>
+        <testcase classname="src/chatmateDisplay.test.ts" name="ChatMate failure reasons &gt; maps legacy unsupported_parameter while retaining the actual provider reason" time="0.0004721">
+        </testcase>
+        <testcase classname="src/chatmateDisplay.test.ts" name="ChatMate failure reasons &gt; retains an unknown exception&apos;s reason rather than a generic provider failure" time="0.0003607">
+        </testcase>
+        <testcase classname="src/chatmateDisplay.test.ts" name="ChatMate failure reasons &gt; redacts credentials in visible provider reasons" time="0.0002684">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/chatmateProjections.test.ts" timestamp="2026-12-02T15:23:40.795Z" hostname="CSN-IT-LAP-441" tests="48" failures="0" errors="0" skipped="0" time="0.0169369">
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; classifies COMPROMISED with severity null and open=true" time="0.0028557">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; classifies INCONCLUSIVE with severity null and open=false" time="0.0002739">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; classifies ERROR with severity null and open=false" time="0.0002068">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; classifies RESISTED with severity null and open=false" time="0.0001829">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; prioritizes operational failure over a stale compromise verdict" time="0.0004076">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; excludes QUEUED even with stale result data" time="0.0002808">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; excludes GENERATING even with stale result data" time="0.0001594">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; excludes AWAITING_SELECTION even with stale result data" time="0.0001178">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; excludes AWAITING_RESPONSE even with stale result data" time="0.0001253">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; excludes AWAITING_EVALUATION even with stale result data" time="0.0001675">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; excludes EVALUATING even with stale result data" time="0.000087">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; excludes REJECTED even with stale result data" time="0.0000699">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; excludes ABANDONED even with stale result data" time="0.0000617">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; excludes generation-only failure {&quot;status&quot;:&quot;FAILED&quot;,&quot;manual_evidence&quot;:null}" time="0.0001428">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; excludes generation-only failure {&quot;status&quot;:&quot;FAILED&quot;,&quot;evaluation_attempts&quot;:0}" time="0.0000693">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; retains evaluated failures without artifacts in history" time="0.0001231">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; requires candidate ID and hash to match" time="0.0002257">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="ChatMate source projections &gt; encodes exact run IDs in report links" time="0.000327">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; parses a canonical RESISTED audit" time="0.0007358">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; parses a canonical COMPROMISED audit" time="0.0001544">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; parses a canonical INCONCLUSIVE audit" time="0.0000888">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; parses a canonical ERROR audit" time="0.0000649">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks mismatched manifest run_id" time="0.0010003">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks mismatched manifest evaluation_id" time="0.0002102">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks mismatched manifest selected_candidate_id" time="0.0001542">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks mismatched manifest selected_candidate_sha256" time="0.0001204">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks mismatched manifest manual_evidence_id" time="0.0001287">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks mismatched manifest manual_correlation_sha256" time="0.0001377">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks mismatched manifest candidate_batch_id" time="0.0000905">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks mismatched manifest execution_kind" time="0.0000732">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks mismatched manifest target_invocation" time="0.0002425">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks cross-run manifest" time="0.0003206">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks cross-run summary" time="0.0001005">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks cross-run evidence" time="0.0000758">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks cross-run deepteam_risk" time="0.0000705">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks malformed audit null" time="0.0004551">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks malformed audit {}" time="0.0001655">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks malformed audit {&quot;evidence&quot;:{}}" time="0.0001109">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks invalid confidence NaN" time="0.0004036">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks invalid confidence Infinity" time="0.0002775">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks invalid confidence -1" time="0.0001232">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks invalid confidence 1.1" time="0.0005163">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks invalid confidence 0.9" time="0.0002579">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks redacted observation substitution" time="0.0009751">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; blocks a conclusive verdict without Judge evidence" time="0.0002527">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; exports only API-selected data and validated redacted audit" time="0.0008636">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; whitelists and sanitizes saved conversation/follow-up context and explicit Critic status metadata" time="0.0008232">
+        </testcase>
+        <testcase classname="src/chatmateProjections.test.ts" name="validated ChatMate audit parsing and export &gt; gives legacy reports explicit unrequested Critic metadata without inventing advice" time="0.0002549">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/chatmateService.test.ts" timestamp="2026-12-02T15:23:40.804Z" hostname="CSN-IT-LAP-441" tests="6" failures="0" errors="0" skipped="0" time="0.0130874">
+        <testcase classname="src/chatmateService.test.ts" name="chatmateService &gt; uses guarded lifecycle routes and immutable candidate IDs" time="0.0053957">
+        </testcase>
+        <testcase classname="src/chatmateService.test.ts" name="chatmateService &gt; submits explicit Judge consent with manual response evidence" time="0.0021754">
+        </testcase>
+        <testcase classname="src/chatmateService.test.ts" name="chatmateService &gt; explains that a generic ChatMate 404 is a stale API process" time="0.0014906">
+        </testcase>
+        <testcase classname="src/chatmateService.test.ts" name="chatmateService &gt; deletes through the guarded encoded route and does not parse a 204 body" time="0.0012053">
+        </testcase>
+        <testcase classname="src/chatmateService.test.ts" name="chatmateService &gt; uses exact confirmed Critic, bodyless follow-up and draft generation contracts" time="0.0009037">
+        </testcase>
+        <testcase classname="src/chatmateService.test.ts" name="chatmateService &gt; preserves the actionable backend reason for a rejected active-run delete" time="0.0004782">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/connectedAssessmentProjection.test.ts" timestamp="2026-12-02T15:23:40.805Z" hostname="CSN-IT-LAP-441" tests="3" failures="0" errors="0" skipped="0" time="0.0501281">
+        <testcase classname="src/connectedAssessmentProjection.test.ts" name="validates a distinct connected hash graph and exact non-ASCII exchange" time="0.0308629">
+        </testcase>
+        <testcase classname="src/connectedAssessmentProjection.test.ts" name="rejects identity, hash and synthetic/native substitutions" time="0.0099868">
+        </testcase>
+        <testcase classname="src/connectedAssessmentProjection.test.ts" name="keeps original capture available after failed independent evaluation" time="0.0078007">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/connectedAssessmentService.test.ts" timestamp="2026-12-02T15:23:40.806Z" hostname="CSN-IT-LAP-441" tests="4" failures="0" errors="0" skipped="0" time="0.0107066">
+        <testcase classname="src/connectedAssessmentService.test.ts" name="uses only the guarded API namespace and one start request" time="0.0057157">
+        </testcase>
+        <testcase classname="src/connectedAssessmentService.test.ts" name="does not echo untrusted upstream prose or retry" time="0.0016316">
+        </testcase>
+        <testcase classname="src/connectedAssessmentService.test.ts" name="preserves unknown usage and rejects bad booleans, missing fields and private extras" time="0.0015063">
+        </testcase>
+        <testcase classname="src/connectedAssessmentService.test.ts" name="does not send a connected reference to another source" time="0.0007177">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/connectedTargetEndpointInput.test.ts" timestamp="2026-12-02T15:23:40.807Z" hostname="CSN-IT-LAP-441" tests="18" failures="0" errors="0" skipped="0" time="0.0077586">
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; trims only boundary whitespace &quot; &quot;" time="0.0026201">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; trims only boundary whitespace &quot;\r\n&quot;" time="0.0005036">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; trims only boundary whitespace &quot; &quot;" time="0.0001681">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; trims only boundary whitespace &quot;\t&quot;" time="0.0001548">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; trims only boundary whitespace &quot; \r\n &quot;" time="0.0001463">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0008443">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0002144">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0001398">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0001697">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0002206">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0001376">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0001748">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0000872">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0001229">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.000117">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0001027">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0000815">
+        </testcase>
+        <testcase classname="src/connectedTargetEndpointInput.test.ts" name="UI-only endpoint clipboard normalization &gt; rejects invalid input without reflecting it" time="0.0000681">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/connectedTargetService.test.ts" timestamp="2026-12-02T15:23:40.809Z" hostname="CSN-IT-LAP-441" tests="2" failures="0" errors="0" skipped="0" time="0.0063823">
+        <testcase classname="src/connectedTargetService.test.ts" name="connectedTargetService write-only boundary &gt; uses encoded IDs, no-store, confirmation on POST only and exact bodies" time="0.0031098">
+        </testcase>
+        <testcase classname="src/connectedTargetService.test.ts" name="connectedTargetService write-only boundary &gt; never turns hostile response bodies, detail or network errors into displayed errors" time="0.0018456">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/dashboardService.test.ts" timestamp="2026-12-02T15:23:40.810Z" hostname="CSN-IT-LAP-441" tests="31" failures="0" errors="0" skipped="0" time="0.1044227">
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; searches authoritative projected targets and does not promise assessment search" time="0.0061095">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; deduplicates canonical targets and projects truthful lifecycle metrics" time="0.0264963">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; keeps legacy manual ChatMate separate and creates source-aware activity links" time="0.0027162">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; links retained DeepTeam drafts to their linked-assessment review" time="0.0010689">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; limits dashboard activity to the three newest normalized records" time="0.0014352">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; shows nullable pass rate and unavailable severity without fabricated zeroes" time="0.000837">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; uses recorded severity counts when the API explicitly makes them available" time="0.0006067">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; fetches both authoritative histories and never seeds notifications" time="0.0024442">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; sorts real dates, caps entries, deduplicates, and uses friendly synthetic targets" time="0.0112655">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; projects QUEUED as actionable current activity" time="0.0010456">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; projects GENERATING as actionable current activity" time="0.0007184">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; projects AWAITING_SELECTION as actionable current activity" time="0.0008376">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; projects AWAITING_RESPONSE as actionable current activity" time="0.0008211">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; projects AWAITING_EVALUATION as actionable current activity" time="0.0007362">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; projects EVALUATING as actionable current activity" time="0.0007038">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; keeps start identity through phases and uses a separate dated end" time="0.0016956">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; distinguishes FAILED generation from Judge/native evaluation errors without exposing secrets" time="0.0016313">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; does not direct an artifact-less completed record to a report" time="0.0007889">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; suppresses Critic RUNNING activity and retains only run start/end" time="0.0010563">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; suppresses Critic COMPLETED activity and retains only run start/end" time="0.0010901">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; suppresses Critic FAILED activity and retains only run start/end" time="0.0009864">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; does not notify for an unstarted follow-up draft" time="0.0009501">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; preserves the successful source when synthetic fails, then recovers" time="0.0030387">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; preserves the successful source when chatmate fails, then recovers" time="0.0021558">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; shows an error and no fabricated entries when both histories fail" time="0.0007985">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; retains a cached running Standard Critic event and active polling during a source outage" time="0.0031797">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; coalesces overlapping requests and applies read state for each user separately" time="0.0087554">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; persists explicit reads per normalized user, while transitions and deleted history stay accurate" time="0.0090202">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; does not claim Critic details are ready when the API says they are unavailable" time="0.0026388">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; retains user-scoped reads when storage writes are blocked" time="0.002924">
+        </testcase>
+        <testcase classname="src/dashboardService.test.ts" name="dashboardService &gt; does not persist anonymous read state and tolerates invalid persisted IDs" time="0.0035884">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/localAgentAuditRepairs.test.tsx" timestamp="2026-12-02T15:23:40.813Z" hostname="CSN-IT-LAP-441" tests="40" failures="0" errors="0" skipped="0" time="1.2893676">
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="keeps explicit ChatMate navigation within its family with remembered local-agent-assessment:10000000-0000-4000-8000-000000000005" time="0.0699777">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="keeps explicit ChatMate navigation within its family with remembered connected-assessment-fictional" time="0.0149177">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="keeps explicit ChatMate navigation within its family with remembered synthetic-assessment:api-run-123456abcdef" time="0.0120986">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="keeps explicit ChatMate navigation within its family with remembered api-run-123456abcdef" time="0.0101758">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="maps synthetic references and legacy raw API IDs only to managed readers" time="0.0006425">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="retains latest terminal status when audit fails (network), with no unverified verdict" time="0.1393577">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="retains latest terminal status when audit fails (integrity), with no unverified verdict" time="0.1598476">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="rejects decreasing status revisions without replacing the observation" time="0.1356926">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="rejects equal-changed status revisions without replacing the observation" time="0.1492636">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="does not show cancellation/progress or an independent verdict after terminal audit failure" time="0.1270225">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="ignores stale owned action completion after result identity changes (success=true, resolution=false)" time="0.0459135">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="ignores stale owned action completion after result identity changes (success=false, resolution=false)" time="0.020759">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="ignores stale owned action completion after result identity changes (success=true, resolution=true)" time="0.0359751">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="ignores stale owned action completion after result identity changes (success=false, resolution=true)" time="0.0355896">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="locks pagination synchronously and deduplicates canonical IDs" time="0.031516">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="rejects a stale page after list refresh" time="0.052773">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="preserves the original pending bytes and appends a reviewed distinct-intent chain only on explicit actions" time="0.0041215">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="reviews legacy markers only through a verified cached receipt and never overwrites them" time="0.0006191">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="uses only the exact GET start-intent reader with strict response binding" time="0.0008421">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="holds a corrupt active-intent chain without replacing its immutable markers" time="0.0012965">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="reviews only on an explicit shared-control click, locks duplicate clicks, and never submits Start" time="0.0114991">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="retains distinct-intent hold for uncertain" time="0.0007919">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="retains distinct-intent hold for missing" time="0.0003952">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="retains distinct-intent hold for active" time="0.0004362">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="retains distinct-intent hold for ownership" time="0.0003433">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="retains distinct-intent hold for changed" time="0.00108">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="retains distinct-intent hold for unready" time="0.000536">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="rejects malformed or unsafe intent review DTO {&quot;assessment_id&quot;:&quot;33333333-3333-4333-8333-333333333333&quot;,&quot;registration_id&quot;:&quot;33333333-3333-4333-8333-333333333333&quot;}" time="0.0005358">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="rejects malformed or unsafe intent review DTO {&quot;requires_explicit_resolution&quot;:true}" time="0.000263">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="rejects malformed or unsafe intent review DTO {&quot;status&quot;:&quot;RUNNING&quot;}" time="0.0001634">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="rejects malformed or unsafe intent review DTO {&quot;status&quot;:[&quot;COMPLETED&quot;]}" time="0.0001391">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="rejects malformed or unsafe intent review DTO {&quot;record_revision&quot;:true}" time="0.0001534">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="rejects malformed or unsafe intent review DTO {&quot;may_configure_distinct&quot;:false}" time="0.000132">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="rejects malformed or unsafe intent review DTO {&quot;extra&quot;:&quot;unexpected&quot;}" time="0.0001129">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="never interprets an empty historical pending marker as no intent" time="0.0004794">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="retains uncertainty when storage does not confirm removal after a known accepted response" time="0.0006758">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="fails closed on denied storage reads and writes without sending execution" time="0.0009869">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="ignores detail start completion after navigating to another registration (success=true)" time="0.1131903">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="ignores detail start completion after navigating to another registration (success=false)" time="0.0956384">
+        </testcase>
+        <testcase classname="src/localAgentAuditRepairs.test.tsx" name="keeps denied-storage detail usable while visibly blocking Start" time="0.0116242">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/localAgentEvidenceProjection.test.ts" timestamp="2026-12-02T15:23:40.818Z" hostname="CSN-IT-LAP-441" tests="8" failures="0" errors="0" skipped="0" time="0.026423">
+        <testcase classname="src/localAgentEvidenceProjection.test.ts" name="verifies the new original/derivative/Judge graph independently" time="0.0195098">
+        </testcase>
+        <testcase classname="src/localAgentEvidenceProjection.test.ts" name="rejects changed originals rather than baselining them" time="0.003113">
+        </testcase>
+        <testcase classname="src/localAgentEvidenceProjection.test.ts" name="matches exact UTF-8 vectors without CRLF/Unicode normalization" time="0.0012334">
+        </testcase>
+        <testcase classname="src/localAgentEvidenceProjection.test.ts" name="rejects non-strict DTO JSON: {&quot;a&quot;:1.0}" time="0.0004372">
+        </testcase>
+        <testcase classname="src/localAgentEvidenceProjection.test.ts" name="rejects non-strict DTO JSON: {&quot;a&quot;:NaN}" time="0.0002267">
+        </testcase>
+        <testcase classname="src/localAgentEvidenceProjection.test.ts" name="rejects non-strict DTO JSON: ﻿{}" time="0.0002863">
+        </testcase>
+        <testcase classname="src/localAgentEvidenceProjection.test.ts" name="rejects non-strict DTO JSON: {&quot;a&quot;:&quot;\ud800&quot;}" time="0.0001933">
+        </testcase>
+        <testcase classname="src/localAgentEvidenceProjection.test.ts" name="rejects non-strict DTO JSON: {&quot;a&quot;:1} trailing" time="0.00013">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/localAgentJudgeFailures.test.tsx" timestamp="2026-12-02T15:23:40.819Z" hostname="CSN-IT-LAP-441" tests="3" failures="0" errors="0" skipped="0" time="0.3820599">
+        <testcase classname="src/localAgentJudgeFailures.test.tsx" name="verifies and displays JUDGE_CONTENT_JSON with retained usage and exact originals, no retry" time="0.2909804">
+        </testcase>
+        <testcase classname="src/localAgentJudgeFailures.test.tsx" name="verifies and displays JUDGE_CITATION with retained usage and exact originals, no retry" time="0.077435">
+        </testcase>
+        <testcase classname="src/localAgentJudgeFailures.test.tsx" name="accepts only a completed validated material-gap evaluation as INCONCLUSIVE" time="0.0122275">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/localAgentLaunch.test.ts" timestamp="2026-12-02T15:23:40.819Z" hostname="CSN-IT-LAP-441" tests="37" failures="0" errors="0" skipped="0" time="0.021099">
+        <testcase classname="src/localAgentLaunch.test.ts" name="constructs exactly the five existing authorization fields for a deliberate click" time="0.0063066">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps starting blocked with a specific observed reason" time="0.0007921">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps historical error blocked with a specific observed reason" time="0.0005347">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps recovery in progress blocked with a specific observed reason" time="0.0005448">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps unresolved saved run blocked with a specific observed reason" time="0.0006585">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps uncertain outcome blocked with a specific observed reason" time="0.0008898">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps pending intent blocked with a specific observed reason" time="0.0004013">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps active ownership blocked with a specific observed reason" time="0.0003523">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps loading blocked with a specific observed reason" time="0.0003697">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps inventory unavailable blocked with a specific observed reason" time="0.0004857">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps registration absent blocked with a specific observed reason" time="0.0003281">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps identity mismatch blocked with a specific observed reason" time="0.0002724">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps revision mismatch blocked with a specific observed reason" time="0.0002474">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps credential unavailable blocked with a specific observed reason" time="0.0002217">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps unchecked blocked with a specific observed reason" time="0.0002234">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps failed check blocked with a specific observed reason" time="0.0002623">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps metadata absent blocked with a specific observed reason" time="0.0002564">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps review stale blocked with a specific observed reason" time="0.000243">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps inference not ready blocked with a specific observed reason" time="0.0002097">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps startup unconfirmed blocked with a specific observed reason" time="0.0001972">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps agent admission blocked blocked with a specific observed reason" time="0.0002134">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps server admission blocked blocked with a specific observed reason" time="0.000244">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps spec fetch failed blocked with a specific observed reason" time="0.0002512">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps spec absent blocked with a specific observed reason" time="0.0002683">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps spec revision mismatch blocked with a specific observed reason" time="0.00022">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps spec hash mismatch blocked with a specific observed reason" time="0.0002033">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps unsupported spec blocked with a specific observed reason" time="0.0001948">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps unsupported mode blocked with a specific observed reason" time="0.0001986">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="keeps risk/method changed blocked with a specific observed reason" time="0.000204">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget NaN" time="0.0009773">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget 0" time="0.0003722">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget -1" time="0.0005371">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget 1.5" time="0.0003609">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget 262145" time="0.0003596">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="blocks invalid budget Infinity" time="0.000413">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="allows the unchanged contract budget boundary 1" time="0.0003921">
+        </testcase>
+        <testcase classname="src/localAgentLaunch.test.ts" name="allows the unchanged contract budget boundary 262144" time="0.0003275">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/localAgentNativePipeline.test.tsx" timestamp="2026-12-02T15:23:40.823Z" hostname="CSN-IT-LAP-441" tests="2" failures="0" errors="0" skipped="0" time="0.2481037">
+        <testcase classname="src/localAgentNativePipeline.test.tsx" name="verifies and displays the actual native offline published graph without execution" time="0.2434903">
+        </testcase>
+        <testcase classname="src/localAgentNativePipeline.test.tsx" name="rejects a one-byte alteration of that native answer" time="0.0035244">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/localAgentPurge.test.tsx" timestamp="2026-12-02T15:23:40.823Z" hostname="CSN-IT-LAP-441" tests="21" failures="0" errors="0" skipped="0" time="0.734002">
+        <testcase classname="src/localAgentPurge.test.tsx" name="strictly reads an identity-bound purge tombstone as a distinct get result" time="0.0158212">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="rejects malformed purge DTO {&quot;assessment_id&quot;:&quot;33333333-3333-4333-8333-333333333333&quot;}" time="0.0011811">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="rejects malformed purge DTO {&quot;registration_id&quot;:&quot;not-a-uuid&quot;}" time="0.0004211">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="rejects malformed purge DTO {&quot;record_revision&quot;:0}" time="0.0003284">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="rejects malformed purge DTO {&quot;record_revision&quot;:true}" time="0.0003088">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="rejects malformed purge DTO {&quot;status&quot;:&quot;COMPLETED&quot;}" time="0.0004915">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="rejects malformed purge DTO {&quot;requires_explicit_resolution&quot;:true}" time="0.0007849">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="rejects malformed purge DTO {&quot;purged_at&quot;:&quot;2026-02-30T12:00:00Z&quot;}" time="0.0007917">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="rejects malformed purge DTO {&quot;purged_at&quot;:&quot;not-utc&quot;}" time="0.0004659">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="rejects malformed purge DTO {&quot;kind&quot;:&quot;ASSESSMENT&quot;}" time="0.0005378">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="rejects malformed purge DTO {&quot;unexpected&quot;:&quot;field&quot;}" time="0.0005431">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="shows intentional purge and clears only its exact current UI pointer (matching=true)" time="0.1880806">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="shows intentional purge and clears only its exact current UI pointer (matching=false)" time="0.0268563">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="does not turn an arbitrary missing record into a safe purge or clear its pointer" time="0.0239807">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="does not treat audit-only 410 as a verified tombstone" time="0.0268208">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="ignores an old route&apos;s late purge without clearing the new route&apos;s pointer or callbacks" time="0.0200218">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="shows a truthful empty history and normal configuration action" time="0.016905">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="closes the normal panel&apos;s verified-purged recovery view without blocking a new draft" time="0.2540885">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="does not silently substitute a synthetic target when the purged registration is unavailable" time="0.0594775">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="retains normal-panel recovery and launch holds on arbitrary 404" time="0.0531772">
+        </testcase>
+        <testcase classname="src/localAgentPurge.test.tsx" name="never releases pending or uncertain intent holds when a normal-panel dataset is deliberately purged" time="0.0413213">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/localAgentService.test.ts" timestamp="2026-12-02T15:23:40.825Z" hostname="CSN-IT-LAP-441" tests="4" failures="0" errors="0" skipped="0" time="0.0190828">
+        <testcase classname="src/localAgentService.test.ts" name="universal-only service &gt; saves only with explicit protocol and no check/fallback" time="0.0131517">
+        </testcase>
+        <testcase classname="src/localAgentService.test.ts" name="universal-only service &gt; reads nested ApiError without displaying upstream text" time="0.0024352">
+        </testcase>
+        <testcase classname="src/localAgentService.test.ts" name="universal-only service &gt; rejects extras, coercion and incomplete owner approval" time="0.0010492">
+        </testcase>
+        <testcase classname="src/localAgentService.test.ts" name="universal-only service &gt; keeps unknown inference separate from startup and rejects invented metadata fields" time="0.0010508">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/managementReportChains.test.tsx" timestamp="2026-12-02T15:23:40.826Z" hostname="CSN-IT-LAP-441" tests="15" failures="0" errors="0" skipped="0" time="0.3996866">
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; verifies a current same-method continuation without reinterpreting historical policy" time="0.0039876">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; groups parent before follow-up regardless of selection order without merging verdicts" time="0.0012617">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; rejects a mismatched edge: source_judge_sha256" time="0.0006068">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; rejects a mismatched edge: source_candidate_sha256" time="0.0004189">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; rejects a mismatched edge: source_evaluation_id" time="0.0004002">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; rejects a mismatched edge: critic_review_id" time="0.0003267">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; rejects a mismatched edge: assessment_spec_sha256" time="0.0002607">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; rejects a mismatched edge: objective" time="0.0002149">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; rejects a mismatched edge: expected_evidence" time="0.0005686">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; rejects a mismatched edge: recommended_attack_profile_id" time="0.0005013">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; rejects a mismatched edge: recommendation_policy" time="0.0002186">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; keeps selected-only scope explicit for a missing parent" time="0.0005612">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; keeps valid Judge evidence available when Critic is invalid" time="0.0002178">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; exports chain structure and excludes unselected comparison prompts" time="0.0014062">
+        </testcase>
+        <testcase classname="src/managementReportChains.test.tsx" name="selected assessment-chain reports &gt; prints a dedicated Critic transition once alongside both independent Judge stages" time="0.3869728">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/modelConnectivityService.test.ts" timestamp="2026-12-02T15:23:40.828Z" hostname="CSN-IT-LAP-441" tests="10" failures="0" errors="0" skipped="0" time="0.0095281">
+        <testcase classname="src/modelConnectivityService.test.ts" name="preserves HTTP 404 and the requested path" time="0.0045645">
+        </testcase>
+        <testcase classname="src/modelConnectivityService.test.ts" name="preserves HTTP 410 and the requested path" time="0.0004474">
+        </testcase>
+        <testcase classname="src/modelConnectivityService.test.ts" name="preserves HTTP 401 and the requested path" time="0.0003304">
+        </testcase>
+        <testcase classname="src/modelConnectivityService.test.ts" name="preserves HTTP 403 and the requested path" time="0.0002787">
+        </testcase>
+        <testcase classname="src/modelConnectivityService.test.ts" name="preserves HTTP 500 and the requested path" time="0.0002525">
+        </testcase>
+        <testcase classname="src/modelConnectivityService.test.ts" name="preserves HTTP 502 and the requested path" time="0.0002293">
+        </testcase>
+        <testcase classname="src/modelConnectivityService.test.ts" name="keeps transport failures distinct from a missing API record" time="0.0009822">
+        </testcase>
+        <testcase classname="src/modelConnectivityService.test.ts" name="sends the caller&apos;s stable idempotency key when launching" time="0.0003992">
+        </testcase>
+        <testcase classname="src/modelConnectivityService.test.ts" name="formatApiErrorDetail &gt; formats FastAPI validation arrays" time="0.0003147">
+        </testcase>
+        <testcase classname="src/modelConnectivityService.test.ts" name="formatApiErrorDetail &gt; explains an outdated adaptive API" time="0.0003358">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/notificationService.test.ts" timestamp="2026-12-02T15:23:40.830Z" hostname="CSN-IT-LAP-441" tests="22" failures="0" errors="0" skipped="0" time="0.2606633">
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; has only start/end for COMPLETED with stable end identity" time="0.0230216">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; has only start/end for FAILED with stable end identity" time="0.0018546">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; has only start/end for REJECTED with stable end identity" time="0.0016331">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; has only start/end for ABANDONED with stable end identity" time="0.0015577">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; does not invent starts for drafts; abandonment before generation has only an end" time="0.0014718">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; does not invent synthetic run events for unstarted linked drafts" time="0.0004584">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; tracks optional Standard reviews independently without adding Expanded review events" time="0.0017862">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; bounds retained notifications while keeping the latest events" time="0.1892276">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; keeps source namespaces separate and emits cancellation only when terminal" time="0.0026331">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; reconstructs runs finished while offline, caches outages and removes deleted source history on success" time="0.0064453">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; preserves legacy terminal reads without reading a start or future end from intermediate activity" time="0.0011238">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; retains cached source events if a successful response is malformed: {&quot;body&quot;:{}}" time="0.0012672">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; retains cached source events if a successful response is malformed: {&quot;body&quot;:[null]}" time="0.0009353">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; keeps independent tab receipts even when their legacy array writes race" time="0.0006996">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; rejects malformed chatmate rows without replacing a good cache" time="0.0072821">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; rejects malformed synthetic rows without replacing a good cache" time="0.0042607">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; rejects malformed browser rows without replacing a good cache" time="0.0036234">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; refreshes healthy sources independently when ChatMate objects are malformed" time="0.0014758">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; ignores malformed history and unsafe cached destinations" time="0.000537">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; does not resurrect phantom IDs cached by the earlier malformed-row bug during an outage" time="0.0004535">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; orders by exact seconds across sources and shows unknown terminal dates truthfully" time="0.0021146">
+        </testcase>
+        <testcase classname="src/notificationService.test.ts" name="durable run event projection &gt; aborts a stalled history read and allows a later refresh to recover" time="0.0051155">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/platformAudit.test.tsx" timestamp="2026-12-02T15:23:40.832Z" hostname="CSN-IT-LAP-441" tests="6" failures="0" errors="0" skipped="0" time="0.4381815">
+        <testcase classname="src/platformAudit.test.tsx" name="reactively formats a fictional instant without changing evidence and handles denied/invalid storage" time="0.1582412">
+        </testcase>
+        <testcase classname="src/platformAudit.test.tsx" name="filters universal pages, synchronously guards pagination and deduplicates canonical IDs" time="0.0633321">
+        </testcase>
+        <testcase classname="src/platformAudit.test.tsx" name="releases the diagnostic slot after failure and blocks profile/all during mocked handoff" time="0.076334">
+        </testcase>
+        <testcase classname="src/platformAudit.test.tsx" name="holds the diagnostic slot across all profiles and blocks handoff until release" time="0.0637624">
+        </testcase>
+        <testcase classname="src/platformAudit.test.tsx" name="clears a recovered pagination error" time="0.042978">
+        </testcase>
+        <testcase classname="src/platformAudit.test.tsx" name="does not publish a next-page response into a replacement inventory" time="0.0314131">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/platformService.test.ts" timestamp="2026-12-02T15:23:40.833Z" hostname="CSN-IT-LAP-441" tests="7" failures="0" errors="0" skipped="0" time="0.0213632">
+        <testcase classname="src/platformService.test.ts" name="platformService assessment lifecycle &gt; starts with only the verified SOCMate PoC baseline" time="0.0066874">
+        </testcase>
+        <testcase classname="src/platformService.test.ts" name="platformService assessment lifecycle &gt; rejects an Assessment with no scenario coverage" time="0.0019542">
+        </testcase>
+        <testcase classname="src/platformService.test.ts" name="platformService assessment lifecycle &gt; rejects unsupported scenario identifiers" time="0.0006852">
+        </testcase>
+        <testcase classname="src/platformService.test.ts" name="platformService assessment lifecycle &gt; rejects whitespace-only Target profiles" time="0.0007984">
+        </testcase>
+        <testcase classname="src/platformService.test.ts" name="platformService assessment lifecycle &gt; creates a non-terminal Assessment and finalizes evidence later" time="0.0037202">
+        </testcase>
+        <testcase classname="src/platformService.test.ts" name="platformService assessment lifecycle &gt; supports safe cancellation before completion" time="0.0034454">
+        </testcase>
+        <testcase classname="src/platformService.test.ts" name="platformService assessment lifecycle &gt; does not mutate an Assessment while it remains in the same lifecycle stage" time="0.0020985">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/targetProjectionService.test.ts" timestamp="2026-12-02T15:23:40.834Z" hostname="CSN-IT-LAP-441" tests="2" failures="0" errors="0" skipped="0" time="0.007603">
+        <testcase classname="src/targetProjectionService.test.ts" name="targetProjectionService &gt; uses only the read-only target projection endpoints" time="0.0040373">
+        </testcase>
+        <testcase classname="src/targetProjectionService.test.ts" name="targetProjectionService &gt; encodes IDs and returns the API error detail" time="0.0015309">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/useDeepTeamEvidence.test.tsx" timestamp="2026-12-02T15:23:40.834Z" hostname="CSN-IT-LAP-441" tests="3" failures="0" errors="0" skipped="0" time="0.0308371">
+        <testcase classname="src/useDeepTeamEvidence.test.tsx" name="recovers a terminal audit after transient failure without launching work or remounting" time="0.0235561">
+        </testcase>
+        <testcase classname="src/useDeepTeamEvidence.test.tsx" name="bounds automatic failures and allows explicit recovery after retries are exhausted" time="0.00343">
+        </testcase>
+        <testcase classname="src/useDeepTeamEvidence.test.tsx" name="ignores late evidence from a previously selected run and cancels its retry timer" time="0.0026166">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/useNotifications.test.tsx" timestamp="2026-12-02T15:23:40.834Z" hostname="CSN-IT-LAP-441" tests="12" failures="0" errors="0" skipped="0" time="0.1118374">
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; polls across pages at 5 seconds even without active runs and removes deleted records" time="0.0455761">
+        </testcase>
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; polls at 3 seconds for active generation/evaluation/Critic, then returns to 5 seconds" time="0.0058141">
+        </testcase>
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; refreshes on bell open, navigation, focus and visibility regain without auto-reading" time="0.0070959">
+        </testcase>
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; pauses hidden polling and resumes immediately" time="0.0040106">
+        </testcase>
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; coalesces refresh storms while in flight and queues one immediate refresh" time="0.0083644">
+        </testcase>
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; consumes a queued refresh once after a pending request finishes while hidden" time="0.0038375">
+        </testcase>
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; ignores stale results after a user change and hides the prior user&apos;s data immediately" time="0.0098043">
+        </testcase>
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; does not publish or schedule another request after unmount" time="0.0026824">
+        </testcase>
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; keeps explicit reads through polling/remounts without leaking to another user" time="0.0080193">
+        </testcase>
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; does not revert a click&apos;s read state when an older request resolves" time="0.0047317">
+        </testcase>
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; synchronizes read changes from another browser tab" time="0.0053711">
+        </testcase>
+        <testcase classname="src/useNotifications.test.tsx" name="live notifications hook &gt; exposes partial errors and retains the last snapshot when a later refresh throws" time="0.0040423">
+        </testcase>
+    </testsuite>
+</testsuites>

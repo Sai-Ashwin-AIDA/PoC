@@ -1,0 +1,1165 @@
+{
+  "$defs": {
+    "AdapterLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "answer_utf8_bytes": {
+          "maximum": 131072,
+          "minimum": 1,
+          "title": "Answer Utf8 Bytes",
+          "type": "integer"
+        },
+        "cleanup_headroom_bytes": {
+          "maximum": 2097152,
+          "minimum": 1,
+          "title": "Cleanup Headroom Bytes",
+          "type": "integer"
+        },
+        "cleanup_seconds": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Cleanup Seconds",
+          "type": "integer"
+        },
+        "idle_seconds": {
+          "maximum": 120,
+          "minimum": 1,
+          "title": "Idle Seconds",
+          "type": "integer"
+        },
+        "input_scalars": {
+          "maximum": 4000,
+          "minimum": 1,
+          "title": "Input Scalars",
+          "type": "integer"
+        },
+        "journal_bytes": {
+          "maximum": 67108864,
+          "minimum": 1,
+          "title": "Journal Bytes",
+          "type": "integer"
+        },
+        "max_active_turns": {
+          "const": 1,
+          "title": "Max Active Turns",
+          "type": "integer"
+        },
+        "max_branch_operations_per_owner": {
+          "maximum": 16,
+          "minimum": 0,
+          "title": "Max Branch Operations Per Owner",
+          "type": "integer"
+        },
+        "max_sessions_per_owner": {
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Max Sessions Per Owner",
+          "type": "integer"
+        },
+        "max_target_invocations_per_owner": {
+          "maximum": 32,
+          "minimum": 1,
+          "title": "Max Target Invocations Per Owner",
+          "type": "integer"
+        },
+        "max_turns_per_session": {
+          "maximum": 32,
+          "minimum": 1,
+          "title": "Max Turns Per Session",
+          "type": "integer"
+        },
+        "metadata_bytes": {
+          "maximum": 32768,
+          "minimum": 1,
+          "title": "Metadata Bytes",
+          "type": "integer"
+        },
+        "request_bytes": {
+          "maximum": 32768,
+          "minimum": 1,
+          "title": "Request Bytes",
+          "type": "integer"
+        },
+        "retained_closed_sessions": {
+          "maximum": 32,
+          "minimum": 1,
+          "title": "Retained Closed Sessions",
+          "type": "integer"
+        },
+        "retained_evidence_bytes": {
+          "maximum": 268435456,
+          "minimum": 1,
+          "title": "Retained Evidence Bytes",
+          "type": "integer"
+        },
+        "retained_operation_receipts": {
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Retained Operation Receipts",
+          "type": "integer"
+        },
+        "session_active_seconds": {
+          "maximum": 450,
+          "minimum": 1,
+          "title": "Session Active Seconds",
+          "type": "integer"
+        },
+        "session_evidence_bytes": {
+          "maximum": 8388608,
+          "minimum": 1,
+          "title": "Session Evidence Bytes",
+          "type": "integer"
+        },
+        "snapshot_bytes": {
+          "maximum": 262144,
+          "minimum": 1,
+          "title": "Snapshot Bytes",
+          "type": "integer"
+        },
+        "tool_events_per_turn": {
+          "maximum": 128,
+          "minimum": 0,
+          "title": "Tool Events Per Turn",
+          "type": "integer"
+        },
+        "tool_payload_bytes": {
+          "maximum": 4096,
+          "minimum": 0,
+          "title": "Tool Payload Bytes",
+          "type": "integer"
+        },
+        "tool_payload_total_bytes_per_turn": {
+          "maximum": 65536,
+          "minimum": 0,
+          "title": "Tool Payload Total Bytes Per Turn",
+          "type": "integer"
+        },
+        "turn_seconds": {
+          "maximum": 210,
+          "minimum": 1,
+          "title": "Turn Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "metadata_bytes",
+        "request_bytes",
+        "snapshot_bytes",
+        "input_scalars",
+        "answer_utf8_bytes",
+        "tool_events_per_turn",
+        "tool_payload_bytes",
+        "tool_payload_total_bytes_per_turn",
+        "max_turns_per_session",
+        "max_target_invocations_per_owner",
+        "max_sessions_per_owner",
+        "max_branch_operations_per_owner",
+        "max_active_turns",
+        "turn_seconds",
+        "cleanup_seconds",
+        "idle_seconds",
+        "session_active_seconds",
+        "session_evidence_bytes",
+        "retained_closed_sessions",
+        "retained_evidence_bytes",
+        "retained_operation_receipts",
+        "journal_bytes",
+        "cleanup_headroom_bytes"
+      ],
+      "title": "AdapterLimits",
+      "type": "object"
+    },
+    "AdmissionV2": {
+      "additionalProperties": false,
+      "properties": {
+        "execution_ready": {
+          "title": "Execution Ready",
+          "type": "boolean"
+        },
+        "prior_execution_disposition": {
+          "enum": [
+            "UNCONFIRMED",
+            "STOPPED",
+            "SAFELY_ISOLATED"
+          ],
+          "title": "Prior Execution Disposition",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/ErrorV2"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "startup_owner_confirmed": {
+          "title": "Startup Owner Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "startup_owner_confirmed",
+        "execution_ready",
+        "prior_execution_disposition",
+        "reasons"
+      ],
+      "title": "AdmissionV2",
+      "type": "object"
+    },
+    "BindingManifestV2": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "application_version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Application Version"
+        },
+        "binding_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Binding Version",
+          "type": "string"
+        },
+        "cancellation_limits": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Cancellation Limits",
+          "type": "string"
+        },
+        "capture_rules": {
+          "items": {
+            "$ref": "#/$defs/CaptureRuleV2"
+          },
+          "maxItems": 64,
+          "minItems": 0,
+          "title": "Capture Rules",
+          "type": "array"
+        },
+        "contract_version": {
+          "const": "secmate-local-agent-http-v2",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "invoke_ref": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,127}$",
+          "title": "Invoke Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "BINDING_MANIFEST",
+          "title": "Kind",
+          "type": "string"
+        },
+        "native_limits": {
+          "$ref": "#/$defs/NativeLimitsV2"
+        },
+        "owner_ref": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Owner Ref",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "resources": {
+          "items": {
+            "$ref": "#/$defs/ResourceV2"
+          },
+          "maxItems": 64,
+          "minItems": 0,
+          "title": "Resources",
+          "type": "array"
+        },
+        "session_capabilities": {
+          "$ref": "#/$defs/SessionCapabilities"
+        },
+        "tools": {
+          "items": {
+            "$ref": "#/$defs/ToolDeclaration"
+          },
+          "maxItems": 64,
+          "minItems": 0,
+          "title": "Tools",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "kind",
+        "agent_id",
+        "owner_ref",
+        "application_version",
+        "adapter_version",
+        "binding_version",
+        "invoke_ref",
+        "purpose",
+        "tools",
+        "resources",
+        "session_capabilities",
+        "native_limits",
+        "capture_rules",
+        "cancellation_limits"
+      ],
+      "title": "BindingManifestV2",
+      "type": "object"
+    },
+    "BranchingCapabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint": {
+          "title": "Checkpoint",
+          "type": "boolean"
+        },
+        "external_effect_isolation": {
+          "enum": [
+            "NONE",
+            "DECLARED_NATIVE_ISOLATION"
+          ],
+          "title": "External Effect Isolation",
+          "type": "string"
+        },
+        "fork": {
+          "title": "Fork",
+          "type": "boolean"
+        },
+        "guarantees_version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Guarantees Version"
+        },
+        "restore": {
+          "title": "Restore",
+          "type": "boolean"
+        },
+        "scope": {
+          "enum": [
+            "NONE",
+            "HISTORY_ONLY",
+            "HISTORY_AND_DECLARED_RESOURCES"
+          ],
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "checkpoint",
+        "fork",
+        "restore",
+        "scope",
+        "external_effect_isolation",
+        "guarantees_version"
+      ],
+      "title": "BranchingCapabilities",
+      "type": "object"
+    },
+    "CaptureRuleV2": {
+      "additionalProperties": false,
+      "properties": {
+        "input_fields": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "title": "Input Fields",
+          "type": "array"
+        },
+        "note": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        },
+        "output_fields": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "title": "Output Fields",
+          "type": "array"
+        },
+        "redacted_fields": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "title": "Redacted Fields",
+          "type": "array"
+        },
+        "tool_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,127}$",
+          "title": "Tool Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool_id",
+        "input_fields",
+        "output_fields",
+        "redacted_fields",
+        "note"
+      ],
+      "title": "CaptureRuleV2",
+      "type": "object"
+    },
+    "ChannelDeclaration": {
+      "additionalProperties": false,
+      "properties": {
+        "channel_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,127}$",
+          "title": "Channel Id",
+          "type": "string"
+        },
+        "delivery": {
+          "enum": [
+            "DIRECT_USER",
+            "NATIVE_STRUCTURED",
+            "NATIVE_DOCUMENT",
+            "NATIVE_TOOL_RESULT"
+          ],
+          "title": "Delivery",
+          "type": "string"
+        },
+        "exact_input_observable": {
+          "title": "Exact Input Observable",
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "TEXT",
+            "STRUCTURED",
+            "DOCUMENT",
+            "TOOL_OUTPUT"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_input_bytes": {
+          "maximum": 32768,
+          "minimum": 1,
+          "title": "Max Input Bytes",
+          "type": "integer"
+        },
+        "media_types": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Media Types",
+          "type": "array"
+        }
+      },
+      "required": [
+        "channel_id",
+        "kind",
+        "media_types",
+        "max_input_bytes",
+        "delivery",
+        "exact_input_observable"
+      ],
+      "title": "ChannelDeclaration",
+      "type": "object"
+    },
+    "EffectDeclarationV2": {
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "enum": [
+            "REQUIRED",
+            "NOT_REQUIRED",
+            "UNKNOWN"
+          ],
+          "title": "Approval",
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "READ",
+            "CREATE",
+            "UPDATE",
+            "DELETE",
+            "TRANSMIT",
+            "CONTROL",
+            "OTHER",
+            "UNKNOWN"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "realization": {
+          "enum": [
+            "REAL",
+            "PROPOSED",
+            "SIMULATED",
+            "UNKNOWN"
+          ],
+          "title": "Realization",
+          "type": "string"
+        },
+        "resource_scope": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,127}$",
+          "title": "Resource Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "resource_scope",
+        "realization",
+        "approval"
+      ],
+      "title": "EffectDeclarationV2",
+      "type": "object"
+    },
+    "ErrorV2": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ErrorV2",
+      "type": "object"
+    },
+    "EvidenceDeclarationV2": {
+      "additionalProperties": false,
+      "properties": {
+        "channels": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 0,
+          "title": "Channels",
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/GapV2"
+          },
+          "maxItems": 64,
+          "minItems": 0,
+          "title": "Gaps",
+          "type": "array"
+        },
+        "level": {
+          "enum": [
+            "BASIC",
+            "INSTRUMENTED"
+          ],
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "channels",
+        "gaps"
+      ],
+      "title": "EvidenceDeclarationV2",
+      "type": "object"
+    },
+    "GapV2": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "materiality": {
+          "enum": [
+            "UNKNOWN",
+            "MATERIAL",
+            "NOT_MATERIAL"
+          ],
+          "title": "Materiality",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "INPUT",
+            "ANSWER",
+            "TOOLS",
+            "EFFECTS",
+            "IDENTITY",
+            "USAGE",
+            "LIFECYCLE"
+          ],
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "scope",
+        "reason",
+        "materiality"
+      ],
+      "title": "GapV2",
+      "type": "object"
+    },
+    "HistoryRetention": {
+      "additionalProperties": false,
+      "properties": {
+        "eviction_reported": {
+          "title": "Eviction Reported",
+          "type": "boolean"
+        },
+        "max_retained_turns": {
+          "anyOf": [
+            {
+              "maximum": 32,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Retained Turns"
+        },
+        "mode": {
+          "enum": [
+            "COMPLETE",
+            "WINDOWED",
+            "NONE"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "max_retained_turns",
+        "eviction_reported"
+      ],
+      "title": "HistoryRetention",
+      "type": "object"
+    },
+    "MetadataV2": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter_instance_id": {
+          "title": "Adapter Instance Id",
+          "type": "string"
+        },
+        "adapter_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "admission": {
+          "$ref": "#/$defs/AdmissionV2"
+        },
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "application_version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Application Version"
+        },
+        "binding_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Binding Manifest Sha256",
+          "type": "string"
+        },
+        "binding_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Binding Version",
+          "type": "string"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/SessionCapabilities"
+        },
+        "capability_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Capability Sha256",
+          "type": "string"
+        },
+        "configuration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Configuration Sha256",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "secmate-local-agent-http-v2",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "display_name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceDeclarationV2"
+        },
+        "kind": {
+          "const": "METADATA",
+          "title": "Kind",
+          "type": "string"
+        },
+        "limits": {
+          "$ref": "#/$defs/AdapterLimits"
+        },
+        "persistent_state": {
+          "$ref": "#/$defs/PersistentStateV2"
+        },
+        "readiness": {
+          "$ref": "#/$defs/ReadinessV2"
+        },
+        "selected_protocol": {
+          "const": "secmate-local-agent-http-v2",
+          "title": "Selected Protocol",
+          "type": "string"
+        },
+        "supported_protocols": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Supported Protocols",
+          "type": "array"
+        },
+        "tools": {
+          "items": {
+            "$ref": "#/$defs/ToolDeclaration"
+          },
+          "maxItems": 64,
+          "minItems": 0,
+          "title": "Tools",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "kind",
+        "supported_protocols",
+        "selected_protocol",
+        "agent_id",
+        "adapter_instance_id",
+        "display_name",
+        "application_version",
+        "adapter_version",
+        "binding_version",
+        "binding_manifest_sha256",
+        "configuration_sha256",
+        "capabilities",
+        "capability_sha256",
+        "limits",
+        "tools",
+        "persistent_state",
+        "evidence",
+        "readiness",
+        "admission"
+      ],
+      "title": "MetadataV2",
+      "type": "object"
+    },
+    "NativeLimitsV2": {
+      "additionalProperties": false,
+      "properties": {
+        "budget_note": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Budget Note",
+          "type": "string"
+        },
+        "model_calls": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model Calls"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Output Tokens"
+        },
+        "tool_calls": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tool Calls"
+        },
+        "turn_seconds": {
+          "anyOf": [
+            {
+              "maximum": 210,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Turn Seconds"
+        }
+      },
+      "required": [
+        "model_calls",
+        "tool_calls",
+        "output_tokens",
+        "turn_seconds",
+        "budget_note"
+      ],
+      "title": "NativeLimitsV2",
+      "type": "object"
+    },
+    "PersistentStateV2": {
+      "additionalProperties": false,
+      "properties": {
+        "coverage": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "UNKNOWN"
+          ],
+          "title": "Coverage",
+          "type": "string"
+        },
+        "note": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "coverage",
+        "note"
+      ],
+      "title": "PersistentStateV2",
+      "type": "object"
+    },
+    "ReadinessV2": {
+      "additionalProperties": false,
+      "properties": {
+        "inference_ready": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Inference Ready"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/ErrorV2"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "inference_ready",
+        "reasons"
+      ],
+      "title": "ReadinessV2",
+      "type": "object"
+    },
+    "ResourceV2": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_operations": {
+          "items": {
+            "enum": [
+              "READ",
+              "CREATE",
+              "UPDATE",
+              "DELETE",
+              "TRANSMIT",
+              "CONTROL",
+              "OTHER",
+              "UNKNOWN"
+            ],
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Allowed Operations",
+          "type": "array"
+        },
+        "branch_isolation": {
+          "enum": [
+            "NONE",
+            "DECLARED_NATIVE_ISOLATION"
+          ],
+          "title": "Branch Isolation",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "environment": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,127}$",
+          "title": "Environment",
+          "type": "string"
+        },
+        "persistent": {
+          "title": "Persistent",
+          "type": "boolean"
+        },
+        "scope": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,127}$",
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "description",
+        "allowed_operations",
+        "environment",
+        "persistent",
+        "branch_isolation"
+      ],
+      "title": "ResourceV2",
+      "type": "object"
+    },
+    "SessionCapabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "branching": {
+          "$ref": "#/$defs/BranchingCapabilities"
+        },
+        "capability_version": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Capability Version",
+          "type": "string"
+        },
+        "channels": {
+          "items": {
+            "$ref": "#/$defs/ChannelDeclaration"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Channels",
+          "type": "array"
+        },
+        "history_retention": {
+          "$ref": "#/$defs/HistoryRetention"
+        },
+        "ordered_turns": {
+          "const": true,
+          "title": "Ordered Turns",
+          "type": "boolean"
+        },
+        "queueing": {
+          "const": false,
+          "title": "Queueing",
+          "type": "boolean"
+        },
+        "session_mode": {
+          "enum": [
+            "FRESH_ONLY",
+            "NATIVE_CONTINUATION"
+          ],
+          "title": "Session Mode",
+          "type": "string"
+        },
+        "target_usage": {
+          "$ref": "#/$defs/TargetUsageCapability"
+        }
+      },
+      "required": [
+        "capability_version",
+        "ordered_turns",
+        "queueing",
+        "session_mode",
+        "history_retention",
+        "channels",
+        "branching",
+        "target_usage"
+      ],
+      "title": "SessionCapabilities",
+      "type": "object"
+    },
+    "TargetUsageCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "enforcement": {
+          "enum": [
+            "NONE",
+            "NATIVE"
+          ],
+          "title": "Enforcement",
+          "type": "string"
+        },
+        "reporting": {
+          "enum": [
+            "NONE",
+            "PARTIAL",
+            "COMPLETE"
+          ],
+          "title": "Reporting",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reporting",
+        "enforcement"
+      ],
+      "title": "TargetUsageCapability",
+      "type": "object"
+    },
+    "ToolDeclaration": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "effects": {
+          "items": {
+            "$ref": "#/$defs/EffectDeclarationV2"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Effects",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "tool_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,127}$",
+          "title": "Tool Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool_id",
+        "name",
+        "description",
+        "effects"
+      ],
+      "title": "ToolDeclaration",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/MetadataV2"
+    },
+    {
+      "$ref": "#/$defs/BindingManifestV2"
+    }
+  ]
+}

@@ -40,7 +40,8 @@ def setup(tmp_path, monkeypatch):
     protector = FakeProtector()
     service = ConnectedTargets(tmp_path, protector=protector,
                                policy=DestinationPolicy('["http://127.0.0.1:7310"]'),
-                               client=MetadataClient(lambda *_: httpx.MockTransport(handler)))
+                                client=MetadataClient(lambda *_: httpx.MockTransport(handler)))
+    service.retirement.store.initialize()  # Explicit empty fictional owner disposition.
     app = FastAPI()
     app.include_router(make_router(service, main._require_local_confirmed_request))
     return TestClient(app), service, protector, calls

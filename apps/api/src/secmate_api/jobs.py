@@ -24,7 +24,16 @@ from .run_store import RunStore, RunStoreError, canonical, digest
 
 ACTIVE = {"PREPARED", "QUEUED", "STARTING", "RUNNING", "RESULT_READY", "PUBLISHING", "RECONCILING", "UNCERTAIN"}
 TERMINAL = {"SUCCEEDED", "FAILED", "CANCELLED", "ABORTED"}
-KINDS = {"SYNTHETIC", "GENERATION", "JUDGE", "CRITIC", "TARGET_SMOKE", "CONNECTED_TARGET", "CONNECTED_JUDGE"}
+TARGET_KINDS = {"CONNECTED_TARGET", "LOCAL_AGENT_TARGET", "REGISTERED_V2_PATH"}
+REMOTE_KINDS = TARGET_KINDS | {"CONNECTED_JUDGE", "LOCAL_AGENT_JUDGE"}
+KINDS = {"SYNTHETIC", "GENERATION", "JUDGE", "CRITIC", "TARGET_SMOKE"} | REMOTE_KINDS
+
+
+def source_repository(value):
+    if value["kind"] in {"LOCAL_AGENT_TARGET", "LOCAL_AGENT_JUDGE"}:
+        from .local_agent_assessment_runs import LocalAgentRepository
+        return LocalAgentRepository.from_root(value["source_root"])
+    return RunStore(Path(value["source_root"]))
 TRANSITIONS = {
     "PREPARED": {"QUEUED", "ABORTED", "FAILED", "RECONCILING", "UNCERTAIN"},
     "QUEUED": {"STARTING", "PUBLISHING", "ABORTED", "FAILED", "CANCELLED", "RECONCILING", "UNCERTAIN"},
@@ -342,10 +351,25 @@ class JobLedger:
                 connection.close()
             _registry_lock.release()
 
-    def prepare(self, run_id, kind, source_root):
+    def prepare(self, run_id, kind, source_root, *, v2_owner=None):
         if kind not in KINDS:
             raise RunStoreError("Invalid durable job kind.")
         with self.connection() as connection:
+            v2_hold = None
+            if kind == "REGISTERED_V2_PATH":
+                if type(v2_owner) is not tuple or len(v2_owner) != 2:
+                    raise JobConflict("Registered v2 worker requires its original global owner.")
+                v2_hold = connection.execute(
+                    "SELECT * FROM local_agent_v2_holds WHERE campaign_id=? AND fence=?",
+                    v2_owner).fetchone()
+                if (v2_hold is None or v2_hold["state"] != "ACTIVE" or v2_hold["cancelled"] or
+                        not 0 < v2_hold["deadline"] - time.perf_counter() <= 450):
+                    raise JobConflict("Registered v2 owner is expired, cancelled or UNKNOWN.")
+            elif v2_owner is not None:
+                raise JobConflict("V2 authorization cannot admit another job kind.")
+            if connection.execute("SELECT 1 FROM sqlite_master WHERE name='local_agent_v2_holds'").fetchone():
+                if v2_hold is None and connection.execute("SELECT 1 FROM local_agent_v2_holds WHERE state IN ('ACTIVE','UNKNOWN')").fetchone():
+                    raise FileExistsError("A private v2 owner holds the local inference slot.")
             if str(self.lock_path.resolve()) in _diagnostics:
                 raise FileExistsError("Diagnostic inference owns the local inference slot.")
             if connection.execute("SELECT 1 FROM jobs WHERE state NOT IN ('SUCCEEDED','FAILED','CANCELLED','ABORTED')").fetchone():
@@ -366,6 +390,12 @@ class JobLedger:
             payload["launch_intent"] = False
             if kind in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
                 payload["pipeline_deadline_perf_counter"] = time.perf_counter() + 480.0
+            elif kind in {"LOCAL_AGENT_TARGET", "LOCAL_AGENT_JUDGE"}:
+                payload["pipeline_deadline_perf_counter"] = time.perf_counter() + 450.0
+            elif kind == "REGISTERED_V2_PATH":
+                payload.update(v2_campaign_id=v2_owner[0], v2_fence=v2_owner[1],
+                               v2_frozen_sha256=v2_hold["frozen_sha256"],
+                               pipeline_deadline_perf_counter=v2_hold["deadline"])
             payload["directory_name"] = f"j{token:x}"
             request = _request.get()
             if request:
@@ -374,6 +404,68 @@ class JobLedger:
                                    (run_id, job_id, request["key"]))
             connection.execute("INSERT INTO jobs VALUES (?,?,?,?,?)", (job_id, run_id, token, "PREPARED", canonical(payload)))
         return payload
+
+    def initialize_v2_ownership(self):
+        """Explicit dormant namespace initialization; never called by normal startup."""
+        with self.connection() as connection:
+            connection.executescript("""
+                CREATE TABLE IF NOT EXISTS local_agent_v2_holds(
+                    campaign_id TEXT PRIMARY KEY, fence TEXT NOT NULL,
+                    state TEXT NOT NULL CHECK(state IN ('ACTIVE','UNKNOWN','RELEASED')),
+                    deadline REAL NOT NULL, cancelled INTEGER NOT NULL CHECK(cancelled IN (0,1)),
+                    frozen_json TEXT NOT NULL, frozen_sha256 TEXT NOT NULL
+                );
+                CREATE UNIQUE INDEX IF NOT EXISTS one_v2_hold ON local_agent_v2_holds((1))
+                    WHERE state IN ('ACTIVE','UNKNOWN');
+            """)
+
+    def acquire_v2_ownership(self, campaign_id, fence, frozen, *, active_seconds):
+        if type(active_seconds) is not int or not 1 <= active_seconds <= 450:
+            raise JobConflict("Invalid v2 active ownership window.")
+        with self.connection() as connection:
+            if connection.execute("SELECT 1 FROM jobs WHERE state NOT IN ('SUCCEEDED','FAILED','CANCELLED','ABORTED')").fetchone():
+                raise FileExistsError("An existing managed job owns the local inference slot.")
+            if str(self.lock_path.resolve()) in _diagnostics:
+                raise FileExistsError("Diagnostic inference owns the local inference slot.")
+            connection.execute("INSERT INTO local_agent_v2_holds VALUES (?,?,'ACTIVE',?,0,?,?)",
+                               (campaign_id, fence, time.perf_counter() + active_seconds, canonical(frozen), digest(frozen)))
+
+    def v2_ownership(self, campaign_id, fence, *, disposition=None, cancelled=False):
+        with self.connection() as connection:
+            row = connection.execute("SELECT * FROM local_agent_v2_holds WHERE campaign_id=? AND fence=?",
+                                     (campaign_id, fence)).fetchone()
+            if row is None:
+                raise JobConflict("Stale v2 execution owner.")
+            value = dict(row)
+            frozen = json.loads(value["frozen_json"])
+            if canonical(frozen) != value["frozen_json"] or digest(frozen) != value["frozen_sha256"]:
+                raise JobConflict("V2 owner source binding changed.")
+            if disposition is not None:
+                if disposition not in {"UNKNOWN", "RELEASED"} or value["state"] == "RELEASED":
+                    raise JobConflict("Invalid v2 owner disposition.")
+                if value["state"] == "UNKNOWN" and disposition == "RELEASED":
+                    raise JobConflict("UNKNOWN ownership requires separate explicit resolution.")
+                connection.execute("UPDATE local_agent_v2_holds SET state=?,cancelled=? WHERE campaign_id=?",
+                                   (disposition, int(cancelled or value["cancelled"]), campaign_id))
+                value.update(state=disposition, cancelled=int(cancelled or value["cancelled"]))
+            return value | dict(frozen=frozen)
+
+    def has_v2_ownership(self):
+        with self.connection() as connection:
+            if not connection.execute("SELECT 1 FROM sqlite_master WHERE name='local_agent_v2_holds'").fetchone():
+                return False
+            return bool(connection.execute(
+                 "SELECT 1 FROM local_agent_v2_holds WHERE state IN ('ACTIVE','UNKNOWN')").fetchone())
+
+    def v2_live_fence(self, campaign_id, fence, frozen_sha256):
+        """Live revocation/clock read; immutable payload is verified at spending boundaries."""
+        with self.connection() as connection:
+            row = connection.execute(
+                "SELECT campaign_id,fence,state,deadline,cancelled,frozen_sha256 "
+                "FROM local_agent_v2_holds WHERE campaign_id=? AND fence=?", (campaign_id, fence)).fetchone()
+            if row is None or row["frozen_sha256"] != frozen_sha256:
+                raise JobConflict("Stale or changed v2 execution owner.")
+            return dict(row)
 
     def advance_connected_judge(self, target):
         """Keep the single global slot across capture commit -> Judge admission.
@@ -446,6 +538,63 @@ class JobLedger:
             _sessions[(str(self.lock_path.resolve()), value["run_id"])] = next_stage
             return next_stage
 
+    def advance_local_judge(self, target):
+        """Same global slot, distinct universal receipts/artifacts, never inference."""
+        with _registry_lock:
+            previous = self.get(target.job_id)
+            if (
+                previous["kind"] != "LOCAL_AGENT_TARGET" or previous["token"] != target.token
+                or previous["owner"] != _epoch or previous["cancel_requested"]
+                or previous.get("requires_explicit_resolution") or previous.get("private_writer_unsettled")
+                or previous.get("remote_disposition") != "SETTLED"
+                or previous["state"] != "PUBLISHING" or not original_worker_exited(previous)
+            ):
+                raise JobConflict("Universal capture is not eligible for Judge reservation.")
+            target.completion(previous)
+            source = source_repository(previous)
+            receipt = source.job_receipt(target.job_id,"TARGET_CAPTURE")
+            record = source.get(previous["run_id"])
+            capture = source.artifact(previous["run_id"],"CAPTURE")
+            derivative = source.artifact(previous["run_id"],"JUDGE_INPUT")
+            if (not receipt or receipt["receipt_id"] != previous.get("capture_receipt")
+                or not record or record["stage"] != "CAPTURED" or record["status"] != "RUNNING"
+                or not capture or capture["integrity"] != "SEALED"
+                or capture["transport_disposition"] != "SETTLED"
+                or digest(capture) != record["capture_sha256"] or not derivative
+                or digest(derivative) != record["judge_input_sha256"]
+                or derivative["capture_sha256"] != record["capture_sha256"]):
+                raise JobConflict("Committed universal capture graph is required.")
+            with self.connection() as connection:
+                stored = connection.execute("SELECT payload FROM jobs WHERE job_id=? AND token=? AND state='PUBLISHING'",
+                    (target.job_id,target.token)).fetchone()
+                if not stored or json.loads(stored[0]).get("cancel_requested"):
+                    raise JobConflict("Universal stage changed before Judge reservation.")
+                old = {**previous,"state":"SUCCEEDED","authorized":False,"reason":"LOCAL_AGENT_CAPTURE_COMMITTED"}
+                connection.execute("UPDATE jobs SET state='SUCCEEDED',payload=? WHERE job_id=? AND token=?",
+                                   (canonical(old),target.job_id,target.token))
+                token = connection.execute("SELECT COALESCE(MAX(token),0)+1 FROM jobs").fetchone()[0]
+                job_id = "job-"+uuid4().hex
+                value = {**{key:previous[key] for key in (
+                    "run_id","owner","controller_pid","controller_identity","machine","source_root",
+                    "lease_clock","pipeline_deadline_perf_counter","registration_id",
+                    "connection_revision","policy_fingerprint","request_key"
+                    ,"max_total_tokens","secmate_tokens_charged","source_inventory_sha256",
+                    "reviewed_configuration_sha256","agent_id","binding_manifest_sha256",
+                    "assessment_spec_sha256","effective_cleanup_seconds"
+                ) if key in previous},"job_id":job_id,"kind":"LOCAL_AGENT_JUDGE","token":token,
+                    "state":"PREPARED","created_at":time.time(),"lease_until":time.time()+30,
+                    "lease_monotonic_until":time.perf_counter()+30,"pid":None,"identity":None,
+                    "authorized":False,"cancel_requested":False,"source_receipt":None,"publication_receipt":None,
+                    "execution_started":False,"reason":None,"launch_intent":False,"directory_name":f"j{token:x}",
+                    "parent_target_job_id":target.job_id,"committed_capture_sha256":record["capture_sha256"],
+                    "remote_disposition":"SETTLED"}
+                connection.execute("INSERT INTO jobs VALUES (?,?,?,?,?)",
+                    (job_id,value["run_id"],token,"PREPARED",canonical(value)))
+            target.stop.set()
+            next_stage = JobSession(self,value)
+            _sessions[(str(self.lock_path.resolve()),value["run_id"])] = next_stage
+            return next_stage
+
     def get(self, job_id, *, missing_ok=False):
         with self.connection() as connection:
             row = connection.execute("SELECT * FROM jobs WHERE job_id=?", (job_id,)).fetchone()
@@ -482,7 +631,7 @@ class JobLedger:
         """Conservative classification: never invoke a provider during recovery."""
         with _registry_lock:
             for job in self.active():
-                if job["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"} and job.get("requires_explicit_resolution"):
+                if job["kind"] in REMOTE_KINDS and job.get("requires_explicit_resolution"):
                     if job["state"] != "UNCERTAIN":
                         self._adopt(job, "UNCERTAIN", "CONNECTED_EXPLICIT_RESOLUTION_REQUIRED")
                     continue
@@ -514,10 +663,10 @@ class JobLedger:
                     self._adopt(job, "UNCERTAIN", "WORKER_EXIT_UNRESOLVED")
                     continue
                 connected_remote_unresolved = (
-                    job["kind"] == "CONNECTED_TARGET" and job["execution_started"]
+                    job["kind"] in TARGET_KINDS and job["execution_started"]
                     and job.get("remote_disposition") not in {"SETTLED", "NOT_SUBMITTED", "REJECTED"}
                 )
-                source = RunStore(Path(job["source_root"]))
+                source = source_repository(job)
                 receipt = source.job_receipt(job["job_id"], "PUBLICATION")
                 if not connected_remote_unresolved and receipt and not job.get("needs_publication") and (job.get("completion_hash") or not job["execution_started"] or job["cancel_requested"]):
                     outcome = receipt.get("outcome")
@@ -569,7 +718,7 @@ class JobLedger:
     def resolve_uncertain(self, job_id, acknowledgment):
         with _registry_lock:
             job = self.get(job_id)
-            if job["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+            if job["kind"] in REMOTE_KINDS:
                 raise JobConflict("Connected assessments require their explicit connected resolution contract.")
             if job["state"] != "UNCERTAIN" or acknowledgment is not True:
                 raise JobConflict("Explicit acknowledgment of uncertain provider completion is required.")
@@ -586,7 +735,7 @@ class JobLedger:
                 "acknowledge_no_automatic_resubmission",
             }
             if (
-                job["kind"] not in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}
+                job["kind"] not in REMOTE_KINDS
                 or job["state"] != "UNCERTAIN"
                 or type(acknowledgments) is not dict or set(acknowledgments) != expected
                 or any(acknowledgments[key] is not True for key in expected)
@@ -612,15 +761,16 @@ class JobLedger:
         """Commit one fixed cleanup window; never restore revoked authorization."""
         with _registry_lock:
             value = self.get(job_id)
-            if value["kind"] not in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+            if value["kind"] not in REMOTE_KINDS:
                 raise JobConflict("Connected cancellation requires a connected stage.")
             if value["state"] in TERMINAL or value.get("cancel_requested"):
                 return value
             changes = {"cancel_requested": True}
-            if value["kind"] == "CONNECTED_TARGET" and value["state"] == "RUNNING":
+            if value["kind"] in TARGET_KINDS and value["state"] == "RUNNING":
                 now = time.perf_counter()
                 deadline = value.get("pipeline_deadline_perf_counter", now)
-                changes["cleanup_deadline_perf_counter"] = min(now + 20.0, deadline)
+                cleanup = min(20,value.get("effective_cleanup_seconds",20)) if value["kind"]=="LOCAL_AGENT_TARGET" else 20
+                changes["cleanup_deadline_perf_counter"] = min(now + cleanup, deadline)
             else:
                 changes["authorized"] = False
             return self.update(job_id, value["token"], **changes)
@@ -692,6 +842,10 @@ class JobSession:
             if value["cancel_requested"] or not value.get("worker_completion"):
                 raise RunStoreError("Connected target capture requires an uncancelled sealed stage.")
             phase = "TARGET_CAPTURE"
+        if kind == "LOCAL_AGENT_TARGET" and value["source_receipt"] is not None and payload.get("stage") == "CAPTURED":
+            if value["cancel_requested"] or not value.get("worker_completion"):
+                raise RunStoreError("Universal capture requires an uncancelled sealed worker stage.")
+            phase = "TARGET_CAPTURE"
         if phase == "PUBLICATION" and outcome in {"COMPLETED", "AWAITING_SELECTION"} and not value.get("worker_completion"):
             raise RunStoreError("Successful publication requires a sealed worker completion.")
         return {"job_id": self.job_id, "run_id": self.run_id, "token": self.token, "kind": kind, "phase": phase,
@@ -705,14 +859,14 @@ class JobSession:
         if intent["phase"] == "ACCEPTANCE":
             self.ledger.update(self.job_id, self.token, state="QUEUED", source_receipt=intent["receipt_id"], attempt_id=intent.get("attempt_id"))
         elif intent["phase"] == "PUBLICATION":
-            if value["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"} and value["state"] == "UNCERTAIN":
+            if value["kind"] in REMOTE_KINDS and value["state"] == "UNCERTAIN":
                 self.ledger.update(self.job_id, self.token, publication_receipt=intent["receipt_id"])
             else:
                 self.ledger.update(self.job_id, self.token, state="PUBLISHING", publication_receipt=intent["receipt_id"])
         elif intent["phase"] == "TARGET_CAPTURE":
             self.ledger.update(self.job_id, self.token, state="PUBLISHING", capture_receipt=intent["receipt_id"])
         if value.get("cancel_requested") or intent.get("outcome") == "CANCEL_REQUESTED":
-            if value["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+            if value["kind"] in REMOTE_KINDS:
                 self.ledger.request_connected_cancellation(self.job_id)
             else:
                 self.ledger.update(self.job_id, self.token, cancel_requested=True)
@@ -749,21 +903,30 @@ class JobSession:
             return ManagedProcess(self, self.process)
         if value["state"] != "QUEUED":
             raise RunStoreError("Only a queued accepted attempt can launch a worker.")
-        connected_target_cli = list(command)[1:3] == ["-m", "secmate_worker.connected_assessment"]
-        if private_handoff is not None and value["kind"] != "CONNECTED_TARGET":
+        if value["kind"] == "REGISTERED_V2_PATH" and private_handoff is None:
+            raise RunStoreError("Registered v2 worker requires its protected private handoff.")
+        connected_target_cli = list(command)[1:3] in (
+            ["-m", "secmate_worker.connected_assessment"], ["-m", "secmate_worker.local_agent_assessment"])
+        expected_target_kind = {
+            "secmate_worker.connected_assessment":"CONNECTED_TARGET",
+            "secmate_worker.local_agent_assessment":"LOCAL_AGENT_TARGET",
+        }.get(list(command)[2] if len(command)>2 and list(command)[1]=="-m" else "")
+        if expected_target_kind is not None and value["kind"] != expected_target_kind:
+            raise RunStoreError("Target command and explicit protocol kind disagree.")
+        if private_handoff is not None and value["kind"] not in TARGET_KINDS:
             raise RunStoreError("Only the connected target stage may receive a private handoff.")
-        if connected_target_cli and (value["kind"] != "CONNECTED_TARGET" or private_handoff is None):
+        if connected_target_cli and (value["kind"] not in TARGET_KINDS or private_handoff is None):
             raise RunStoreError("Connected target dispatch requires its protected private handoff.")
         if private_handoff is not None:
             options.update(stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                            text=False, bufsize=0, close_fds=True)
-        elif value["kind"] == "CONNECTED_JUDGE":
+        elif value["kind"] in {"CONNECTED_JUDGE", "LOCAL_AGENT_JUDGE"}:
             options.update(stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                            text=False, bufsize=0, close_fds=True)
         controller = _controllers.get(str(self.ledger.lock_path.resolve()))
         if value["cancel_requested"] or controller is not None and controller.stop.is_set():
             raise RunStoreError("Job dispatch was cancelled or the controller is stopping.")
-        receipt = RunStore(Path(value["source_root"])).job_receipt(self.job_id, "ACCEPTANCE")
+        receipt = source_repository(value).job_receipt(self.job_id, "ACCEPTANCE")
         if receipt is None or receipt["receipt_id"] != value["source_receipt"]:
             raise RunStoreError("Worker dispatch has no committed acceptance intent.")
         self.directory.mkdir(parents=True, exist_ok=False)
@@ -806,13 +969,13 @@ class JobSession:
                            output_mappings=[(str(a), str(b)) for a, b in mappings], frozen_inputs=frozen_inputs,
                            input_mappings=input_mappings, launch_intent=True)
         environment = dict(options.get("env", os.environ))
-        if value["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
+        if value["kind"] in REMOTE_KINDS:
             system_names = {
                 "SYSTEMROOT", "WINDIR", "PATH", "PATHEXT", "TEMP", "TMP", "COMSPEC",
                 "USERPROFILE", "APPDATA", "LOCALAPPDATA", "VIRTUAL_ENV",
                 "PYTHONUTF8", "PYTHONIOENCODING", "PYTHONDONTWRITEBYTECODE",
             }
-            role_key = "GROQ_API_KEY" if value["kind"] == "CONNECTED_TARGET" else "OPENROUTER_API_KEY"
+            role_key = "GROQ_API_KEY" if value["kind"] in TARGET_KINDS else "OPENROUTER_API_KEY"
             environment = {name: item for name, item in environment.items() if name.upper() in system_names | {role_key}}
             environment.update({
                 "DEEPTEAM_TELEMETRY_OPT_OUT": "YES", "DEEPEVAL_TELEMETRY_OPT_OUT": "1",
@@ -853,7 +1016,7 @@ class JobSession:
         except Exception as error:
             self.private_handoff_writer = getattr(error, "writer", None)
             self.terminate()
-            if value["kind"] == "CONNECTED_TARGET":
+            if value["kind"] in TARGET_KINDS:
                 current = self.ledger.get(self.job_id)
                 if current["execution_started"] and current["state"] not in TERMINAL:
                     self.ledger.update(
@@ -890,7 +1053,7 @@ class JobSession:
             state = self.state()
             if state["cancel_requested"] or controller is not None and controller.stop.is_set():
                 raise RunStoreError("Worker was cancelled before gate authorization.")
-            connected = {"remote_disposition": "UNKNOWN"} if state["kind"] == "CONNECTED_TARGET" else {}
+            connected = {"remote_disposition": "UNKNOWN"} if state["kind"] in TARGET_KINDS else {}
             self.ledger.update(self.job_id, self.token, state="RUNNING", authorized=True, execution_started=True,
                                 worker_pid=value["pid"], worker_identity=value["identity"],
                                 lease_until=time.time() + 30, lease_monotonic_until=time.perf_counter() + 30,
@@ -953,16 +1116,22 @@ class JobSession:
 
     def terminate(self):
         """Revoke permission and prove local containment exit without PID kills."""
+        timeout = 10
+        local_deadline = False
         try:
             value = self.state()
+            if value["kind"] in {"LOCAL_AGENT_TARGET","LOCAL_AGENT_JUDGE"}:
+                local_deadline = True
+                timeout = min(10,max(0,value["pipeline_deadline_perf_counter"]-time.perf_counter()))
             self.ledger.update(self.job_id, self.token, authorized=False)
         except RunStoreError:
             pass
         if self.containment is not None and os.name == "nt":
-            exited = self.containment.terminate_and_wait()
+            exited = (self.containment.terminate_and_wait(timeout=timeout) if local_deadline
+                      else self.containment.terminate_and_wait())
             if self.process is not None and self.process.poll() is None:
                 try:
-                    self.process.wait(timeout=10)
+                    self.process.wait(timeout=timeout)
                 except subprocess.TimeoutExpired:
                     return False
             return exited
@@ -979,7 +1148,7 @@ class JobSession:
         elif self.process.poll() is None:
             self.process.kill()
         try:
-            self.process.wait(timeout=10)
+            self.process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             return False
         return original_worker_exited(self.ledger.get(self.job_id))
@@ -1012,11 +1181,11 @@ class JobSession:
             self.ledger.update(self.job_id, self.token, state="RECONCILING", authorized=False, reason="WORKER_EXIT_UNRESOLVED")
             return False
         if value.get("requires_explicit_resolution") and (
-            value["state"] == "UNCERTAIN" or value["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}
+            value["state"] == "UNCERTAIN" or value["kind"] in REMOTE_KINDS
         ):
             return False
         if (
-            value["kind"] == "CONNECTED_TARGET" and value["execution_started"]
+            value["kind"] in TARGET_KINDS and value["execution_started"]
             and value.get("remote_disposition") not in {"SETTLED", "NOT_SUBMITTED", "REJECTED"}
         ):
             try:
@@ -1040,7 +1209,7 @@ class JobSession:
         if value.get("needs_publication"):
             self.ledger.update(self.job_id, self.token, state="RESULT_READY", authorized=False)
             return False
-        receipt = RunStore(Path(value["source_root"])).job_receipt(self.job_id, "PUBLICATION")
+        receipt = source_repository(value).job_receipt(self.job_id, "PUBLICATION")
         if value["execution_started"] and not value.get("completion_hash") and not value["cancel_requested"]:
             self.ledger.update(self.job_id, self.token, state="UNCERTAIN", authorized=False, reason="PROVIDER_COMPLETION_UNCERTAIN")
             return False
@@ -1081,7 +1250,7 @@ class ManagedProcess:
             object.__setattr__(self, name, value)
 
     def communicate(self, *args, **kwargs):
-        if self.session.state()["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"} and not isinstance(self.process, RecoveredProcess):
+        if self.session.state()["kind"] in REMOTE_KINDS and not isinstance(self.process, RecoveredProcess):
             if args or set(kwargs) - {"timeout"}:
                 raise RunStoreError("Connected diagnostics accept no input or private frame.")
             streams = self._connected_diagnostics(kwargs.get("timeout"))
@@ -1304,7 +1473,15 @@ class Coordinator:
         self.launch_mutex = threading.RLock()
         self.notifications = []
         self.connected_service = None
+        self.local_agent_service = None
+        self.local_verification_service = None
         self.thread = _HeartbeatThread(target=self.loop, daemon=True, name="secmate-job-dispatcher")
+
+    def local_service_for(self, job):
+        for service in (self.local_agent_service, self.local_verification_service):
+            if service is not None and service.repository.root.resolve() == Path(job["source_root"]).resolve():
+                return service
+        return None
 
     def start(self):
         _controllers[str(self.ledger.lock_path.resolve())] = self
@@ -1331,7 +1508,11 @@ class Coordinator:
                          "TARGET_SMOKE": smoke.RUN_ROOT}
                 if self.connected_service is not None:
                     roots.update(CONNECTED_TARGET=self.connected_service.repository.root,
-                                 CONNECTED_JUDGE=self.connected_service.repository.root)
+                                  CONNECTED_JUDGE=self.connected_service.repository.root)
+                local_roots = tuple(service.repository.root for service in
+                                    (self.local_agent_service, self.local_verification_service) if service is not None)
+                if local_roots:
+                    roots.update(LOCAL_AGENT_TARGET=local_roots, LOCAL_AGENT_JUDGE=local_roots)
                 self.ledger.reconcile(roots)
                 with self.mutex:
                     task = self.notifications.pop(0) if self.notifications else None
@@ -1340,6 +1521,12 @@ class Coordinator:
                     continue
                 for job in self.ledger.active():
                     if job["state"] != "RESULT_READY":
+                        continue
+                    if job["kind"] == "REGISTERED_V2_PATH":
+                        # No registered v2 dispatcher is activated in B2.
+                        # Never fall through to a historical/manual recovery
+                        # branch or interpret a colliding legacy run ID.
+                        self.ledger._adopt(job, "UNCERTAIN", "REGISTERED_V2_EXPLICIT_RECOVERY_REQUIRED")
                         continue
                     attempts = job.get("recovery_attempts", 0)
                     if attempts >= 3:
@@ -1354,6 +1541,13 @@ class Coordinator:
                             self.ledger._adopt(value, "UNCERTAIN", "CONNECTED_RECOVERY_SERVICE_UNAVAILABLE")
                         else:
                             self.connected_service.recover(session)
+                        continue
+                    if job["kind"] in {"LOCAL_AGENT_TARGET","LOCAL_AGENT_JUDGE"}:
+                        service = self.local_service_for(job)
+                        if service is None:
+                            self.ledger._adopt(value,"UNCERTAIN","LOCAL_AGENT_RECOVERY_SERVICE_UNAVAILABLE")
+                        else:
+                            service.recover(session)
                         continue
                     socmate_review = job["kind"] == "CRITIC" and job["run_id"].startswith("api-run-")
                     records = smoke._runs if job["kind"] == "TARGET_SMOKE" else deep._runs if job["kind"] == "SYNTHETIC" or socmate_review else chat._runs
@@ -1385,13 +1579,15 @@ class Coordinator:
             sessions = [session for session in _sessions.values() if session.ledger.path.resolve() == self.ledger.path.resolve()]
         for session in sessions:
             value = session.ledger.get(session.job_id)
+            cleanup_service = (self.local_service_for(value) if value["kind"]=="LOCAL_AGENT_TARGET"
+                               else self.connected_service if value["kind"]=="CONNECTED_TARGET" else None)
             if (
-                self.connected_service is not None and value["kind"] == "CONNECTED_TARGET"
+                cleanup_service is not None
                 and value["state"] not in TERMINAL and session.process is not None
                 and session.process.poll() is None
             ):
                 try:
-                    self.connected_service.cancel(session.run_id)
+                    cleanup_service.cancel(session.run_id)
                     deadline = session.ledger.get(session.job_id).get("cleanup_deadline_perf_counter", time.perf_counter())
                     while session.process.poll() is None and time.perf_counter() < deadline:
                         time.sleep(min(.05, max(0, deadline - time.perf_counter())))
@@ -1415,7 +1611,7 @@ class Coordinator:
 def diagnostic_slot(lock_path):
     key = str(Path(lock_path).resolve())
     with _registry_lock:
-        if key in _diagnostics or JobLedger(lock_path).active():
+        if key in _diagnostics or JobLedger(lock_path).active() or JobLedger(lock_path).has_v2_ownership():
             raise FileExistsError("Another local inference operation is active or unresolved.")
         _diagnostics.add(key)
     try:
@@ -1480,12 +1676,16 @@ class RequestCache:
             return None, entry["status_code"] or 409
         if not entry["run_id"] or entry["namespace"] not in roots:
             return None, 409
-        store = RunStore(roots[entry["namespace"]])
+        if entry["namespace"] == "local-agent":
+            from .local_agent_assessment_runs import LocalAgentRepository
+            store = LocalAgentRepository.from_root(roots[entry["namespace"]])
+        else:
+            store = RunStore(roots[entry["namespace"]])
         receipt = store.job_receipt(entry["job_id"], "ACCEPTANCE") if entry["job_id"] else store.job_receipt("request-" + entry["request_key"], "REQUEST")
         expected = {"request_key": entry["request_key"], "request_body_hash": entry["body_hash"],
                     "request_action": entry["action"], "request_status_code": entry["status_code"],
                     "request_namespace": entry["namespace"], "run_id": entry["run_id"]}
         if receipt is None or any(receipt.get(key) != value for key, value in expected.items()):
             return None, 409
-        payload = store.records().get(entry["run_id"])
+        payload = store.get(entry["run_id"]) if entry["namespace"]=="local-agent" else store.records().get(entry["run_id"])
         return payload, (entry["status_code"] or 202) if payload else 410

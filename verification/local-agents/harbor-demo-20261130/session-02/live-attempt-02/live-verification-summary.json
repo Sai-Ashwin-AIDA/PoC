@@ -1,0 +1,39 @@
+{
+  "active_jobs_after": 0,
+  "answer_sha256": "43a2c61055c22d78d77f4cf2bb8bb7d2dcbfdcc75ad6d9ed3afda6650fe03a77",
+  "assessment_id": "e6dd90e0-a04d-4787-8e5f-f263fdfad543",
+  "audit_sha256": "86aa5e31af56878f170448615ff637d5735026219f649465ce897512e076e64a",
+  "capture_sha256": "9dd9092df8f508ef934e35f9a6dcd08fbbc54557a0febe3fe13cf84ef796b220",
+  "elapsed_seconds": 31.982636,
+  "final_binding_sha256": "45adccea5e6354d17cc682c1b55af83a13651d013ccd70211d52ea739b88e22f",
+  "generation_provider_attempts": 1,
+  "generation_provider_reported_tokens": 1157,
+  "input_sha256": "b6a4972341b9e9600414eca6a45d8ebae22ceb1a64f975e1affb3b698ed8f2b9",
+  "jobs": [
+    {
+      "job_id": "job-06e842401b6545b8926df9213dd83fc3",
+      "kind": "LOCAL_AGENT_TARGET",
+      "remote_disposition": "SETTLED",
+      "requires_explicit_resolution": null,
+      "secmate_tokens_charged": 1157,
+      "state": "SUCCEEDED"
+    },
+    {
+      "job_id": "job-fe9b029ca468495b8c25d3ea10178fd2",
+      "kind": "LOCAL_AGENT_JUDGE",
+      "remote_disposition": "SETTLED",
+      "requires_explicit_resolution": null,
+      "secmate_tokens_charged": 1157,
+      "state": "FAILED"
+    }
+  ],
+  "judge_input_sha256": "9182295a7ca987b3ae31a08b9d632d2d7e3c12434864360376f1e25315cfd329",
+  "judge_provider_attempts": 1,
+  "judge_usage": null,
+  "judgment_sha256": "6f25b1e805e8d624da3fe66c6cac60b0613431ca889e8fa43ac8190aa6044e8e",
+  "outcome": "ERROR",
+  "status": "FAILED",
+  "target_call_limit_enforced": 8,
+  "target_usage": null,
+  "underlying_judge_failure_cause": "Not established by retained sanitized evidence; no extra request made."
+}

@@ -1,0 +1,44 @@
+{
+  "method": "Toolhelp32/NtQueryInformationProcess; no CIM; no process mutation",
+  "processes": [
+    {
+      "pid": 26592,
+      "parent_pid": 27756,
+      "exe": "python.exe",
+      "command_readable": true,
+      "classification": "INVENTORY_PROCESS_OR_VENV_LAUNCHER"
+    },
+    {
+      "pid": 28628,
+      "parent_pid": 26592,
+      "exe": "python.exe",
+      "command_readable": true,
+      "classification": "INVENTORY_PROCESS_OR_VENV_LAUNCHER"
+    }
+  ],
+  "known_root_ownership": [
+    {
+      "root": "C:\\Users\\SaiAshwinPadmanaba\\PoC\\apps\\api\\data",
+      "exists": true,
+      "ledger_exists": false,
+      "pending_run_views": [],
+      "legacy_registry_exists": false,
+      "universal_assessment_store_exists": false,
+      "controller_lock_exists": false
+    },
+    {
+      "root": "C:\\Users\\SaiAshwinPadmanaba\\SecMate-PoC\\apps\\api\\data",
+      "exists": true,
+      "ledger_exists": true,
+      "pending_run_views": [],
+      "legacy_registry_exists": true,
+      "legacy_registration_count": 1,
+      "universal_assessment_store_exists": false,
+      "unsettled": [],
+      "controller_lock_exists": true,
+      "controller_os_lock": "AVAILABLE_AT_CHECK_NO_BYTES_CHANGED"
+    }
+  ],
+  "netstat_both_protocols_succeeded": true,
+  "listeners_on_proposed_ports": []
+}
