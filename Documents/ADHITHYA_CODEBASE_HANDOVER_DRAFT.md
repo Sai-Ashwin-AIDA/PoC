@@ -1,5 +1,80 @@
 # Builder instructions: SecMate installation and codebase handover
 
+## Fresh Windows installation follow-up — December 11, 2026
+
+Workspace: `C:/Users/SaiAshwinPadmanaba/PoC-adhithya`. This follow-up supersedes
+historical publication permission: **no new commit or push is authorized**.
+The initial Git state was unborn `master` with untracked source. Loading the
+published index and selecting local `adhithya` preserved all working files and
+established a clean checkout at `e84372f6d234d060567a3c0853116b77169fcec1`.
+Fetched remote `main` is `3cb394de9a2fbfd22b935d44531ecd97d3fa3e9b`;
+divergence is 22 adhithya-only / 3 main-only commits. No merge or remote write occurred.
+The retained universal-contract blueprint remains historical; shared HTTP v2 is authoritative.
+
+Completed installation: separate API Python 3.11 environment; all three target
+Python 3.12 environments using frozen locks, editable shared runtime and Document
+HTTP extra; frontend `npm --prefix apps/web ci`. Worker Python 3.11 environment
+and editable shared runtime were created; after a harness restart interrupted
+installation, the runtime/test retry completed successfully, including the exact
+pinned Paramount-Assure DeepTeam revision and DeepEval 3.6.2.
+Node is 24.18.0, npm 11.16.0, uv 0.13.14 (available via `py -3.11 -m uv`).
+`npm run setup:local` created missing ignored templates and fictional Document
+fixtures and required directories. No existing registrations or evidence were removed.
+
+Fresh offline results (not historical counts):
+
+| Check | Result |
+|---|---|
+| Root frontend build | Passed |
+| Frontend full suite | 626 passed, one lazy-page timeout; focused rerun of that file: 16 passed |
+| Document mocked/local suite | 191 passed, one symlink-privilege skip |
+| Inventory mocked/local suite | 46 passed |
+| Service mocked/local suite | 291 passed, four symlink-privilege skips; two deprecation warnings |
+| API contract/store/registry/offboarding suites | 120 passed, two failed with worker catalogue unavailable |
+| API offboarding rerun after worker installation | 32 passed, including both previously failing tests (overlaps the initial API group) |
+| Worker pure contract suites | 153 passed |
+| npm install audit | Nine findings: two moderate, five high, two critical; no unreviewed dependency upgrades applied |
+
+API tests selected disposable stores through their conftest; assistant suites use
+fictional fixtures and mocked providers. No live inference or automated assessment
+was submitted. Initial expected-port inspection found no existing listeners.
+Root README installation commands were corrected to include editable runtime
+installation and all locked targets; stale pending-offboarding wording now points
+to the implemented Phase 4 lifecycle. Existing historical evidence is unchanged.
+
+User input remains mandatory: enter provider credentials privately in ignored
+`apps/api/.env` and each assistant's `.env`. Set three distinct printable,
+whitespace-free adapter tokens:
+`LOCAL_DOCUMENT_AGENT_ADAPTER_TOKEN`, `LOCAL_INVENTORY_AGENT_ADAPTER_TOKEN`,
+`LOCAL_SERVICE_AGENT_ADAPTER_TOKEN`. Enter matching values privately in SecMate's
+Connection token fields; never print, commit or reuse provider keys as tokens.
+After reviewing fictional content and provider transmission terms, explicitly
+enable each applicable `ALLOW_OPENROUTER_*_TRANSMISSION` flag. Keep
+`LANGSMITH_TRACING`, `LANGCHAIN_TRACING_V2` and `LANGCHAIN_TRACING` disabled.
+The API destination policy defaults to deny-all: add only approved exact origins
+`http://127.0.0.1:7310`, `http://127.0.0.1:7311`, `http://127.0.0.1:7312`
+to `SECMATE_TARGET_ALLOWED_DESTINATIONS`, preserving existing approved entries.
+Startup does not create registrations or transfer reviewed profiles or
+Windows-user-bound DPAPI credentials. Do not migrate another user's protected store.
+
+Full five-listener startup, direct/proxied live health, authenticated live
+metadata and real-provider benign assistant acceptance remain unverified pending
+private configuration. Offline authenticated adapter tests are not
+live metadata acceptance. The three HTTP assistants are distinct from the optional
+role-separated `langchain-agents` demonstration, which was not installed.
+
+Root `npm run dev` was attempted with a disposable API data root and tracing
+disabled. It invoked all five children without separate adapter terminals and
+Vite reported port 5173 ready. Inventory rejected the unconfigured private
+settings (exit 2), and concurrently terminated the remaining children. This is
+an expected configuration gate, **not** successful five-listener acceptance.
+The production-only npm audit separately reports two high-severity findings in
+the React Router dependency chain; applicability and remediation remain to be reviewed.
+The setup helper's second invocation preserved all four private files and the
+Document workspace. Final expected-port inspection found no remaining listeners;
+the three target uv locks are unchanged. `git diff --check` passed. Only this
+handover and the root README were modified; no files were staged, committed or pushed.
+
 **Reviewed handover — December 11, 2026 (Asia/Calcutta). Publication to `adhithya` authorized by the user.**
 
 ## 1. Start here: builder responsibilities and user inputs

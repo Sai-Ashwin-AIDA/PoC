@@ -32,12 +32,19 @@ manifests and locks (requires `uv`, Git, and a compatible Node.js/npm):
 
 ```powershell
 # From the repository root
-uv python install 3.11
+uv python install 3.11 3.12
 uv venv --python 3.11 apps/api/.venv
+uv pip install --python apps/api/.venv/Scripts/python.exe -e ./shared/secmate-agent-runtime
 uv pip install --python apps/api/.venv/Scripts/python.exe -e './apps/api[test]'
 uv venv --python 3.11 services/deepteam-worker/.venv
+uv pip install --python services/deepteam-worker/.venv/Scripts/python.exe -e ./shared/secmate-agent-runtime
 uv pip install --python services/deepteam-worker/.venv/Scripts/python.exe -e './services/deepteam-worker[runtime,test]'
+$env:UV_NO_ENV_FILE = '1'
+uv sync --project local-document-agent --python 3.12 --frozen --extra http --group dev
+uv sync --project local-inventory-agent --python 3.12 --frozen --group dev
+uv sync --project local-service-agent --python 3.12 --frozen --group dev
 npm --prefix apps/web ci
+npm run setup:local
 ```
 
 Set up the separate Python 3.12 Document Agent with its locked HTTP extra using
@@ -162,7 +169,7 @@ Prerequisites:
 From `apps/web`:
 
 ```powershell
-npm install
+npm ci
 npm run dev
 ```
 
@@ -251,10 +258,11 @@ its assessment policy before selecting a supported assessment. Restarted adapter
 require a fresh check and current policy binding. Tokens remain write-only in
 the UI after saving.
 
-The current connected-agent UI/API does not implement offboarding or removal.
-Saving an already registered URL returns a duplicate-endpoint error. A complete
-remove-and-register-again workflow therefore remains undelivered; see the
-[startup and lifecycle audit](Documents/CONNECTED_AGENT_STARTUP_AND_LIFECYCLE_AUDIT_2026-12-10.md).
+The current connected-agent UI/API implements guarded offboarding and deliberate
+re-onboarding; see the [Phase 4 handoff](Documents/CONNECTED_TARGET_PHASE4_HANDOFF.md).
+The earlier startup audit's pending-removal statements are historical.
+Do not remove existing registrations as an installation check. A new registration
+does not inherit reviewed profiles or another Windows user's DPAPI credentials.
 
 ## Verification
 
