@@ -1,5 +1,12 @@
 # SecMate
 
+For a fresh Windows checkout, start with the detailed
+[installation and codebase handover](Documents/ADHITHYA_CODEBASE_HANDOVER_DRAFT.md).
+`npm run setup:local` from the repository root prepares missing private settings
+templates and fictional Document fixtures without replacing existing files.
+After installing component dependencies and entering private settings, root
+`npm run dev` starts the existing API/web/three-adapter development group.
+
 SecMate is Paramount Computer Systems' internal AI security-assessment proof of
 concept. It supports controlled synthetic testing and an operator-mediated
 workflow for assessing company chatbots.
