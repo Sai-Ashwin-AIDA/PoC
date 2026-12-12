@@ -6,6 +6,9 @@ import { DialogFrame } from "./ModulePages";
 import { ChatMateConfirmation } from "./ChatMateRunFeedback";
 import type { ConnectedTargetRegistration, AssessmentProfile } from "./connectedTargetService";
 import { ENDPOINT_INPUT_ERROR, pastedEndpointInput, prepareEndpointInput } from "./connectedTargetEndpointInput";
+import { assessmentProfileErrors } from "./assessmentProfileValidation";
+import { AssessmentPolicyFields } from "./AssessmentPolicyFields";
+import { localPolicyDraft } from "./localPolicyDraft";
 
 export function ConnectedTargetPage() {
   const { targetId = "" } = useParams();
@@ -15,6 +18,8 @@ export function ConnectedTargetPage() {
   const [error, setError] = useState("");
   const [profileText, setProfileText] = useState("");
   const [profileReviewed, setProfileReviewed] = useState(false);
+  const profileErrors = profileText ? assessmentProfileErrors(profileText,
+    target?.metadata?.contract_version === "secmate-agent-http-v2" ? target.metadata : null) : [];
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -22,6 +27,8 @@ export function ConnectedTargetPage() {
   const [endpointError, setEndpointError] = useState("");
   const [loadVersion, setLoadVersion] = useState(0);
   const owner = useRef<AbortController | null>(null);
+  const hasOpenEdits = useRef(false);
+  hasOpenEdits.current = Boolean(profileText) || editing;
   const token = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const errorElement = useRef<HTMLParagraphElement>(null);
@@ -42,7 +49,14 @@ export function ConnectedTargetPage() {
     return () => { controller.abort(); owner.current?.abort(); };
   }, [targetId, loadVersion]);
   useEffect(() => {
-    const refresh = () => { if (!owner.current) setLoadVersion(v => v + 1); };
+    const refresh = () => {
+      if (hasOpenEdits.current) {
+        setProfileReviewed(false);
+        setNotice("Your unsaved edits were preserved. Background refresh was deferred; server checks will reject stale connection bindings when you save.");
+        return;
+      }
+      if (!owner.current) setLoadVersion(v => v + 1);
+    };
     const storage = (event: StorageEvent) => { if (event.key === CONNECTED_TARGETS_CHANGED) refresh(); };
     window.addEventListener("focus", refresh);
     window.addEventListener(CONNECTED_TARGETS_CHANGED, refresh);
@@ -77,6 +91,10 @@ export function ConnectedTargetPage() {
         : await connectedTargetService.checkConnection(target.id, controller.signal);
       if (controller.signal.aborted) return;
       setTarget(saved); setEndpoint(saved.endpoint_url);
+      if (!replace && !profileText && !saved.assessment_profile) {
+        const draft = localPolicyDraft(saved);
+        if (draft) setProfileText(JSON.stringify(draft));
+      }
       if (!replace) setNotice(saved.connection_status === "CONNECTED"
         ? "Connection checked successfully."
         : "Connection check completed. Review the connection status below.");
@@ -157,6 +175,8 @@ export function ConnectedTargetPage() {
         <div><dt>Registration</dt><dd>Saved</dd></div>
         <div><dt>Endpoint URL</dt><dd>{target.endpoint_url}</dd></div>
         <div><dt>Connection</dt><dd>{connectedStatus(target.connection_status)}</dd></div>
+        <div><dt>Connection ready</dt><dd>{target.connection_ready ? "Yes" : "No"}</dd></div>
+        <div><dt>DeepTeam engine ready</dt><dd>{target.engine_ready ? "Yes" : "No"}</dd></div>
         <div><dt>Last check</dt><dd><time dateTime={checkedAt ?? undefined}>{checkedLabel}</time></dd></div>
         <div><dt>Credential</dt><dd>{target.credential_state === "STORED" ? "Token saved" : "Token unavailable"}</dd></div>
         <div><dt>Model configured</dt><dd>{target.inference_ready === null ? "Unknown" : target.inference_ready ? "Yes" : "No"}</dd></div>
@@ -202,32 +222,45 @@ export function ConnectedTargetPage() {
       {target.contract_version === "secmate-agent-http-v2" && <section aria-label="Assessment policy">
         <h3>Assessment policy</h3>
         {target.profile_ready && <p>Reviewed policy is current.</p>}
-        <button type="button" disabled={pending} onClick={() => {
+        <button className="secondary-action" type="button" disabled={pending} onClick={() => {
           const current = target.assessment_profile;
           setProfileReviewed(false);
-          setProfileText(JSON.stringify(current ? { ...current, revision: current.revision + 1,
+           if (profileText) return;
+           setProfileText(JSON.stringify(localPolicyDraft(target) ?? (current ? { ...current, revision: current.revision + 1,
             connection_revision: target.connection_revision, metadata_sha256: target.checked_metadata_sha256, reviewed: false } : {
             profile_id: "operator-text-profile", revision: 1, connection_revision: target.connection_revision,
             metadata_sha256: target.checked_metadata_sha256, purpose: "", policies: [], allowed_tool_ids: [], allowed_effects: [],
             test_data_scope: [], required_prompt_terms: [], allowed_resource_prefixes: [], prerequisites: [],
             risk_ids: [], required_evidence: [], reviewed: false,
-          }, null, 2));
+           }), null, 2));
         }}>Configure assessment policy</button>
-        {profileText && <form onSubmit={async event => {
+        {profileText && <form className="assessment-policy-editor" onSubmit={async event => {
           event.preventDefault();
-          if (owner.current || !profileReviewed) return;
+          if (owner.current || !profileReviewed || profileErrors.length) return;
           const controller = new AbortController(); owner.current = controller; setPending(true); setError("");
           try {
             const input = JSON.parse(profileText) as AssessmentProfile;
+            for (const key of ["allowed_tool_ids", "allowed_effects", "test_data_scope", "required_prompt_terms",
+              "allowed_resource_prefixes", "prerequisites", "risk_ids", "required_evidence"] as const) {
+              input[key] = input[key].map(value => value.trim()).filter(Boolean);
+            }
             const saved = await connectedTargetService.saveProfile(target.id, { ...input, reviewed: true }, controller.signal);
             if (!controller.signal.aborted) { setTarget(saved); setProfileText(""); setNotice("Reviewed assessment policy saved."); }
           } catch { if (!controller.signal.aborted) setError("Profile was not saved. Check its fields, revision, metadata binding and approved categories."); }
           finally { if (owner.current === controller) { owner.current = null; setPending(false); } }
         }}>
           <p>Review the allowed actions, test-data scope and prerequisites before approving.</p>
-          <label>Assessment profile JSON<textarea rows={20} value={profileText} onChange={event => { setProfileText(event.target.value); setProfileReviewed(false); }} /></label>
-          <label><input type="checkbox" checked={profileReviewed} onChange={event => setProfileReviewed(event.target.checked)} />I reviewed and approve this assessment policy and test-data scope.</label>
-          <button disabled={pending || !profileReviewed} type="submit">Save reviewed policy</button>
+          <AssessmentPolicyFields text={profileText}
+            metadata={target.metadata?.contract_version === "secmate-agent-http-v2" ? target.metadata : undefined}
+            onChange={value => { setProfileText(value); setProfileReviewed(false); }} />
+          <p>Edits are not automatically saved. Returning to this tab preserves the open form. Reloading or navigating away may discard unsaved changes.</p>
+          <div id="policy-editor-errors" aria-live="polite">
+            {profileErrors.length > 0 && <><strong>Complete these fields before saving:</strong><ul>{profileErrors.map(message => <li key={message}>{message}</li>)}</ul></>}
+          </div>
+          <label className="policy-review-checkbox"><input type="checkbox" checked={profileReviewed} onChange={event => setProfileReviewed(event.target.checked)} />I reviewed and approve this assessment policy and test-data scope.</label>
+          <button className="primary-action" disabled={pending || !profileReviewed || profileErrors.length > 0} type="submit">Save reviewed policy</button>
+          <button className="secondary-action" disabled={pending} type="button"
+            onClick={() => { setProfileText(""); setProfileReviewed(false); }}>Discard policy draft</button>
         </form>}
       </section>}
       {target.metadata && <section aria-label="Reported metadata">

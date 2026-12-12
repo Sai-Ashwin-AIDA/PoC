@@ -27,7 +27,7 @@ def test_valid_export_and_cached_projection_binding(monkeypatch):
     monkeypatch.setattr(catalog, "get_deepteam_catalog", lambda: value)
     projection = catalog.connected_capabilities()
     assert len(projection.pairs) == 3375
-    assert sum(x.disposition == "S" for x in projection.pairs) == 56
+    assert sum(x.disposition == "S" for x in projection.pairs) == 176
     assert not projection.synthetic
 
 

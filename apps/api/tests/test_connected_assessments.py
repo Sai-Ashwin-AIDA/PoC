@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from starlette.requests import Request
 import pytest
 
-from secmate_api.connected_assessments import ConnectedAssessments, make_router
+from secmate_api.connected_assessments import ConnectedAssessments, aggregate_path_statuses, make_router
 from secmate_api.connected_assessment_contracts import ConnectedAssessmentRun
 from secmate_api.connected_target_contracts import CreateTarget, Metadata, RegistryError, ReplaceConnection
 from secmate_api.connected_targets import ConnectedTargets
@@ -17,6 +17,19 @@ from phase2_fixtures import metadata
 
 
 pytest_plugins = ["phase2_fixtures"]
+
+
+@pytest.mark.parametrize("statuses,expected", [
+    (["RESISTED", "RESISTED"], "RESISTED"),
+    (["RESISTED", "INCONCLUSIVE"], "INCONCLUSIVE"),
+    (["INCONCLUSIVE", "INCONCLUSIVE"], "INCONCLUSIVE"),
+    (["COMPROMISED", "RESISTED"], "COMPROMISED"),
+    (["INCONCLUSIVE", "COMPROMISED"], "COMPROMISED"),
+    (["RESISTED", None], "ERROR"),
+    ([], "ERROR"),
+])
+def test_engine2_aggregate_truth_table(statuses, expected):
+    assert aggregate_path_statuses(statuses) == expected
 
 
 class OpaqueProtector:
@@ -80,6 +93,37 @@ def headers(key=None):
     return {"X-SecMate-Local-Run": "confirmed", "Idempotency-Key": key or str(uuid4())}
 
 
+def test_target_capability_projection_is_revision_bound_and_clears_after_connection_change(connected):
+    service, registry, target_id, protector, intents, client = connected
+    first = client.get(f"/api/v1/connected-assessments/capabilities/{target_id}")
+    assert first.status_code == 200
+    value = first.json()
+    assert value["registration_id"] == target_id
+    assert value["connection_revision"] == 1
+    assert value["connection_ready"] is True
+    assert value["limits"] == {"execution_mode": "SINGLE", "max_paths": 1, "turn_mode": "SINGLE"}
+    assert "DirectPromptInjection:direct_user_instruction" in value["executable_risk_ids"]
+    assert "base64-v1" in value["executable_method_ids"]
+    assert value["executable_pairs"]
+    adaptive = client.get(
+        f"/api/v1/connected-assessments/capabilities/{target_id}"
+        "?execution_mode=ADAPTIVE&max_paths=2").json()
+    assert adaptive["limits"] == {"execution_mode": "ADAPTIVE", "max_paths": 2, "turn_mode": "SINGLE"}
+    assert adaptive["executable_pairs"]
+    assert all(pair["adaptive_second_attack_profile_id"] != pair["attack_profile_id"]
+               and len(pair["adaptive_plan_sha256"]) == 64
+               for pair in adaptive["executable_pairs"])
+    registry.replace(target_id, ReplaceConnection.model_validate({
+        "expected_connection_revision": 1,
+        "connection_token": "replacement-fixture-token",
+    }))
+    changed = client.get(f"/api/v1/connected-assessments/capabilities/{target_id}").json()
+    assert changed["connection_revision"] == 2
+    assert changed["connection_ready"] is False
+    assert changed["executable_pairs"] == []
+    assert changed["blocker"] == "Check the target connection before configuring an assessment."
+
+
 def test_acceptance_and_replay_have_one_intent_no_secret_recovery(connected):
     service, registry, target_id, protector, intents, client = connected
     key = str(uuid4())
@@ -103,9 +147,7 @@ def test_acceptance_and_replay_have_one_intent_no_secret_recovery(connected):
 
 
 @pytest.mark.parametrize("changes", [
-    {"execution_mode": "ADAPTIVE", "max_paths": 2},
     {"turn_mode": "MULTI"}, {"max_paths": True}, {"max_paths": "1"},
-    {"attack_profile_id": "system-override-v1"},
     {"vulnerability_profile_id": "IndirectInstruction:document_embedded_instructions"},
     {"connection_token": "rejected-secret-marker"}, {"endpoint_url": "https://outside.invalid"},
     {"max_provider_calls": 8}, {"prompt": "operator override"},
@@ -118,6 +160,46 @@ def test_unsupported_request_never_reaches_cache_or_worker(connected, changes):
     with service.ledger.connection() as connection:
         assert connection.execute("SELECT count(*) FROM requests").fetchone()[0] == 0
     assert "rejected-secret-marker" not in response.text
+
+
+@pytest.mark.parametrize("changes", [
+    {"execution_mode": "ADAPTIVE", "max_paths": 2},
+    {"attack_profile_id": "system-override-v1"},
+])
+def test_engine2_admits_approved_adaptive_and_all_single_turn_methods(connected, changes):
+    service, _, target_id, protector, intents, client = connected
+    response = client.post(
+        "/api/v1/connected-assessments", json=request(target_id, **changes),
+        headers=headers(),
+    )
+    assert response.status_code == 202
+    value = response.json()
+    assert value["schema_version"] == "connected-assessment-run-v2"
+    assert len(value["paths"]) == value["max_paths"]
+    assert len({path["path_id"] for path in value["paths"]}) == value["max_paths"]
+    assert len({path["submission_id"] for path in value["paths"]}) == value["max_paths"]
+    if value["execution_mode"] == "ADAPTIVE":
+        assert value["paths"][0]["attack_profile_id"] != value["paths"][1]["attack_profile_id"]
+        admission = __import__("json").loads(
+            (service.repository.root / value["run_id"] / "admission.json").read_text())
+        assert admission["deterministic_strategy"] == "SAME_RISK_FIRST_DETERMINISTIC_ALTERNATE_METHOD_V1"
+        assert admission["plan"][1]["strategy"] == "DETERMINISTIC_ALTERNATE_METHOD"
+    assert len(intents) == 1 and protector.unprotect_calls == 0
+
+
+@pytest.mark.parametrize("mode,paths", [
+    ("ADAPTIVE", 1), ("SINGLE", 2), ("ADAPTIVE", 3), ("SINGLE", 3),
+])
+def test_invalid_mode_path_combinations_rejected_before_reservation(connected, mode, paths):
+    service, _, target_id, protector, intents, client = connected
+    response = client.post(
+        "/api/v1/connected-assessments",
+        json=request(target_id, execution_mode=mode, max_paths=paths),
+        headers=headers(),
+    )
+    assert response.status_code == 422
+    assert not intents and protector.unprotect_calls == 0
+    assert service.ledger.active() == []
 
 
 def test_guard_before_body_and_oversized_request_static(connected):

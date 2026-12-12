@@ -54,7 +54,7 @@ it("does not send a connected reference to another source", async () => {
 
 async function capabilityFixture() {
   const value = { schema_version: "connected-assessment-capabilities-v1", target_profile_id: "secmate.connected-document-agent.http-v1",
-    kind: "CONNECTED_AGENT", synthetic: false, catalogue_version: "2.3", adapter_policy_version: "connected-deepteam-single-turn-v1",
+    kind: "CONNECTED_AGENT", synthetic: false, catalogue_version: "2.3", adapter_policy_version: "connected-engine-2-v1",
     framework_commit: "2fd3445c5bb2070ce09834f66f1622eb914f6f46", source_hashes: { "connected_selection.py": "a".repeat(64) },
     attack_profile_ids: ["base64-v1"], vulnerability_profile_ids: ["DirectPromptInjection:direct_user_instruction"],
     pairs: [{ attack_profile_id: "base64-v1", vulnerability_profile_id: "DirectPromptInjection:direct_user_instruction", disposition: "S",

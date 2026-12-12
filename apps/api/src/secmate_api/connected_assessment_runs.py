@@ -143,6 +143,46 @@ class ConnectedRunRepository:
             bundle = ("judge-result.json", judge_artifact)
         self.store.save(payload, job_intent=job_intent, original_evidence=original, evidence_bundle=bundle)
 
+    def save_path_artifact(self, run_id, path_index, filename, value, expected_sha256):
+        if type(path_index) is not int or path_index not in (1, 2) or filename not in {
+            "target-capture.json", "judge-result.json",
+            "judge-input.json",
+        } or digest(value) != expected_sha256:
+            raise RunStoreError("Connected path artifact binding failed.")
+        directory = self.root / run_id / "paths" / str(path_index)
+        path = directory / filename
+        try:
+            directory.mkdir(parents=True, exist_ok=True)
+            if path.exists() or path.is_symlink():
+                existing = json.loads(path.read_text(encoding="ascii"))
+                if existing != value:
+                    raise RunStoreError("Connected path artifact is immutable.")
+                return
+            temporary = path.with_suffix(path.suffix + ".tmp")
+            temporary.write_text(json.dumps(value, ensure_ascii=True, sort_keys=True,
+                                            separators=(",", ":")), encoding="ascii")
+            temporary.replace(path)
+        except RunStoreError:
+            raise
+        except Exception:
+            raise RunStoreError("Connected path artifact persistence failed.") from None
+
+    def path_artifact(self, run_id, path_index, filename, expected_sha256):
+        if path_index not in (1, 2) or filename not in {
+            "target-capture.json", "judge-result.json", "judge-input.json",
+        }:
+            raise RunStoreError("Connected path artifact request is invalid.")
+        path = self.root / run_id / "paths" / str(path_index) / filename
+        try:
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > 2 * 1024 * 1024:
+                raise ValueError()
+            value = json.loads(path.read_text(encoding="ascii"))
+            if digest(value) != expected_sha256:
+                raise ValueError()
+            return value
+        except Exception:
+            raise RunStoreError("Connected path artifact integrity failed.") from None
+
     def original_capture(self, run_id):
         with self.readonly() as connection:
             if connection is None:

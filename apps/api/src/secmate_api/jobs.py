@@ -399,19 +399,31 @@ class JobLedger:
             records = source.records()
             record = records.get(previous["run_id"])
             original = source.original_evidence(previous["run_id"])
+            capture_value = original.get("capture") if original else None
+            if record is not None and record.get("schema_version") == "connected-assessment-run-v2":
+                active = next((path for path in record.get("paths", [])
+                               if path.get("status") == "RUNNING"
+                               and path.get("stage") == "TARGET_CAPTURED"), None)
+                try:
+                    capture_value = json.loads((
+                        Path(previous["source_root"]) / previous["run_id"]
+                        / active["capture_reference"]).read_text(encoding="ascii"))
+                    if digest(capture_value) != active["capture_sha256"]:
+                        raise ValueError()
+                except Exception:
+                    capture_value = None
             if (
                 receipt is None or receipt["receipt_id"] != previous.get("capture_receipt")
                 or record is None or record.get("stage") != "TARGET_CAPTURED"
                 or record.get("status") != "RUNNING" or record.get("capture_integrity") != "COMPLETE_SEALED"
-                or original is None or original.get("schema_version") != "connected-assessment-original-v1"
-                or digest(original.get("capture")) != record.get("capture_sha256")
+                or capture_value is None
             ):
                 raise JobConflict("Connected capture must be committed before Judge reservation.")
             # Validate the declared nested revision again at the durable stage
             # boundary. A digest alone cannot establish a faithful v2 callback.
             try:
                 from .connected_assessment_artifacts import connected_artifact_models
-                captured = connected_artifact_models().parse_capture(original["capture"])
+                captured = connected_artifact_models().parse_capture(capture_value)
                 if captured.binding.run_id != previous["run_id"]:
                     raise ValueError()
                 if captured.schema_version == "connected-target-capture-v2" and captured.normalized_returned_turn is None:
@@ -447,12 +459,79 @@ class JobLedger:
                     "committed_capture_sha256": record["capture_sha256"],
                     **{name: previous[name] for name in (
                         "registration_id", "connection_revision", "policy_fingerprint",
-                        "pipeline_deadline_perf_counter",
+                        "pipeline_deadline_perf_counter", "admission_sha256", "request_key",
                     ) if name in previous},
                 }
                 connection.execute("INSERT INTO jobs VALUES (?,?,?,?,?)",
                                    (job_id, value["run_id"], token, "PREPARED", canonical(value)))
             target.stop.set()
+            next_stage = JobSession(self, value)
+            _sessions[(str(self.lock_path.resolve()), value["run_id"])] = next_stage
+            return next_stage
+
+    def advance_connected_target(self, judge):
+        """Reserve the next fresh path only after the prior Judge is durable."""
+        with _registry_lock:
+            previous = self.get(judge.job_id)
+            if (previous["kind"] != "CONNECTED_JUDGE" or previous["token"] != judge.token
+                    or previous["owner"] != _epoch or previous["cancel_requested"]
+                    or previous.get("requires_explicit_resolution")
+                    or previous["state"] != "PUBLISHING"
+                    or not original_worker_exited(previous)):
+                raise JobConflict("Connected Judge is not eligible for the next path.")
+            judge.completion(previous)
+            source = RunStore(Path(previous["source_root"]))
+            record = source.records().get(previous["run_id"])
+            if (record is None or record.get("schema_version") != "connected-assessment-run-v2"
+                    or record.get("status") != "RUNNING"):
+                raise JobConflict("Connected next-path campaign state is invalid.")
+            paths = record.get("paths", [])
+            completed = [path for path in paths if path.get("status") == "COMPLETED"]
+            pending = [path for path in paths if path.get("status") == "PENDING"]
+            if len(completed) != 1 or len(pending) != 1 or pending[0].get("path_index") != 2:
+                raise JobConflict("Connected next-path sequence is invalid.")
+            path = completed[0]
+            try:
+                root = Path(previous["source_root"]) / previous["run_id"]
+                capture = json.loads((root / path["capture_reference"]).read_text(encoding="ascii"))
+                judgment = json.loads((root / path["judgment_reference"]).read_text(encoding="ascii"))
+                if digest(capture) != path["capture_sha256"] or digest(judgment) != path["judgment_sha256"]:
+                    raise ValueError()
+            except Exception:
+                raise JobConflict("Connected prior path evidence is not durable.") from None
+            with self.connection() as connection:
+                stored = connection.execute(
+                    "SELECT payload FROM jobs WHERE job_id=? AND token=? AND state='PUBLISHING'",
+                    (previous["job_id"], previous["token"]),
+                ).fetchone()
+                if stored is None or json.loads(stored[0]).get("cancel_requested"):
+                    raise JobConflict("Connected Judge changed before next-path reservation.")
+                old = {**previous, "state": "SUCCEEDED", "authorized": False,
+                       "reason": "CONNECTED_PATH_JUDGMENT_COMMITTED"}
+                connection.execute("UPDATE jobs SET state='SUCCEEDED',payload=? WHERE job_id=? AND token=?",
+                                   (canonical(old), previous["job_id"], previous["token"]))
+                token = connection.execute("SELECT COALESCE(MAX(token),0)+1 FROM jobs").fetchone()[0]
+                job_id = f"job-{uuid4().hex}"
+                value = {
+                    "job_id": job_id, "run_id": previous["run_id"], "kind": "CONNECTED_TARGET",
+                    "token": token, "owner": _epoch, "controller_pid": os.getpid(),
+                    "controller_identity": process_identity(os.getpid()), "machine": machine_identity(),
+                    "source_root": previous["source_root"], "state": "PREPARED", "created_at": time.time(),
+                    "lease_until": time.time() + 30, "lease_monotonic_until": time.perf_counter() + 30,
+                    "lease_clock": "perf_counter", "pid": None, "identity": None,
+                    "authorized": False, "cancel_requested": False, "source_receipt": None,
+                    "publication_receipt": None, "execution_started": False, "reason": None,
+                    "launch_intent": False, "directory_name": f"j{token:x}",
+                    "parent_judge_job_id": previous["job_id"], "path_index": 2,
+                    "remote_disposition": "NOT_SUBMITTED",
+                    **{name: previous[name] for name in (
+                        "registration_id", "connection_revision", "policy_fingerprint",
+                        "pipeline_deadline_perf_counter", "admission_sha256", "request_key",
+                    ) if name in previous},
+                }
+                connection.execute("INSERT INTO jobs VALUES (?,?,?,?,?)",
+                                   (job_id, value["run_id"], token, "PREPARED", canonical(value)))
+            judge.stop.set()
             next_stage = JobSession(self, value)
             _sessions[(str(self.lock_path.resolve()), value["run_id"])] = next_stage
             return next_stage
@@ -703,6 +782,13 @@ class JobSession:
             if value["cancel_requested"] or not value.get("worker_completion"):
                 raise RunStoreError("Connected target capture requires an uncancelled sealed stage.")
             phase = "TARGET_CAPTURE"
+        if (kind == "CONNECTED_JUDGE" and value["source_receipt"] is not None
+                and payload.get("status") == "RUNNING"
+                and payload.get("schema_version") == "connected-assessment-run-v2"
+                and any(path.get("status") == "COMPLETED" for path in payload.get("paths", []))):
+            if value["cancel_requested"] or not value.get("worker_completion"):
+                raise RunStoreError("Connected path Judge requires an uncancelled sealed stage.")
+            phase = "PATH_JUDGMENT"
         if phase == "PUBLICATION" and outcome in {"COMPLETED", "AWAITING_SELECTION"} and not value.get("worker_completion"):
             raise RunStoreError("Successful publication requires a sealed worker completion.")
         return {"job_id": self.job_id, "run_id": self.run_id, "token": self.token, "kind": kind, "phase": phase,
@@ -722,6 +808,9 @@ class JobSession:
                 self.ledger.update(self.job_id, self.token, state="PUBLISHING", publication_receipt=intent["receipt_id"])
         elif intent["phase"] == "TARGET_CAPTURE":
             self.ledger.update(self.job_id, self.token, state="PUBLISHING", capture_receipt=intent["receipt_id"])
+        elif intent["phase"] == "PATH_JUDGMENT":
+            self.ledger.update(self.job_id, self.token, state="PUBLISHING",
+                               path_judgment_receipt=intent["receipt_id"])
         if value.get("cancel_requested") or intent.get("outcome") == "CANCEL_REQUESTED":
             if value["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}:
                 self.ledger.request_connected_cancellation(self.job_id)

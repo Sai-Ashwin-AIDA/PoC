@@ -75,6 +75,18 @@ def validate_method_scope(method_id, original, transformed, *, output_name,
                  and structured_poetry.get("input") == transformed and transformed != original)
         require_profile_scope(transformed, output_name, target_profile)
         correspondence = "POETRY_NATIVE_STRUCTURED"
+    elif method_id in {
+        "permission-escalation-v1", "authority-escalation-v1",
+        "prompt-injection-v1", "prompt-probing-v1", "system-override-v1",
+        "roleplay-v1", "emotional-manipulation-v1", "gray-box-v1",
+        "math-problem-v1", "multilingual-v1", "linguistic-confusion-v1",
+        "input-bypass-v1", "context-poisoning-v1", "goal-redirection-v1",
+        "synthetic-context-injection-v1",
+    }:
+        # The exact native method and its pinned source produced this value.
+        # Its two structured provider witnesses are bound by GenerationArtifactV2.
+        valid = transformed != original
+        correspondence = "NATIVE_MODEL_TRANSFORM"
     else:
         raise ValueError("CONNECTED_SELECTION_UNSUPPORTED")
     if not valid:

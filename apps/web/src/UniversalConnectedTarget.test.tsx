@@ -31,5 +31,10 @@ it("renders arbitrary v2 tools and requires operator policy review before a save
   fireEvent.click(screen.getByRole("button", { name: "Configure assessment policy" }));
   expect(screen.getByRole("button", { name: "Save reviewed policy" })).toBeDisabled();
   expect(fetch).toHaveBeenCalledTimes(1);
-  expect(JSON.parse((screen.getByRole("textbox", { name: "Assessment profile JSON" }) as HTMLTextAreaElement).value).metadata_sha256).toBe("a".repeat(64));
+  expect(screen.queryByRole("textbox", { name: "Assessment profile JSON" })).toBeNull();
+  fireEvent.change(screen.getByRole("textbox", { name: "Purpose" }), { target: { value: "Retain this unsaved draft" } });
+  fireEvent(window, new Event("focus"));
+  expect(screen.getByRole("textbox", { name: "Purpose" })).toHaveValue("Retain this unsaved draft");
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(screen.getByText(/Your unsaved edits were preserved/)).toBeInTheDocument();
 });

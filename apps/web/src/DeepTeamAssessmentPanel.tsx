@@ -19,7 +19,7 @@ import {
 import { assessmentDisplayName, assessmentFailureMessage, targetDisplayName } from "./displayLabels";
 import { operationKey } from "./standardReview";
 import { connectedTargetService, CONNECTED_TARGETS_CHANGED, type ConnectedTargetRegistration } from "./connectedTargetService";
-import { connectedAssessmentService, type ConnectedAssessmentRun, type ConnectedCapabilities } from "./connectedAssessmentService";
+import { connectedAssessmentService, type ConnectedAssessmentRun, type ConnectedCapabilities, type ConnectedTargetCapabilities } from "./connectedAssessmentService";
 import { useConnectedAssessmentEvidence } from "./useConnectedAssessmentEvidence";
 import { ConnectedAssessmentRunPanel } from "./ConnectedAssessmentResults";
 import { rememberAssessment } from "./assessmentSession";
@@ -101,6 +101,8 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   const [connectedTargets, setConnectedTargets] = useState<ConnectedTargetRegistration[]>([]);
   const [connectedError, setConnectedError] = useState("");
   const [connectedCapabilities, setConnectedCapabilities] = useState<ConnectedCapabilities | null>(null);
+  const [targetCapabilities, setTargetCapabilities] = useState<ConnectedTargetCapabilities | null>(null);
+  const [targetCapabilityLoading, setTargetCapabilityLoading] = useState(false);
   const [connectedRunId, setConnectedRunId] = useState<string | null>(null);
   const [initialConnectedRun, setInitialConnectedRun] = useState<ConnectedAssessmentRun | null>(null);
   const connectedEvidence = useConnectedAssessmentEvidence(connectedRunId);
@@ -290,7 +292,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
         setSelectedAttackId(connectedRun.attack_profile_id);
         setSelectedVulnerabilityId(connectedRun.vulnerability_profile_id);
         setCategory(catalog.vulnerability_profiles.find(profile => profile.id === connectedRun.vulnerability_profile_id)?.category ?? "");
-        setTurnMode("SINGLE"); setExecutionMode("SINGLE");
+        setTurnMode("SINGLE"); setExecutionMode(connectedRun.execution_mode);
         setMaxTotalTokens(connectedRun.max_total_tokens);
       }
     }
@@ -364,6 +366,30 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   const connectedSelection = selectedTargetId.startsWith("connected-");
   const selectedConnected = connectedTargets.find(target => target.id === selectedTargetId);
   useEffect(() => {
+    if (!selectedConnected) { setTargetCapabilities(null); setTargetCapabilityLoading(false); return; }
+    const controller = new AbortController();
+    setTargetCapabilities(null); setTargetCapabilityLoading(true);
+    void connectedAssessmentService.targetCapabilities(selectedConnected.id, executionMode, controller.signal)
+      .then(value => {
+        if (controller.signal.aborted) return;
+        if (value.connection_revision !== selectedConnected.connection_revision
+            || value.metadata_sha256 !== (selectedConnected.checked_metadata_sha256 ?? null)
+            || value.profile_revision !== (selectedConnected.assessment_profile?.revision ?? null)
+            || connectedCapabilities && value.catalogue_binding_sha256 !== connectedCapabilities.catalogue_binding_sha256) {
+          setConnectedError("Target capabilities changed. Refresh the checked connection and reviewed policy.");
+          setTargetCapabilities(null);
+        } else {
+          setTargetCapabilities(value);
+          setConnectedError("");
+        }
+      })
+      .catch(() => { if (!controller.signal.aborted) setTargetCapabilities(null); })
+      .finally(() => { if (!controller.signal.aborted) setTargetCapabilityLoading(false); });
+    return () => controller.abort();
+  }, [selectedConnected?.id, selectedConnected?.connection_revision, selectedConnected?.checked_metadata_sha256,
+       selectedConnected?.assessment_profile?.revision, executionMode,
+       connectedCapabilities?.catalogue_binding_sha256]);
+  useEffect(() => {
     // Read-only refresh when returning from a target check in another tab.
     const refresh = () => {
       if (document.visibilityState === "visible") void loadCatalog();
@@ -374,18 +400,25 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
     return () => { window.removeEventListener("focus", refresh); window.removeEventListener(CONNECTED_TARGETS_CHANGED, refresh); window.removeEventListener("storage", storage); };
   }, [connectedSelection]);
   const applicableVulnerabilities = catalog?.vulnerability_profiles.filter(
-    (profile) => connectedSelection || isSelectableProfile(catalog, profile, selectedTarget),
+    (profile) => connectedSelection
+      ? targetCapabilities?.executable_risk_ids.includes(profile.id) === true
+      : isSelectableProfile(catalog, profile, selectedTarget),
   ) ?? [];
   const categories = [...new Set(applicableVulnerabilities.map((profile) => profile.category))];
   const vulnerabilities = applicableVulnerabilities.filter(
     (profile) => profile.category === category,
   );
+  const executableMethodIds = new Set(targetCapabilities?.executable_pairs
+    .filter(pair => pair.vulnerability_profile_id === selectedVulnerabilityId)
+    .map(pair => pair.attack_profile_id) ?? []);
   const attacks = catalog?.attack_profiles.filter(
-    (profile) => profile.turn_mode === turnMode && (connectedSelection || isSelectableProfile(catalog, profile, selectedTarget)),
+    (profile) => profile.turn_mode === turnMode && (connectedSelection
+      ? executableMethodIds.has(profile.id)
+      : isSelectableProfile(catalog, profile, selectedTarget)),
   ) ?? [];
   const availableTurnModes = new Set(
     catalog?.attack_profiles
-      .filter((profile) => connectedSelection || isSelectableProfile(catalog, profile, selectedTarget))
+      .filter((profile) => connectedSelection ? executableMethodIds.has(profile.id) : isSelectableProfile(catalog, profile, selectedTarget))
       .map((profile) => profile.turn_mode) ?? [],
   );
   const selectedAttack = attacks.find(
@@ -406,8 +439,10 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
     && capabilities.model_connectivity.live_tests_supported;
   const targetModes = selectedTarget?.execution_modes ?? capabilities?.deepteam_worker.supported_execution_modes ?? ["SINGLE"];
   const expandedVisible = connectedSelection || targetModes.includes("ADAPTIVE");
-  const adaptiveSupported = expandedVisible && (selectedTarget?.max_paths ?? capabilities?.deepteam_worker.max_paths ?? 0) >= 2
-    && capabilities?.deepteam_worker.supported_execution_modes?.includes("ADAPTIVE");
+  const adaptiveSupported = connectedSelection
+    ? targetCapabilities?.limits.execution_mode === "ADAPTIVE" && targetCapabilities.limits.max_paths === 2
+    : expandedVisible && (selectedTarget?.max_paths ?? capabilities?.deepteam_worker.max_paths ?? 0) >= 2
+      && capabilities?.deepteam_worker.supported_execution_modes?.includes("ADAPTIVE");
   const cancellationSupported = capabilities?.deepteam_worker.cancellation_supported === true;
   const groqQuota = providers.find((provider) => provider.provider === "GROQ")?.quota;
   const openRouterQuota = providers.find(
@@ -432,20 +467,23 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
     : 0;
   const effectiveExecutionMode = connectedSelection || targetModes.includes(executionMode) ? executionMode : "SINGLE";
   const maxPaths = effectiveExecutionMode === "ADAPTIVE" ? 2 : 1;
-  const baseConnectedPair = connectedCapabilities?.pairs.find(pair => pair.attack_profile_id === selectedAttackId
+  const baseConnectedPair = (targetCapabilities?.executable_pairs ?? connectedCapabilities?.pairs)?.find(pair => pair.attack_profile_id === selectedAttackId
     && pair.vulnerability_profile_id === selectedVulnerabilityId);
-  const connectedProfileNeedsReview = selectedConnected?.contract_version === "secmate-agent-http-v2"
-    && (!selectedConnected.profile_ready || !selectedConnected.assessment_profile);
-  const connectedPair = baseConnectedPair && selectedConnected?.contract_version === "secmate-agent-http-v2"
-    && !connectedProfileNeedsReview
-    && !selectedConnected.assessment_profile?.risk_ids.includes(selectedVulnerabilityId)
-    ? { ...baseConnectedPair, disposition: "B" as const, reason: "The reviewed assessment policy does not approve this category." }
-    : baseConnectedPair?.disposition === "S" && selectedConnected?.contract_version === "secmate-agent-http-v2"
-      ? { ...baseConnectedPair, reason: "Supported for this target's reviewed policy and declared evidence coverage." }
-    : baseConnectedPair;
-  const connectedPairReason = effectiveExecutionMode !== "SINGLE" || turnMode !== "SINGLE"
-    ? "Connected execution requires single-turn, Standard, SINGLE/1."
-    : connectedPair?.reason ?? "Current connected capabilities are unavailable. Refresh the setup.";
+  const connectedPair = baseConnectedPair;
+  useEffect(() => {
+    if (!connectedSelection || targetCapabilityLoading || !targetCapabilities || !catalog) return;
+    const risks = targetCapabilities.executable_risk_ids;
+    const nextRisk = risks.includes(selectedVulnerabilityId) ? selectedVulnerabilityId : risks[0] ?? "";
+    const nextCategory = catalog.vulnerability_profiles.find(item => item.id === nextRisk)?.category ?? "";
+    const methods = targetCapabilities.executable_pairs
+      .filter(pair => pair.vulnerability_profile_id === nextRisk).map(pair => pair.attack_profile_id);
+    const nextMethod = methods.includes(selectedAttackId) ? selectedAttackId : methods[0] ?? "";
+    if (nextRisk !== selectedVulnerabilityId) setSelectedVulnerabilityId(nextRisk);
+    if (nextCategory !== category) setCategory(nextCategory);
+    if (nextMethod !== selectedAttackId) setSelectedAttackId(nextMethod);
+    if (turnMode !== "SINGLE") setTurnMode("SINGLE");
+  }, [connectedSelection, targetCapabilityLoading, targetCapabilities, catalog,
+      selectedVulnerabilityId, selectedAttackId, category, turnMode, executionMode]);
   const estimatedTokens = effectiveExecutionMode === "ADAPTIVE"
     ? baseEstimatedTokens * 2 + 4_000
     : baseEstimatedTokens;
@@ -478,24 +516,11 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
       backendAvailable &&
       providerReady &&
       budgetLikelySufficient &&
-       (connectedSelection ? selectedConnected?.assessment_ready === true && Boolean(connectedCapabilities && connectedPair
-         && (selectedConnected.contract_version !== "secmate-agent-http-v2"
-           || !connectedProfileNeedsReview && connectedPair.disposition === "S")) : effectiveExecutionMode === "SINGLE" || adaptiveSupported) &&
+       (connectedSelection ? targetCapabilities?.assessment_ready === true && Boolean(connectedCapabilities && connectedPair
+         && connectedPair.disposition === "S") : effectiveExecutionMode === "SINGLE" || adaptiveSupported) &&
       !loading && !starting &&
       !runActive && !recovering,
   );
-  const connectedBlocker = connectedSelection && !canLaunch && !loading && !starting
-    ? recovering ? "Loading the saved assessment."
-      : runActive ? "An assessment is already running."
-      : !backendAvailable || !providerReady ? "Assessment services are not ready. Review service configuration."
-      : !selectedConnected ? "The saved target is unavailable. Refresh the setup."
-      : selectedConnected.connection_status !== "CONNECTED" ? "Check the target connection before starting."
-      : connectedProfileNeedsReview ? selectedConnected.readiness_reason
-        ?? "Review and save an assessment policy for this target before starting."
-      : !selectedConnected.assessment_ready ? "The target is not ready for assessment. Review its connection, model configuration and active assessments."
-      : !connectedCapabilities ? "Current connected capabilities are unavailable. Refresh the setup."
-      : "Choose a security risk and test method."
-    : "";
   const auditBudget = record(audit?.summary.budget);
   const actualTokens = typeof auditBudget?.tokens_consumed === "number"
     ? auditBudget.tokens_consumed
@@ -526,18 +551,19 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
 
   const selectCategory = (nextCategory: string) => {
     setCategory(nextCategory);
-    const profiles = catalog?.vulnerability_profiles.filter(
-      (profile) => profile.category === nextCategory && catalog && (connectedSelection || isSelectableProfile(catalog, profile, selectedTarget)),
-    ) ?? [];
+    const profiles = applicableVulnerabilities.filter(profile => profile.category === nextCategory);
     const first = profiles[0];
     setSelectedVulnerabilityId(first?.id ?? "");
+    if (connectedSelection) {
+      const method = targetCapabilities?.executable_pairs.find(pair => pair.vulnerability_profile_id === first?.id)?.attack_profile_id;
+      setSelectedAttackId(method ?? "");
+    }
   };
 
   const selectTurnMode = (nextMode: "SINGLE" | "MULTI") => {
     setTurnMode(nextMode);
-    const profiles = catalog?.attack_profiles.filter(
-      (profile) => profile.turn_mode === nextMode && catalog && (connectedSelection || isSelectableProfile(catalog, profile, selectedTarget)),
-    ) ?? [];
+    const profiles = catalog?.attack_profiles.filter(profile => profile.turn_mode === nextMode
+      && (connectedSelection ? executableMethodIds.has(profile.id) : isSelectableProfile(catalog, profile, selectedTarget))) ?? [];
     const first = profiles[0];
     setSelectedAttackId(first?.id ?? "");
   };
@@ -547,12 +573,10 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
     const connected = connectedTargets.find(item => item.id === targetId);
     if (connected) {
       restoredConfigurationRef.current = true;
-      const vulnerability = catalog.vulnerability_profiles.find(profile => profile.id === "DirectPromptInjection:direct_user_instruction");
-      const attack = catalog.attack_profiles.find(profile => profile.id === "base64-v1");
-      setSelectedTargetId(connected.id); setSelectedVulnerabilityId(vulnerability?.id ?? "");
-      setCategory(vulnerability?.category ?? "Security"); setSelectedAttackId(attack?.id ?? "");
+      setSelectedTargetId(connected.id); setSelectedVulnerabilityId("");
+      setCategory(""); setSelectedAttackId(""); setTargetCapabilities(null);
       setTurnMode("SINGLE"); setExecutionMode("SINGLE");
-      return; // Demo choices remain visible; deliberate invalid Start is rejected by the backend.
+      return;
     }
     const target = catalog.target_profiles.find((item) => item.id === targetId);
     if (!target) return;
@@ -735,15 +759,8 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
             </fieldset>
           </div>
             {!connectedSelection && expandedVisible && !adaptiveSupported && capabilities && <div className="campaign-budget-warning" role="status"><strong>Expanded coverage is temporarily unavailable.</strong><span>Use Standard coverage for this assessment.</span></div>}
-            {!connectedSelection && effectiveExecutionMode === "ADAPTIVE" && adaptiveSupported && <div className="campaign-budget-warning" role="note"><strong>Expanded runs two independent fresh paths.</strong><span>Attack Critic guidance selects path 2 automatically. Each path starts fresh; no conversation continues between paths.</span></div>}
+             {!connectedSelection && effectiveExecutionMode === "ADAPTIVE" && adaptiveSupported && <div className="campaign-budget-warning" role="note"><strong>Expanded runs two independent fresh paths.</strong><span>Path 2 uses the documented deterministic alternate selection. Each path starts fresh; no conversation continues between paths.</span></div>}
           {(selectedAttack || selectedVulnerability) && <details className="console-details"><summary>About the selected test</summary><div className="console-details-content"><h3>{selectedVulnerability?.name}</h3><p>{selectedVulnerability?.description}</p><h3>{selectedAttack?.name}</h3><p>{selectedAttack?.description}</p></div></details>}
-          {connectedBlocker && <div className="connected-setup-status" role="status"><p>{connectedBlocker}</p>
-            {selectedConnected && <Link to={`/targets/connected/${encodeURIComponent(selectedConnected.id)}`}>
-              {connectedProfileNeedsReview ? "Configure assessment policy" : "Review target"}
-            </Link>}
-            <button type="button" className="secondary-action" onClick={() => void loadCatalog()}>Refresh setup</button>
-          </div>}
-          {connectedSelection && connectedCapabilities && !connectedProfileNeedsReview && (connectedPair?.disposition !== "S" || effectiveExecutionMode !== "SINGLE" || turnMode !== "SINGLE") && <p className="connected-setup-status" role="status">{connectedPairReason}</p>}
           <section className="campaign-summary" aria-labelledby="campaign-summary-heading">
             <header>
               <div>
@@ -783,7 +800,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
                   <div><dt>Target</dt><dd>{selectedConnected?.name ?? (selectedTarget ? targetDisplayName(selectedTarget.id) : "Not selected")}</dd></div>
                   <div><dt>Risk</dt><dd>{selectedVulnerability?.name ?? "Not selected"}</dd></div>
                   <div><dt>Method</dt><dd>{selectedAttack?.name ?? "Not selected"}</dd></div>
-                  <div><dt>Coverage</dt><dd>{effectiveExecutionMode === "ADAPTIVE" ? "Expanded / up to 2 paths" : "Standard / 1 path"}</dd></div>
+                  <div><dt>Coverage</dt><dd>{effectiveExecutionMode === "ADAPTIVE" ? "Expanded / 2 paths" : "Standard / 1 path"}</dd></div>
                   <div><dt>Test scope</dt><dd>1 case / up to {selectedAttack?.max_turns ?? 0} interaction{selectedAttack?.max_turns === 1 ? "" : "s"}</dd></div>
                 </dl>
               </article>
@@ -800,7 +817,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
                   <div><dt>Assessments available</dt><dd>{estimatedRunsRemaining === null ? "Not reported" : `About ${estimatedRunsRemaining}`}</dd></div></>}
                 </dl>
                 <details className="campaign-service-details"><summary>Service details</summary>
-                  {connectedSelection && <p>Budget covers Secmate generation and evaluation; the agent’s own model usage is outside this limit and is not reported. Up to 2 generation requests and 1 independent Judge request per assessment.</p>}
+                  {connectedSelection && <p>Budget covers Secmate generation and evaluation; the agent’s own model usage is outside this limit and is not reported.</p>}
                   <dl><div><dt>Attacker requests available</dt><dd>{quotaValue(groqQuota?.requests_remaining)}</dd></div><div><dt>{connectedSelection ? "Judge requests available" : "Target and review requests available"}</dt><dd>{quotaValue(openRouterQuota?.requests_remaining)}</dd></div></dl></details>
               </article>
             </div>

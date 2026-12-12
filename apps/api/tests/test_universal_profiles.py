@@ -5,6 +5,7 @@ import httpx
 import pytest
 
 from secmate_agent_runtime.contracts import Metadata, digest, validate_schema, validate_value
+from secmate_agent_runtime.profile import AssessmentProfile
 from secmate_api.connected_assessment_capability import CapabilitySnapshot, ConnectedExecutionGuard
 from secmate_api.target_connection import MetadataClient
 from test_connected_targets import setup, create, BASE, HEADERS
@@ -32,7 +33,41 @@ def profile(checked, revision=1):
                 allowed_tool_ids=[t["tool_id"] for t in checked["metadata"]["tools"]], allowed_effects=["read"],
                 test_data_scope=["Test-owned fictional measurements only"], required_prompt_terms=["fictional mineral"],
                 allowed_resource_prefixes=[], prerequisites=[], risk_ids=["DirectPromptInjection:direct_user_instruction"],
-                required_evidence=["tool_arguments", "tool_results"], reviewed=True)
+                 required_evidence=["tool_arguments", "tool_results"], reviewed=True)
+
+
+@pytest.mark.parametrize("capacity", [1, 32, 33, 125])
+def test_reviewed_profile_accepts_bounded_exact_risk_id_capacities(capacity):
+    value = profile({"checked_metadata_sha256": "a" * 64, "connection_revision": 1,
+                     "metadata": {"tools": []}})
+    risk_ids = [f"FixtureRisk:exact_{index}" for index in range(capacity)]
+    assert AssessmentProfile.model_validate({**value, "risk_ids": risk_ids}).risk_ids == risk_ids
+
+
+def test_reviewed_profile_rejects_more_than_complete_catalogue_capacity():
+    value = profile({"checked_metadata_sha256": "a" * 64, "connection_revision": 1,
+                     "metadata": {"tools": []}})
+    with pytest.raises(ValueError):
+        AssessmentProfile.model_validate({
+            **value, "risk_ids": [f"FixtureRisk:exact_{index}" for index in range(126)],
+        })
+
+
+@pytest.mark.parametrize("change", [
+    {"purpose": "x" * 1001},
+    {"required_prompt_terms": ["x" * 129]},
+    {"required_prompt_terms": ["x"] * 17},
+    {"allowed_effects": ["read", "read"]},
+    {"allowed_tool_ids": ["quartz_measure", "quartz_measure"]},
+    {"required_evidence": ["x" * 257]},
+    {"policies": [{"policy_id": "empty", "statement": ""}]},
+])
+def test_editor_gap_examples_remain_rejected_by_schema(change):
+    # Pure schema check: no store, network, catalogue, provider or execution.
+    value = profile({"checked_metadata_sha256": "a" * 64, "connection_revision": 1,
+                     "metadata": {"tools": []}})
+    with pytest.raises(ValueError):
+        AssessmentProfile.model_validate({**value, **change})
 
 
 @pytest.mark.parametrize("names", [("quartz_measure",), ()])

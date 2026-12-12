@@ -1,4 +1,5 @@
 """Connected capture identities and real observations, never synthetic ToolAttempts."""
+import hashlib
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -22,6 +23,14 @@ class TargetBinding(StrictModel):
     submission_id: UUIDText
     request_sha256: Digest
     adapter_run_id: UUIDText | None
+    path_index: int | None = Field(default=None, ge=1, le=2)
+    path_id: str | None = Field(default=None, pattern=r"^connected-path-[0-9a-f-]{36}$")
+
+    @model_validator(mode="after")
+    def path_identity(self):
+        if (self.path_index is None) != (self.path_id is None):
+            raise ValueError("Path identity must be complete.")
+        return self
 
     @field_validator("run_id", "registration_id")
     @classmethod
@@ -125,7 +134,11 @@ class TargetCaptureV2(TargetCapture):
                         snapshot.result.require_metadata(self.metadata)
         elif profile is not None:
             raise ValueError("Universal profiles require the v2 protocol.")
-        if self.generation.output_name != "phase4-" + self.binding.run_id[21:].replace("-", "") + ".md":
+        output_suffix = (self.binding.run_id[21:].replace("-", "") if self.binding.path_index in (None, 1) else
+                         hashlib.sha256(
+                             f"{self.binding.run_id}:{self.binding.path_index}:{self.binding.path_id}".encode("ascii")
+                         ).hexdigest()[:32])
+        if self.generation.output_name != "phase4-" + output_suffix + ".md":
             raise ValueError("CONNECTED_CALLBACK_OUTPUT_BINDING_INVALID")
         turn = self.normalized_returned_turn
         if turn is not None:

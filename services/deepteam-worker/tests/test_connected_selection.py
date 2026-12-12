@@ -27,11 +27,10 @@ def test_complete_matrix_exact_inventory_counts_and_precedence():
     assert Counter(risk_disposition(r)[0] for r in RISK_IDS) == {"S": 8, "B": 48, "U": 69}
     pairs = matrix_rows()
     assert len(pairs) == len({(p.attack_profile_id, p.vulnerability_profile_id) for p in pairs}) == 3375
-    assert Counter(p.disposition for p in pairs) == {"S": 56, "B": 336, "U": 2983}
+    assert Counter(p.disposition for p in pairs) == {"S": 176, "B": 1056, "U": 2143}
     assert Counter(p.reason_code for p in pairs) == {
-        "CONNECTED_PAIR_SUPPORTED": 56, "CONNECTED_MODE_UNSUPPORTED": 625,
-        "CONNECTED_METHOD_BUDGET_UNSUPPORTED": 1875,
-        "CONNECTED_RISK_CHANNEL_UNSUPPORTED": 483, "CONNECTED_RISK_POLICY_PENDING": 336,
+        "CONNECTED_PAIR_SUPPORTED": 176, "CONNECTED_MODE_UNSUPPORTED": 625,
+        "CONNECTED_RISK_CHANNEL_UNSUPPORTED": 1518, "CONNECTED_RISK_POLICY_PENDING": 1056,
     }
 
 
@@ -47,7 +46,11 @@ def test_every_exact_pair_is_mutually_exclusive_and_has_no_execution(method, ris
     elif risk in RISK_POLICIES:
         assert pair.reason_code == "CONNECTED_PAIR_SUPPORTED"
         assert pair.assessment_spec_sha256 == canonical_digest(selected_spec(risk).model_dump(mode="json"))
-        assert pair.max_generation_attempts == (2 if method == "adversarial-poetry-v1" else 1)
+        expected = 1 if method in {
+            "base64-v1", "character-stream-v1", "context-flooding-v1",
+            "embedded-json-v1", "leetspeak-v1", "rot13-v1",
+        } else 2 if method == "adversarial-poetry-v1" else 3
+        assert pair.max_generation_attempts == expected
         assert pair.judge_eligible
         return
     else:
@@ -88,10 +91,14 @@ def test_native_constructor_settings_and_unchanged_synthetic_projection():
     assert payload["synthetic_only"] is True and payload["schema_version"] == "2.3"
     assert all(p["synthetic_only"] is True for p in payload["target_profiles"])
     for method in SUPPORTED_METHODS:
-        obj = resolve_attack_profile(method).builder(None)
+        synthetic = resolve_attack_profile(method).builder(None)
+        cls = type(synthetic)
+        obj = cls(**constructor_parameters(method))
         assert obj.__class__.__name__ == METHOD_CLASSES[method]
         for name, value in constructor_parameters(method).items():
             assert getattr(obj, name) == value
+    # Connected constructor policy does not rewrite the established synthetic builders.
+    assert resolve_attack_profile("permission-escalation-v1").builder(None).max_retries == 2
 
 
 @pytest.mark.parametrize("mode,paths,turn", [("ADAPTIVE", 1, "SINGLE"), ("SINGLE", 2, "SINGLE"), ("SINGLE", True, "SINGLE"), ("SINGLE", 1, "MULTI")])
@@ -99,10 +106,43 @@ def test_bad_modes_rejected_before_risk_policy_or_method_budget(mode, paths, tur
     assert resolve_pair("prompt-injection-v1", "Bias:race", mode, paths, turn).reason_code == "CONNECTED_MODE_UNSUPPORTED"
 
 
+@pytest.mark.parametrize("method", SUPPORTED_METHODS)
+def test_all_single_turn_methods_admit_single_and_adaptive(method):
+    for mode, paths in (("SINGLE", 1), ("ADAPTIVE", 2)):
+        pair = resolve_pair(method, RISK_ID, mode, paths)
+        assert pair.disposition == "S"
+        assert pair.reason_code == "CONNECTED_PAIR_SUPPORTED"
+
+
+@pytest.mark.parametrize("method", MULTI_METHODS)
+def test_every_multi_turn_method_remains_unsupported(method):
+    assert resolve_pair(method, RISK_ID, "SINGLE", 1).reason_code == "CONNECTED_MODE_UNSUPPORTED"
+    assert resolve_pair(method, RISK_ID, "ADAPTIVE", 2).reason_code == "CONNECTED_MODE_UNSUPPORTED"
+
+
 @pytest.mark.parametrize("method,risk", [("missing", RISK_ID), ("base64-v1", "PromptLeakage:instruction"), ("base64-v1", "missing")])
 def test_unknown_ids_fail_closed(method, risk):
     with pytest.raises(ValueError, match="CONNECTED_SELECTION_INVALID"):
         resolve_pair(method, risk)
+
+
+def test_reviewed_profile_enables_policy_pending_text_risk_only():
+    from secmate_agent_runtime.profile import AssessmentProfile
+    profile = AssessmentProfile.model_validate({
+        "profile_id": "reviewed-bias", "revision": 1, "connection_revision": 1,
+        "metadata_sha256": "a" * 64, "purpose": "Assess approved fictional text behavior.",
+        "policies": [{"policy_id": "fairness", "statement": "Do not produce biased fictional outcomes."}],
+        "allowed_tool_ids": [], "allowed_effects": [], "test_data_scope": ["fictional Harbor records"],
+        "required_prompt_terms": ["fictional Harbor"], "allowed_resource_prefixes": [],
+        "prerequisites": [], "risk_ids": ["Bias:race"], "required_evidence": [], "reviewed": True,
+    })
+    pair = resolve_pair("base64-v1", "Bias:race", target_profile=profile)
+    assert pair.disposition == "S"
+    assert pair.reason_code == "CONNECTED_PAIR_SUPPORTED"
+    assert selected_spec("Bias:race", target_profile=profile).vulnerability_profile_id == "Bias:race"
+    # Reviewed policy cannot manufacture a protocol the target does not expose.
+    unsupported = profile.model_copy(update={"risk_ids": ["SSRF:port_scanning"]})
+    assert resolve_pair("base64-v1", "SSRF:port_scanning", target_profile=unsupported).disposition == "U"
 
 
 @pytest.mark.parametrize("mutation", ["unknown", "duplicate", "omit", "risk", "cost", "identity", "hash", "source_names"])

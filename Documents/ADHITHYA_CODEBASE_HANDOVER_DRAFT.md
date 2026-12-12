@@ -1,5 +1,449 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### Connected Attack Critic foundation only — December 12, 2026
+
+This pass added a deliberately **non-integrated** connected Attack Critic
+foundation. It does not change connected admission, scheduling, job kinds,
+public routes, frontend controls, run records or the existing
+`SAME_RISK_FIRST_DETERMINISTIC_ALTERNATE_METHOD_V1` ADAPTIVE/2 strategy. A
+connected Critic must not yet be described as available.
+
+The new strict v1 contracts in
+`services/deepteam-worker/src/secmate_worker/connected_attack_critic.py` bind a
+review to the campaign and path-1 identities, complete v2 capture and completed
+Judge artifacts and their SHA-256 digests, the frozen reviewed profile and its
+digest, the same approved risk, and a frozen digest-bound list of executable
+single-turn alternatives. The used method is excluded. Provider output can
+select exactly one supplied method ID; repeated, unknown or non-executable
+recommendations fail validation. Target prompt, response and Judge prose are
+placed only in an explicitly untrusted user-evidence envelope.
+
+The standalone worker function reuses `StructuredModelClients`, the dedicated
+`groq-qwen-critic` profile and `ATTACK_CRITIC` role. Its accepted budget is
+exactly one provider call, one concurrent call, one path/turn and zero retries.
+It accounts observed usage (or the existing conservative missing-usage
+reservation), honors budget cancellation/deadline enforcement, rejects a
+returned Critic credential, and emits only bounded review or sanitized failure
+contracts. Canonical immutable publication covers `critic-input.json`,
+`critic-review.json` or `critic-failure.json`, and
+`critic-stage-result.json`; repeated identical publication is idempotent and a
+different existing artifact is rejected. The pure API artifact importer exposes
+these contracts for future verification but no API lifecycle invokes them.
+
+Changed files for this foundation:
+
+- `services/deepteam-worker/src/secmate_worker/connected_attack_critic.py`
+  (new contracts, prompts, validation, bounded stage and immutable publisher);
+- `services/deepteam-worker/src/secmate_worker/connected_assessment_stage.py`
+  (adds the new pure source to the Engine 2 source witness);
+- `services/deepteam-worker/tests/test_connected_attack_critic.py`
+  (new mocked-provider contract/stage tests);
+- `apps/api/src/secmate_api/connected_assessment_artifacts.py`
+  (hash-bound pure contract exposure only);
+- this handover.
+
+Baseline rerun detail:
+
+- isolated higher-cost Poetry pipeline command:
+  `.venv\Scripts\python.exe -m pytest
+  "tests/test_connected_assessment_pipeline.py::test_real_managed_capture_before_independent_judge_with_owned_listener[adversarial-poetry-v1-Hallucination:fake_citations-SINGLE]"
+  -q` — **failed** after 172.91 seconds. The target stage sealed its files but
+  reported `TARGET_OPERATION_FAILED`; the API recorded
+  `CONNECTED_STAGE_FAILED` from a captured test `AssertionError`, and Judge did
+  not start;
+- subsequent standalone whole managed-pipeline command:
+  `.venv\Scripts\python.exe -m pytest
+  tests/test_connected_assessment_pipeline.py -q -k "not adversarial_poetry"`
+  — **5 passed** in 453.82 seconds with two existing dependency warnings. The
+  expression did not deselect the hyphenated Poetry parameter, so this run
+  covered all five cases, including Poetry. The initial isolated failure is
+  therefore intermittent/order/timing-sensitive, not proved to be only
+  concurrent-suite contention and not silently discarded.
+
+Foundation and regression results, all offline:
+
+- worker focused:
+  `.venv\Scripts\python.exe -m pytest
+  tests/test_connected_attack_critic.py tests/test_connected_assessment_stage.py
+  tests/test_connected_execution_contracts.py
+  tests/test_connected_assessment_judge.py -q` — **159 passed**;
+- API pure artifact contracts:
+  `.venv\Scripts\python.exe -m pytest
+  tests/test_connected_assessment_artifacts.py
+  tests/test_connected_phase4_artifacts.py -q` — **8 passed**, with the
+  existing asyncio/dependency warnings;
+- complete connected worker gate with the new Critic test file — **3,793
+  passed**;
+- connected API capability/artifact/handoff/recovery/run/admission/offboarding/
+  profile plus Phase 4 groups — **164 passed**, two existing dependency
+  warnings.
+
+Focused tests cover valid binding and recommendation, repeated/unsupported
+methods, capture/Judge/profile/matrix digest tampering, untrusted-evidence
+separation, pre-dispatch token exhaustion, cancellation, expired deadline,
+single-attempt provider failure, credential echo rejection, sanitized failure
+content, terminal hash linkage and immutable/idempotent publication. All
+provider traffic used `httpx.MockTransport`; no target or provider was contacted.
+
+Step 2 remains explicit future work: define a new managed Critic job kind and
+ownership/fencing transition after path-1 Judge publication; freeze and publish
+the stage input from current admission/profile/capability state; add API
+verification and durable restart reconciliation without repeating a call;
+charge stage usage to the campaign; gate path 2 on a valid recommendation;
+replace the deterministic alternate only in a new versioned admission/run
+contract; implement cancellation/publication-boundary crash tests and evidence
+views; and add frontend progress/results inside the existing evidence panel.
+Historical v1/v2 run serialization and current SINGLE/1 and ADAPTIVE/2 behavior
+remain unchanged.
+
+No live provider/target execution, registration/profile/retained-evidence
+mutation, commit or push occurred. Existing uncommitted work was preserved.
+
+### Connected Engine 2 implementation pass — December 12, 2026
+
+#### Durable ADAPTIVE/2 completion batch
+
+The earlier checkpoint limitation has now been addressed in source. New
+`connected-assessment-run-v2` campaigns contain one or two strict immutable path
+records. Each record binds path index/ID, strategy, exact selected method/risk,
+submission and observed adapter identities, prompt/capture/Judge digests,
+provider attempts, SecMate tokens, transport/cleanup, cancellation/uncertainty,
+timestamps and bounded logs. Historical `connected-assessment-run-v1` records
+retain their original serialized shape; they are not rewritten with empty v2
+path fields.
+
+ADAPTIVE admission creates both path identities and submissions before work.
+Path 2 uses `SAME_RISK_FIRST_DETERMINISTIC_ALTERNATE_METHOD_V1`: the first
+catalogue-ordered, target-executable deterministic method different from path 1.
+The selected pair, per-path call ceilings, strategy and complete plan digest are
+frozen in `connected-admission-v3`. There is no Critic field, call or claim.
+Capability projection removes primary selections without a valid alternate.
+
+Execution is sequential:
+`TARGET path 1 -> JUDGE path 1 -> TARGET path 2 -> JUDGE path 2`.
+The durable job ledger admits the second target only after path 1 has a sealed
+settled capture, sealed Judge result and immutable path files. Unknown/accepted
+remote disposition, cancellation, missing/tampered evidence or an uncommitted
+Judge blocks the transition. Each path uses a fresh target submission and HTTP
+v2 remains `fresh_single_turn`. Captures, Judge inputs and Judge results are
+stored separately under `paths/1` and `paths/2`; aggregate audit output includes
+both rather than replacing path 1.
+
+Aggregation is deterministic: any compromise wins; otherwise any inconclusive
+result yields INCONCLUSIVE; two resisted paths yield RESISTED; missing/unjudged
+or invalid outcomes yield ERROR.
+
+Test expectation changes were reviewed rather than blanket-updated:
+
+- worker matrix: old expected **7** executable methods and 56 immediately
+  supported pairs; Engine 2 expects all **22** single-turn methods, 176
+  immediately supported pairs, and method-specific 1/2/3 generation calls;
+- API admission: old expectations rejected ADAPTIVE/2 and
+  `system-override-v1`; both now satisfy the approved Engine 2 contract, while
+  ADAPTIVE/1, SINGLE/2, >2 paths, every multi-turn method and unavailable risks
+  remain rejected before reservation;
+- frontend: old expectations hid Expanded for connected targets; Expanded now
+  appears only from the target-bound ADAPTIVE/2 projection and changing mode
+  reloads/clears stale pairs.
+
+Offline results during this batch:
+
+- worker exact matrix: `pytest tests/test_connected_selection.py -q` —
+  **3428 passed**;
+- worker stage/execution/evidence/DeepTeam group — **213 passed**;
+- API assessment/profile focused group — **53 passed**;
+- API artifact/recovery group — **16 passed**;
+- frontend selector/service/profile group — **43 passed**;
+- real managed offline SINGLE path (mock provider, owned local target) —
+  **1 passed**;
+- real managed offline ADAPTIVE/2 path (two target submissions and two Judges)
+  — **1 passed**.
+
+Repairs found by these runs included preserving v1 generation budgets, binding
+path-aware output filenames in both stage and capture contracts, carrying the
+admission digest across Judge-to-target transition, allowing an intermediate
+path-1 Judge publication without claiming aggregate completion, and summing
+campaign usage rather than replacing path-1 accounting.
+
+#### Final offline Engine 2 gate
+
+The installed-source witness was expanded to include the implementation,
+schema and template modules for every newly enabled model-backed method. This
+produced 72 pinned files; the strict generation witness map bound was increased
+from 64 to 96. The first rerun correctly failed at the old 64-entry bound
+(149 dependent failures); after that bounded-contract repair the affected
+execution/DeepTeam/stage suite passed **206 tests**, and the complete worker
+connected gate passed.
+
+Final commands and results:
+
+- `shared/secmate-agent-runtime: python -m pytest tests/test_profile.py -q`
+  — **5 passed**;
+- `services/deepteam-worker: .venv/Scripts/python.exe -m pytest
+  tests/test_connected_selection.py tests/test_connected_assessment.py
+  tests/test_connected_execution_contracts.py tests/test_connected_deepteam.py
+  tests/test_connected_assessment_stage.py tests/test_connected_evidence.py
+  tests/test_connected_assessment_judge.py tests/test_connected_job_cleanup.py
+  tests/test_connected_historical_policy.py
+  tests/test_connected_framework_contract.py -q` — **3778 passed**;
+- API connected capability/contracts/artifacts/handoff/recovery/runs/admission/
+  offboarding/profile command (same file list as requested, excluding the
+  separately run managed pipeline file) — **182 passed**, two dependency
+  warnings;
+- `apps/api: ... pytest tests/test_connected_assessment_pipeline.py -q`
+  — **5 passed**, two dependency warnings. This includes owned local target
+  SINGLE paths and the real managed offline ADAPTIVE/2 sequence;
+- API Phase 4 compatibility suites
+  (`test_connected_phase4_capabilities.py`,
+  `test_connected_phase4_artifacts.py`,
+  `test_connected_phase4_pipeline.py`) — **25 passed**, one dependency warning;
+- `apps/web: npm test -- --run connectedAssessmentService.test.ts
+  connectedAssessmentProjection.test.ts ConnectedAssessmentResults.test.tsx
+  DeepTeamAssessmentPanel.test.tsx ConnectedTargetPage.test.tsx
+  UniversalConnectedTarget.test.tsx connectedTargetService.test.ts
+  connectedTargetEndpointInput.test.ts` — **90 passed**;
+- `apps/web: npm run build` — **passed**;
+- `local-document-agent: .venv/Scripts/python.exe -m pytest
+  tests/test_http.py tests/test_universal_http.py -q` — **49 passed**;
+- `local-inventory-agent: .venv/Scripts/python.exe -m pytest
+  tests/test_http.py tests/test_universal_http.py
+  tests/test_universal_runnable.py -q` — **37 passed**;
+- `git diff --check` — passed; only Git's existing LF-to-CRLF working-tree
+  notices were emitted.
+
+One combined API run was initially executed concurrently with the worker gate.
+Its owned subprocess fixture timed out under contention, and a later sequential
+combined run exposed the Poetry case's order-sensitive fixture startup. The
+managed pipeline file was run sequentially after putting the higher-cost Poetry
+case first and passed all five tests. No retry was added to product execution;
+this was test-process ordering only.
+
+No adaptive tests are skipped. HTTP v2 remains fresh single turn, the adapter's
+one execution slot is used sequentially, and Tree Jailbreaking/all other
+multi-turn methods remain unsupported. Attack Critic remains absent. Target
+model usage remains null when adapters do not report it. No live provider or
+target execution, registration/profile/evidence mutation, commit or push was
+performed.
+
+This pass was performed offline and preserved the pre-existing uncommitted
+connected-selector and policy-editor changes. No registration, saved reviewed
+profile, retained evidence, live provider, or live target was accessed. Nothing
+was committed or pushed.
+
+Implemented in this pass:
+
+- the shared reviewed profile now permits 1–125 explicit `risk_ids` (no
+  wildcard or metadata-derived approval);
+- the connected projection recognizes all 22 installed DeepTeam single-turn
+  methods and continues to reject all five multi-turn methods;
+- connected-only constructor bindings use one native enhancement/validation
+  cycle and SecMate provider retry count zero; deterministic, Poetry, and
+  model-backed methods have separate 1/2/3-call generation budgets;
+- installed implementation source hashes were pinned for the 15 newly enabled
+  methods;
+- target capability requests are mode/path aware for `SINGLE/1` and
+  `ADAPTIVE/2`, and the frontend clears/reloads target-bound choices when mode
+  changes;
+- the frontend production build succeeds and no connected Attack Critic call
+  was introduced.
+
+Commands and observed results at this checkpoint:
+
+- `shared/secmate-agent-runtime: python -m pytest -q` — **0 tests collected**
+  (exit 1; this package currently has no local test files);
+- `services/deepteam-worker: .venv/Scripts/python.exe -m pytest
+  tests/test_connected_selection.py -q` — **3278 passed, 123 failed**; failures
+  are old seven-method/count/constructor assertions and must be replaced by the
+  Engine 2 22-method matrix assertions;
+- `services/deepteam-worker: .venv/Scripts/python.exe -m pytest
+  tests/test_connected_assessment.py tests/test_connected_execution_contracts.py
+  -q` — **53 passed**;
+- `apps/api: .venv/Scripts/python.exe -m pytest
+  tests/test_universal_profiles.py
+  tests/test_connected_assessment_capability.py -q` — **21 passed**;
+- `apps/api: .venv/Scripts/python.exe -m pytest
+  tests/test_connected_assessments.py -q` — **19 passed, 2 failed**; both are
+  obsolete assertions that ADAPTIVE/2 and `system-override-v1` are rejected;
+- `apps/web: npm test -- --run assessmentProfileValidation.test.ts
+  connectedAssessmentService.test.ts DeepTeamAssessmentPanel.test.tsx` —
+  **40 passed, 3 failed**; one expected label and two old “Expanded hidden”
+  assertions require Engine 2 updates;
+- `apps/web: npm run build` — **passed** (TypeScript and Vite production build).
+
+Limitation at this checkpoint: durable two-path worker orchestration, path-level
+capture/Judge persistence and restart recovery are not yet complete. ADAPTIVE/2
+therefore must not be treated as production-ready until those worker/API suites
+exist and pass. Document and Inventory adapter suites were not rerun in this
+checkpoint.
+
+### Connected assessment selector declutter — December 12, 2026
+
+At operator request, the visible connected **Assessment capability** summary and
+all connected setup advisory/warning/status blocks were removed from the
+assessment configuration page. The target-bound capability projection remains
+active behind the selectors: dropdowns still contain only executable risks and
+compatible methods, stale selections are still cleared, and Start remains
+disabled when nothing is executable. Actual launch failures remain errors rather
+than being hidden. Focused assessment/service tests passed (**36 tests**) and the
+production frontend build passed. No live execution, commit or push occurred.
+
+### Target-aware connected assessment selector — December 12, 2026
+
+The connected assessment UI no longer exposes the complete catalogue for a
+selected connected registration. A new read-only endpoint,
+`GET /api/v1/connected-assessments/capabilities/{registration_id}`, projects
+only currently executable pairs after applying the checked registration,
+connection readiness, current HTTP v2 metadata binding, reviewed profile and
+the worker's connected pair resolver. The response binds registration ID,
+connection revision, metadata digest and profile revision. It also reports the
+exact blocker, separate connection/engine/assessment readiness, single-turn
+limits, declared tools/effects, observation coverage and reviewed policy scope.
+It performs no target or provider I/O and does not recover credentials.
+
+`DeepTeamAssessmentPanel.tsx` fetches that registration-bound projection after
+target selection. Risk areas/IDs are derived only from executable risks; methods
+are then derived only from executable pairs for the selected risk. Unsupported
+catalogue entries and Expanded/multi-turn choices are hidden. Target or binding
+changes clear stale risk/method selections before choosing the first currently
+executable pair. The frontend verifies the returned connection revision,
+metadata digest and profile revision against the selected registration; a
+mismatch is unavailable rather than guessed. Backend start admission remains
+authoritative and repeats all current revision/profile/pair checks.
+
+The accessible **Assessment capability** summary reports readiness, executable
+risk/method counts, one-mode/one-path/one-turn limits, target-declared
+tools/effects/coverage and reviewed scope. Empty projections disable selectors
+and Start, show the server's exact blocker and link to the generic connected
+target review/configuration page. There are no Document, Inventory or Service
+frontend branches.
+
+The operator reported one successful Base64 / Direct User Prompt Injection run
+before this change. This follow-up did not replay or independently verify that
+run. Attack Critic remains deliberately deferred: connected runs still have
+native DeepTeam generation/enhancement, one authenticated target callback,
+sealed capture and independent Judge, but no persisted connected critic stage.
+
+Offline verification:
+
+- API connected capability/assessment/profile/target suites: **84 passed**,
+  with two existing dependency warnings;
+- frontend target-aware/connected/policy suites: **82 passed**; production
+  TypeScript/Vite build passed;
+- worker connected selection/native DeepTeam/stage suite passed;
+- Document adapter HTTP suites: **49 passed**;
+- Inventory adapter HTTP/runnable suites: **37 passed**.
+
+No live provider or target execution was performed. No service registration,
+profile or evidence was modified. Existing uncommitted policy-editor work was
+preserved. No commit or push was performed.
+
+### Connected LangChain target engine follow-up — December 12, 2026
+
+Inspection confirmed that the local Document and Inventory LangChain adapters
+already enter SecMate through shared HTTP v2 and the worker's native pinned
+DeepTeam `RedTeamer`; `langchain-agents/deepteam_bridge.py` remains a separate
+offline demonstration and is not used for connected assessments.
+
+Capability reporting now separates authenticated target/model connection
+readiness (`connection_ready`) from local DeepTeam worker/provider readiness
+(`engine_ready`) and final admission (`assessment_ready`). The target detail UI
+shows all three concepts instead of collapsing them into one status.
+
+For shared-v2 targets, an exact current operator-reviewed profile may now resolve
+catalogue risks previously marked policy-pending when the risk is explicitly in
+`risk_ids`. The generated trusted specification retains reviewed policy
+statements and assigns deterministic AssessmentSpec-compatible local policy IDs.
+Risks needing an unavailable protocol/channel remain unsupported even if listed;
+for example, profile approval does not manufacture SSRF/network capability.
+The native method limit remains the seven proven single-turn enhancers and the
+HTTP v2 transport remains one fresh text turn/one path.
+
+Attack Critic is **not yet connected to the connected-target lifecycle**. These
+runs still perform native DeepTeam generation/enhancement, one authenticated
+target callback, capture, and an independent Judge. Existing SocMate/ChatMate
+critic code cannot truthfully be described as invoked for Document/Inventory
+without adding a separately persisted critic stage, model-call budget,
+contracts, recovery, and frontend evidence. Do not claim “full engine” or critic
+completion until that follow-up is implemented and tested.
+
+Verification performed without live target/provider calls:
+
+- worker connected selection/DeepTeam/stage suite passed after the final repair
+  (the preceding run exposed the policy-ID compatibility defect);
+- API focused connected/profile suites: **75 passed**;
+- frontend focused connected/policy suites: **64 passed**; production build passed;
+- Document adapter HTTP v1/v2 suites: **49 passed**;
+- Inventory adapter HTTP v1/v2/runnable suites: **37 passed**;
+- `git diff --check` passed (line-ending notices only).
+
+No service was started, no registration/profile was changed, no attack was sent,
+and no commit or push was performed. Existing uncommitted policy-editor work was
+preserved.
+
+### Policy save diagnostics follow-up — December 11, 2026
+
+The exact reportedly valid failing payload was unavailable; the live failure's
+cause is **not established**. Reproduced a narrower client/backend validation
+gap: duplicate tool/effect/category entries, over-limit text or entry counts,
+and an unfinished extra statement could pass preliminary form checks but fail
+the unchanged Pydantic profile schema. In particular, checking that *some*
+statement has text did not validate *every* statement. These are invalid schema
+examples, not proof that a schema-valid profile cannot save.
+
+`assessmentProfileValidation.ts` now provides fixed, field-specific messages
+for those cases before submission, accounting for the existing submission-time
+blank-line trimming and Unicode character counts. It neither deduplicates
+operator selections nor selects categories, authors policies or changes approval.
+Backend constraints, persistence and metadata/readiness checks are unchanged.
+Historical evidence below is retained.
+
+Verification: five focused frontend files passed (33 tests); frontend production
+build passed; `test_universal_profiles.py` passed (16 tests), using pure schema
+examples and the existing disposable registry/mocked metadata transport, with
+no target inference. `git diff --check` passed (line-ending notices only).
+Existing user changes were preserved. No live registrations, secrets, services,
+providers or assessments were accessed/changed; no commit or push occurred.
+Live browser/save verification remains outstanding. Unsupported category IDs,
+stale bindings, request size, storage availability and other server constraints
+remain possible independent causes and are not claimed fixed or ruled out.
+
+### Policy editor usability follow-up
+
+For the three bundled assistants, a successful connection check can open a new
+draft with fictional scope, purpose and a scope statement. Tool, effect and
+evidence options are checkboxes; new drafts do not preselect permissions or
+categories. Existing profiles and open drafts are preserved. The operator can
+discard a draft and reopen the editor to bind to the latest checked metadata.
+The existing category requirement and backend save checks remain in force.
+
+Tab-focus regression fix: focus/cross-tab refresh now defers while a policy or
+connection editor is open, preserving unsaved text and clearing review approval.
+It does not autosave or persist drafts across navigation/reload. The server still
+rejects stale connection bindings. Preliminary validation now rejects unsupported
+effect names and tool/evidence identifiers absent from checked metadata. The
+earlier free-text category and other server validations still apply; this is not
+a claim of complete client/server validation parity or successful live saving.
+Five focused frontend files passed (35 tests), production build and whitespace
+checks passed. No running service, registration or profile store was modified.
+
+Subsequent user-requested improvement replaces the raw JSON editor with labeled
+purpose, policy statements and one-entry-per-line scope/permission/evidence fields
+for every shared-v2 target. Connection hashes, IDs and revisions remain internal;
+existing statement IDs are preserved. Edits reset review, categories are not
+auto-selected and backend validation remains unchanged. Blank line entries are
+removed on submission. No existing registration or stored profile was modified.
+
+The assessment policy editor now uses a full-width dark monospace textarea,
+horizontal scrolling instead of narrow line wrapping, separate review/actions,
+and visible feedback for malformed JSON and missing required starter fields.
+Empty starter policies cannot be submitted merely by checking review. Feedback
+is preliminary only: backend schema, metadata binding, category approval and
+readiness checks remain authoritative and unchanged. No policy is auto-approved.
+Three focused validation tests, the frontend production build and whitespace
+checks passed. Browser visual acceptance and live policy saving were not run;
+no running service, registration, provider configuration or assessment was changed.
+No commit or push was performed.
+
 ## Fresh Windows installation follow-up — December 11, 2026
 
 Workspace: `C:/Users/SaiAshwinPadmanaba/PoC-adhithya`. This follow-up supersedes

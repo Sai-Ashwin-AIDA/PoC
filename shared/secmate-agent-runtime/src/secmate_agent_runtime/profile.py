@@ -24,7 +24,9 @@ class AssessmentProfile(StrictModel):
     prerequisites: list[Text] = Field(max_length=16)
     # Operator-reviewed categories. Native supported-method requirements are
     # intersected in SecMate; a profile cannot enable an unimplemented channel.
-    risk_ids: list[Annotated[str, Field(min_length=1, max_length=128)]] = Field(min_length=1, max_length=32)
+    # Exact catalogue identifiers only.  The larger bound is deliberately the
+    # current complete catalogue cardinality; it is not a wildcard mechanism.
+    risk_ids: list[Annotated[str, Field(min_length=1, max_length=128)]] = Field(min_length=1, max_length=125)
     required_evidence: list[Annotated[str, Field(min_length=1, max_length=256)]] = Field(max_length=32)
     reviewed: bool
 

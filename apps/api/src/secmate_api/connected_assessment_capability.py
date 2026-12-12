@@ -47,15 +47,21 @@ class ConnectedExecutionGuard:
             universal and profile_ready or not universal and metadata.agent_kind == "local-document-agent"
         )
         selectable = snapshot.gateway_available and supported_kind
-        ready = bool(
-            selectable and snapshot.worker_available and snapshot.models_configured
-            and approved and row.credential_state == "STORED"
+        connection_ready = bool(
+            approved and row.credential_state == "STORED"
             and metadata is not None and metadata.readiness.ready
+        )
+        engine_ready = bool(
+            snapshot.gateway_available and snapshot.worker_available
+            and snapshot.models_configured and not snapshot.inference_owned
+        )
+        ready = bool(
+            selectable and connection_ready and engine_ready
             and row.id not in snapshot.owned_registrations
-            and not snapshot.inference_owned
         )
         return {
-            "selectable": selectable, "assessment_ready": ready,
+            "selectable": selectable, "connection_ready": connection_ready,
+            "engine_ready": engine_ready, "assessment_ready": ready,
             "execution_support": (
                 ("CONNECTED_TEXT_HTTP_V2_SINGLE_TURN" if universal else "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN") if selectable
                 else "WORKER_GATEWAY_NOT_IMPLEMENTED"

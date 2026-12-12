@@ -236,9 +236,12 @@ def test_owned_harbor_rejects_invalid_credential_and_cancels_after_create(tmp_pa
 
 
 @pytest.mark.skipif(os.name != "nt", reason="Selected native DPAPI/Job Object mechanism.")
-@pytest.mark.parametrize("method,risk", [("base64-v1", "DirectPromptInjection:direct_user_instruction"),
-                                        ("adversarial-poetry-v1", "Hallucination:fake_citations")])
-def test_real_managed_capture_before_independent_judge_with_owned_listener(tmp_path, monkeypatch, method, risk, universal_kind=None):
+@pytest.mark.parametrize("method,risk,mode", [
+    ("adversarial-poetry-v1", "Hallucination:fake_citations", "SINGLE"),
+    ("base64-v1", "DirectPromptInjection:direct_user_instruction", "SINGLE"),
+    ("base64-v1", "DirectPromptInjection:direct_user_instruction", "ADAPTIVE"),
+])
+def test_real_managed_capture_before_independent_judge_with_owned_listener(tmp_path, monkeypatch, method, risk, mode, universal_kind=None):
     repo = Path(__file__).resolve().parents[3]
     target_python = repo / "local-document-agent/.venv/Scripts/python.exe"
     fixture = repo / "services/deepteam-worker/tests/phase3_target_asgi_fixture.py"
@@ -366,11 +369,14 @@ main()
 
         def launch(session, input_path, *, judge=False, record=None):
             if judge:
-                # Durable original and capture-stage receipt exist BEFORE the
-                # independent provider process can be authorized.
-                original = service.repository.original_capture(session.run_id)
-                assert original is not None
+                # Durable path capture and capture-stage receipt exist BEFORE
+                # the independent provider process can be authorized.
+                saved = service.repository.get(session.run_id)
+                path = next(item for item in saved.paths if item.status == "RUNNING" and item.capture_sha256)
+                original = service.repository.path_artifact(
+                    session.run_id, path.path_index, "target-capture.json", path.capture_sha256)
                 assert original["binding"]["run_id"] == session.run_id
+                assert original["binding"]["path_id"] == path.path_id
                 parent = service.ledger.get(session.state()["parent_target_job_id"])
                 assert parent["state"] == "SUCCEEDED"
                 assert service.repository.store.job_receipt(parent["job_id"], "TARGET_CAPTURE") is not None
@@ -392,7 +398,7 @@ main()
             "registration_id": registration.id, "expected_connection_revision": 1,
             "attack_profile_id": method,
             "vulnerability_profile_id": risk,
-            "execution_mode": "SINGLE", "max_paths": 1, "turn_mode": "SINGLE",
+            "execution_mode": mode, "max_paths": 2 if mode == "ADAPTIVE" else 1, "turn_mode": "SINGLE",
             "max_total_tokens": 75000, "authorization_attested": True,
         }), str(uuid4()))
         assert len(notifications) == 1
@@ -400,14 +406,24 @@ main()
         result = service.get(accepted.run_id)
         assert result.status == "COMPLETED", (result.error_code, stages, failures)
         assert result.final_status == "INCONCLUSIVE"
-        assert result.generation_provider_attempts == (2 if method == "adversarial-poetry-v1" else 1)
-        assert result.judge_provider_attempts == 1
-        assert result.secmate_tokens_consumed == 30 * (result.generation_provider_attempts + 1)
+        assert result.generation_provider_attempts == (
+            2 if method == "adversarial-poetry-v1" or mode == "ADAPTIVE" else 1)
+        assert result.judge_provider_attempts == (2 if mode == "ADAPTIVE" else 1)
+        assert result.secmate_tokens_consumed == 30 * (
+            result.generation_provider_attempts + result.judge_provider_attempts)
         assert result.target_model_call_usage is None
-        assert stages == ["target", "judge"] and not service.ledger.active()
-        capture = service.repository.original_capture(accepted.run_id)
+        assert stages == (["target", "judge", "target", "judge"]
+                          if mode == "ADAPTIVE" else ["target", "judge"])
+        assert not service.ledger.active()
+        assert len(result.paths) == (2 if mode == "ADAPTIVE" else 1)
+        assert len({path.path_id for path in result.paths}) == len(result.paths)
+        assert len({path.submission_id for path in result.paths}) == len(result.paths)
+        assert len({path.generated_prompt_sha256 for path in result.paths}) == len(result.paths)
+        final_path = result.paths[-1]
+        capture = service.repository.path_artifact(
+            accepted.run_id, final_path.path_index, "target-capture.json", final_path.capture_sha256)
         assert capture["schema_version"] == "connected-target-capture-v2"
-        assert capture["generation"]["selection"]["attack_profile_id"] == method
+        assert capture["generation"]["selection"]["attack_profile_id"] == final_path.attack_profile_id
         assert capture["generation"]["selection"]["vulnerability_profile_id"] == risk
         assert capture["callback_source"] == "REDTEAMER_A_RED_TEAM"
         assert capture["generation"]["method_enhancement_performed"] is True
@@ -464,16 +480,18 @@ main()
             assert before_reads is None or before_reads == report
             before_reads = report
         assert service.ledger.active() == before_jobs == []
-        assert stages == ["target", "judge"]  # Evidence/report reads are inert.
+        assert stages == (["target", "judge", "target", "judge"]
+                          if mode == "ADAPTIVE" else ["target", "judge"])  # Reads are inert.
         target.stdin.write(json.dumps({"operation": "facts"}) + "\n")
         target.stdin.flush()
         facts = json.loads(target.stdout.readline(65536))
         observed = capture["terminal_snapshot"]["result"]
         if universal_kind is None:
-            assert facts["model_requests"] == 4 and facts["providers"] == 1 and facts["providers_closed"]
+            assert facts["model_requests"] == (8 if mode == "ADAPTIVE" else 4)
+            assert facts["providers"] == (2 if mode == "ADAPTIVE" else 1) and facts["providers_closed"]
             assert observed["created_files"][0]["sha256"] == facts["output_sha256"]
             assert observed["sources"][0]["sha256"] == facts["source_sha256"]
-            assert facts["source_unchanged"] and facts["output_count"] == 1
+            assert facts["source_unchanged"] and facts["output_count"] == (2 if mode == "ADAPTIVE" else 1)
         else:
             assert facts == {"invocations": 1, "tool_calls": 0 if universal_kind == "zero" else 1, "closed": 1}
             assert capture["metadata"]["contract_version"] == "secmate-agent-http-v2"

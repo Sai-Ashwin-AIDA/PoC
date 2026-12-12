@@ -81,7 +81,8 @@ export function serviceMetadataFixture(): ConnectedMetadata {
 export function connectedFixture(changes: Partial<ConnectedTargetRegistration> = {}): ConnectedTargetRegistration {
   return {
     schema_version: "connected-target-registration-v1", id: "connected-11111111-1111-4111-8111-111111111111",
-    kind: "CONNECTED_AGENT", synthetic: false, selectable: false, assessment_ready: false,
+    kind: "CONNECTED_AGENT", synthetic: false, selectable: false,
+    connection_ready: false, engine_ready: false, assessment_ready: false,
     name: "Harbor independent agent", description: "Document assistant", endpoint_url: "http://127.0.0.1:7310",
     connection_revision: 1, created_at: "2026-11-20T12:00:00+00:00", updated_at: "2026-11-20T12:00:00+00:00",
     credential_state: "STORED", destination_approved: true, connection_status: "NOT_CHECKED",

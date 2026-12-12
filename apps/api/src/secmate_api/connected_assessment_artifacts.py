@@ -17,7 +17,7 @@ PURE_SOURCES = (
     "connected_evidence.py", "document_agent_contracts.py", "document_agent_profile.py",
     "document_agent_security.py", "evidence_inventory.py",
     "connected_selection.py",
-    "connected_execution_contracts.py",
+    "connected_execution_contracts.py", "connected_attack_critic.py",
 )
 _mutex = threading.RLock()
 _loaded = None
@@ -72,6 +72,7 @@ class ConnectedArtifactModels:
     parse_judge_input: object
     parse_judge_stage_input: object
     parse_judge_stage_result: object
+    critic: object
 
 
 def _forbidden(name):
@@ -113,6 +114,7 @@ def connected_artifact_models(expected_hashes=None):
                 wire = importlib.import_module("secmate_worker.document_agent_contracts")
                 selection = importlib.import_module("secmate_worker.connected_selection")
                 execution = importlib.import_module("secmate_worker.connected_execution_contracts")
+                critic = importlib.import_module("secmate_worker.connected_attack_critic")
             finally:
                 sys.path.remove(str(root.parent))
             if any(_forbidden(name) for name in set(sys.modules) - before):
@@ -137,6 +139,7 @@ def connected_artifact_models(expected_hashes=None):
                 judge.ConnectedJudgeInputV2, evidence.TargetCaptureV2,
                 evidence.parse_capture, stage.parse_target_input, stage.parse_target_result,
                 judge.parse_judge_input, stage.parse_judge_stage_input, stage.parse_judge_stage_result,
+                critic,
             )
             return _loaded
         except Exception:

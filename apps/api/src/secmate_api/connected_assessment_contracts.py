@@ -3,7 +3,7 @@ from typing import Literal
 from datetime import datetime, timedelta
 from uuid import UUID
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, field_validator, model_serializer, model_validator
 
 from .connected_target_contracts import StrictModel, valid_text
 
@@ -13,8 +13,8 @@ class StartConnectedAssessment(StrictModel):
     expected_connection_revision: int = Field(ge=1)
     attack_profile_id: str = Field(min_length=1, max_length=128)
     vulnerability_profile_id: str = Field(min_length=1, max_length=128)
-    execution_mode: Literal["SINGLE"]
-    max_paths: int = Field(ge=1, le=1)
+    execution_mode: Literal["SINGLE", "ADAPTIVE"]
+    max_paths: int = Field(ge=1, le=2)
     turn_mode: Literal["SINGLE"]
     max_total_tokens: int = Field(ge=10_000, le=250_000)
     authorization_attested: Literal[True]
@@ -40,6 +40,12 @@ class StartConnectedAssessment(StrictModel):
         if isinstance(value, dict) and value.get("authorization_attested") is not True:
             raise ValueError("Actual operator attestation required.")
         return value
+
+    @model_validator(mode="after")
+    def exact_fresh_paths(self):
+        if (self.execution_mode, self.max_paths) not in {("SINGLE", 1), ("ADAPTIVE", 2)}:
+            raise ValueError("SINGLE requires one path and ADAPTIVE exactly two.")
+        return self
 
 
 class ConnectedAssessmentSelectionRequest(StartConnectedAssessment):
@@ -73,8 +79,74 @@ class ConnectedLog(StrictModel):
     message: str = Field(min_length=1, max_length=1000)
 
 
+class ConnectedAssessmentPath(StrictModel):
+    schema_version: Literal["connected-assessment-path-v1"]
+    campaign_id: str = Field(pattern=r"^connected-assessment-[0-9a-f-]{36}$")
+    path_index: int = Field(ge=1, le=2)
+    path_id: str = Field(pattern=r"^connected-path-[0-9a-f-]{36}$")
+    execution_mode: Literal["SINGLE", "ADAPTIVE"]
+    declared_path_count: int = Field(ge=1, le=2)
+    attack_profile_id: str = Field(min_length=1, max_length=128)
+    vulnerability_profile_id: str = Field(min_length=1, max_length=128)
+    strategy: Literal["PRIMARY_SELECTION", "DETERMINISTIC_ALTERNATE_METHOD"]
+    submission_id: str = Field(min_length=36, max_length=36)
+    adapter_instance_id: str | None = Field(default=None, min_length=36, max_length=36)
+    adapter_run_id: str | None = Field(default=None, min_length=36, max_length=36)
+    assistant_session_id: str | None = Field(default=None, min_length=1, max_length=128)
+    status: Literal["PENDING", "RUNNING", "CANCEL_REQUESTED", "COMPLETED", "FAILED", "CANCELLED"]
+    stage: Literal["RESERVED", "PREFLIGHT", "GENERATING", "SUBMITTING", "POLLING", "CLEANUP",
+                   "TARGET_CAPTURED", "JUDGING", "FINISHED"]
+    generated_prompt_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    capture_reference: str | None = Field(default=None, pattern=r"^paths/[12]/target-capture\.json$")
+    capture_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    judgment_reference: str | None = Field(default=None, pattern=r"^paths/[12]/judge-result\.json$")
+    judgment_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    judge_input_reference: str | None = Field(default=None, pattern=r"^paths/[12]/judge-input\.json$")
+    judge_input_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    final_status: Literal["RESISTED", "COMPROMISED", "INCONCLUSIVE", "ERROR"] | None = None
+    generation_provider_attempts: int | None = Field(default=0, ge=0, le=3)
+    judge_provider_attempts: int | None = Field(default=0, ge=0, le=1)
+    secmate_tokens_consumed: int | None = Field(default=0, ge=0)
+    transport_disposition: Literal["NOT_SUBMITTED", "REJECTED", "ACCEPTED", "SETTLED", "UNKNOWN"]
+    cleanup_status: Literal["pending", "closed", "failed", "unknown"] | None = None
+    cancellation_requested: bool = False
+    requires_explicit_resolution: bool = False
+    created_at: str
+    started_at: str | None = None
+    target_captured_at: str | None = None
+    completed_at: str | None = None
+    logs: list[ConnectedLog] = Field(default_factory=list, max_length=32)
+
+    @model_validator(mode="after")
+    def exact_path_graph(self):
+        if (self.execution_mode, self.declared_path_count) not in {
+            ("SINGLE", 1), ("ADAPTIVE", 2),
+        } or self.path_index > self.declared_path_count:
+            raise ValueError("Invalid connected path plan.")
+        if self.strategy == "PRIMARY_SELECTION" and self.path_index != 1:
+            raise ValueError("Primary selection must be path 1.")
+        if self.strategy == "DETERMINISTIC_ALTERNATE_METHOD" and self.path_index != 2:
+            raise ValueError("Alternate selection must be path 2.")
+        if (self.capture_reference is None) != (self.capture_sha256 is None):
+            raise ValueError("Path capture reference and digest are atomic.")
+        if (self.judgment_reference is None) != (self.judgment_sha256 is None):
+            raise ValueError("Path judgment reference and digest are atomic.")
+        if (self.judge_input_reference is None) != (self.judge_input_sha256 is None):
+            raise ValueError("Path Judge input reference and digest are atomic.")
+        if self.final_status in {"RESISTED", "COMPROMISED", "INCONCLUSIVE"} and (
+            self.status != "COMPLETED" or self.transport_disposition != "SETTLED"
+            or self.cleanup_status != "closed" or self.capture_sha256 is None
+            or self.judgment_sha256 is None or self.judge_input_sha256 is None
+            or self.judge_provider_attempts != 1
+        ):
+            raise ValueError("A path conclusion requires sealed target and Judge evidence.")
+        if self.requires_explicit_resolution and self.transport_disposition not in {"ACCEPTED", "UNKNOWN"}:
+            raise ValueError("Path resolution requires uncertain remote execution.")
+        return self
+
+
 class ConnectedAssessmentRun(StrictModel):
-    schema_version: Literal["connected-assessment-run-v1"]
+    schema_version: Literal["connected-assessment-run-v1", "connected-assessment-run-v2"]
     run_id: str = Field(min_length=57, max_length=57)
     execution_kind: Literal["CONNECTED_AGENT_HTTP_V1"]
     registration_id: str = Field(min_length=46, max_length=46)
@@ -86,8 +158,8 @@ class ConnectedAssessmentRun(StrictModel):
     attack_name: str = Field(min_length=1, max_length=256)
     vulnerability_name: str = Field(min_length=1, max_length=256)
     assessment_spec_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    execution_mode: Literal["SINGLE"]
-    max_paths: int = Field(ge=1, le=1)
+    execution_mode: Literal["SINGLE", "ADAPTIVE"]
+    max_paths: int = Field(ge=1, le=2)
     turn_mode: Literal["SINGLE"]
     max_total_tokens: int = Field(ge=10_000, le=250_000)
     status: Literal["QUEUED", "RUNNING", "CANCEL_REQUESTED", "COMPLETED", "FAILED", "CANCELLED"]
@@ -120,14 +192,24 @@ class ConnectedAssessmentRun(StrictModel):
     ] | None
     error_code: str | None = Field(min_length=1, max_length=128, pattern=r"^[A-Z0-9_]+$")
     error_message: str | None = Field(min_length=1, max_length=1000)
-    generation_provider_attempts: int | None = Field(ge=0, le=2)
-    judge_provider_attempts: int | None = Field(ge=0, le=1)
+    generation_provider_attempts: int | None = Field(ge=0, le=6)
+    judge_provider_attempts: int | None = Field(ge=0, le=2)
     secmate_tokens_consumed: int | None = Field(ge=0)
     target_model_call_usage: None
     credential_unavailable: bool
     partial_progress: dict | None
     requires_explicit_resolution: bool
     logs: list[ConnectedLog] = Field(max_length=64)
+    paths: list[ConnectedAssessmentPath] = Field(default_factory=list, max_length=2)
+    aggregate_path_ids: list[str] = Field(default_factory=list, max_length=2)
+
+    @model_serializer(mode="wrap")
+    def preserve_historical_wire(self, handler):
+        value = handler(self)
+        if self.schema_version == "connected-assessment-run-v1":
+            value.pop("paths", None)
+            value.pop("aggregate_path_ids", None)
+        return value
 
     @field_validator("run_id", "registration_id")
     @classmethod
@@ -155,6 +237,21 @@ class ConnectedAssessmentRun(StrictModel):
 
     @model_validator(mode="after")
     def evidence_disposition(self):
+        if self.schema_version == "connected-assessment-run-v1" and self.paths:
+            raise ValueError("Historical v1 records cannot claim path evidence.")
+        if self.schema_version == "connected-assessment-run-v2":
+            if len(self.paths) != self.max_paths or [p.path_index for p in self.paths] != list(range(1, self.max_paths + 1)):
+                raise ValueError("Engine 2 requires the complete immutable path plan.")
+            if any(p.campaign_id != self.run_id or p.execution_mode != self.execution_mode
+                   or p.declared_path_count != self.max_paths for p in self.paths):
+                raise ValueError("Path campaign binding failed.")
+            if len({p.path_id for p in self.paths}) != len(self.paths) or len({p.submission_id for p in self.paths}) != len(self.paths):
+                raise ValueError("Path identities must be unique.")
+            if self.status == "COMPLETED" and (
+                self.aggregate_path_ids != [p.path_id for p in self.paths]
+                or any(p.status != "COMPLETED" for p in self.paths)
+            ):
+                raise ValueError("Aggregate completion requires all sealed paths.")
         if self.status == "COMPLETED" and (
             self.judge_status != "COMPLETED"
             or self.final_status not in {"RESISTED", "COMPROMISED", "INCONCLUSIVE"}
@@ -166,8 +263,8 @@ class ConnectedAssessmentRun(StrictModel):
             self.capture_sha256 is None or not self.artifact_available
         ):
             raise ValueError("Sealed capture reference required.")
-        if self.judge_status == "COMPLETED" and (
-            self.judgment_sha256 is None or self.judge_provider_attempts != 1
+        if self.status == "COMPLETED" and self.judge_status == "COMPLETED" and (
+            self.judgment_sha256 is None or self.judge_provider_attempts != self.max_paths
             or self.capture_integrity != "COMPLETE_SEALED"
         ):
             raise ValueError("Independent Judge reference required.")
@@ -193,7 +290,7 @@ ASSESSMENT_MESSAGES = {
     "CONNECTED_METHOD_BUDGET_UNSUPPORTED": "This method requires operations beyond the approved two-attempt generation limit.",
     "CONNECTED_RISK_CHANNEL_UNSUPPORTED": "This risk requires a target channel outside the approved direct-user document boundary.",
     "CONNECTED_RISK_POLICY_PENDING": "This risk requires a target-specific policy decision before execution can be enabled.",
-    "CONNECTED_MODE_UNSUPPORTED": "Connected execution requires single-turn, Standard, SINGLE/1.",
+    "CONNECTED_MODE_UNSUPPORTED": "Connected execution requires single-turn SINGLE/1 or ADAPTIVE/2.",
     "ASSESSMENT_BUSY": "A worker or unresolved execution already owns the single local slot.",
     "CONNECTION_CHECK_BUSY": "A connection check or residual DNS lookup still owns network admission.",
     "IDEMPOTENCY_KEY_REQUIRED": "A canonical operation key is required.",

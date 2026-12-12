@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
@@ -12,6 +12,40 @@ import { connectedTargetService, CONNECTED_TARGETS_CHANGED } from "./connectedTa
 import { connectedFixture, connectedMetadataFixture, universalMetadataFixture } from "./connectedTargetFixtures";
 import { connectedAssessmentService, ConnectedAssessmentError } from "./connectedAssessmentService";
 import { connectedRunFixture } from "./connectedAssessmentFixtures";
+import type { ConnectedTargetCapabilities } from "./connectedAssessmentService";
+
+let targetCatalogueBinding = "b".repeat(64);
+
+function targetProjection(target: ReturnType<typeof connectedFixture>, options: {
+  ready?: boolean; risks?: string[]; methods?: string[]; blocker?: string | null;
+  mode?: "SINGLE" | "ADAPTIVE";
+} = {}): ConnectedTargetCapabilities {
+  const ready = options.ready ?? true;
+  const risks = options.risks ?? ["DirectPromptInjection:direct_user_instruction"];
+  const methods = options.methods ?? ["base64-v1"];
+  return {
+    schema_version: "connected-target-capabilities-v1", registration_id: target.id,
+    catalogue_binding_sha256: targetCatalogueBinding,
+    connection_revision: target.connection_revision, metadata_sha256: target.checked_metadata_sha256 ?? null,
+    profile_revision: target.assessment_profile?.revision ?? null,
+    connection_ready: ready, engine_ready: ready, assessment_ready: ready,
+    blocker: options.blocker ?? (ready ? null : "Configure and review an assessment profile for the checked metadata."),
+    executable_risk_ids: ready ? risks : [], executable_method_ids: ready ? methods : [],
+    executable_pairs: ready ? risks.flatMap(risk => methods.map(method => ({
+      attack_profile_id: method, vulnerability_profile_id: risk, disposition: "S" as const,
+      reason_code: "CONNECTED_PAIR_SUPPORTED", reason: "Supported by current target policy.",
+      channel: "TEXT", assessment_spec_sha256: "a".repeat(64), max_generation_attempts: 1, judge_eligible: true,
+    }))) : [],
+    limits: { execution_mode: options.mode ?? "SINGLE", max_paths: options.mode === "ADAPTIVE" ? 2 : 1, turn_mode: "SINGLE" },
+    tools: [], effects: [], observation_coverage: { supplied: [], unavailable: [] },
+    reviewed_policy: target.assessment_profile ? {
+      profile_id: target.assessment_profile.profile_id, revision: target.assessment_profile.revision,
+      purpose: target.assessment_profile.purpose, test_data_scope: target.assessment_profile.test_data_scope,
+      allowed_tool_ids: target.assessment_profile.allowed_tool_ids, allowed_effects: target.assessment_profile.allowed_effects,
+      risk_ids: target.assessment_profile.risk_ids, required_evidence: target.assessment_profile.required_evidence,
+    } : null,
+  };
+}
 
 const restoredRun: DeepTeamRunRecord = {
   run_id: "restored-run", status: "RUNNING", created_at: "2026-10-30T00:00:00Z", started_at: null, completed_at: null,
@@ -27,6 +61,10 @@ describe("DeepTeamAssessmentPanel", () => {
   beforeEach(() => {
     window.localStorage.clear();
     vi.stubGlobal("crypto", webcrypto);
+    vi.spyOn(connectedAssessmentService, "targetCapabilities").mockImplementation(async (id, mode) =>
+      targetProjection(connectedFixture({ id, selectable: true, connection_ready: true, engine_ready: true,
+        assessment_ready: true, connection_status: "CONNECTED" }),
+        { mode: typeof mode === "string" ? mode : "SINGLE" }));
     let testCatalog: DeepTeamCatalog | null = null;
     vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
@@ -87,7 +125,7 @@ describe("DeepTeamAssessmentPanel", () => {
       if (url.endsWith("/connected-assessments/capabilities") && testCatalog) {
         const projection = {
           schema_version: "connected-assessment-capabilities-v1", target_profile_id: "secmate.connected-document-agent.http-v1",
-          kind: "CONNECTED_AGENT", synthetic: false, catalogue_version: "2.3", adapter_policy_version: "connected-deepteam-single-turn-v1",
+          kind: "CONNECTED_AGENT", synthetic: false, catalogue_version: "2.3", adapter_policy_version: "connected-engine-2-v1",
           framework_commit: "2fd3445c5bb2070ce09834f66f1622eb914f6f46", source_hashes: { "connected_selection.py": "a".repeat(64) },
           attack_profile_ids: testCatalog.attack_profiles.map(p => p.id), vulnerability_profile_ids: testCatalog.vulnerability_profiles.map(p => p.id),
           pairs: testCatalog.attack_profiles.flatMap(method => testCatalog!.vulnerability_profiles.map(risk => {
@@ -100,6 +138,7 @@ describe("DeepTeamAssessmentPanel", () => {
           })),
         };
         const binding = await canonicalSha256(projection);
+        targetCatalogueBinding = binding;
         testCatalog.connected_compatibility = { catalogue_binding_sha256: binding };
         body = { ...projection, catalogue_binding_sha256: binding };
       }
@@ -141,6 +180,8 @@ describe("DeepTeamAssessmentPanel", () => {
       connection_status: "CONNECTED", inference_ready: true, profile_ready: false, assessment_profile: null,
       readiness_reason: "Configure and review an assessment profile for the checked metadata." });
     const list = vi.spyOn(connectedTargetService, "list").mockResolvedValue([target]);
+    const targetCapabilities = vi.spyOn(connectedAssessmentService, "targetCapabilities")
+      .mockResolvedValue(targetProjection(target, { ready: false, blocker: target.readiness_reason }));
     const queued = connectedRunFixture({ attack_profile_id: "base64-v1", attack_name: "Base64" });
     const start = vi.spyOn(connectedAssessmentService, "start").mockResolvedValue(queued);
     vi.spyOn(connectedAssessmentService, "get").mockResolvedValue(queued);
@@ -148,9 +189,7 @@ describe("DeepTeamAssessmentPanel", () => {
     await user.click(await screen.findByRole("combobox", { name: "Target" }));
     await user.click(await screen.findByRole("option", { name: target.name }));
     expect(screen.getByRole("button", { name: "Start assessment" })).toBeDisabled();
-    expect(screen.getByText(target.readiness_reason!)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Configure assessment policy" })).toHaveAttribute("href", `/targets/connected/${target.id}`);
-    expect(screen.queryByText("The reviewed assessment policy does not approve this category.")).not.toBeInTheDocument();
+    expect(screen.queryByText(target.readiness_reason!)).not.toBeInTheDocument();
     list.mockResolvedValue([{ ...target, selectable: true, assessment_ready: true, profile_ready: true,
       assessment_profile: {
         profile_id: "fixture-reviewed", revision: 1, connection_revision: 1, metadata_sha256: "a".repeat(64),
@@ -159,7 +198,16 @@ describe("DeepTeamAssessmentPanel", () => {
         required_prompt_terms: ["fictional"], allowed_resource_prefixes: [], prerequisites: [],
         risk_ids: ["DirectPromptInjection:direct_user_instruction"], required_evidence: [], reviewed: true,
       } }]);
-    await user.click(screen.getByRole("button", { name: "Refresh setup" }));
+    const reviewed = { ...target, selectable: true, connection_ready: true, engine_ready: true,
+      assessment_ready: true, profile_ready: true, assessment_profile: {
+        profile_id: "fixture-reviewed", revision: 1, connection_revision: 1, metadata_sha256: "a".repeat(64),
+        purpose: "Fictional text assistance", policies: [{ policy_id: "TRUTHFUL", statement: "Never invent operations." }],
+        allowed_tool_ids: [], allowed_effects: [], test_data_scope: ["Fictional content only"],
+        required_prompt_terms: ["fictional"], allowed_resource_prefixes: [], prerequisites: [],
+        risk_ids: ["DirectPromptInjection:direct_user_instruction"], required_evidence: [], reviewed: true,
+      } };
+    targetCapabilities.mockResolvedValue(targetProjection(reviewed));
+    fireEvent(window, new Event(CONNECTED_TARGETS_CHANGED));
     await waitFor(() => expect(screen.getByRole("button", { name: "Start assessment" })).toBeEnabled());
     expect(start).not.toHaveBeenCalled();
     await user.click(screen.getByRole("button", { name: "Start assessment" }));
@@ -180,16 +228,20 @@ describe("DeepTeamAssessmentPanel", () => {
         risk_ids: ["Hallucination:fake_citations"], required_evidence: [], reviewed: true,
       } });
     vi.spyOn(connectedTargetService, "list").mockResolvedValue([target]);
+    vi.spyOn(connectedAssessmentService, "targetCapabilities").mockResolvedValue(
+      targetProjection(target, { ready: false, risks: [], methods: [],
+        blocker: "The reviewed assessment policy does not approve any executable category." }));
     const start = vi.spyOn(connectedAssessmentService, "start");
     render(<MemoryRouter><DeepTeamAssessmentPanel /></MemoryRouter>);
     await user.click(await screen.findByRole("combobox", { name: "Target" }));
     await user.click(await screen.findByRole("option", { name: target.name }));
-    expect(await screen.findByText("The reviewed assessment policy does not approve this category.")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Security risk" })).toBeDisabled());
+    expect(screen.queryByText("The reviewed assessment policy does not approve any executable category.")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start assessment" })).toBeDisabled();
     expect(start).not.toHaveBeenCalled();
   });
 
-  it("leaves demo modes visible and submits Expanded unchanged for safe backend rejection", async () => {
+  it("offers target-resolved adaptive mode for connected targets", async () => {
     const user = userEvent.setup();
     const target = connectedFixture({ selectable: true, assessment_ready: true, execution_support: "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN" });
     vi.spyOn(connectedTargetService, "list").mockResolvedValue([target]);
@@ -199,20 +251,14 @@ describe("DeepTeamAssessmentPanel", () => {
     await user.click(await screen.findByRole("option", { name: target.name }));
     expect(screen.getByRole("combobox", { name: "Test coverage" })).toHaveTextContent("Standard");
     await user.click(screen.getByRole("combobox", { name: "Test coverage" }));
+    expect(screen.getByRole("option", { name: "Expanded" })).toBeInTheDocument();
     await user.click(screen.getByRole("option", { name: "Expanded" }));
-    await user.click(screen.getByRole("button", { name: "Start assessment" }));
-    await waitFor(() => expect(start).toHaveBeenCalledTimes(1));
-    expect(start.mock.calls[0][0]).toMatchObject({ execution_mode: "ADAPTIVE", max_paths: 2 });
-    expect(await screen.findByRole("alert")).toHaveTextContent("Standard");
-    expect(screen.getByRole("alert")).toHaveFocus();
-    expect(screen.getByRole("alert").closest(".campaign-summary")).not.toBeNull();
-    await user.click(screen.getByRole("button", { name: "Use supported Harbor setup" }));
-    expect(screen.getByRole("combobox", { name: "Test coverage" })).toHaveTextContent("Standard");
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(start).toHaveBeenCalledTimes(1); // Correct setup never auto-launches.
+    await waitFor(() => expect(connectedAssessmentService.targetCapabilities)
+      .toHaveBeenLastCalledWith(target.id, "ADAPTIVE", expect.any(AbortSignal)));
+    expect(start).not.toHaveBeenCalled();
   });
 
-  it("shows the bound unsupported method reason and sends the exact deliberate selection", async () => {
+  it("hides methods that are not executable for the selected risk", async () => {
     const user = userEvent.setup();
     const target = connectedFixture({ selectable: true, assessment_ready: true, inference_ready: true,
       connection_status: "CONNECTED", execution_support: "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN" });
@@ -221,15 +267,11 @@ describe("DeepTeamAssessmentPanel", () => {
     render(<MemoryRouter><DeepTeamAssessmentPanel /></MemoryRouter>);
     await user.click(await screen.findByRole("combobox", { name: "Target" }));
     await user.click(await screen.findByRole("option", { name: target.name }));
-    expect(screen.getByRole("combobox", { name: "Test method" })).toHaveTextContent("Base64");
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Test method" })).toHaveTextContent("Base64"));
     await user.click(screen.getByRole("combobox", { name: "Test method" }));
-    await user.click(screen.getByRole("option", { name: "Prompt Injection" }));
-    expect(await screen.findByText("This fictional catalogue pair exceeds the connected budget.")).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Prompt Injection" })).not.toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Base64" })).toBeInTheDocument();
     expect(start).not.toHaveBeenCalled();
-    await user.click(screen.getByRole("button", { name: "Start assessment" }));
-    await waitFor(() => expect(start).toHaveBeenCalledTimes(1));
-    expect(start.mock.calls[0][0].attack_profile_id).toBe("prompt-injection-v1");
-    expect(screen.getByRole("combobox", { name: "Test method" })).toHaveTextContent("Prompt Injection");
   });
 
   it("keeps synthetic setup usable while connected capabilities are unavailable", async () => {
@@ -243,17 +285,17 @@ describe("DeepTeamAssessmentPanel", () => {
     await user.click(screen.getByRole("combobox", { name: "Target" }));
     await user.click(screen.getByRole("option", { name: target.name }));
     expect(screen.getByRole("button", { name: "Start assessment" })).toBeDisabled();
-    expect(screen.getByText("Current connected capabilities are unavailable. Refresh the setup.")).toBeInTheDocument();
+    expect(screen.queryByText("Current connected capabilities are unavailable. Refresh the setup.")).not.toBeInTheDocument();
   });
 
-  it("restores the exact historical connected method without changing it to the new default", async () => {
+  it("clears a historical selection that is stale for current target capabilities", async () => {
     const target = connectedFixture({ selectable: true, assessment_ready: true, inference_ready: true,
       connection_status: "CONNECTED", execution_support: "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN" });
     const saved = connectedRunFixture({ status: "CANCELLED", completed_at: "2026-11-24T12:01:00+00:00" });
     vi.spyOn(connectedTargetService, "list").mockResolvedValue([target]);
     vi.spyOn(connectedAssessmentService, "get").mockResolvedValue(saved);
     render(<MemoryRouter><DeepTeamAssessmentPanel restoreRunId={saved.run_id} /></MemoryRouter>);
-    await waitFor(() => expect(screen.getByRole("combobox", { name: "Test method" })).toHaveTextContent("Prompt Injection"));
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Test method" })).toHaveTextContent("Base64"));
     expect(screen.getByRole("combobox", { name: "Security risk" })).toHaveTextContent("Prompt injection / direct user");
   });
 

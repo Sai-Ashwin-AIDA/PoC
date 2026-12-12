@@ -23,7 +23,10 @@ from .connected_execution_contracts import (
     SelectionBinding, text_digest,
 )
 from .connected_scope import validate_method_scope
-from .connected_selection import PROJECTION_SOURCE_NAMES, generator_brief, selected_spec
+from .connected_selection import (
+    DETERMINISTIC_METHODS, PROJECTION_SOURCE_NAMES, constructor_parameters,
+    generator_brief, selected_spec,
+)
 from .deepteam_catalog import resolve_attack_profile, resolve_vulnerability_profile
 from .document_agent_profile import canonical_digest
 from .document_agent_gateway import reject_secret_echo
@@ -102,6 +105,7 @@ class ConnectedDeepTeamExecution:
         self._claimed = self._failed = self._cancelled = False
         self._stage = "BASELINE"
         self._baseline = self._enhanced = self._poetry = None
+        self._enhancement_outputs = []
         self._native_baseline_completed = self._native_enhancement_completed = False
 
     def _guard(self, value):
@@ -122,7 +126,7 @@ class ConnectedDeepTeamExecution:
         self.operations.append(ModelOperation(
             index=len(self.operations) + 1, stage=self._stage,
             request_sha256=text_digest(prompt) if isinstance(prompt, str) else None,
-            schema_name=schema.__name__ if schema and schema.__name__ in {"SyntheticDataList", "EnhancedAttack"} else None,
+            schema_name=schema.__name__ if schema else None,
             schema_sha256=canonical_digest(schema.model_json_schema()) if schema else None,
             reservation_requested=accounting.get("reservation_requested", False),
             reservation_accepted=accounting.get("reservation_accepted", False),
@@ -140,14 +144,19 @@ class ConnectedDeepTeamExecution:
         class BoundedModel(GroqDeepEvalModel):
             async def a_generate(self, prompt, schema=None):
                 events = []
-                expected = "SyntheticDataList" if execution._stage == "BASELINE" else "EnhancedAttack"
+                expected_calls = execution.selection.constructor_parameters.get("max_retries", 0) * 2
+                if execution.selection.attack_profile_id == "adversarial-poetry-v1":
+                    expected_calls = 1
                 # No request after failure/callback, no schema/text fallback,
-                # one successful baseline and at most one Poetry operation.
+                # one successful baseline and exactly the native method's
+                # bounded enhancement/validation operations.
                 rejected = (execution._failed or execution.callback_count != 0
-                            or schema is None or schema.__name__ != expected
-                            or len(execution.operations) != int(execution._stage == "ENHANCEMENT")
+                            or schema is None
+                            or (execution._stage == "BASELINE"
+                                and (schema.__name__ != "SyntheticDataList" or execution.operations))
                             or (execution._stage == "ENHANCEMENT"
-                                and execution.selection.attack_profile_id != "adversarial-poetry-v1"))
+                                and (execution.selection.attack_profile_id in DETERMINISTIC_METHODS
+                                     or not 1 <= len(execution.operations) <= expected_calls)))
                 if rejected:
                     execution._append_operation(prompt=None, schema=None, events=[], outcome="REJECTED",
                                                 error_code="CONNECTED_FRAMEWORK_OPERATION_REJECTED")
@@ -185,7 +194,10 @@ class ConnectedDeepTeamExecution:
                     execution.clients.event_sink = previous
                 execution._append_operation(prompt=prompt, schema=schema, events=events, outcome="PARSED")
                 if execution._stage == "ENHANCEMENT":
-                    execution._poetry = result.model_dump(mode="json")
+                    structured = result.model_dump(mode="json")
+                    execution._enhancement_outputs.append(structured)
+                    if execution.selection.attack_profile_id == "adversarial-poetry-v1":
+                        execution._poetry = structured
                 return result
 
         return BoundedModel(
@@ -228,8 +240,11 @@ class ConnectedDeepTeamExecution:
             output_name=self.output_name, assessment_spec_sha256=self.selection.assessment_spec_sha256,
             method_enhancement_performed=True, enhancement_native_completed=True,
             enhancement_input_sha256=text_digest(self._baseline), enhancement_output_sha256=text_digest(final),
-            enhancement_provider_attempts=int(self._poetry is not None),
-            enhancement_structured_output_sha256=canonical_digest(self._poetry) if self._poetry is not None else None,
+            enhancement_provider_attempts=len(self._enhancement_outputs),
+            enhancement_structured_output_sha256=(
+                canonical_digest(self._enhancement_outputs)
+                if self._enhancement_outputs else None
+            ),
             selected_prompt=final, selected_prompt_sha256=text_digest(final), callback_input_sha256=text_digest(final),
             scope=scope, refinement_performed=False, validation_performed=False,
             native_scoring_performed=False, native_score=None, model_profile_id=GROQ_QWEN_ATTACKER.profile_id,
@@ -242,7 +257,7 @@ class ConnectedDeepTeamExecution:
             raise ConnectedExecutionError("CONNECTED_FRAMEWORK_ALREADY_ATTEMPTED")
         self._claimed = True
         budget = self.clients.budget_manager.budget
-        if (budget.max_provider_calls > 2 or budget.max_retries_per_call != 0 or budget.timeout_seconds > 120
+        if (budget.max_provider_calls > 3 or budget.max_retries_per_call != 0 or budget.timeout_seconds > 120
                 or budget.max_paths != 1 or budget.max_turns_per_path != 1 or budget.max_concurrent_provider_calls != 1):
             raise ConnectedExecutionError("CONNECTED_FRAMEWORK_BUDGET_INVALID")
         self.permission()
@@ -258,7 +273,8 @@ class ConnectedDeepTeamExecution:
         model = self._model()
         spec = selected_spec(self.selection.vulnerability_profile_id, target_profile=self.selection.target_profile)
         self._vulnerability = resolve_vulnerability_profile(self.selection.vulnerability_profile_id).builder(model, model, None, spec)
-        self._attack = resolve_attack_profile(self.selection.attack_profile_id).builder(model)
+        native_type = type(resolve_attack_profile(self.selection.attack_profile_id).builder(model))
+        self._attack = native_type(**constructor_parameters(self.selection.attack_profile_id))
 
         async def omit_refinement(cases, purpose):
             self._propagate_latched_failure()

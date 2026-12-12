@@ -88,7 +88,7 @@ describe("saved connected-target detail", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     await user.click(screen.getByRole("button", { name: "Check connection" }));
     expect(await screen.findByText("Connected")).toBeInTheDocument();
-    expect(screen.getByText("No")).toBeInTheDocument();
+    expect(screen.getByText("Model configured").nextElementSibling).toHaveTextContent("No");
     expect(screen.queryByText("Not verified")).not.toBeInTheDocument();
     expect(screen.getByText("Assessment unavailable. Check connection and assessment setup.")).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(2);

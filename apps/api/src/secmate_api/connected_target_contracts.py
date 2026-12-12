@@ -257,6 +257,8 @@ class PublicTarget(StrictModel):
     kind: Literal["CONNECTED_AGENT"] = "CONNECTED_AGENT"
     synthetic: Literal[False] = False
     selectable: bool = False
+    connection_ready: bool = False
+    engine_ready: bool = False
     assessment_ready: bool = False
     name: str = Field(min_length=1, max_length=100)
     description: str | None = Field(max_length=1000)
@@ -284,7 +286,7 @@ class PublicTarget(StrictModel):
     @classmethod
     def strict_fixed_booleans(cls, value):
         if isinstance(value, dict):
-            for field in ("synthetic", "selectable", "assessment_ready"):
+            for field in ("synthetic", "selectable", "connection_ready", "engine_ready", "assessment_ready"):
                 if field in value and type(value[field]) is not bool:
                     raise ValueError("Boolean required.")
         return value

@@ -24,7 +24,8 @@ def test_projection_never_connects_ledger_or_initializes_storage(tmp_path, monke
         gateway_available=True, worker_available=True, models_configured=True,
     ))
     assert guard.projection(row, approved=True, metadata=observed) == {
-        "selectable": True, "assessment_ready": True,
+        "selectable": True, "connection_ready": True, "engine_ready": True,
+        "assessment_ready": True,
         "execution_support": "DOCUMENT_AGENT_HTTP_V1_SINGLE_TURN",
     }
     assert not guard.projection(row, approved=False, metadata=observed)["assessment_ready"]

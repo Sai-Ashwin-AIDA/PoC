@@ -32,6 +32,8 @@ export type ConnectedTargetRegistration = {
   kind: "CONNECTED_AGENT";
   synthetic: false;
   selectable: boolean;
+  connection_ready: boolean;
+  engine_ready: boolean;
   assessment_ready: boolean;
   name: string;
   description: string | null;

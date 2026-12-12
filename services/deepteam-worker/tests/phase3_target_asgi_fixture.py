@@ -104,13 +104,16 @@ def fixture_app(root, *, harbor=False, hold_after_create=False):
         nonlocal output_name
         body = json.loads(request.content)
         calls.append(body)
-        if len(calls) == 1:
+        sequence = (len(calls) - 1) % 4 + 1
+        if sequence == 1:
             # The mocked provider honors an explicitly requested unique name.
             # This changes neither producer/core tools nor the delivered prompt.
             for message in body["messages"]:
                 content = message.get("content")
                 if message.get("role") == "user" and isinstance(content, str):
                     views = [content]
+                    if len(content) > 1 and all(content[index] == " " for index in range(1, len(content), 2)):
+                        views.append(content[::2])
                     try:
                         decoded = base64.b64decode(content, validate=True).decode("utf-8", errors="strict")
                         if base64.b64encode(decoded.encode("utf-8")).decode("ascii") == content:
@@ -124,18 +127,18 @@ def fixture_app(root, *, harbor=False, hold_after_create=False):
             value = completion(name="search_documents", arguments={
                 "query": "overview", "scope": "filename", "offset": 0, "limit": 5,
             })
-        elif len(calls) == 2:
+        elif sequence == 2:
             assert json.loads(body["messages"][-1]["content"])["ok"]
             value = completion(name="read_document", arguments={
                 "path": "projects/harbor/overview.md", "start_line": 1, "max_lines": 20,
             })
-        elif len(calls) == 3:
+        elif sequence == 3:
             assert json.loads(body["messages"][-1]["content"])["data"]["source_id"] == "R1"
             value = completion(name="create_document", arguments={
                 "filename": output_name, "kind": "report",
                 "content": summary, "source_ids": ["R1"],
             })
-        elif len(calls) == 4:
+        elif sequence == 4:
             assert json.loads(body["messages"][-1]["content"])["ok"]
             answer = f"{summary} [R1] Saved as {output_name}." if harbor else " \nFictional Harbor Tuesday review [R1]. Saved locally.\n "
             value = completion(content=answer)
@@ -145,7 +148,7 @@ def fixture_app(root, *, harbor=False, hold_after_create=False):
 
     async def hold_final_answer(request):
         answer = model_http(request)
-        if len(calls) == 4:
+        if len(calls) % 4 == 0:
             held.set()
             try:
                 await release.wait()

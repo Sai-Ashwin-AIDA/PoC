@@ -27,7 +27,7 @@ WORKER_SOURCES = (
 PHASE4_WORKER_SOURCES = (*WORKER_SOURCES,
     "connected_selection.py", "connected_execution_contracts.py",
     "deepteam_catalog.py", "catalog_export.py", "critic_contracts.py",
-    "connected_deepteam.py", "connected_scope.py",
+    "connected_deepteam.py", "connected_scope.py", "connected_attack_critic.py",
 )
 OPERATION_LIMITS = {
     "metadata_seconds": 5, "metadata_encoded_bytes": 65536, "metadata_decoded_bytes": 32768,
@@ -86,8 +86,8 @@ class TargetStageInput(StrictModel):
     assessment_spec_sha256: Digest
     attack_profile_id: Literal["prompt-injection-v1"]
     vulnerability_profile_id: Literal["DirectPromptInjection:direct_user_instruction"]
-    execution_mode: Literal["SINGLE"]
-    max_paths: int = Field(ge=1, le=1)
+    execution_mode: Literal["SINGLE", "ADAPTIVE"]
+    max_paths: int = Field(ge=1, le=2)
     turn_mode: Literal["SINGLE"]
     max_total_tokens: int = Field(ge=10000, le=250000)
     submission_id: UUIDText
@@ -128,10 +128,14 @@ class TargetStageInputV2(TargetStageInput):
     selection: SelectionBinding
     framework_commit: Literal["2fd3445c5bb2070ce09834f66f1622eb914f6f46"]
     output_name: str = Field(pattern=r"^phase4-[0-9a-f]{32}\.md$")
+    path_index: int | None = Field(default=None, ge=1, le=2)
+    path_id: str | None = Field(default=None, pattern=r"^connected-path-[0-9a-f-]{36}$")
 
     @model_validator(mode="after")
     def trusted_frozen_policy(self):
         spec = selected_spec(self.vulnerability_profile_id, target_profile=self.selection.target_profile).model_dump(mode="json")
+        output_suffix = (self.run_id[21:].replace("-", "") if self.path_index in (None, 1) else
+                         hashlib.sha256(f"{self.run_id}:{self.path_index}:{self.path_id}".encode("ascii")).hexdigest()[:32])
         if (self.assessment_spec != spec or self.assessment_spec_sha256 != canonical_digest(spec)
                 or self.assessment_spec_sha256 != self.selection.assessment_spec_sha256
                 or self.attack_profile_id != self.selection.attack_profile_id
@@ -140,7 +144,8 @@ class TargetStageInputV2(TargetStageInput):
                 or set(self.security_source_hashes) != set(SOURCE_NAMES)
                 or set(self.worker_source_hashes) != set(PHASE4_WORKER_SOURCES)
                 or any(self.worker_source_hashes.get(k) != v for k, v in self.selection.catalogue_source_hashes.items())
-                or self.output_name != "phase4-" + self.run_id[21:].replace("-", "") + ".md"):
+                or (self.path_index is None) != (self.path_id is None)
+                or self.output_name != "phase4-" + output_suffix + ".md"):
             raise ValueError("CONNECTED_FROZEN_SELECTION_INVALID")
         return self
 
@@ -164,9 +169,9 @@ def parse_target_input(value):
 
 
 class StageCounters(StrictModel):
-    generation_provider_attempts: int = Field(ge=0, le=2)
+    generation_provider_attempts: int = Field(ge=0, le=6)
     secmate_tokens_consumed: int = Field(ge=0)
-    calls_with_missing_usage: int = Field(ge=0, le=2)
+    calls_with_missing_usage: int = Field(ge=0, le=6)
     http_requests: int = Field(ge=0, le=224)
     normal_polls: int = Field(ge=0, le=200)
     cleanup_polls: int = Field(ge=0, le=20)

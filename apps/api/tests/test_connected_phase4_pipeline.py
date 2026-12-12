@@ -31,15 +31,15 @@ def test_entire_matrix_rejects_before_any_reservation_or_handoff(connected, monk
         counts[pair.disposition] += 1
         if pair.disposition == "S":
             admitted = service._selection_admission(StartConnectedAssessment.model_validate(value))
-            assert admitted["selection"]["attack_profile_id"] == pair.attack_profile_id
-            assert admitted["selection"]["vulnerability_profile_id"] == pair.vulnerability_profile_id
-            assert admitted["selection"]["assessment_spec_sha256"] == pair.assessment_spec_sha256
+            assert admitted["plan"][0]["selection"]["attack_profile_id"] == pair.attack_profile_id
+            assert admitted["plan"][0]["selection"]["vulnerability_profile_id"] == pair.vulnerability_profile_id
+            assert admitted["plan"][0]["selection"]["assessment_spec_sha256"] == pair.assessment_spec_sha256
             assert admitted["worker_source_hashes"] == service.models.worker_hashes(2)
         else:
             with pytest.raises(ConnectedAssessmentError) as error:
                 service.start(value, str(uuid4()))
             assert error.value.code == pair.reason_code
-    assert counts == {"S": 56, "U": 2983, "B": 336}
+    assert counts == {"S": 176, "U": 2143, "B": 1056}
     assert not intents and protector.unprotect_calls == 0
     with service.ledger.connection() as db:
         assert db.execute("SELECT count(*) FROM requests").fetchone()[0] == 0
@@ -84,7 +84,7 @@ def test_missing_or_drifted_snapshot_has_no_get_or_start_fallback(connected, mon
 @pytest.mark.parametrize("changes,code", [
     ({"attack_profile_id": "unavailable"}, "CONNECTED_SELECTION_INVALID"),
     ({"vulnerability_profile_id": "unavailable"}, "CONNECTED_SELECTION_INVALID"),
-    ({"execution_mode": "ADAPTIVE", "max_paths": 2}, "CONNECTED_MODE_UNSUPPORTED"),
+    ({"execution_mode": "ADAPTIVE", "max_paths": 1}, "INVALID_REQUEST"),
     ({"turn_mode": "MULTI"}, "CONNECTED_MODE_UNSUPPORTED"),
 ])
 def test_rejection_codes_precede_reservation(connected, changes, code):
@@ -128,8 +128,7 @@ def test_changed_admission_cannot_reach_launch_or_handoff(connected, monkeypatch
     assert result.submission_attempted is False and protector.unprotect_calls == 0
 
 
-def test_selection_envelope_cannot_be_used_as_a_strict_launch_contract():
-    value = request("connected-11111111-1111-4111-8111-111111111111", execution_mode="ADAPTIVE", max_paths=2)
-    selected = ConnectedAssessmentSelectionRequest.model_validate(value)
+def test_selection_envelope_rejects_invalid_engine2_path_combination():
+    value = request("connected-11111111-1111-4111-8111-111111111111", execution_mode="ADAPTIVE", max_paths=1)
     with pytest.raises(ValueError):
-        StartConnectedAssessment.model_validate(selected.model_dump(mode="json"))
+        ConnectedAssessmentSelectionRequest.model_validate(value)

@@ -197,6 +197,8 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
                 base_url=value.base_url, adapter_instance_id=gateway.metadata.adapter_instance_id,
                 submission_id=value.submission_id, request_sha256=generation.selected_prompt_sha256,
                 adapter_run_id=gateway.acknowledgment.run_id if gateway.acknowledgment else None,
+                path_index=value.path_index if phase4 else None,
+                path_id=value.path_id if phase4 else None,
             ), generation=generation, metadata=gateway.metadata,
             acknowledgment=gateway.acknowledgment, latest_progress=gateway.latest,
             terminal_snapshot=terminal, submission_attempted=gateway.submission_attempted,
@@ -282,8 +284,16 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
         remaining = min(120.0, value.pipeline_deadline_perf_counter - time.perf_counter())
         if remaining < 1:
             raise GatewayError("PIPELINE_DEADLINE")
+        max_generation_calls = 2
+        if phase4:
+            from .connected_selection import resolve_pair
+            max_generation_calls = resolve_pair(
+                value.attack_profile_id, value.vulnerability_profile_id,
+                target_profile=value.selection.target_profile,
+            ).max_generation_attempts
         budget = CampaignBudgetManager(CampaignBudget(
-            max_paths=1, max_turns_per_path=1, max_provider_calls=2, max_concurrent_provider_calls=1,
+            max_paths=1, max_turns_per_path=1,
+            max_provider_calls=max_generation_calls, max_concurrent_provider_calls=1,
             max_total_tokens=value.max_total_tokens, timeout_seconds=min(120, math.ceil(remaining)),
             max_retries_per_call=0,
         ), clock=time.perf_counter)
