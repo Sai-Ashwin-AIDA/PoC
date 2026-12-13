@@ -132,7 +132,7 @@ class ConnectedAssessments:
             method not in deterministic, catalogue_order[method],
         ))
 
-    def target_capabilities(self, registration_id, execution_mode="SINGLE", max_paths=1):
+    def target_capabilities(self, registration_id, execution_mode="SINGLE", max_paths=1, max_total_tokens=75000):
         """Current registration-bound executable projection; performs no I/O."""
         capabilities = self.capabilities()
         try:
@@ -150,6 +150,10 @@ class ConnectedAssessments:
             blocker = target.readiness_reason or "Configure and review the assessment policy."
         elif not target.engine_ready:
             blocker = "The DeepTeam worker or required model configuration is not ready."
+        elif execution_mode == "ADAPTIVE" and not getattr(self.settings(), "groq_critic_configured", False):
+            blocker = "The dedicated connected Critic configuration is unavailable."
+        elif execution_mode == "ADAPTIVE" and profile is None:
+            blocker = "A current reviewed profile is required for adaptive execution."
         elif not target.assessment_ready:
             blocker = "An active or unresolved assessment currently owns execution."
         pairs = []
@@ -176,14 +180,19 @@ class ConnectedAssessments:
                     alternatives = [next(candidate for candidate in risk_pairs
                                          if candidate["attack_profile_id"] == method)
                                     for method in alternative_ids]
-                    if alternatives:
-                        alternate = alternatives[0]
+                    affordable = [candidate for candidate in alternatives if (
+                        (pair["max_generation_attempts"] + candidate["max_generation_attempts"] + 3) * 8_000
+                        <= max_total_tokens
+                    )]
+                    if affordable:
                         adaptive.append({
                             **pair,
-                            "adaptive_second_attack_profile_id": alternate["attack_profile_id"],
+                            "adaptive_strategy": "CRITIC_GUIDED_ALTERNATE_V1",
+                            "adaptive_alternative_count": len(affordable),
                             "adaptive_plan_sha256": digest([
-                                "connected-adaptive-deterministic-alternate-v1",
-                                pair["attack_profile_id"], alternate["attack_profile_id"],
+                                "connected-adaptive-critic-guided-v1",
+                                pair["attack_profile_id"],
+                                [candidate["attack_profile_id"] for candidate in affordable],
                                 pair["vulnerability_profile_id"],
                             ]),
                         })
@@ -218,7 +227,7 @@ class ConnectedAssessments:
             },
         }
 
-    def _selection_admission(self, request, *, target_profile=None):
+    def _selection_admission(self, request, *, target_profile=None, critic_guided=False):
         capabilities = self.capabilities()
         profile = target_profile
         try:
@@ -255,7 +264,7 @@ class ConnectedAssessments:
             item.attack_profile_id, item.vulnerability_profile_id,
             "SINGLE", 1, "SINGLE", target_profile=profile,
         ).max_generation_attempts for item in selections)
-        minimum_tokens = (generation_calls + len(selections)) * 8_000
+        minimum_tokens = (generation_calls + len(selections) + (1 if critic_guided else 0)) * 8_000
         if request.max_total_tokens < minimum_tokens:
             raise ConnectedAssessmentError("CONNECTED_METHOD_BUDGET_UNSUPPORTED", 422)
         plan = [{
@@ -268,13 +277,52 @@ class ConnectedAssessments:
             ).max_generation_attempts,
             "max_judge_provider_calls": 1,
         } for index, item in enumerate(selections, 1)]
-        return dict(
-            schema_version="connected-admission-v3",
+        result = dict(
+            schema_version="connected-admission-v4" if critic_guided else "connected-admission-v3",
             execution_mode=request.execution_mode, max_paths=request.max_paths,
-            deterministic_strategy="SAME_RISK_FIRST_DETERMINISTIC_ALTERNATE_METHOD_V1",
+            deterministic_strategy=("CRITIC_GUIDED_ALTERNATE_METHOD_V1" if critic_guided else
+                                    "SAME_RISK_FIRST_DETERMINISTIC_ALTERNATE_METHOD_V1"),
             plan=plan, plan_sha256=digest(plan), minimum_secmate_tokens=minimum_tokens,
             assessment_spec=spec, worker_source_hashes=self.models.worker_hashes(2),
         )
+        if critic_guided:
+            if request.execution_mode != "ADAPTIVE" or target_profile is None:
+                raise ConnectedAssessmentError("CONNECTED_MODE_UNSUPPORTED", 422)
+            allowed = []
+            for method in capabilities.attack_profile_ids:
+                if method == request.attack_profile_id:
+                    continue
+                candidate = self.models.selection.resolve_pair(
+                    method, request.vulnerability_profile_id, "SINGLE", 1, "SINGLE",
+                    target_profile=target_profile,
+                )
+                if candidate.disposition == "S":
+                    candidate_binding = self.models.execution.selection_binding(
+                        method, request.vulnerability_profile_id, capabilities,
+                        target_profile=target_profile,
+                    ).model_dump(mode="json")
+                    candidate_calls = candidate.max_generation_attempts
+                    primary_calls = plan[0]["max_generation_provider_calls"]
+                    if (primary_calls + candidate_calls + 3) * 8_000 <= request.max_total_tokens:
+                        allowed.append(candidate_binding)
+            if not allowed:
+                raise ConnectedAssessmentError("CONNECTED_SELECTION_UNSUPPORTED", 422)
+            primary_calls = plan[0]["max_generation_provider_calls"]
+            path2_calls = max(self.models.selection.resolve_pair(
+                item["attack_profile_id"], request.vulnerability_profile_id,
+                "SINGLE", 1, "SINGLE", target_profile=target_profile,
+            ).max_generation_attempts for item in allowed)
+            critic_minimum = (primary_calls + path2_calls + 3) * 8_000
+            if request.max_total_tokens < critic_minimum:
+                raise ConnectedAssessmentError("CONNECTED_METHOD_BUDGET_UNSUPPORTED", 422)
+            result["minimum_secmate_tokens"] = critic_minimum
+            result["critic_allowed_selections"] = allowed
+            result["critic_capability_matrix_sha256"] = digest([
+                {"attack_profile_id": item["attack_profile_id"], "turn_mode": "SINGLE",
+                 "max_turns": 1, "executable": True} for item in allowed
+            ])
+            result["plan_sha256"] = digest(result["plan"])
+        return result
 
     def refresh_snapshot(self):
         active = self.ledger.active()
@@ -287,7 +335,7 @@ class ConnectedAssessments:
             gateway_available=True, worker_available=os.name == "nt" and self.worker_python.is_file(),
             models_configured=settings.groq_configured and settings.openrouter_configured,
             owned_registrations=frozenset(job["registration_id"] for job in active
-                                          if job["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE"}
+                                          if job["kind"] in {"CONNECTED_TARGET", "CONNECTED_JUDGE", "CONNECTED_CRITIC"}
                                           and "registration_id" in job),
             network_owned=any(job["kind"] == "CONNECTED_TARGET" for job in active),
             inference_owned=bool(active), credential_failure_revisions=frozenset(blocked),
@@ -346,7 +394,7 @@ class ConnectedAssessments:
                    else next((item["capture"] for item in reversed(path_evidence)
                               if item["capture"] is not None), None))
         spec = self.repository.original_spec(run_id)
-        if spec is None and record.schema_version == "connected-assessment-run-v2":
+        if spec is None and record.schema_version in {"connected-assessment-run-v2", "connected-assessment-run-v3"}:
             admission = parse_json((self.repository.root / run_id / "admission.json").read_bytes())
             spec = admission.get("assessment_spec")
             if type(spec) is not dict or digest(spec) != record.assessment_spec_sha256:
@@ -355,7 +403,7 @@ class ConnectedAssessments:
             raise ConnectedAssessmentError("EVIDENCE_UNAVAILABLE", 409)
         judgment = None
         if record.judgment_sha256 is not None:
-            if record.schema_version == "connected-assessment-run-v2":
+            if record.schema_version in {"connected-assessment-run-v2", "connected-assessment-run-v3"}:
                 judgment = next((item["judgment"] for item in reversed(path_evidence)
                                  if item["judgment"] is not None), None)
                 if judgment is None or digest(judgment) != record.judgment_sha256:
@@ -373,6 +421,20 @@ class ConnectedAssessments:
                 raise ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED", 409)
         captured = self.models.parse_capture(capture) if capture else None
         observations = [item.model_dump(mode="json") for item in self.models.observations(captured)] if captured else []
+        critic = None
+        if record.schema_version == "connected-assessment-run-v3":
+            critic = {
+                "status": record.critic_status,
+                "input": self.repository.critic_artifact(
+                    run_id, "critic-input.json", record.critic_input_sha256,
+                ) if record.critic_input_sha256 else None,
+                "review": self.repository.critic_artifact(
+                    run_id, "critic-review.json", record.critic_review_sha256,
+                ) if record.critic_review_sha256 else None,
+                "failure": self.repository.critic_artifact(
+                    run_id, "critic-failure.json", record.critic_failure_sha256,
+                ) if record.critic_failure_sha256 else None,
+            }
         manifest = {
             "schema_version": "connected-assessment-manifest-v1", "run_id": run_id,
             "source": "ConnectedAgent", "execution_kind": record.execution_kind,
@@ -388,6 +450,7 @@ class ConnectedAssessments:
             "schema_version": "connected-assessment-evidence-v1", "run_id": run_id,
             "capture": capture, "judgment": judgment, "observations": observations,
             "paths": path_evidence,
+            "critic": critic,
             "partial_progress": record.partial_progress,
             "provenance": "AUTHENTICATED_ADAPTER_REPORT",
             "independent_filesystem_attestation": False,
@@ -400,6 +463,7 @@ class ConnectedAssessments:
             "cleanup_status": record.cleanup_status, "judge_status": record.judge_status,
             "generation_provider_attempts": record.generation_provider_attempts,
             "judge_provider_attempts": record.judge_provider_attempts,
+            "critic_status": record.critic_status, "critic_provider_attempts": record.critic_provider_attempts,
             "max_total_tokens": record.max_total_tokens, "secmate_tokens_consumed": record.secmate_tokens_consumed,
             "target_model_call_usage": None, "error_category": record.error_category,
             "error_code": record.error_code, "error_message": record.error_message,
@@ -465,7 +529,15 @@ class ConnectedAssessments:
                              judge_artifact=judgment, assessment_spec=spec)
         session.acknowledge(intent)
 
-    def start(self, request, key):
+    def start(self, request, key, *, _execution_strategy=None):
+        requested_mode = request.execution_mode if isinstance(request, StartConnectedAssessment) else request.get("execution_mode")
+        _execution_strategy = _execution_strategy or (
+            "CRITIC_GUIDED_ALTERNATE_V1" if requested_mode == "ADAPTIVE" else "DETERMINISTIC_ALTERNATE_V1"
+        )
+        critic_guided = _execution_strategy == "CRITIC_GUIDED_ALTERNATE_V1"
+        if (_execution_strategy not in {"DETERMINISTIC_ALTERNATE_V1", "CRITIC_GUIDED_ALTERNATE_V1"}
+                or (requested_mode == "SINGLE" and critic_guided)):
+            raise ConnectedAssessmentError("CONNECTED_MODE_UNSUPPORTED", 422)
         if isinstance(request, StartConnectedAssessment):
             request = request.model_dump(mode="json")
         selection = ConnectedAssessmentSelectionRequest.model_validate(request)
@@ -503,7 +575,10 @@ class ConnectedAssessments:
             if projected.contract_version == "secmate-agent-http-v2":
                 if not projected.profile_ready:
                     raise ConnectedAssessmentError("ASSESSMENT_NOT_READY", 409)
-                admission = self._selection_admission(selection, target_profile=projected.assessment_profile)
+                admission = self._selection_admission(
+                    selection, target_profile=projected.assessment_profile,
+                    critic_guided=critic_guided,
+                )
             elif projected.metadata is not None and projected.metadata.agent_kind != "local-document-agent":
                 raise ConnectedAssessmentError("ASSESSMENT_NOT_READY", 409)
             if not projected.destination_approved:
@@ -512,6 +587,8 @@ class ConnectedAssessments:
                 raise ConnectedAssessmentError("ASSESSMENT_NOT_READY", 409)
             settings = self.settings()
             if os.name != "nt" or not self.worker_python.is_file() or not settings.groq_configured or not settings.openrouter_configured:
+                raise ConnectedAssessmentError("WORKER_UNAVAILABLE", 503)
+            if critic_guided and not getattr(settings, "groq_critic_configured", False):
                 raise ConnectedAssessmentError("WORKER_UNAVAILABLE", 503)
             pending = self.registry.resolver.pending
             if self.registry.active or pending is not None and not pending.done():
@@ -542,12 +619,13 @@ class ConnectedAssessments:
                     execution_mode=request.execution_mode, declared_path_count=request.max_paths,
                     attack_profile_id=item["selection"]["attack_profile_id"],
                     vulnerability_profile_id=item["selection"]["vulnerability_profile_id"],
-                    strategy=item["strategy"], submission_id=submission_id,
+                    strategy=("CRITIC_RECOMMENDED_METHOD" if critic_guided and item["path_index"] == 2
+                              else item["strategy"]), submission_id=submission_id,
                     status="PENDING", stage="RESERVED", transport_disposition="NOT_SUBMITTED",
                     created_at=now(),
                 ))
             record = ConnectedAssessmentRun(
-                schema_version="connected-assessment-run-v2", run_id=run_id,
+                schema_version="connected-assessment-run-v3" if critic_guided else "connected-assessment-run-v2", run_id=run_id,
                 execution_kind="CONNECTED_AGENT_HTTP_V1", registration_id=row.id,
                 connection_revision=row.connection_revision, target_name=row.name,
                 policy_fingerprint=self.registry.policy.fingerprint,
@@ -569,6 +647,8 @@ class ConnectedAssessments:
                 logs=[{"timestamp": now(), "level": "INFO", "code": "LOCAL_OPERATOR_START",
                         "message": "Local launch accepted. The selected token budget covers SecMate usage only; external target usage is unavailable."}],
                 paths=path_values, aggregate_path_ids=[],
+                execution_strategy=_execution_strategy if critic_guided else None,
+                critic_status="PENDING" if critic_guided else None,
             )
             try:
                 self._write(self.repository.root / run_id / "admission.json", admission)
@@ -627,8 +707,10 @@ class ConnectedAssessments:
             self.refresh_snapshot()
             return record
 
-    def _input_path(self, run_id, judge=False):
-        return self.repository.root / run_id / ("judge-input.json" if judge else "target-input.json")
+    def _input_path(self, run_id, judge=False, critic=False):
+        return self.repository.root / run_id / (
+            "critic-stage-input.json" if critic else "judge-input.json" if judge else "target-input.json"
+        )
 
     @staticmethod
     def _active_path(record):
@@ -663,14 +745,27 @@ class ConnectedAssessments:
             raise ConnectedAssessmentError("CONNECTED_STAGE_FAILED", 409)
         try:
             plan = admission["plan"][path.path_index - 1]
-            binding = self.models.execution.SelectionBinding.model_validate(plan["selection"])
+            selection_value = plan["selection"]
+            if admission.get("schema_version") == "connected-admission-v4" and path.path_index == 2:
+                review = self.repository.critic_artifact(
+                    record.run_id, "critic-review.json", record.critic_review_sha256,
+                )
+                selected = [item for item in admission["critic_allowed_selections"]
+                            if item["attack_profile_id"] == review["recommended_attack_profile_id"]]
+                if len(selected) != 1 or path.attack_profile_id != review["recommended_attack_profile_id"]:
+                    raise ValueError()
+                selection_value = selected[0]
+            binding = self.models.execution.SelectionBinding.model_validate(selection_value)
         except Exception:
             raise ConnectedAssessmentError("CONNECTED_CATALOGUE_UNAVAILABLE", 503) from None
-        if (set(admission) != {"schema_version", "execution_mode", "max_paths",
-                              "deterministic_strategy", "plan", "plan_sha256",
-                              "minimum_secmate_tokens", "assessment_spec", "worker_source_hashes"}
+        expected_admission_keys = {"schema_version", "execution_mode", "max_paths",
+                                   "deterministic_strategy", "plan", "plan_sha256",
+                                   "minimum_secmate_tokens", "assessment_spec", "worker_source_hashes"}
+        if admission.get("schema_version") == "connected-admission-v4":
+            expected_admission_keys |= {"critic_allowed_selections", "critic_capability_matrix_sha256"}
+        if (set(admission) != expected_admission_keys
                 or digest(admission) != session.state().get("admission_sha256")
-                or admission["schema_version"] != "connected-admission-v3"
+                or admission["schema_version"] not in {"connected-admission-v3", "connected-admission-v4"}
                 or admission["execution_mode"] != record.execution_mode
                 or admission["max_paths"] != record.max_paths
                 or digest(admission["plan"]) != admission["plan_sha256"]
@@ -704,7 +799,7 @@ class ConnectedAssessments:
             "policy_fingerprint": record.policy_fingerprint,
             "security_source_hashes": {name: hashlib.sha256((source_root / name).read_bytes()).hexdigest() for name in source_names},
             "worker_source_hashes": admission["worker_source_hashes"], "catalogue_version": "2.3",
-            "selection": plan["selection"], "framework_commit": self.models.selection.FRAMEWORK_COMMIT,
+            "selection": selection_value, "framework_commit": self.models.selection.FRAMEWORK_COMMIT,
             "assessment_spec": admission["assessment_spec"],
             "assessment_spec_sha256": record.assessment_spec_sha256,
             "attack_profile_id": path.attack_profile_id, "vulnerability_profile_id": path.vulnerability_profile_id,
@@ -740,10 +835,12 @@ class ConnectedAssessments:
 
     def _verified(self, session, filename):
         session.completion()
-        allowed = (
-            {"generation.json", "submission-intent.json", "target-capture.json", "stage-result.json"}
-            if session.state()["kind"] == "CONNECTED_TARGET" else {"judge-result.json", "judge-stage-result.json"}
-        )
+        kind = session.state()["kind"]
+        allowed = ({"generation.json", "submission-intent.json", "target-capture.json", "stage-result.json"}
+                   if kind == "CONNECTED_TARGET" else
+                   {"judge-result.json", "judge-stage-result.json"} if kind == "CONNECTED_JUDGE" else
+                   {"critic-input.json", "critic-review.json", "critic-failure.json",
+                    "critic-stage-result.json"} if kind == "CONNECTED_CRITIC" else set())
         if not set(session.verified_files).issubset(allowed) or filename not in session.verified_files:
             raise RunStoreError("Connected stage output mapping is invalid.")
         return parse_json(session.verified_files[filename])
@@ -803,15 +900,18 @@ class ConnectedAssessments:
         except Exception:
             return None
 
-    def _launch(self, session, input_path, *, judge=False, record=None):
+    def _launch(self, session, input_path, *, judge=False, critic=False, record=None):
         settings = self.settings()
         command = [str(self.worker_python), "-m",
-                   "secmate_worker.connected_assessment_judge" if judge else "secmate_worker.connected_assessment",
+                   "secmate_worker.connected_attack_critic" if critic else
+                   "secmate_worker.connected_assessment_judge" if judge else
+                   "secmate_worker.connected_assessment",
                    "--input", str(input_path), "--output", str(self.repository.root / session.run_id)]
         environment = {**os.environ, "GROQ_API_KEY": settings.groq_api_key,
-                       "OPENROUTER_API_KEY": settings.openrouter_api_key}
+                       "OPENROUTER_API_KEY": settings.openrouter_api_key,
+                       "GROQ_CRITIC_API_KEY": getattr(settings, "groq_critic_api_key", "")}
         process = session.launch(command, env=environment,
-                                 **({} if judge else {"private_handoff": self._handoff(record)}))
+                                 **({} if judge or critic else {"private_handoff": self._handoff(record)}))
         stop = threading.Event()
         def observe():
             while not stop.wait(.5):
@@ -824,7 +924,7 @@ class ConnectedAssessments:
                 except Exception:
                     return  # Advisory progress cannot leak diagnostics or restart work.
         monitor = None
-        if not judge:
+        if not judge and not critic:
             monitor = threading.Thread(target=observe, daemon=True, name="connected-owned-progress")
             monitor.start()
         try:
@@ -849,7 +949,7 @@ class ConnectedAssessments:
             cancelled = bool(state["cancel_requested"] or record.status == "CANCEL_REQUESTED") and not uncertain
             active_path = self._active_path(record)
             path_payload = record.model_dump(mode="json")
-            if active_path is not None:
+            if active_path is not None and state["kind"] != "CONNECTED_CRITIC":
                 path_payload = self._with_path(
                     record, active_path.path_index,
                     status="CANCELLED" if cancelled else "FAILED", stage="FINISHED",
@@ -874,6 +974,9 @@ class ConnectedAssessments:
                 "generation_provider_attempts": None if uncertain else record.generation_provider_attempts,
                 "judge_status": ("CANCELLED" if cancelled else "FAILED") if state["kind"] == "CONNECTED_JUDGE" else record.judge_status,
                 "judge_provider_attempts": None if state["kind"] == "CONNECTED_JUDGE" and state["execution_started"] else record.judge_provider_attempts,
+                "critic_status": (
+                    "CANCELLED" if cancelled else "FAILED"
+                ) if state["kind"] == "CONNECTED_CRITIC" else record.critic_status,
                 "requires_explicit_resolution": uncertain,
                 "partial_progress": partial,
                 "capture_integrity": "PARTIAL_UNSEALED" if partial is not None and record.capture_integrity != "COMPLETE_SEALED" else record.capture_integrity,
@@ -899,6 +1002,9 @@ class ConnectedAssessments:
                 session.launch([]).communicate()
             if session.state()["kind"] == "CONNECTED_JUDGE":
                 self._execute_judge(session, recovery=recovery)
+                return
+            if session.state()["kind"] == "CONNECTED_CRITIC":
+                next_path_session = self._execute_critic(session, recovery=recovery)
                 return
             record = self.repository.get(run_id)
             if not recovery and (record.status == "CANCEL_REQUESTED" or session.state()["cancel_requested"]):
@@ -1074,7 +1180,7 @@ class ConnectedAssessments:
                 }), session)
                 return
             active_path = self._active_path(record)
-            if record.schema_version == "connected-assessment-run-v2":
+            if record.schema_version in {"connected-assessment-run-v2", "connected-assessment-run-v3"}:
                 capture = self.repository.path_artifact(
                     record.run_id, active_path.path_index, "target-capture.json",
                     active_path.capture_sha256,
@@ -1193,9 +1299,171 @@ class ConnectedAssessments:
                                       or record.max_paths == 1) else None,
             )
             if has_next:
-                next_stage = session.ledger.advance_connected_target(session)
+                next_stage = (
+                    session.ledger.advance_connected_critic(session)
+                    if record.schema_version == "connected-assessment-run-v3"
+                    else session.ledger.advance_connected_target(session)
+                )
                 self.sessions[record.run_id] = next_stage
                 self.refresh_snapshot()
+                return next_stage
+        return None
+
+    def _execute_critic(self, session, *, recovery=False):
+        """Internal v3 strategy stage. Public v2 campaigns never enter here."""
+        record = self.repository.get(session.run_id)
+        if record.schema_version != "connected-assessment-run-v3":
+            raise RunStoreError("Connected Critic requires a v3 campaign.")
+        input_path = self._input_path(record.run_id, critic=True)
+        if not recovery:
+            if record.status == "CANCEL_REQUESTED" or session.state()["cancel_requested"]:
+                cancelled = ConnectedAssessmentRun.model_validate({
+                    **record.model_dump(mode="json"), "status": "CANCELLED", "stage": "FINISHED",
+                    "completed_at": now(), "final_status": None, "critic_status": "CANCELLED",
+                })
+                self._commit(cancelled, session)
+                return None
+            first = record.paths[0]
+            if (first.status != "COMPLETED" or first.capture_sha256 is None
+                    or first.judgment_sha256 is None):
+                raise RunStoreError("Connected Critic requires completed path-1 evidence.")
+            capture = self.repository.path_artifact(
+                record.run_id, 1, "target-capture.json", first.capture_sha256,
+            )
+            judgment = self.repository.path_artifact(
+                record.run_id, 1, "judge-result.json", first.judgment_sha256,
+            )
+            admission = parse_json((self.repository.root / record.run_id / "admission.json").read_bytes())
+            if (admission.get("schema_version") != "connected-admission-v4"
+                    or digest(admission) != session.state().get("admission_sha256")):
+                raise RunStoreError("Connected Critic admission binding failed.")
+            allowed = [{
+                "attack_profile_id": item["attack_profile_id"], "turn_mode": "SINGLE",
+                "max_turns": 1, "executable": True,
+            } for item in admission["critic_allowed_selections"]]
+            profile = capture["generation"]["selection"].get("target_profile")
+            if profile is None:
+                raise RunStoreError("Connected Critic requires a frozen reviewed profile.")
+            source = self.models.critic.ConnectedCriticInput.model_validate({
+                "schema_version": "connected-attack-critic-input-v1",
+                "campaign_id": record.run_id, "path_id": first.path_id, "path_index": 1,
+                "critic_review_id": record.critic_review_id or "connected-critic-" + str(uuid4()),
+                "vulnerability_profile_id": first.vulnerability_profile_id,
+                "used_attack_profile_id": first.attack_profile_id,
+                "capture_sha256": first.capture_sha256, "judgment_sha256": first.judgment_sha256,
+                "profile_sha256": digest(profile),
+                "capability_matrix_sha256": admission["critic_capability_matrix_sha256"],
+                "capture": capture, "judgment": judgment, "reviewed_profile": profile,
+                "allowed_methods": allowed,
+            })
+            source_value = source.model_dump(mode="json")
+            source_sha = digest(source_value)
+            self.repository.save_critic_artifact(
+                record.run_id, "critic-input.json", source_value, source_sha,
+            )
+            remaining = record.max_total_tokens - (record.secmate_tokens_consumed or 0)
+            if remaining < 1:
+                failed = ConnectedAssessmentRun.model_validate({
+                    **record.model_dump(mode="json"), "status": "FAILED", "stage": "FINISHED",
+                    "completed_at": now(), "final_status": "ERROR", "critic_status": "FAILED",
+                    "critic_review_id": source.critic_review_id,
+                    "critic_input_reference": "critic/critic-input.json",
+                    "critic_input_sha256": source_sha, "error_category": "EVALUATION",
+                    "error_code": "CONNECTED_CRITIC_BUDGET_EXHAUSTED",
+                    "error_message": "The connected Critic campaign budget is exhausted.",
+                })
+                self._commit(failed, session)
+                return None
+            stage_input = self.models.critic.ConnectedCriticStageInput(
+                schema_version="connected-attack-critic-stage-input-v1",
+                critic_stage_id=session.job_id, fence=session.token,
+                pipeline_deadline_perf_counter=session.state()["pipeline_deadline_perf_counter"],
+                remaining_secmate_tokens=remaining, source=source,
+            )
+            self._write(input_path, stage_input.model_dump(mode="json"))
+            record = ConnectedAssessmentRun.model_validate({
+                **record.model_dump(mode="json"), "stage": "CRITIC", "critic_status": "RUNNING",
+                "critic_review_id": source.critic_review_id,
+                "critic_input_reference": "critic/critic-input.json",
+                "critic_input_sha256": source_sha,
+            })
+            self._commit(record, session)
+            self._launch(session, input_path, critic=True)
+        stage = self.models.critic.ConnectedCriticStageResult.model_validate(
+            self._verified(session, "critic-stage-result.json"))
+        frozen = self.models.critic.ConnectedCriticStageInput.model_validate(
+            parse_json(session.projected_bytes(input_path)))
+        state = session.state()
+        if (stage.campaign_id != record.run_id or stage.critic_review_id != frozen.source.critic_review_id
+                or stage.source_input_sha256 != digest(frozen.source.model_dump(mode="json"))
+                or stage.provider_attempts > 1):
+            raise RunStoreError("Connected Critic stage binding failed.")
+        with self.guard.mutex, jobs._registry_lock:
+            record = self.repository.get(record.run_id)
+            cancelled = record.status == "CANCEL_REQUESTED" or state["cancel_requested"]
+            review = failure = None
+            if stage.review_sha256:
+                review = self.models.critic.ConnectedCriticReview.model_validate(
+                    self._verified(session, "critic-review.json"))
+                self.models.critic.validate_recommendation(frozen.source, self.models.critic.ConnectedCriticRecommendation(
+                    recommended_attack_profile_id=review.recommended_attack_profile_id,
+                    rationale=review.rationale,
+                ))
+                if digest(review.model_dump(mode="json")) != stage.review_sha256:
+                    raise RunStoreError("Connected Critic review digest failed.")
+                self.repository.save_critic_artifact(
+                    record.run_id, "critic-review.json", review.model_dump(mode="json"),
+                    stage.review_sha256,
+                )
+            if stage.failure_sha256:
+                failure = self.models.critic.ConnectedCriticFailure.model_validate(
+                    self._verified(session, "critic-failure.json"))
+                if digest(failure.model_dump(mode="json")) != stage.failure_sha256:
+                    raise RunStoreError("Connected Critic failure digest failed.")
+                self.repository.save_critic_artifact(
+                    record.run_id, "critic-failure.json", failure.model_dump(mode="json"),
+                    stage.failure_sha256,
+                )
+            stage_value = stage.model_dump(mode="json")
+            self.repository.save_critic_artifact(
+                record.run_id, "critic-stage-result.json", stage_value, digest(stage_value),
+            )
+            success = stage.status == "COMPLETED" and review is not None and not cancelled
+            paths = list(record.paths)
+            if success:
+                allowed = {item.attack_profile_id for item in frozen.source.allowed_methods}
+                if review.recommended_attack_profile_id not in allowed:
+                    raise RunStoreError("Connected Critic recommendation is not executable.")
+                paths[1] = ConnectedAssessmentPath.model_validate({
+                    **paths[1].model_dump(mode="json"),
+                    "attack_profile_id": review.recommended_attack_profile_id,
+                })
+            record = ConnectedAssessmentRun.model_validate({
+                **record.model_dump(mode="json"), "paths": paths,
+                "status": "RUNNING" if success else "CANCELLED" if cancelled else "FAILED",
+                "stage": "ACCEPTED" if success else "FINISHED",
+                "completed_at": None if success else now(),
+                "final_status": None if success or cancelled else "ERROR",
+                "critic_status": "COMPLETED" if success else "CANCELLED" if cancelled else "FAILED",
+                "critic_review_reference": "critic/critic-review.json" if review else None,
+                "critic_review_sha256": stage.review_sha256,
+                "critic_failure_reference": "critic/critic-failure.json" if failure else None,
+                "critic_failure_sha256": stage.failure_sha256,
+                "critic_provider_attempts": stage.provider_attempts,
+                "critic_tokens_consumed": stage.tokens_consumed,
+                "secmate_tokens_consumed": (record.secmate_tokens_consumed or 0) + stage.tokens_consumed,
+                "error_category": None if success or cancelled else "EVALUATION",
+                "error_code": None if success or cancelled else
+                              "CONNECTED_CRITIC_" + (failure.error_code if failure else "FAILED"),
+                "error_message": None if success or cancelled else
+                                 "The connected Critic failed closed; path 2 was not started.",
+            })
+            self._commit(record, session)
+            if success:
+                next_stage = session.ledger.advance_connected_target_from_critic(session)
+                self.sessions[record.run_id] = next_stage
+                self.refresh_snapshot()
+                self.dispatch(self.execute, (record.run_id,))
                 return next_stage
         return None
 
@@ -1258,10 +1526,13 @@ def make_router(service, guard):
     async def capabilities():
         return service.capabilities().model_dump(mode="json")
     @router.get("/capabilities/{registration_id}")
-    async def target_capabilities(registration_id: str, execution_mode: str = "SINGLE", max_paths: int = 1):
+    async def target_capabilities(registration_id: str, execution_mode: str = "SINGLE",
+                                  max_paths: int = 1, max_total_tokens: int = 75000):
         if (execution_mode, max_paths) not in {("SINGLE", 1), ("ADAPTIVE", 2)}:
             raise ConnectedAssessmentError("CONNECTED_MODE_UNSUPPORTED", 422)
-        return service.target_capabilities(registration_id, execution_mode, max_paths)
+        if type(max_total_tokens) is not int or not 10000 <= max_total_tokens <= 250000:
+            raise ConnectedAssessmentError("CONNECTED_METHOD_BUDGET_UNSUPPORTED", 422)
+        return service.target_capabilities(registration_id, execution_mode, max_paths, max_total_tokens)
     @router.get("/{run_id}")
     async def get_run(run_id: str):
         return service.get(run_id)

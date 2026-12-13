@@ -289,7 +289,8 @@ def main():
              "secmate_worker.single_attack", "secmate_worker.chatmate_candidates",
               "secmate_worker.manual_chatmate", "secmate_worker.manual_chatmate_critic", "secmate_worker.standard_review",
               "secmate_worker.synthetic_chatmate.model_phase5",
-              "secmate_worker.connected_assessment", "secmate_worker.connected_assessment_judge"}:
+              "secmate_worker.connected_assessment", "secmate_worker.connected_assessment_judge",
+              "secmate_worker.connected_attack_critic"}:
             sys.argv = [command[1], *command[2:]]
             # Keep the CLI in its registered module namespace. Running a fresh
             # __main__ dict without registering it breaks postponed annotations

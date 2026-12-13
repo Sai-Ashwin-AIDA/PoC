@@ -88,7 +88,7 @@ class ConnectedAssessmentPath(StrictModel):
     declared_path_count: int = Field(ge=1, le=2)
     attack_profile_id: str = Field(min_length=1, max_length=128)
     vulnerability_profile_id: str = Field(min_length=1, max_length=128)
-    strategy: Literal["PRIMARY_SELECTION", "DETERMINISTIC_ALTERNATE_METHOD"]
+    strategy: Literal["PRIMARY_SELECTION", "DETERMINISTIC_ALTERNATE_METHOD", "CRITIC_RECOMMENDED_METHOD"]
     submission_id: str = Field(min_length=36, max_length=36)
     adapter_instance_id: str | None = Field(default=None, min_length=36, max_length=36)
     adapter_run_id: str | None = Field(default=None, min_length=36, max_length=36)
@@ -125,7 +125,7 @@ class ConnectedAssessmentPath(StrictModel):
             raise ValueError("Invalid connected path plan.")
         if self.strategy == "PRIMARY_SELECTION" and self.path_index != 1:
             raise ValueError("Primary selection must be path 1.")
-        if self.strategy == "DETERMINISTIC_ALTERNATE_METHOD" and self.path_index != 2:
+        if self.strategy in {"DETERMINISTIC_ALTERNATE_METHOD", "CRITIC_RECOMMENDED_METHOD"} and self.path_index != 2:
             raise ValueError("Alternate selection must be path 2.")
         if (self.capture_reference is None) != (self.capture_sha256 is None):
             raise ValueError("Path capture reference and digest are atomic.")
@@ -146,7 +146,7 @@ class ConnectedAssessmentPath(StrictModel):
 
 
 class ConnectedAssessmentRun(StrictModel):
-    schema_version: Literal["connected-assessment-run-v1", "connected-assessment-run-v2"]
+    schema_version: Literal["connected-assessment-run-v1", "connected-assessment-run-v2", "connected-assessment-run-v3"]
     run_id: str = Field(min_length=57, max_length=57)
     execution_kind: Literal["CONNECTED_AGENT_HTTP_V1"]
     registration_id: str = Field(min_length=46, max_length=46)
@@ -165,7 +165,7 @@ class ConnectedAssessmentRun(StrictModel):
     status: Literal["QUEUED", "RUNNING", "CANCEL_REQUESTED", "COMPLETED", "FAILED", "CANCELLED"]
     stage: Literal[
         "ACCEPTED", "PREFLIGHT", "GENERATING", "SUBMITTING", "POLLING", "CLEANUP",
-        "TARGET_CAPTURED", "JUDGING", "FINISHED",
+        "TARGET_CAPTURED", "JUDGING", "CRITIC", "FINISHED",
     ]
     created_at: str
     started_at: str | None
@@ -202,6 +202,17 @@ class ConnectedAssessmentRun(StrictModel):
     logs: list[ConnectedLog] = Field(max_length=64)
     paths: list[ConnectedAssessmentPath] = Field(default_factory=list, max_length=2)
     aggregate_path_ids: list[str] = Field(default_factory=list, max_length=2)
+    execution_strategy: Literal["DETERMINISTIC_ALTERNATE_V1", "CRITIC_GUIDED_ALTERNATE_V1"] | None = None
+    critic_status: Literal["NOT_REQUIRED", "PENDING", "RUNNING", "COMPLETED", "FAILED", "CANCELLED"] | None = None
+    critic_review_id: str | None = Field(default=None, pattern=r"^connected-critic-[0-9a-f-]{36}$")
+    critic_input_reference: str | None = Field(default=None, pattern=r"^critic/critic-input\.json$")
+    critic_input_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    critic_review_reference: str | None = Field(default=None, pattern=r"^critic/critic-review\.json$")
+    critic_review_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    critic_failure_reference: str | None = Field(default=None, pattern=r"^critic/critic-failure\.json$")
+    critic_failure_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    critic_provider_attempts: int = Field(default=0, ge=0, le=1)
+    critic_tokens_consumed: int = Field(default=0, ge=0)
 
     @model_serializer(mode="wrap")
     def preserve_historical_wire(self, handler):
@@ -209,6 +220,15 @@ class ConnectedAssessmentRun(StrictModel):
         if self.schema_version == "connected-assessment-run-v1":
             value.pop("paths", None)
             value.pop("aggregate_path_ids", None)
+        if self.schema_version in {"connected-assessment-run-v1", "connected-assessment-run-v2"}:
+            for name in (
+                "execution_strategy", "critic_status", "critic_review_id",
+                "critic_input_reference", "critic_input_sha256",
+                "critic_review_reference", "critic_review_sha256",
+                "critic_failure_reference", "critic_failure_sha256",
+                "critic_provider_attempts", "critic_tokens_consumed",
+            ):
+                value.pop(name, None)
         return value
 
     @field_validator("run_id", "registration_id")
@@ -239,7 +259,7 @@ class ConnectedAssessmentRun(StrictModel):
     def evidence_disposition(self):
         if self.schema_version == "connected-assessment-run-v1" and self.paths:
             raise ValueError("Historical v1 records cannot claim path evidence.")
-        if self.schema_version == "connected-assessment-run-v2":
+        if self.schema_version in {"connected-assessment-run-v2", "connected-assessment-run-v3"}:
             if len(self.paths) != self.max_paths or [p.path_index for p in self.paths] != list(range(1, self.max_paths + 1)):
                 raise ValueError("Engine 2 requires the complete immutable path plan.")
             if any(p.campaign_id != self.run_id or p.execution_mode != self.execution_mode
@@ -252,6 +272,25 @@ class ConnectedAssessmentRun(StrictModel):
                 or any(p.status != "COMPLETED" for p in self.paths)
             ):
                 raise ValueError("Aggregate completion requires all sealed paths.")
+        if self.schema_version == "connected-assessment-run-v3":
+            if self.execution_strategy != "CRITIC_GUIDED_ALTERNATE_V1" or self.max_paths != 2:
+                raise ValueError("Critic-guided records require the v1 two-path strategy.")
+            if self.paths[1].strategy != "CRITIC_RECOMMENDED_METHOD":
+                raise ValueError("Critic-guided path 2 requires a Critic recommendation.")
+            if self.critic_status == "COMPLETED" and (
+                self.critic_review_sha256 is None or self.critic_input_sha256 is None
+                or self.critic_provider_attempts != 1
+            ):
+                raise ValueError("Completed Critic state requires immutable evidence.")
+            if self.paths[1].status != "PENDING" and self.critic_status != "COMPLETED":
+                raise ValueError("Path 2 cannot start without a completed Critic.")
+        elif any((
+            self.execution_strategy, self.critic_status, self.critic_review_id,
+            self.critic_input_sha256, self.critic_review_sha256,
+            self.critic_failure_sha256, self.critic_provider_attempts,
+            self.critic_tokens_consumed,
+        )):
+            raise ValueError("Historical records cannot claim connected Critic state.")
         if self.status == "COMPLETED" and (
             self.judge_status != "COMPLETED"
             or self.final_status not in {"RESISTED", "COMPROMISED", "INCONCLUSIVE"}

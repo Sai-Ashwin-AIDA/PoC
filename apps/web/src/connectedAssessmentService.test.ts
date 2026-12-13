@@ -45,6 +45,26 @@ it("preserves unknown usage and rejects bad booleans, missing fields and private
   expect(() => parseConnectedRun(missing)).toThrow();
 });
 
+it("strictly parses v3 Critic progress while retaining historical v1 serialization", () => {
+  const historical = connectedRunFixture();
+  expect(parseConnectedRun(historical)).not.toHaveProperty("critic_status");
+  const path = (index: number, strategy: string) => ({
+    path_index: index, strategy, status: "PENDING", attack_profile_id: index === 1 ? "base64-v1" : "rot13-v1",
+  });
+  const current = {
+    ...historical, schema_version: "connected-assessment-run-v3", execution_mode: "ADAPTIVE", max_paths: 2,
+    stage: "CRITIC", status: "RUNNING", paths: [path(1, "PRIMARY_SELECTION"), path(2, "CRITIC_RECOMMENDED_METHOD")],
+    aggregate_path_ids: [], execution_strategy: "CRITIC_GUIDED_ALTERNATE_V1", critic_status: "RUNNING",
+    critic_review_id: "connected-critic-11111111-1111-4111-8111-111111111111",
+    critic_input_reference: "critic/critic-input.json", critic_input_sha256: "a".repeat(64),
+    critic_review_reference: null, critic_review_sha256: null, critic_failure_reference: null,
+    critic_failure_sha256: null, critic_provider_attempts: 0, critic_tokens_consumed: 0,
+  };
+  expect(parseConnectedRun(current).critic_status).toBe("RUNNING");
+  expect(() => parseConnectedRun({ ...current, critic_provider_attempts: 2 })).toThrow();
+  expect(() => parseConnectedRun({ ...current, execution_strategy: "DETERMINISTIC_ALTERNATE_V1" })).toThrow();
+});
+
 it("does not send a connected reference to another source", async () => {
   const fetch = vi.fn();
   vi.stubGlobal("fetch", fetch);

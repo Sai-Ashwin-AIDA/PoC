@@ -149,6 +149,15 @@ class ConnectedCriticStageResult(StrictModel):
         return self
 
 
+class ConnectedCriticStageInput(StrictModel):
+    schema_version: Literal["connected-attack-critic-stage-input-v1"]
+    critic_stage_id: str = Field(min_length=1, max_length=128)
+    fence: int = Field(ge=1)
+    pipeline_deadline_perf_counter: float = Field(gt=0, allow_inf_nan=False)
+    remaining_secmate_tokens: int = Field(ge=1, le=250000)
+    source: ConnectedCriticInput
+
+
 def critic_prompts(source: ConnectedCriticInput):
     allowed = [item.attack_profile_id for item in source.allowed_methods]
     system = (
@@ -294,3 +303,75 @@ def publish_critic_artifacts(directory, source, review, failure, stage):
         temporary = path.with_suffix(path.suffix + ".tmp")
         temporary.write_text(encoded, encoding="ascii")
         temporary.replace(path)
+
+
+def main():
+    """Managed standalone Critic process; scheduling is owned by the API."""
+    import argparse
+    import asyncio
+    import math
+    import os
+    import sys
+    import time
+    from . import job_runtime
+    from .contracts import CampaignBudget
+    from .execution_budget import CampaignBudgetManager
+    from .model_clients import ModelClientSettings, StructuredModelClients
+
+    parser = argparse.ArgumentParser(description="Managed connected Attack Critic.")
+    parser.add_argument("--input", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    try:
+        if "SECMATE_JOB_ID" not in os.environ:
+            raise ValueError("Managed connected Critic authorization required.")
+        value = ConnectedCriticStageInput.model_validate_json(job_runtime.read_frozen(args.input))
+        state = job_runtime.job()
+        if (
+            state.get("kind") != "CONNECTED_CRITIC"
+            or state["job_id"] != value.critic_stage_id
+            or state["token"] != value.fence
+            or state["run_id"] != value.source.campaign_id
+            or state.get("pipeline_deadline_perf_counter") != value.pipeline_deadline_perf_counter
+        ):
+            raise ValueError("Connected Critic authorization mismatch.")
+        job_runtime.require_permission()
+        output = Path(args.output)
+        directory = Path(os.environ["SECMATE_JOB_DIR"]).resolve()
+        if output.resolve() != directory / "results" or output.exists() and (
+            output.is_symlink() or any(output.iterdir())
+        ):
+            raise ValueError("Connected Critic output binding invalid.")
+        output.mkdir(exist_ok=True)
+        remaining = min(90.0, value.pipeline_deadline_perf_counter - time.perf_counter())
+        if remaining < 1:
+            raise ValueError("Connected Critic deadline exhausted.")
+        budget = CampaignBudgetManager(CampaignBudget(
+            max_paths=1, max_turns_per_path=1, max_provider_calls=1,
+            max_concurrent_provider_calls=1, max_total_tokens=value.remaining_secmate_tokens,
+            timeout_seconds=min(90, math.ceil(remaining)), max_retries_per_call=0,
+        ), clock=time.perf_counter)
+        settings = ModelClientSettings(
+            groq_api_key="", openrouter_api_key="",
+            groq_critic_api_key=os.environ.get("GROQ_CRITIC_API_KEY", "").strip(),
+            request_timeout_seconds=min(45.0, remaining),
+        )
+
+        async def run():
+            async with StructuredModelClients(settings, budget) as clients:
+                async with asyncio.timeout(remaining):
+                    return await execute_connected_critic_stage(clients, value.source)
+
+        review, failure, stage = asyncio.run(run())
+        job_runtime.require_permission()
+        publish_critic_artifacts(output, value.source, review, failure, stage)
+        raise SystemExit(0 if stage.status == "COMPLETED" else 1)
+    except SystemExit:
+        raise
+    except Exception:
+        print("Connected Attack Critic failed safely.", file=sys.stderr)
+        raise SystemExit(1) from None
+
+
+if __name__ == "__main__":
+    main()

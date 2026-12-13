@@ -109,10 +109,8 @@ def test_target_capability_projection_is_revision_bound_and_clears_after_connect
         f"/api/v1/connected-assessments/capabilities/{target_id}"
         "?execution_mode=ADAPTIVE&max_paths=2").json()
     assert adaptive["limits"] == {"execution_mode": "ADAPTIVE", "max_paths": 2, "turn_mode": "SINGLE"}
-    assert adaptive["executable_pairs"]
-    assert all(pair["adaptive_second_attack_profile_id"] != pair["attack_profile_id"]
-               and len(pair["adaptive_plan_sha256"]) == 64
-               for pair in adaptive["executable_pairs"])
+    assert adaptive["executable_pairs"] == []
+    assert "Critic" in adaptive["blocker"]
     registry.replace(target_id, ReplaceConnection.model_validate({
         "expected_connection_revision": 1,
         "connection_token": "replacement-fixture-token",
@@ -151,6 +149,7 @@ def test_acceptance_and_replay_have_one_intent_no_secret_recovery(connected):
     {"vulnerability_profile_id": "IndirectInstruction:document_embedded_instructions"},
     {"connection_token": "rejected-secret-marker"}, {"endpoint_url": "https://outside.invalid"},
     {"max_provider_calls": 8}, {"prompt": "operator override"},
+    {"execution_strategy": "DETERMINISTIC_ALTERNATE_V1"},
 ])
 def test_unsupported_request_never_reaches_cache_or_worker(connected, changes):
     service, _, target_id, protector, intents, client = connected
@@ -162,10 +161,7 @@ def test_unsupported_request_never_reaches_cache_or_worker(connected, changes):
     assert "rejected-secret-marker" not in response.text
 
 
-@pytest.mark.parametrize("changes", [
-    {"execution_mode": "ADAPTIVE", "max_paths": 2},
-    {"attack_profile_id": "system-override-v1"},
-])
+@pytest.mark.parametrize("changes", [{"attack_profile_id": "system-override-v1"}])
 def test_engine2_admits_approved_adaptive_and_all_single_turn_methods(connected, changes):
     service, _, target_id, protector, intents, client = connected
     response = client.post(

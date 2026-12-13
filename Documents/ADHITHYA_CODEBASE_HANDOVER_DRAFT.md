@@ -1,5 +1,222 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### Public Critic-guided ADAPTIVE/2 activation — December 13, 2026
+
+New public connected ADAPTIVE/2 starts now select the existing
+`CRITIC_GUIDED_ALTERNATE_V1` backend strategy. There is no new launch control:
+the existing **Expanded** dropdown value submits ADAPTIVE/2, while **Standard**
+continues to submit SINGLE/1. Public request DTOs remain strict and reject an
+injected `execution_strategy`; the server derives and validates the strategy.
+There is no deterministic fallback. Historical v1 and deterministic v2 records
+retain their original serialized form and remain readable.
+
+The target-bound capability endpoint now accepts and binds
+`max_total_tokens`. For ADAPTIVE/2 it returns executable pairs only when:
+
+- the checked target is generic HTTP v2 with a current reviewed profile;
+- the dedicated Critic credential/configuration is available;
+- at least one different executable same-risk single-turn method exists; and
+- the supplied campaign budget covers primary generation, that alternative,
+  both Judges and the Critic.
+
+Adaptive pairs identify `CRITIC_GUIDED_ALTERNATE_V1`, alternative count and a
+matrix digest; they no longer publish a deterministic second method. Launch
+repeats profile, matrix, Critic configuration and per-alternative budget checks.
+SINGLE/1 capability and launch behavior are unchanged. Four paths, multi-turn
+methods and Tree Jailbreaking remain unavailable.
+
+Run/audit/report responses expose only validated public Critic state:
+status, immutable input/review/failure references and digests, provider-attempt
+count and accounted tokens. Worker PID, fencing, source roots, credentials and
+private transport fields remain rejected by the public parser. The frontend
+strictly distinguishes v1/v2/v3 records, validates v3 Critic fields and
+hash-bound audit evidence, and polls the existing run endpoint through Critic
+execution.
+
+The existing run/evidence view now renders the actual sequence
+`Target 1 -> Judge 1 -> Critic -> Target 2 -> Judge 2`, the selected path-2
+method, Critic status/result and actual Critic attempts. No setup warning,
+advisory block, capability wall or extra launch selector was added. Capability,
+mode, reviewed-profile revision, metadata digest and token-budget changes
+refetch the target projection and clear/re-resolve stale choices through the
+existing selector flow.
+
+Activation changed:
+
+- `apps/api/src/secmate_api/connected_assessments.py`;
+- `apps/api/tests/test_connected_assessments.py`;
+- `apps/api/tests/test_connected_assessment_pipeline.py`;
+- `apps/web/src/connectedAssessmentService.ts`;
+- `apps/web/src/connectedAssessmentProjection.ts`;
+- `apps/web/src/ConnectedAssessmentResults.tsx`;
+- `apps/web/src/DeepTeamAssessmentPanel.tsx`;
+- `apps/web/src/connectedAssessmentFixtures.ts`;
+- `apps/web/src/connectedAssessmentService.test.ts`;
+- `apps/web/src/ConnectedAssessmentResults.test.tsx`;
+- `apps/web/src/DeepTeamAssessmentPanel.test.tsx`;
+- this handover.
+
+Offline results:
+
+- connected worker gate from the backend checkpoint:
+  `.venv\Scripts\python.exe -m pytest tests/test_connected_selection.py
+  tests/test_connected_assessment.py tests/test_connected_execution_contracts.py
+  tests/test_connected_deepteam.py tests/test_connected_assessment_stage.py
+  tests/test_connected_evidence.py tests/test_connected_assessment_judge.py
+  tests/test_connected_attack_critic.py tests/test_connected_job_cleanup.py
+  tests/test_connected_historical_policy.py
+  tests/test_connected_framework_contract.py -q` — **3,793 passed**;
+- API capability/artifact/handoff/recovery/run/admission/offboarding/profile and
+  Phase 4 group — **168 passed**, two existing dependency warnings;
+- public managed SINGLE/deterministic historical pipeline:
+  `.venv\Scripts\python.exe -m pytest
+  tests/test_connected_assessment_pipeline.py -q` — **5 passed** in 442.41
+  seconds, two existing warnings;
+- public generic HTTP v2 Critic-guided activation pipeline:
+  `.venv\Scripts\python.exe -m pytest
+  tests/test_universal_native_pipeline.py::test_internal_critic_guided_strategy_through_managed_pipeline
+  -q` — **1 passed** in 220.68 seconds;
+- public invalid recommendation, Critic token overrun and cancellation:
+  `.venv\Scripts\python.exe -m pytest
+  tests/test_universal_native_pipeline.py::test_internal_critic_failure_blocks_path2
+  -q` — **3 passed** in 295.32 seconds;
+- frontend connected selector/service/projection/evidence group:
+  `npm test -- --run connectedAssessmentService.test.ts
+  connectedAssessmentProjection.test.ts ConnectedAssessmentResults.test.tsx
+  DeepTeamAssessmentPanel.test.tsx ConnectedTargetPage.test.tsx
+  UniversalConnectedTarget.test.tsx connectedTargetService.test.ts
+  connectedTargetEndpointInput.test.ts` — **94 passed**;
+- `npm run build` — **passed**;
+- Document HTTP suites — **49 passed**;
+- Inventory HTTP/runnable suites — **37 passed**.
+
+The first activation-focused API run exposed two obsolete expectations that a
+legacy HTTP v1 fixture advertised/admitted adaptive execution without a reviewed
+v2 profile or Critic configuration; the corrected focused group passed 56
+tests. The first frontend run exposed three null-run render errors and one
+outdated capability-call signature expectation; moving path extraction after
+the loading guard and binding the budget argument repaired them. A subsequent
+v3 progress/result/failure fixture batch increased the final frontend count to
+94. No Poetry failure occurred in the final managed pipeline run. The earlier
+intermittent Poetry failure remains documented below because these passes do not
+establish its cause or a specific fix.
+
+No live provider/target execution, stored registration/profile/retained-evidence
+mutation, commit or push occurred.
+
+### Connected Attack Critic backend integration checkpoint — December 13, 2026
+
+This backend-only checkpoint adds an internal, versioned
+`CRITIC_GUIDED_ALTERNATE_V1` execution strategy without enabling it in any
+public assessment request, capability projection or frontend. Public SINGLE/1
+and `connected-admission-v3` deterministic ADAPTIVE/2 behavior remain
+unchanged. No frontend file changed.
+
+The internal strategy uses `connected-admission-v4` and
+`connected-assessment-run-v3`. Admission freezes the current reviewed profile,
+the complete executable same-risk single-turn alternative bindings and their
+matrix digest, and a conservative campaign minimum covering path 1 generation,
+the maximum permitted path 2 generation cost, two Judges and one Critic.
+Path 2 remains pending until the Critic recommends one exact different method
+from that matrix. HTTP v2 remains fresh single turn; there are still exactly two
+sequential independent paths. Four paths, multi-turn methods and Tree
+Jailbreaking remain unsupported.
+
+The durable order is:
+
+`TARGET 1 -> JUDGE 1 -> CONNECTED_CRITIC -> TARGET 2 -> JUDGE 2`.
+
+The new `CONNECTED_CRITIC` job is reserved atomically only after path-1 capture
+and Judge files are durable and digest-valid. Its frozen stage input binds the
+campaign/path IDs, capture and judgment, current reviewed profile and executable
+matrix. The worker uses the existing dedicated Critic client/profile with one
+provider call, zero retries, one concurrent call and the campaign's remaining
+token budget. Input, review/failure and terminal stage artifacts are canonical,
+immutable and hash-linked under `critic/`. Run v3 records retain Critic status,
+references, hashes, attempts and usage; audit evidence exposes those artifacts.
+
+A valid completed review updates only the pending path-2 method, after server
+revalidation against the frozen input. The path receives a fresh submission and
+normal target/Judge stages. Invalid output, provider/budget failure or
+cancellation publishes a failed/cancelled campaign, preserves completed path-1
+evidence, leaves path 2 pending and never uses the deterministic alternate.
+Every stage receives only the remaining campaign budget, and aggregate usage
+includes Critic usage.
+
+Recovery remains publication-only. A sealed Critic completion can be reconciled
+and published through the `RecoveredProcess` path without creating another
+process or provider call. An attempted unsealed Critic remains unresolved; a
+pre-dispatch reservation is aborted rather than inferred. Target stages retain
+their existing accepted/unknown remote-execution barriers and are never
+replayed.
+
+Historical compatibility:
+
+- v1 and v2 run serializers omit every Critic/strategy field;
+- public start routes still construct v1/v2 records and cannot select the
+  internal strategy;
+- deterministic ADAPTIVE/2 admission and execution are unchanged;
+- run v3 and admission v4 are backend test contracts pending activation.
+
+Changed files:
+
+- `services/deepteam-worker/src/secmate_worker/connected_attack_critic.py`;
+- `services/deepteam-worker/src/secmate_worker/job_runtime.py`;
+- `apps/api/src/secmate_api/connected_assessment_contracts.py`;
+- `apps/api/src/secmate_api/connected_assessment_runs.py`;
+- `apps/api/src/secmate_api/connected_assessments.py`;
+- `apps/api/src/secmate_api/jobs.py`;
+- `apps/api/tests/test_connected_assessment_pipeline.py`;
+- `apps/api/tests/test_connected_assessment_recovery.py`;
+- `apps/api/tests/test_connected_assessment_runs.py`;
+- `apps/api/tests/test_universal_native_pipeline.py`;
+- this handover.
+
+Offline verification:
+
+- worker connected gate:
+  `.venv\Scripts\python.exe -m pytest tests/test_connected_selection.py
+  tests/test_connected_assessment.py tests/test_connected_execution_contracts.py
+  tests/test_connected_deepteam.py tests/test_connected_assessment_stage.py
+  tests/test_connected_evidence.py tests/test_connected_assessment_judge.py
+  tests/test_connected_attack_critic.py tests/test_connected_job_cleanup.py
+  tests/test_connected_historical_policy.py
+  tests/test_connected_framework_contract.py -q` — **3,793 passed**;
+- API capability/artifact/handoff/recovery/run/admission/offboarding/profile and
+  Phase 4 groups — **168 passed**, two existing dependency warnings;
+- API recovery/run focused group — **28 passed**;
+- internal successful managed Critic-guided generic HTTP v2 pipeline —
+  **1 passed** in 203.76 seconds after implementation repairs;
+- invalid recommendation managed integration — **1 passed**;
+- Critic token-overrun and cancellation managed integrations — **2 passed**;
+- existing public managed pipeline:
+  `.venv\Scripts\python.exe -m pytest
+  tests/test_connected_assessment_pipeline.py -q` — the first invocation was
+  interrupted by the development server restart and produced no test result;
+  the rerun completed with **5 passed** in 482.95 seconds and two existing
+  warnings. The Poetry case passed in this run. Its earlier intermittent
+  isolated failure documented below remains a known timing/order limitation and
+  is not reclassified as fixed.
+
+During development, the new managed integration test initially exposed and then
+verified repairs for v3 capture/Judge branching, selection propagation into
+path 2, Critic publication receipt handling and deferred dispatcher draining.
+These were implementation-test failures, not live provider or target results.
+
+Activation work intentionally remains:
+
+- define a public request/capability contract and operator-facing strategy name;
+- decide migration/retention policy for run v3 before exposing it;
+- add public API authorization/read projections and management reporting;
+- add Critic progress/results to the existing frontend evidence view without
+  advisory clutter;
+- run activation-specific API/frontend/build and crash-boundary acceptance;
+- only then replace or coexist with public deterministic ADAPTIVE/2 under an
+  explicit versioned policy decision.
+
+No live provider/target execution, saved registration/profile/retained-evidence
+mutation, commit or push occurred in this checkpoint.
+
 ### Connected Attack Critic foundation only — December 12, 2026
 
 This pass added a deliberately **non-integrated** connected Attack Critic

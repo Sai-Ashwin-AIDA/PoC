@@ -254,7 +254,7 @@ describe("DeepTeamAssessmentPanel", () => {
     expect(screen.getByRole("option", { name: "Expanded" })).toBeInTheDocument();
     await user.click(screen.getByRole("option", { name: "Expanded" }));
     await waitFor(() => expect(connectedAssessmentService.targetCapabilities)
-      .toHaveBeenLastCalledWith(target.id, "ADAPTIVE", expect.any(AbortSignal)));
+      .toHaveBeenLastCalledWith(target.id, "ADAPTIVE", 75000, expect.any(AbortSignal)));
     expect(start).not.toHaveBeenCalled();
   });
 

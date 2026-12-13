@@ -70,6 +70,33 @@ def test_public_record_no_assessment_conclusion_from_capture_alone():
     value.update(status="COMPLETED", final_status="RESISTED")
     with pytest.raises(ValidationError):
         ConnectedAssessmentRun.model_validate(value)
+
+
+def test_historical_records_serialize_without_critic_fields():
+    value = ConnectedAssessmentRun.model_validate(record()).model_dump(mode="json")
+    assert value["schema_version"] == "connected-assessment-run-v1"
+    assert not any(key.startswith("critic_") for key in value)
+    assert "execution_strategy" not in value
+
+
+def test_critic_artifacts_are_hash_bound_immutable_and_read_only(tmp_path):
+    repository = ConnectedRunRepository(tmp_path)
+    value = {"schema_version": "connected-attack-critic-review-v1",
+             "recommended_attack_profile_id": "rot13-v1"}
+    expected = digest(value)
+    repository.save_critic_artifact("connected-assessment-" + ID, "critic-review.json", value, expected)
+    repository.save_critic_artifact("connected-assessment-" + ID, "critic-review.json", value, expected)
+    assert repository.critic_artifact(
+        "connected-assessment-" + ID, "critic-review.json", expected) == value
+    with pytest.raises(RunStoreError, match="immutable"):
+        repository.save_critic_artifact(
+            "connected-assessment-" + ID, "critic-review.json",
+            {**value, "recommended_attack_profile_id": "leetspeak-v1"},
+            digest({**value, "recommended_attack_profile_id": "leetspeak-v1"}),
+        )
+    with pytest.raises(RunStoreError, match="integrity"):
+        repository.critic_artifact(
+            "connected-assessment-" + ID, "critic-review.json", "b" * 64)
     value = record()
     value.update(status="CANCELLED", submission_attempted=True, transport_disposition="UNKNOWN")
     with pytest.raises(ValidationError):

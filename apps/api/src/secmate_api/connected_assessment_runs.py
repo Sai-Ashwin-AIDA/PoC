@@ -167,6 +167,46 @@ class ConnectedRunRepository:
         except Exception:
             raise RunStoreError("Connected path artifact persistence failed.") from None
 
+    def save_critic_artifact(self, run_id, filename, value, expected_sha256):
+        if filename not in {
+            "critic-input.json", "critic-review.json", "critic-failure.json",
+            "critic-stage-result.json",
+        } or digest(value) != expected_sha256:
+            raise RunStoreError("Connected Critic artifact binding failed.")
+        directory = self.root / run_id / "critic"
+        path = directory / filename
+        try:
+            directory.mkdir(parents=True, exist_ok=True)
+            encoded = json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+            if path.exists() or path.is_symlink():
+                if path.is_symlink() or path.read_text(encoding="ascii") != encoded:
+                    raise RunStoreError("Connected Critic artifact is immutable.")
+                return
+            temporary = path.with_suffix(path.suffix + ".tmp")
+            temporary.write_text(encoded, encoding="ascii")
+            temporary.replace(path)
+        except RunStoreError:
+            raise
+        except Exception:
+            raise RunStoreError("Connected Critic artifact persistence failed.") from None
+
+    def critic_artifact(self, run_id, filename, expected_sha256):
+        if filename not in {
+            "critic-input.json", "critic-review.json", "critic-failure.json",
+            "critic-stage-result.json",
+        }:
+            raise RunStoreError("Connected Critic artifact request is invalid.")
+        path = self.root / run_id / "critic" / filename
+        try:
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > 2 * 1024 * 1024:
+                raise ValueError()
+            value = json.loads(path.read_text(encoding="ascii"))
+            if digest(value) != expected_sha256:
+                raise ValueError()
+            return value
+        except Exception:
+            raise RunStoreError("Connected Critic artifact integrity failed.") from None
+
     def path_artifact(self, run_id, path_index, filename, expected_sha256):
         if path_index not in (1, 2) or filename not in {
             "target-capture.json", "judge-result.json", "judge-input.json",

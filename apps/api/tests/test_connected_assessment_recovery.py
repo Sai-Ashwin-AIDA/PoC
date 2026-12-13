@@ -232,6 +232,54 @@ def test_connected_unsealed_output_is_not_recovery_evidence(tmp_path, monkeypatc
     assert current.ledger.active()
 
 
+def test_connected_critic_sealed_recovery_is_publication_only_no_repeat(tmp_path, monkeypatch):
+    source = tmp_path / "connected-assessments"
+    run_id = "connected-assessment-11111111-1111-4111-8111-111111111111"
+    current = jobs.prepare(tmp_path / "control/active.lock", run_id, "CONNECTED_CRITIC", source)
+    record = {"run_id": run_id, "status": "RUNNING", "critic_status": "RUNNING"}
+    intent = current.intent(record)
+    RunStore(source).save(record, job_intent=intent)
+    current.acknowledge(intent)
+    output = source / run_id
+    script = (
+        "import json,sys;from pathlib import Path;"
+        "root=Path(sys.argv[sys.argv.index('--output')+1]);root.mkdir();"
+        "(root/'critic-stage-result.json').write_text(json.dumps({'sealed':True}))"
+    )
+    process = current.launch(
+        [sys.executable, "-c", script, "--output", str(output)],
+        stdout=jobs.subprocess.PIPE, stderr=jobs.subprocess.PIPE, text=True,
+    )
+    process.communicate(timeout=30)
+    assert process.returncode == 0
+    assert not current.finish()
+    monkeypatch.setattr(jobs, "_epoch", "connected-critic-restart")
+    current.ledger.reconcile({"CONNECTED_CRITIC": source})
+    restored = current.ledger.get(current.job_id)
+    assert restored["state"] == "RESULT_READY"
+    recovered = jobs.JobSession(current.ledger, restored)
+    monkeypatch.setattr(jobs.subprocess, "Popen", lambda *args, **kwargs: pytest.fail(
+        "Recovery repeated the Critic provider stage."))
+    proxy = recovered.launch([sys.executable, "-c", "must-not-execute"])
+    assert proxy.communicate(timeout=1) == ("", "")
+    assert json.loads(recovered.projected_bytes(output / "critic-stage-result.json")) == {"sealed": True}
+
+
+def test_connected_critic_pre_dispatch_crash_is_not_retried(tmp_path, monkeypatch):
+    source = tmp_path / "connected-assessments"
+    current = jobs.prepare(tmp_path / "control/active.lock", "connected-assessment-fictional",
+                           "CONNECTED_CRITIC", source)
+    record = {"run_id": current.run_id, "status": "RUNNING", "critic_status": "RUNNING"}
+    intent = current.intent(record)
+    RunStore(source).save(record, job_intent=intent)
+    current.acknowledge(intent)
+    monkeypatch.setattr(jobs, "_epoch", "connected-critic-pre-dispatch-restart")
+    current.ledger.reconcile({"CONNECTED_CRITIC": source})
+    restored = current.ledger.get(current.job_id)
+    assert restored["state"] == "ABORTED"
+    assert restored["reason"] == "INTERRUPTED_BEFORE_DISPATCH"
+
+
 def test_connected_cancellation_window_cannot_extend_or_restore_authorization(tmp_path):
     current = session(tmp_path, pipeline_deadline_perf_counter=time.perf_counter() + 480)
     first = current.ledger.request_connected_cancellation(current.job_id)

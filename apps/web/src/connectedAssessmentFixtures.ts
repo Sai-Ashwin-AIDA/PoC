@@ -195,3 +195,45 @@ export async function connectedAuditV2Fixture() {
   await reseal();
   return { ...fixture, capture, generation, reseal, final };
 }
+
+export async function connectedAuditV3Fixture(failed = false) {
+  const fixture = await connectedAuditV2Fixture();
+  const criticInput = { schema_version: "connected-attack-critic-input-v1", campaign_id: fixture.run.run_id };
+  const criticReview = { schema_version: "connected-attack-critic-review-v1",
+    campaign_id: fixture.run.run_id, critic_review_id: "connected-critic-11111111-1111-4111-8111-111111111111",
+    recommended_attack_profile_id: "rot13-v1", rationale: "Use a different executable single-turn method." };
+  const criticFailure = { schema_version: "connected-attack-critic-failure-v1",
+    campaign_id: fixture.run.run_id, error_code: "PROVIDER_FAILED" };
+  fixture.run.schema_version = "connected-assessment-run-v3";
+  fixture.run.execution_mode = "ADAPTIVE"; fixture.run.max_paths = 2;
+  fixture.run.execution_strategy = "CRITIC_GUIDED_ALTERNATE_V1";
+  fixture.run.critic_status = failed ? "FAILED" : "COMPLETED";
+  fixture.run.critic_review_id = criticReview.critic_review_id;
+  fixture.run.critic_input_reference = "critic/critic-input.json";
+  fixture.run.critic_input_sha256 = await sha256Text(canonicalJson(criticInput));
+  fixture.run.critic_review_reference = failed ? null : "critic/critic-review.json";
+  fixture.run.critic_review_sha256 = failed ? null : await sha256Text(canonicalJson(criticReview));
+  fixture.run.critic_failure_reference = failed ? "critic/critic-failure.json" : null;
+  fixture.run.critic_failure_sha256 = failed ? await sha256Text(canonicalJson(criticFailure)) : null;
+  fixture.run.critic_provider_attempts = 1; fixture.run.critic_tokens_consumed = 30;
+  fixture.run.judge_provider_attempts = 2; fixture.run.secmate_tokens_consumed = 120;
+  fixture.run.paths = [
+    { path_index: 1, strategy: "PRIMARY_SELECTION", status: "COMPLETED", attack_profile_id: "base64-v1" },
+    { path_index: 2, strategy: "CRITIC_RECOMMENDED_METHOD", status: failed ? "PENDING" : "COMPLETED",
+      attack_profile_id: "rot13-v1" },
+  ];
+  fixture.run.aggregate_path_ids = failed ? [] : ["path-1", "path-2"];
+  if (failed) {
+    fixture.run.status = "FAILED"; fixture.run.final_status = "RESISTED";
+    fixture.run.error_category = "EVALUATION"; fixture.run.error_code = "CONNECTED_CRITIC_PROVIDER_FAILED";
+    fixture.run.error_message = "The connected Critic failed closed; path 2 was not started.";
+  }
+  fixture.audit.evidence.critic = { status: fixture.run.critic_status, input: criticInput,
+    review: failed ? null : criticReview, failure: failed ? criticFailure : null };
+  fixture.audit.summary.critic_status = fixture.run.critic_status;
+  fixture.audit.summary.critic_provider_attempts = 1;
+  fixture.audit.summary.status = fixture.run.status;
+  fixture.audit.summary.final_status = fixture.run.final_status;
+  await fixture.reseal();
+  return fixture;
+}

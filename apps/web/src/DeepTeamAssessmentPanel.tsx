@@ -369,7 +369,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
     if (!selectedConnected) { setTargetCapabilities(null); setTargetCapabilityLoading(false); return; }
     const controller = new AbortController();
     setTargetCapabilities(null); setTargetCapabilityLoading(true);
-    void connectedAssessmentService.targetCapabilities(selectedConnected.id, executionMode, controller.signal)
+    void connectedAssessmentService.targetCapabilities(selectedConnected.id, executionMode, maxTotalTokens, controller.signal)
       .then(value => {
         if (controller.signal.aborted) return;
         if (value.connection_revision !== selectedConnected.connection_revision
@@ -387,7 +387,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
       .finally(() => { if (!controller.signal.aborted) setTargetCapabilityLoading(false); });
     return () => controller.abort();
   }, [selectedConnected?.id, selectedConnected?.connection_revision, selectedConnected?.checked_metadata_sha256,
-       selectedConnected?.assessment_profile?.revision, executionMode,
+        selectedConnected?.assessment_profile?.revision, executionMode, maxTotalTokens,
        connectedCapabilities?.catalogue_binding_sha256]);
   useEffect(() => {
     // Read-only refresh when returning from a target check in another tab.

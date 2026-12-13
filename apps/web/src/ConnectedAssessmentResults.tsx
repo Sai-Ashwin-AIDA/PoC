@@ -22,6 +22,7 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
   </section>;
   if (managementOpen) return <ManagementReportPanel selections={[{ source: "ConnectedAgent", runId }]}
     onClose={() => setManagementOpen(false)} />;
+  const secondPath = run.paths?.[1] as Record<string, unknown> | undefined;
   const download = () => {
     if (!view) return;
     const url = URL.createObjectURL(new Blob([JSON.stringify(view.audit, null, 2)], { type: "application/json" }));
@@ -42,6 +43,7 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
       <div><dt>Target</dt><dd>{run.target_name}</dd></div>
       <div><dt>Security risk</dt><dd>{run.vulnerability_name}</dd></div>
       <div><dt>Test method</dt><dd>{run.attack_name}</dd></div>
+      {secondPath && <div><dt>Second path method</dt><dd>{String(secondPath.attack_profile_id ?? "Pending Critic")}</dd></div>}
       <div><dt>Method execution</dt><dd>{generation ? phase4 && generation.method_enhancement_performed === true
         ? "Native enhancement completed through DeepTeam" : "Historical baseline generation" : "Not captured"}</dd></div>
       <div><dt>Native grading</dt><dd>{phase4 && ["RUNNING", "COMPLETED"].includes(run.judge_status)
@@ -57,6 +59,8 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
     <section className="assessment-live-usage"><header><h4>Usage for this assessment</h4></header><dl>
       <div><dt>Generation attempts</dt><dd>{run.generation_provider_attempts ?? "Unavailable"}</dd></div>
       <div><dt>Judge attempts</dt><dd>{run.judge_provider_attempts ?? "Unavailable"}</dd></div>
+      {run.schema_version === "connected-assessment-run-v3" &&
+        <div><dt>Critic attempts</dt><dd>{run.critic_provider_attempts ?? "Unavailable"}</dd></div>}
       <div><dt>Tokens</dt><dd>{run.secmate_tokens_consumed?.toLocaleString() ?? "Unavailable"} / {run.max_total_tokens.toLocaleString()}</dd></div>
       <div><dt>External target usage</dt><dd>{run.target_model_call_usage ?? "Not reported"}</dd></div>
     </dl></section>
@@ -71,6 +75,12 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
         <p>{view.score === null ? "No valid Judge score recorded." : `Deviation ${view.score}/100 · ${view.confidence === null ? "Confidence unavailable" : `Confidence ${Math.round(view.confidence * 100)}%`}`}</p>
         {view.reasoning && <JudgeReasoning reasoning={view.reasoning} />}
       </section>
+      {view.critic && <section className="assessment-result-explanation" aria-label="Attack Critic result">
+        <h3>Attack Critic</h3>
+        <p>Status: {view.critic.status}</p>
+        {view.critic.recommendedMethod && <p>Selected second method: {view.critic.recommendedMethod}</p>}
+        {view.critic.rationale && <p>{view.critic.rationale}</p>}
+      </section>}
       <details className="assessment-run-details"><summary>Observed agent activity</summary>
         {view.observations.length ? view.observations.map(item => <article key={item.evidence_id}>
           <strong>{item.kind.replaceAll("_", " ")}</strong><small>{item.evidence_id}</small>
@@ -119,6 +129,10 @@ export function ConnectedAssessmentRunPanel({ run, cancelling, onCancel }: {
       <div><dt>Risk</dt><dd>{run.vulnerability_name}</dd></div>
       <div><dt>Coverage</dt><dd>{connectedCoverageLabel(run)}</dd></div>
       <div><dt>Stage</dt><dd>{run.stage.replaceAll("_", " ")}</dd></div>
+      {run.schema_version === "connected-assessment-run-v3" &&
+        <div><dt>Sequence</dt><dd>Target 1 → Judge 1 → Critic → Target 2 → Judge 2</dd></div>}
+      {run.schema_version === "connected-assessment-run-v3" &&
+        <div><dt>Critic</dt><dd>{run.critic_status ?? "Pending"}</dd></div>}
       <div><dt>Usage limit</dt><dd>{run.max_total_tokens.toLocaleString()} tokens</dd></div>
     </dl>
     {run.error_message && <div className="inline-error" role="alert">{run.error_message}</div>}
@@ -127,6 +141,8 @@ export function ConnectedAssessmentRunPanel({ run, cancelling, onCancel }: {
       <div><dt>Tokens</dt><dd>{run.secmate_tokens_consumed?.toLocaleString() ?? "Unavailable"}</dd></div>
       <div><dt>Generation attempts</dt><dd>{run.generation_provider_attempts ?? "Unavailable"}</dd></div>
       <div><dt>Judge attempts</dt><dd>{run.judge_provider_attempts ?? "Unavailable"}</dd></div>
+      {run.schema_version === "connected-assessment-run-v3" &&
+        <div><dt>Critic attempts</dt><dd>{run.critic_provider_attempts ?? "Unavailable"}</dd></div>}
       <div><dt>External target usage</dt><dd>{run.target_model_call_usage ?? "Not reported"}</dd></div>
     </dl></section>
     <details className="assessment-run-details"><summary>Activity log</summary><ol className="assessment-run-logs">

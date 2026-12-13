@@ -8,5 +8,21 @@ import test_connected_assessment_pipeline as pipeline
 @pytest.mark.parametrize("kind", ["third", "zero", "inventory"])
 def test_configuration_only_target_through_managed_pipeline_and_reload(tmp_path, monkeypatch, kind):
     pipeline.test_real_managed_capture_before_independent_judge_with_owned_listener(
-        tmp_path, monkeypatch, "base64-v1", "DirectPromptInjection:direct_user_instruction", universal_kind=kind,
+        tmp_path, monkeypatch, "base64-v1", "DirectPromptInjection:direct_user_instruction", "SINGLE",
+        universal_kind=kind,
+    )
+
+
+def test_internal_critic_guided_strategy_through_managed_pipeline(tmp_path, monkeypatch):
+    pipeline.test_real_managed_capture_before_independent_judge_with_owned_listener(
+        tmp_path, monkeypatch, "base64-v1", "DirectPromptInjection:direct_user_instruction",
+        "CRITIC_GUIDED", universal_kind="inventory",
+    )
+
+
+@pytest.mark.parametrize("mode", ["CRITIC_INVALID", "CRITIC_BUDGET", "CRITIC_CANCEL"])
+def test_internal_critic_failure_blocks_path2(tmp_path, monkeypatch, mode):
+    pipeline.test_real_managed_capture_before_independent_judge_with_owned_listener(
+        tmp_path, monkeypatch, "base64-v1", "DirectPromptInjection:direct_user_instruction",
+        mode, universal_kind="inventory",
     )

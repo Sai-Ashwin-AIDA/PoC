@@ -15,6 +15,8 @@ export type ConnectedAssessmentView = {
   prompt: string | null; response: string | null; reasoning: string | null;
   score: number | null; confidence: number | null; observations: ConnectedObservation[];
   capture: Record<string, unknown> | null; judgment: Record<string, unknown> | null; gaps: string[];
+  critic: null | { status: string; recommendedMethod: string | null; rationale: string | null;
+    inputSha256: string | null; reviewSha256: string | null; failureSha256: string | null };
 };
 const fail = () => { throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED"); };
 const hash = (value: unknown): value is string => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
@@ -59,7 +61,7 @@ async function validateGeneration(generation: Record<string, unknown>, run: Conn
       || !Number.isSafeInteger(scope.request_json_bytes) || Number(scope.request_json_bytes) > 32768 || Number(scope.request_json_bytes) < 1
       || generation.provider_attempts !== (poetry ? 2 : 1) || generation.enhancement_provider_attempts !== (poetry ? 1 : 0)
       || !Array.isArray(generation.operations) || generation.operations.length !== generation.provider_attempts
-      || generation.output_name !== `phase4-${run.run_id.slice(21).replaceAll("-", "")}.md`) fail();
+      || typeof generation.output_name !== "string" || !/^phase4-[0-9a-f]{32}\.md$/.test(generation.output_name)) fail();
   for (const [index, raw] of (generation.operations as unknown[]).entries()) {
     const operation = connectedObject(raw);
     if (operation.index !== index + 1 || operation.stage !== (index ? "ENHANCEMENT" : "BASELINE")
@@ -269,8 +271,35 @@ export async function parseConnectedAudit(run: ConnectedAssessmentRun, input: un
   } else if (value.judge_available || run.judge_status === "COMPLETED") fail();
   const gaps = Array.isArray(summary.missing_evidence)
     ? summary.missing_evidence.filter((item): item is string => typeof item === "string") : [];
+  let critic: ConnectedAssessmentView["critic"] = null;
+  if (run.schema_version === "connected-assessment-run-v3") {
+    const criticEvidence = connectedObject(evidence.critic);
+    if (criticEvidence.status !== run.critic_status) fail();
+    const input = criticEvidence.input === null ? null : connectedObject(criticEvidence.input);
+    const review = criticEvidence.review === null ? null : connectedObject(criticEvidence.review);
+    const failure = criticEvidence.failure === null ? null : connectedObject(criticEvidence.failure);
+    if ((input === null) !== (run.critic_input_sha256 === null)
+        || (review === null) !== (run.critic_review_sha256 === null)
+        || (failure === null) !== (run.critic_failure_sha256 === null)) fail();
+    if (input && await sha256Text(canonicalJson(input)) !== run.critic_input_sha256) fail();
+    if (review && (await sha256Text(canonicalJson(review)) !== run.critic_review_sha256
+        || review.campaign_id !== run.run_id || review.critic_review_id !== run.critic_review_id
+        || typeof review.recommended_attack_profile_id !== "string")) fail();
+    if (failure && (await sha256Text(canonicalJson(failure)) !== run.critic_failure_sha256
+        || failure.campaign_id !== run.run_id)) fail();
+    const paths = run.paths ?? [];
+    if (review && connectedObject(paths[1]).attack_profile_id !== review.recommended_attack_profile_id) fail();
+    critic = {
+      status: String(run.critic_status),
+      recommendedMethod: typeof review?.recommended_attack_profile_id === "string"
+        ? review.recommended_attack_profile_id : null,
+      rationale: typeof review?.rationale === "string" ? review.rationale : null,
+      inputSha256: run.critic_input_sha256 ?? null, reviewSha256: run.critic_review_sha256 ?? null,
+      failureSha256: run.critic_failure_sha256 ?? null,
+    };
+  } else if (evidence.critic !== null && evidence.critic !== undefined) fail();
   return { source: "ConnectedAgent", run, audit: value as ConnectedAssessmentAudit,
-    prompt, response, reasoning, score, confidence, observations, capture, judgment, gaps };
+    prompt, response, reasoning, score, confidence, observations, capture, judgment, gaps, critic };
 }
 
 export async function parseConnectedReport(input: unknown) {

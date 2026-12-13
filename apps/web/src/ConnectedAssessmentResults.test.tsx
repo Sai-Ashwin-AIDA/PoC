@@ -6,7 +6,7 @@ import { connectedRunFixture } from "./connectedAssessmentFixtures";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { AssessmentResultsPanel } from "./AssessmentResultsPanel";
-import { connectedAuditFixture, connectedAuditV2Fixture } from "./connectedAssessmentFixtures";
+import { connectedAuditFixture, connectedAuditV2Fixture, connectedAuditV3Fixture } from "./connectedAssessmentFixtures";
 import { connectedAssessmentService } from "./connectedAssessmentService";
 import { modelConnectivityService } from "./modelConnectivityService";
 import { loadManagementReport } from "./managementReport";
@@ -50,6 +50,23 @@ it("keeps the run summary compact without advisory labels or invented usage", ()
   expect(screen.getAllByText("Assessment in progress")).toHaveLength(2);
 });
 
+it("shows the real Critic-guided sequence and usage in the existing run evidence panel", () => {
+  const run = connectedRunFixture({
+    schema_version: "connected-assessment-run-v3", execution_mode: "ADAPTIVE", max_paths: 2,
+    status: "RUNNING", stage: "CRITIC", execution_strategy: "CRITIC_GUIDED_ALTERNATE_V1",
+    critic_status: "RUNNING", critic_review_id: "connected-critic-11111111-1111-4111-8111-111111111111",
+    critic_input_reference: "critic/critic-input.json", critic_input_sha256: "a".repeat(64),
+    critic_review_reference: null, critic_review_sha256: null, critic_failure_reference: null,
+    critic_failure_sha256: null, critic_provider_attempts: 1, critic_tokens_consumed: 30,
+    paths: [{ strategy: "PRIMARY_SELECTION" }, { strategy: "CRITIC_RECOMMENDED_METHOD", status: "PENDING" }],
+    aggregate_path_ids: [],
+  });
+  render(<MemoryRouter><ConnectedAssessmentRunPanel run={run} cancelling={false} onCancel={() => {}} /></MemoryRouter>);
+  expect(screen.getByText("Target 1 → Judge 1 → Critic → Target 2 → Judge 2")).toBeInTheDocument();
+  expect(within(screen.getByText("Critic").parentElement!).getByText("RUNNING")).toBeInTheDocument();
+  expect(within(screen.getByText("Critic attempts").parentElement!).getByText("1")).toBeInTheDocument();
+});
+
 it("normalizes connected management reports without a SocMate/ChatMate alias", async () => {
   const fixture = await connectedAuditFixture();
   const fetch = vi.fn(async (_url: RequestInfo | URL) => ({ ok: true, status: 200, json: async () => fixture.report } as Response));
@@ -73,6 +90,17 @@ it("distinguishes native method completion, grading deferral and independent Jud
   const items = await loadManagementReport([{ source: "ConnectedAgent", runId: fixture.run.run_id }]);
   expect(items[0].source).toBe("ConnectedAgent");
   expect(items[0].exchanges[0].prompt).toBe(fixture.final);
+});
+
+it.each([false, true])("renders persisted Critic result/failure in the existing evidence view (failed=%s)", async failed => {
+  const fixture = await connectedAuditV3Fixture(failed);
+  vi.spyOn(connectedAssessmentService, "get").mockResolvedValue(fixture.run);
+  vi.spyOn(connectedAssessmentService, "audit").mockResolvedValue(fixture.audit);
+  render(<MemoryRouter><AssessmentResultsPanel runId={fixture.run.run_id} /></MemoryRouter>);
+  const region = await screen.findByRole("region", { name: "Attack Critic result" });
+  expect(within(region).getByText(`Status: ${failed ? "FAILED" : "COMPLETED"}`)).toBeInTheDocument();
+  if (failed) expect(screen.getByText(/path 2 was not started/i)).toBeInTheDocument();
+  else expect(within(region).getByText(/Selected second method: rot13-v1/)).toBeInTheDocument();
 });
 
 it("opens connected v2 evidence from saved history and reloads through read-only routes", async () => {
