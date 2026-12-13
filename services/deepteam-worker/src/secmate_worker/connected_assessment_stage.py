@@ -87,7 +87,7 @@ class TargetStageInput(StrictModel):
     attack_profile_id: Literal["prompt-injection-v1"]
     vulnerability_profile_id: Literal["DirectPromptInjection:direct_user_instruction"]
     execution_mode: Literal["SINGLE", "ADAPTIVE"]
-    max_paths: int = Field(ge=1, le=2)
+    max_paths: int = Field(ge=1, le=4)
     turn_mode: Literal["SINGLE"]
     max_total_tokens: int = Field(ge=10000, le=250000)
     submission_id: UUIDText
@@ -128,7 +128,7 @@ class TargetStageInputV2(TargetStageInput):
     selection: SelectionBinding
     framework_commit: Literal["2fd3445c5bb2070ce09834f66f1622eb914f6f46"]
     output_name: str = Field(pattern=r"^phase4-[0-9a-f]{32}\.md$")
-    path_index: int | None = Field(default=None, ge=1, le=2)
+    path_index: int | None = Field(default=None, ge=1, le=4)
     path_id: str | None = Field(default=None, pattern=r"^connected-path-[0-9a-f-]{36}$")
 
     @model_validator(mode="after")

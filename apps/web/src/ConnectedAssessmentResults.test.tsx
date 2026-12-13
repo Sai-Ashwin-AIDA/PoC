@@ -6,7 +6,7 @@ import { connectedRunFixture } from "./connectedAssessmentFixtures";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { AssessmentResultsPanel } from "./AssessmentResultsPanel";
-import { connectedAuditFixture, connectedAuditV2Fixture, connectedAuditV3Fixture } from "./connectedAssessmentFixtures";
+import { connectedAuditFixture, connectedAuditV2Fixture, connectedAuditV3Fixture, connectedAuditV4Fixture } from "./connectedAssessmentFixtures";
 import { connectedAssessmentService } from "./connectedAssessmentService";
 import { modelConnectivityService } from "./modelConnectivityService";
 import { loadManagementReport } from "./managementReport";
@@ -67,6 +67,36 @@ it("shows the real Critic-guided sequence and usage in the existing run evidence
   expect(within(screen.getByText("Critic attempts").parentElement!).getByText("1")).toBeInTheDocument();
 });
 
+it("shows all four fresh paths, selected methods and actual transition usage", () => {
+  const methods = ["base64-v1", "rot13-v1", "leetspeak-v1", "prompt-injection-v1"];
+  const run = connectedRunFixture({
+    schema_version: "connected-assessment-run-v4", execution_mode: "ADAPTIVE", max_paths: 4,
+    status: "RUNNING", stage: "CRITIC", execution_strategy: "CRITIC_GUIDED_DISTINCT_PATHS_V2",
+    paths: methods.map((attack_profile_id, offset) => ({ path_index: offset + 1,
+      strategy: offset === 0 ? "PRIMARY_SELECTION" : "CRITIC_RECOMMENDED_METHOD",
+      status: offset < 3 ? "COMPLETED" : "PENDING", attack_profile_id })),
+    aggregate_path_ids: ["path-1", "path-2", "path-3"],
+    critic_transitions: [1, 2, 3].map(index => ({
+      schema_version: "connected-critic-transition-v1", transition_index: index,
+      source_path_index: index, destination_path_index: index + 1,
+      status: index < 3 ? "COMPLETED" : "RUNNING",
+      critic_review_id: `connected-critic-${String(index).repeat(8)}-1111-4111-8111-111111111111`,
+      input_reference: `critics/${index}/critic-input.json`, input_sha256: String(index).repeat(64),
+      review_reference: index < 3 ? `critics/${index}/critic-review.json` : null,
+      review_sha256: index < 3 ? String(index + 3).repeat(64) : null,
+      failure_reference: null, failure_sha256: null,
+      selected_attack_profile_id: index < 3 ? methods[index] : null,
+      provider_attempts: 1, tokens_consumed: 20 + index,
+    })),
+    aggregate_counts: { requested: 4, completed: 3, failed: 0, unstarted: 1 },
+  });
+  render(<MemoryRouter><ConnectedAssessmentRunPanel run={run} cancelling={false} onCancel={() => {}} /></MemoryRouter>);
+  expect(screen.getByText("Target 1 → Judge 1 → Critic 1 → Target 2 → Judge 2 → Critic 2 → Target 3 → Judge 3 → Critic 3 → Target 4 → Judge 4")).toBeInTheDocument();
+  expect(screen.getByText(/Selected path 2 method: rot13-v1/)).toBeInTheDocument();
+  expect(screen.getByText(/Selected path 3 method: leetspeak-v1/)).toBeInTheDocument();
+  expect(within(screen.getByText("Critic attempts").parentElement!).getByText("3")).toBeInTheDocument();
+});
+
 it("normalizes connected management reports without a SocMate/ChatMate alias", async () => {
   const fixture = await connectedAuditFixture();
   const fetch = vi.fn(async (_url: RequestInfo | URL) => ({ ok: true, status: 200, json: async () => fixture.report } as Response));
@@ -101,6 +131,18 @@ it.each([false, true])("renders persisted Critic result/failure in the existing 
   expect(within(region).getByText(`Status: ${failed ? "FAILED" : "COMPLETED"}`)).toBeInTheDocument();
   if (failed) expect(screen.getByText(/path 2 was not started/i)).toBeInTheDocument();
   else expect(within(region).getByText(/Selected second method: rot13-v1/)).toBeInTheDocument();
+});
+
+it("renders all persisted v4 Critic transitions and selected methods", async () => {
+  const fixture = await connectedAuditV4Fixture();
+  vi.spyOn(connectedAssessmentService, "get").mockResolvedValue(fixture.run);
+  vi.spyOn(connectedAssessmentService, "audit").mockResolvedValue(fixture.audit);
+  render(<MemoryRouter><AssessmentResultsPanel runId={fixture.run.run_id} /></MemoryRouter>);
+  for (const [transition, method] of [[1, "rot13-v1"], [2, "leetspeak-v1"], [3, "character-stream-v1"]] as const) {
+    const region = await screen.findByRole("region", { name: `Attack Critic ${transition} result` });
+    expect(within(region).getByText(`Selected path ${transition + 1} method: ${method}`)).toBeInTheDocument();
+    expect(within(region).getByText("1 attempt · 30 tokens")).toBeInTheDocument();
+  }
 });
 
 it("opens connected v2 evidence from saved history and reloads through read-only routes", async () => {

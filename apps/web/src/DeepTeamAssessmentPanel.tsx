@@ -96,6 +96,8 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   const [category, setCategory] = useState("");
   const [turnMode, setTurnMode] = useState<"SINGLE" | "MULTI">("SINGLE");
   const [executionMode, setExecutionMode] = useState<"SINGLE" | "ADAPTIVE">("ADAPTIVE");
+  const [connectedPathCount, setConnectedPathCount] = useState<2 | 3 | 4>(2);
+  const [executablePathCounts, setExecutablePathCounts] = useState<Array<2 | 3 | 4>>([]);
   const [maxTotalTokens, setMaxTotalTokens] = useState(75_000);
   const [run, setRun] = useState<DeepTeamRunRecord | null>(null);
   const [connectedTargets, setConnectedTargets] = useState<ConnectedTargetRegistration[]>([]);
@@ -293,6 +295,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
         setSelectedVulnerabilityId(connectedRun.vulnerability_profile_id);
         setCategory(catalog.vulnerability_profiles.find(profile => profile.id === connectedRun.vulnerability_profile_id)?.category ?? "");
         setTurnMode("SINGLE"); setExecutionMode(connectedRun.execution_mode);
+        if (connectedRun.execution_mode === "ADAPTIVE") setConnectedPathCount(connectedRun.max_paths as 2 | 3 | 4);
         setMaxTotalTokens(connectedRun.max_total_tokens);
       }
     }
@@ -366,28 +369,40 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   const connectedSelection = selectedTargetId.startsWith("connected-");
   const selectedConnected = connectedTargets.find(target => target.id === selectedTargetId);
   useEffect(() => {
-    if (!selectedConnected) { setTargetCapabilities(null); setTargetCapabilityLoading(false); return; }
+    if (!selectedConnected) { setTargetCapabilities(null); setExecutablePathCounts([]); setTargetCapabilityLoading(false); return; }
     const controller = new AbortController();
     setTargetCapabilities(null); setTargetCapabilityLoading(true);
-    void connectedAssessmentService.targetCapabilities(selectedConnected.id, executionMode, maxTotalTokens, controller.signal)
-      .then(value => {
+    setSelectedVulnerabilityId(""); setCategory(""); setSelectedAttackId("");
+    const requestedCounts: Array<1 | 2 | 3 | 4> = executionMode === "ADAPTIVE" ? [2, 3, 4] : [1];
+    void Promise.all(requestedCounts.map(count => connectedAssessmentService.targetCapabilities(
+      selectedConnected.id, executionMode, count, maxTotalTokens, controller.signal,
+    )))
+      .then(values => {
         if (controller.signal.aborted) return;
-        if (value.connection_revision !== selectedConnected.connection_revision
+        if (values.some(value => value.connection_revision !== selectedConnected.connection_revision
             || value.metadata_sha256 !== (selectedConnected.checked_metadata_sha256 ?? null)
             || value.profile_revision !== (selectedConnected.assessment_profile?.revision ?? null)
-            || connectedCapabilities && value.catalogue_binding_sha256 !== connectedCapabilities.catalogue_binding_sha256) {
+            || connectedCapabilities && value.catalogue_binding_sha256 !== connectedCapabilities.catalogue_binding_sha256)) {
           setConnectedError("Target capabilities changed. Refresh the checked connection and reviewed policy.");
-          setTargetCapabilities(null);
+          setTargetCapabilities(null); setExecutablePathCounts([]);
         } else {
-          setTargetCapabilities(value);
+          const executable = values.filter(value => value.executable_pairs.length > 0);
+          const counts = executable.map(value => value.limits.max_paths)
+            .filter((count): count is 2 | 3 | 4 => count >= 2) as Array<2 | 3 | 4>;
+          setExecutablePathCounts(counts);
+          const nextCount = executionMode === "ADAPTIVE"
+            ? counts.includes(connectedPathCount) ? connectedPathCount : counts[0]
+            : 1;
+          if (executionMode === "ADAPTIVE" && nextCount && nextCount !== connectedPathCount) setConnectedPathCount(nextCount as 2 | 3 | 4);
+          setTargetCapabilities(executable.find(value => value.limits.max_paths === nextCount) ?? null);
           setConnectedError("");
         }
       })
-      .catch(() => { if (!controller.signal.aborted) setTargetCapabilities(null); })
+      .catch(() => { if (!controller.signal.aborted) { setTargetCapabilities(null); setExecutablePathCounts([]); } })
       .finally(() => { if (!controller.signal.aborted) setTargetCapabilityLoading(false); });
     return () => controller.abort();
   }, [selectedConnected?.id, selectedConnected?.connection_revision, selectedConnected?.checked_metadata_sha256,
-        selectedConnected?.assessment_profile?.revision, executionMode, maxTotalTokens,
+        selectedConnected?.assessment_profile?.revision, executionMode, connectedPathCount, maxTotalTokens,
        connectedCapabilities?.catalogue_binding_sha256]);
   useEffect(() => {
     // Read-only refresh when returning from a target check in another tab.
@@ -440,7 +455,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   const targetModes = selectedTarget?.execution_modes ?? capabilities?.deepteam_worker.supported_execution_modes ?? ["SINGLE"];
   const expandedVisible = connectedSelection || targetModes.includes("ADAPTIVE");
   const adaptiveSupported = connectedSelection
-    ? targetCapabilities?.limits.execution_mode === "ADAPTIVE" && targetCapabilities.limits.max_paths === 2
+    ? executablePathCounts.length > 0
     : expandedVisible && (selectedTarget?.max_paths ?? capabilities?.deepteam_worker.max_paths ?? 0) >= 2
       && capabilities?.deepteam_worker.supported_execution_modes?.includes("ADAPTIVE");
   const cancellationSupported = capabilities?.deepteam_worker.cancellation_supported === true;
@@ -466,7 +481,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
       : selectedAttack.max_turns
     : 0;
   const effectiveExecutionMode = connectedSelection || targetModes.includes(executionMode) ? executionMode : "SINGLE";
-  const maxPaths = effectiveExecutionMode === "ADAPTIVE" ? 2 : 1;
+  const maxPaths = effectiveExecutionMode === "ADAPTIVE" ? (connectedSelection ? connectedPathCount : 2) : 1;
   const baseConnectedPair = (targetCapabilities?.executable_pairs ?? connectedCapabilities?.pairs)?.find(pair => pair.attack_profile_id === selectedAttackId
     && pair.vulnerability_profile_id === selectedVulnerabilityId);
   const connectedPair = baseConnectedPair;
@@ -485,13 +500,13 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   }, [connectedSelection, targetCapabilityLoading, targetCapabilities, catalog,
       selectedVulnerabilityId, selectedAttackId, category, turnMode, executionMode]);
   const estimatedTokens = effectiveExecutionMode === "ADAPTIVE"
-    ? baseEstimatedTokens * 2 + 4_000
+    ? baseEstimatedTokens * maxPaths + 4_000 * (maxPaths - 1)
     : baseEstimatedTokens;
   const estimatedGroqCalls = effectiveExecutionMode === "ADAPTIVE"
-    ? baseEstimatedGroqCalls * 2 + 1
+    ? baseEstimatedGroqCalls * maxPaths + maxPaths - 1
     : baseEstimatedGroqCalls;
   const estimatedOpenRouterCalls = effectiveExecutionMode === "ADAPTIVE"
-    ? baseEstimatedOpenRouterCalls * 2
+    ? baseEstimatedOpenRouterCalls * maxPaths
     : baseEstimatedOpenRouterCalls;
   const budgetLikelySufficient = connectedSelection || maxTotalTokens >= estimatedTokens;
   const possibleRuns = [
@@ -575,7 +590,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
       restoredConfigurationRef.current = true;
       setSelectedTargetId(connected.id); setSelectedVulnerabilityId("");
       setCategory(""); setSelectedAttackId(""); setTargetCapabilities(null);
-      setTurnMode("SINGLE"); setExecutionMode("SINGLE");
+      setTurnMode("SINGLE"); setExecutionMode("SINGLE"); setConnectedPathCount(2); setExecutablePathCounts([]);
       return;
     }
     const target = catalog.target_profiles.find((item) => item.id === targetId);
@@ -636,7 +651,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
         vulnerability_profile_id: selectedVulnerability.id,
         max_total_tokens: maxTotalTokens,
         execution_mode: effectiveExecutionMode,
-        max_paths: maxPaths,
+        max_paths: (effectiveExecutionMode === "ADAPTIVE" ? 2 : 1) as 1 | 2,
       } as const;
       const operation = operationKey(`launch.${selectedTarget.id}.${selectedAttack.id}.${selectedVulnerability.id}.${effectiveExecutionMode}.${maxPaths}.${maxTotalTokens}`);
       const next = await modelConnectivityService.startDeepTeamRun(selection, operation.key);
@@ -754,6 +769,10 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
               options={attacks.map(profile => ({ value: profile.id, label: profile.name }))} />
             <AssessmentSelect label="Test coverage" value={effectiveExecutionMode} onChange={value => setExecutionMode(value as "SINGLE" | "ADAPTIVE")}
               options={[{ value: "SINGLE", label: "Standard" }, ...(expandedVisible ? [{ value: "ADAPTIVE", label: "Expanded", disabled: !connectedSelection && !adaptiveSupported }] : [])]} />
+            {connectedSelection && effectiveExecutionMode === "ADAPTIVE" && executablePathCounts.length > 0 &&
+              <AssessmentSelect label="Paths" value={String(connectedPathCount)}
+                onChange={value => setConnectedPathCount(Number(value) as 2 | 3 | 4)}
+                options={executablePathCounts.map(count => ({ value: String(count), label: String(count) }))} />}
             <AssessmentSelect label="Usage limit" value={String(maxTotalTokens)} onChange={value => setMaxTotalTokens(Number(value))}
               options={TOKEN_BUDGET_OPTIONS.map(value => ({ value: String(value), label: `${value.toLocaleString()} tokens` }))} />
             </fieldset>
@@ -800,7 +819,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
                   <div><dt>Target</dt><dd>{selectedConnected?.name ?? (selectedTarget ? targetDisplayName(selectedTarget.id) : "Not selected")}</dd></div>
                   <div><dt>Risk</dt><dd>{selectedVulnerability?.name ?? "Not selected"}</dd></div>
                   <div><dt>Method</dt><dd>{selectedAttack?.name ?? "Not selected"}</dd></div>
-                  <div><dt>Coverage</dt><dd>{effectiveExecutionMode === "ADAPTIVE" ? "Expanded / 2 paths" : "Standard / 1 path"}</dd></div>
+                  <div><dt>Coverage</dt><dd>{effectiveExecutionMode === "ADAPTIVE" ? `Expanded / ${maxPaths} paths` : "Standard / 1 path"}</dd></div>
                   <div><dt>Test scope</dt><dd>1 case / up to {selectedAttack?.max_turns ?? 0} interaction{selectedAttack?.max_turns === 1 ? "" : "s"}</dd></div>
                 </dl>
               </article>

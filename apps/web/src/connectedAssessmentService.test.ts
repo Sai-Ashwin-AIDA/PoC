@@ -65,6 +65,42 @@ it("strictly parses v3 Critic progress while retaining historical v1 serializati
   expect(() => parseConnectedRun({ ...current, execution_strategy: "DETERMINISTIC_ALTERNATE_V1" })).toThrow();
 });
 
+it("strictly parses ordered v4 transitions and rejects repeated methods or partial outcomes", () => {
+  const historical = connectedRunFixture();
+  const methods = ["base64-v1", "rot13-v1", "leetspeak-v1", "prompt-injection-v1"];
+  const paths = methods.map((attack_profile_id, offset) => ({
+    path_index: offset + 1,
+    strategy: offset === 0 ? "PRIMARY_SELECTION" : "CRITIC_RECOMMENDED_METHOD",
+    status: offset < 2 ? "COMPLETED" : offset === 2 ? "RUNNING" : "PENDING",
+    attack_profile_id,
+  }));
+  const transitions = [1, 2, 3].map(index => ({
+    schema_version: "connected-critic-transition-v1", transition_index: index,
+    source_path_index: index, destination_path_index: index + 1,
+    status: index < 3 ? "COMPLETED" : "PENDING",
+    critic_review_id: index < 3 ? `connected-critic-${String(index).repeat(8)}-1111-4111-8111-111111111111` : null,
+    input_reference: index < 3 ? `critics/${index}/critic-input.json` : null,
+    input_sha256: index < 3 ? String(index).repeat(64) : null,
+    review_reference: index < 3 ? `critics/${index}/critic-review.json` : null,
+    review_sha256: index < 3 ? String(index + 3).repeat(64) : null,
+    failure_reference: null, failure_sha256: null,
+    selected_attack_profile_id: index < 3 ? methods[index] : null,
+    provider_attempts: index < 3 ? 1 : 0, tokens_consumed: index < 3 ? 25 : 0,
+  }));
+  const current = {
+    ...historical, schema_version: "connected-assessment-run-v4", execution_mode: "ADAPTIVE", max_paths: 4,
+    status: "RUNNING", stage: "GENERATING", execution_strategy: "CRITIC_GUIDED_DISTINCT_PATHS_V2",
+    paths, aggregate_path_ids: ["path-1", "path-2"], critic_transitions: transitions,
+    aggregate_counts: { requested: 4, completed: 2, failed: 0, unstarted: 1 },
+  };
+  expect(parseConnectedRun(current).critic_transitions).toHaveLength(3);
+  const repeated = structuredClone(current); repeated.paths[2].attack_profile_id = methods[1];
+  expect(() => parseConnectedRun(repeated)).toThrow();
+  expect(() => parseConnectedRun({ ...current, final_status: "RESISTED" })).toThrow();
+  const skipped = structuredClone(current); skipped.critic_transitions[1].status = "PENDING";
+  expect(() => parseConnectedRun(skipped)).toThrow();
+});
+
 it("does not send a connected reference to another source", async () => {
   const fetch = vi.fn();
   vi.stubGlobal("fetch", fetch);

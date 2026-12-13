@@ -42,6 +42,32 @@ def record():
     }
 
 
+def v4_record(max_paths=4):
+    value = record()
+    value.update(
+        schema_version="connected-assessment-run-v4", execution_mode="ADAPTIVE",
+        max_paths=max_paths, execution_strategy="CRITIC_GUIDED_DISTINCT_PATHS_V2",
+        paths=[{
+            "schema_version": "connected-assessment-path-v1", "campaign_id": value["run_id"],
+            "path_index": index, "path_id": f"connected-path-11111111-1111-4111-8111-{index:012d}",
+            "execution_mode": "ADAPTIVE", "declared_path_count": max_paths,
+            "attack_profile_id": ["base64-v1", "rot13-v1", "leetspeak-v1", "math-problem-v1"][index - 1],
+            "vulnerability_profile_id": value["vulnerability_profile_id"],
+            "strategy": "PRIMARY_SELECTION" if index == 1 else "CRITIC_RECOMMENDED_METHOD",
+            "submission_id": f"11111111-1111-4111-8111-{index:012d}",
+            "status": "PENDING", "stage": "RESERVED", "transport_disposition": "NOT_SUBMITTED",
+            "created_at": value["created_at"],
+        } for index in range(1, max_paths + 1)],
+        aggregate_path_ids=[],
+        critic_transitions=[{
+            "schema_version": "connected-critic-transition-v1", "transition_index": index,
+            "source_path_index": index, "destination_path_index": index + 1, "status": "PENDING",
+        } for index in range(1, max_paths)],
+        aggregate_counts={"requested": max_paths, "completed": 0, "failed": 0, "unstarted": max_paths},
+    )
+    return value
+
+
 def storage_capture(value):
     # Storage-layer identity/hash fixture only. Stage publication is responsible
     # for full independent wire validation and completion-seal verification.
@@ -77,6 +103,37 @@ def test_historical_records_serialize_without_critic_fields():
     assert value["schema_version"] == "connected-assessment-run-v1"
     assert not any(key.startswith("critic_") for key in value)
     assert "execution_strategy" not in value
+
+
+@pytest.mark.parametrize("paths", [2, 3, 4])
+def test_v4_accepts_complete_ordered_fresh_path_and_critic_plans(paths):
+    value = ConnectedAssessmentRun.model_validate(v4_record(paths)).model_dump(mode="json")
+    assert len(value["paths"]) == paths
+    assert len(value["critic_transitions"]) == paths - 1
+    assert value["aggregate_counts"] == {
+        "requested": paths, "completed": 0, "failed": 0, "unstarted": paths,
+    }
+    assert "critic_status" not in value
+
+
+def test_v4_rejects_reused_started_method_and_partial_resistance():
+    value = v4_record(3)
+    value["paths"][0].update(status="RUNNING", stage="PREFLIGHT")
+    value["paths"][1]["attack_profile_id"] = value["paths"][0]["attack_profile_id"]
+    value["paths"][1].update(status="RUNNING", stage="PREFLIGHT")
+    value["critic_transitions"][0].update(
+        status="COMPLETED", critic_review_id="connected-critic-11111111-1111-4111-8111-111111111111",
+        input_reference="critics/1/critic-input.json", input_sha256=HASH,
+        review_reference="critics/1/critic-review.json", review_sha256=HASH,
+        selected_attack_profile_id=value["paths"][0]["attack_profile_id"], provider_attempts=1,
+    )
+    value["aggregate_counts"] = {"requested": 3, "completed": 0, "failed": 0, "unstarted": 1}
+    with pytest.raises(ValidationError):
+        ConnectedAssessmentRun.model_validate(value)
+    value = v4_record(3)
+    value.update(status="FAILED", stage="FINISHED", final_status="RESISTED", completed_at=value["created_at"])
+    with pytest.raises(ValidationError):
+        ConnectedAssessmentRun.model_validate(value)
 
 
 def test_critic_artifacts_are_hash_bound_immutable_and_read_only(tmp_path):

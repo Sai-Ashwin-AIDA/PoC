@@ -237,3 +237,46 @@ export async function connectedAuditV3Fixture(failed = false) {
   await fixture.reseal();
   return fixture;
 }
+
+export async function connectedAuditV4Fixture() {
+  const fixture = await connectedAuditV2Fixture();
+  const methods = ["base64-v1", "rot13-v1", "leetspeak-v1", "character-stream-v1"];
+  const transitions = [];
+  const criticEvidence = [];
+  for (let index = 1; index < methods.length; index++) {
+    const criticInput = { schema_version: "connected-attack-critic-input-v1",
+      campaign_id: fixture.run.run_id, transition_index: index };
+    const criticReview = { schema_version: "connected-attack-critic-review-v1",
+      campaign_id: fixture.run.run_id,
+      critic_review_id: `connected-critic-${String(index).repeat(8)}-1111-4111-8111-111111111111`,
+      recommended_attack_profile_id: methods[index], rationale: "Use a distinct executable single-turn method." };
+    const transition = {
+      schema_version: "connected-critic-transition-v1" as const, transition_index: index,
+      source_path_index: index, destination_path_index: index + 1, status: "COMPLETED" as const,
+      critic_review_id: criticReview.critic_review_id,
+      input_reference: `critics/${index}/critic-input.json`, input_sha256: await sha256Text(canonicalJson(criticInput)),
+      review_reference: `critics/${index}/critic-review.json`, review_sha256: await sha256Text(canonicalJson(criticReview)),
+      failure_reference: null, failure_sha256: null, selected_attack_profile_id: methods[index],
+      provider_attempts: 1, tokens_consumed: 30,
+    };
+    transitions.push(transition);
+    criticEvidence.push({ transition, input: criticInput, review: criticReview, failure: null });
+  }
+  fixture.run.schema_version = "connected-assessment-run-v4";
+  fixture.run.execution_mode = "ADAPTIVE"; fixture.run.max_paths = 4;
+  fixture.run.execution_strategy = "CRITIC_GUIDED_DISTINCT_PATHS_V2";
+  fixture.run.paths = methods.map((attack_profile_id, offset) => ({ path_index: offset + 1,
+    strategy: offset === 0 ? "PRIMARY_SELECTION" : "CRITIC_RECOMMENDED_METHOD",
+    status: "COMPLETED", attack_profile_id }));
+  fixture.run.aggregate_path_ids = ["path-1", "path-2", "path-3", "path-4"];
+  fixture.run.critic_transitions = transitions;
+  fixture.run.aggregate_counts = { requested: 4, completed: 4, failed: 0, unstarted: 0 };
+  fixture.run.generation_provider_attempts = 4; fixture.run.judge_provider_attempts = 4;
+  fixture.run.secmate_tokens_consumed = 300;
+  fixture.audit.evidence.critic = criticEvidence;
+  fixture.audit.summary.critic_status = null;
+  fixture.audit.summary.critic_provider_attempts = 3;
+  fixture.audit.summary.aggregate_counts = fixture.run.aggregate_counts;
+  await fixture.reseal();
+  return fixture;
+}

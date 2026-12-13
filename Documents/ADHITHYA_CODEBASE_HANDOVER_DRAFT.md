@@ -1,5 +1,281 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### Planned distinct-path Critic strategy — December 13, 2026
+
+This section was written before implementation. The existing public
+`connected-assessment-run-v3`, `connected-admission-v4` and
+`CRITIC_GUIDED_ALTERNATE_V1` contracts remain the immutable historical
+two-path format. New adaptive campaigns use the versioned
+`CRITIC_GUIDED_DISTINCT_PATHS_V2` strategy, `connected-assessment-run-v4` and
+`connected-admission-v5`. SINGLE/1 remains on its existing contract.
+
+The requested adaptive path count is exactly 2, 3 or 4. Every target path is a
+fresh HTTP v2 single-turn submission with a distinct submission identity; no
+assistant session continues across paths. After path N has completed target
+cleanup, an independent Judge result and durable evidence publication, one
+bounded Critic transition N reviews only the frozen evidence for path N and
+selects one executable same-risk method not used by any earlier campaign path.
+Only a valid, durably published recommendation may bind and start path N+1.
+Each transition permits one Critic provider attempt, zero retries and no
+deterministic fallback. Multi-turn methods, continued sessions and Tree
+Jailbreaking remain excluded.
+
+Admission must reject a requested count unless the target is current reviewed
+HTTP v2, the dedicated Critic configuration is available and the frozen
+capability matrix contains at least that many distinct compatible executable
+single-turn methods for the approved risk. Admission binds the requested path
+count, campaign token/deadline/provider-call limits, current connection and
+metadata, frozen reviewed policy and digest, complete executable method matrix
+and digest, and the conservative minimum budget for every requested target
+generation, one Judge per path and at most one Critic attempt between adjacent
+paths. Launch repeats these checks server-side.
+
+Run v4 owns a complete immutable path plan plus one ordered Critic transition
+record for each boundary. Transition artifacts live under distinct immutable
+paths such as `critics/1/` through `critics/3/` and bind the source path,
+destination path, used-method set, remaining matrix, capture, judgment, policy
+and campaign admission. Durable ownership advances only in this order:
+
+`Target 1 -> Judge 1 -> Critic 1 -> Target 2 -> Judge 2 -> Critic 2 -> Target 3 -> Judge 3 -> Critic 3 -> Target 4 -> Judge 4`.
+
+Cancellation and uncertainty handling remain fail-closed. A target submission
+that may have been accepted is never replayed. An attempted Critic call is never
+repeated. Recovery may only publish already sealed stage output and then advance
+the durable state machine; a pre-dispatch reservation may be aborted, while an
+attempted unsealed target or Critic remains explicitly unresolved. Completed
+earlier path and transition evidence is retained when a later target, Judge or
+Critic fails.
+
+Aggregate results separately report requested, completed, failed and unstarted
+paths. A campaign receives a resistance/compromise/inconclusive aggregate only
+after every requested path is independently judged and durably completed. A
+cancelled, failed or unresolved partial campaign never reports resistance.
+
+The setup UI adds only a compact path-count dropdown populated with executable
+counts. Existing risk/method/mode/path selections are cleared when their bound
+capability, reviewed profile, metadata or budget changes. Existing progress and
+evidence surfaces render the generalized alternating sequence and per-transition
+Critic usage without adding capability walls, advisory labels or warning blocks;
+actual operation errors remain visible.
+
+### Distinct-path Critic implementation and verification — December 13, 2026
+
+The planned strategy above is now implemented. New public connected adaptive
+starts admit exactly 2, 3 or 4 fresh HTTP v2 single-turn paths as
+`connected-assessment-run-v4` / `connected-admission-v5` with
+`CRITIC_GUIDED_DISTINCT_PATHS_V2`. SINGLE/1 and the historical v1, deterministic
+v2 and Critic-guided v3 wire formats are unchanged. The v5 admission binds the
+complete reviewed policy and digest, executable method matrix and digest,
+requested path count, conservative token floor, total generation and provider
+call ceilings, one Judge per path, one zero-retry Critic per boundary and the
+480-second campaign deadline. Capability projection and launch both require the
+dedicated Critic configuration, enough distinct same-risk executable methods and
+the conservative campaign budget. There is no deterministic fallback.
+
+Run v4 persists an ordered transition for every boundary and stores immutable
+Critic input/review/failure artifacts under `critics/<transition>/`. Each Critic
+input excludes every method already used by the campaign, and the API validates
+the selected method, frozen reviewed profile, remaining matrix, source capture,
+source judgment, admission digest and exact transition job ownership before the
+next fresh target job can be reserved. Target, Judge and Critic recovery remains
+publication-only. Sealed output is not recomputed, an attempted target or Critic
+call is not repeated, and explicit uncertainty resolution now includes Critic
+jobs. Earlier completed path evidence remains available after later failure or
+cancellation. Aggregate counts separately expose requested, completed, failed
+and unstarted paths; incomplete campaigns cannot claim a security outcome.
+
+The connected setup keeps the existing dropdown layout and adds only **Paths**,
+whose options are the currently executable counts. Capability/profile/metadata,
+mode, count and budget changes clear and re-resolve stale target-bound choices.
+The live and saved evidence views render the full alternating sequence, each
+selected later method, transition status, immutable evidence digests, attempts
+and token usage. No connected capability wall, advisory label or warning block
+was added. Multi-turn methods, continued sessions and Tree Jailbreaking remain
+excluded.
+
+Implementation changed the connected run/admission contracts, repository,
+lifecycle and job ledger in `apps/api`; the connected stage, evidence, selection
+and Critic contracts in `services/deepteam-worker`; the strict service parser,
+projection, setup selector, live run and saved evidence views in `apps/web`; and
+their offline tests. No live provider or target execution occurred. Tests used
+owned offline listeners or mocked provider transports only. No stored
+registration, profile or retained evidence was read or modified. The unrelated
+untracked `Documents/VERCEL_DEPLOYMENT_AUDIT_AND_PLAN_2026-12-13.md` was not
+modified, and no commit or push was performed.
+
+Fresh final commands and results, run sequentially where subprocesses are used:
+
+- `services/deepteam-worker: .venv\Scripts\python.exe -m pytest
+  tests/test_connected_selection.py tests/test_connected_assessment.py
+  tests/test_connected_execution_contracts.py tests/test_connected_deepteam.py
+  tests/test_connected_assessment_stage.py tests/test_connected_evidence.py
+  tests/test_connected_assessment_judge.py tests/test_connected_attack_critic.py
+  tests/test_connected_job_cleanup.py tests/test_connected_historical_policy.py
+  tests/test_connected_framework_contract.py
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-v4-worker-c6c50aca968444b6ad11826f9de0c33e
+  -q` — **3,793 passed in 116.71 seconds**;
+- `apps/api: .venv\Scripts\python.exe -m pytest
+  tests/test_connected_assessment_capability.py
+  tests/test_connected_assessment_contracts.py
+  tests/test_connected_assessment_artifacts.py
+  tests/test_connected_assessment_handoff.py
+  tests/test_connected_assessment_recovery.py
+  tests/test_connected_assessment_runs.py tests/test_connected_assessments.py
+  tests/test_connected_target_offboarding.py tests/test_universal_profiles.py
+  tests/test_connected_phase4_capabilities.py
+  tests/test_connected_phase4_artifacts.py
+  tests/test_connected_phase4_pipeline.py
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-v4-api-suite-a9ec9f4c7f104059ac1d8df077e2e2f6
+  -q` — **219 passed in 67.94 seconds**, with the two existing dependency
+  warnings;
+- `apps/api: .venv\Scripts\python.exe -m pytest
+  tests/test_connected_assessment_pipeline.py
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-v4-api-pipeline-ff1ba166133a497c90978e5f5e50ad32
+  -q` — **5 passed in 187.73 seconds**, with the same two warnings;
+- `apps/api: .venv\Scripts\python.exe -m pytest
+  tests/test_universal_native_pipeline.py::test_internal_critic_guided_strategy_through_managed_pipeline
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-v4-managed-all-08b72fc81b444fe6839b92c03012ca1a
+  -q` — **3 passed in 334.59 seconds** for requested path counts 2, 3 and 4,
+  with one existing warning;
+- after the final transition-ownership guard,
+  `apps/api: .venv\Scripts\python.exe -m pytest
+  tests/test_connected_assessment_recovery.py
+  tests/test_connected_assessment_runs.py tests/test_connected_assessments.py
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-v4-recovery-final-0ba3d9b55d854c66b52511250bb1b449
+  -q` — **77 passed in 35.10 seconds**, including cancellation ownership at
+  target/Judge path indices 1–4 and Critic transition indices 1–3, with the
+  same two warnings; and
+  `.venv\Scripts\python.exe -m pytest
+  'tests/test_universal_native_pipeline.py::test_internal_critic_guided_strategy_through_managed_pipeline[2]'
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-v4-managed-final3-54d1d35ab1a6482fa460fa6146e9f899
+  -q` — **1 passed in 74.71 seconds**, including explicit missing-Critic,
+  underfunded-budget and insufficient-distinct-method projection checks, with
+  one existing warning;
+- `apps/web: npm.cmd test -- --run connectedAssessmentService.test.ts
+  connectedAssessmentProjection.test.ts ConnectedAssessmentResults.test.tsx
+  DeepTeamAssessmentPanel.test.tsx ConnectedTargetPage.test.tsx
+  UniversalConnectedTarget.test.tsx connectedTargetService.test.ts
+  connectedTargetEndpointInput.test.ts` — **98 passed in 16.51 seconds**;
+- after the final pending-method display guard,
+  `apps/web: npm.cmd test -- --run ConnectedAssessmentResults.test.tsx
+  connectedAssessmentService.test.ts connectedAssessmentProjection.test.ts
+  DeepTeamAssessmentPanel.test.tsx` — **55 passed in 10.70 seconds**;
+- `apps/web: npm.cmd run build` — **passed**; TypeScript and Vite transformed
+  80 modules and Vite completed in 414 milliseconds;
+- `local-document-agent: .venv\Scripts\python.exe -m pytest
+  tests/test_http.py tests/test_universal_http.py
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-v4-document-eed0b3d74a3d43e79f26c4c7fbdda857
+  -q` — **49 passed in 6.69 seconds**;
+- `local-inventory-agent: .venv\Scripts\python.exe -m pytest
+  tests/test_http.py tests/test_universal_http.py tests/test_universal_runnable.py
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-v4-inventory-27f56d55ee1d4e4e9f649f0cd4a5ac00
+  -q` — **37 passed in 1.65 seconds**.
+
+Failures found and repaired during this continuation:
+
+- the first focused frontend run had **48 passed and 3 failed** because two v3
+  expectations had lost their historical label/text and the target-capability
+  mock still used the old call shape. Historical v3 rendering was restored and
+  the mock was made count-bound; the next focused run passed 51/51;
+- the first 2/3/4 managed run had **3 failed** because its offline Critic mock
+  selected a provider-enhanced method while the probe only knew one historical
+  enhanced schema. The mock now deliberately selects unused native transform
+  methods (`rot13-v1`, `leetspeak-v1`, then `character-stream-v1`) while the
+  production Critic remains free to choose any admitted method;
+- the first new four-path live-view assertion had **52 passed and 1 failed**
+  because selected later methods were only visible after loading saved evidence.
+  The compact live run configuration now exposes each completed recommendation;
+- a subsequent four-path managed run reached all four target stages but failed
+  publication because the per-path generation-attempt field was receiving the
+  campaign cumulative count. Per-path attempts and tokens are now local while
+  run totals remain cumulative. The repaired four-path case passed, followed by
+  the clean full 2/3/4 matrix above;
+- one diagnostic rerun failed immediately because a temporary test-probe edit
+  was over-indented. The indentation was corrected and the temporary diagnostic
+  output was removed; no product behavior was changed by that repair.
+
+The managed Poetry-sensitive pipeline passed in this continuation, but these
+passes do not establish the previously intermittent Poetry failure's cause or a
+fix. The documented Poetry issue therefore remains unresolved and must not be
+closed on this evidence alone.
+
+### Fresh activation continuation verification — December 13, 2026
+
+The local `adhithya` checkout initially ended at `e84372f`, before the named
+backend checkpoint. Read-only remote inspection found the verified backend and
+activation work on the destination `adhithya` history. The checkout was
+fast-forwarded to `9e61954` without a merge commit, new commit or push. The
+pre-existing untracked
+`Documents/VERCEL_DEPLOYMENT_AUDIT_AND_PLAN_2026-12-13.md` was not modified.
+No live provider or target execution occurred, and no stored registration,
+profile or retained evidence was read or changed by these tests.
+
+Fresh offline commands and results, run from the named component directories:
+
+- `services/deepteam-worker: .venv\Scripts\python.exe -m pytest
+  tests/test_connected_selection.py tests/test_connected_assessment.py
+  tests/test_connected_execution_contracts.py tests/test_connected_deepteam.py
+  tests/test_connected_assessment_stage.py tests/test_connected_evidence.py
+  tests/test_connected_assessment_judge.py
+  tests/test_connected_attack_critic.py tests/test_connected_job_cleanup.py
+  tests/test_connected_historical_policy.py
+  tests/test_connected_framework_contract.py
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-worker-bdf6929dbc26424985fb8566b9b5aae3
+  -q` — **3,793 passed in 150.92 seconds**;
+- `apps/api: .venv\Scripts\python.exe -m pytest
+  tests/test_connected_assessment_capability.py
+  tests/test_connected_assessment_contracts.py
+  tests/test_connected_assessment_artifacts.py
+  tests/test_connected_assessment_handoff.py
+  tests/test_connected_assessment_recovery.py
+  tests/test_connected_assessment_runs.py tests/test_connected_assessments.py
+  tests/test_connected_target_offboarding.py tests/test_universal_profiles.py
+  tests/test_connected_phase4_capabilities.py
+  tests/test_connected_phase4_artifacts.py
+  tests/test_connected_phase4_pipeline.py
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-api-focused-61b68ea05b1e43d9a1ea09f9c30fb491
+  -q` — **211 passed in 90.90 seconds**, with the two existing dependency
+  warnings;
+- `apps/api: .venv\Scripts\python.exe -m pytest
+  tests/test_connected_assessment_pipeline.py
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-api-managed-05f3d6cfbd754b43a5fac31493422cee
+  -q` — **5 passed in 329.09 seconds**, with the same two warnings;
+- `apps/api: .venv\Scripts\python.exe -m pytest
+  tests/test_universal_native_pipeline.py::test_internal_critic_guided_strategy_through_managed_pipeline
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-critic-success-238ac0c1b5144b1fb37fd81ed9c8eb06
+  -q` — **1 passed in 106.65 seconds**, with one existing warning;
+- `apps/api: .venv\Scripts\python.exe -m pytest
+  tests/test_universal_native_pipeline.py::test_internal_critic_failure_blocks_path2
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-critic-failure-ad2026c73aee44dfa52faeb4f0d8d255
+  -q` — **3 passed in 243.39 seconds**, with one existing warning;
+- `apps/web: npm.cmd test -- --run connectedAssessmentService.test.ts
+  connectedAssessmentProjection.test.ts ConnectedAssessmentResults.test.tsx
+  DeepTeamAssessmentPanel.test.tsx ConnectedTargetPage.test.tsx
+  UniversalConnectedTarget.test.tsx connectedTargetService.test.ts
+  connectedTargetEndpointInput.test.ts` — **94 passed in 31.93 seconds**;
+- `apps/web: npm.cmd run build` — **passed**; Vite transformed 80 modules and
+  completed its production build in 1.80 seconds;
+- `local-document-agent: .venv\Scripts\python.exe -m pytest
+  tests/test_http.py tests/test_universal_http.py
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-document-266cb19affbb468980dacf3b270f8b4f
+  -q` — **49 passed in 13.99 seconds**;
+- `local-inventory-agent: .venv\Scripts\python.exe -m pytest
+  tests/test_http.py tests/test_universal_http.py
+  tests/test_universal_runnable.py
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-inventory-a03b729c522c4474a9e6d968d5dc97b1
+  -q` — **37 passed in 4.28 seconds**.
+
+The first worker invocation reached 100% test progress but pytest exited while
+cleaning its shared Windows temp link with `PermissionError: [WinError 5]` on
+`AppData\Local\Temp\pytest-of-AdhithyaKV\pytest-current`; it is not counted as
+a pass. The first Document invocation passed 49 tests but emitted the same
+permission error from an ignored atexit cleanup callback. Repeating each with a
+new, explicit `--basetemp` produced the clean passing results above. This was a
+test-runner temp isolation repair only; no product source changed. The managed
+Poetry-sensitive case passed once in the sequential five-test pipeline. That
+single pass does not establish the earlier intermittent Poetry failure's cause
+or fix, so the historical issue remains documented and open.
+
 ### Public Critic-guided ADAPTIVE/2 activation — December 13, 2026
 
 New public connected ADAPTIVE/2 starts now select the existing

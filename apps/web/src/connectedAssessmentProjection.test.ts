@@ -1,6 +1,6 @@
 import { webcrypto } from "node:crypto";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { connectedAuditFixture, connectedAuditV2Fixture as phase4Fixture } from "./connectedAssessmentFixtures";
+import { connectedAuditFixture, connectedAuditV2Fixture as phase4Fixture, connectedAuditV4Fixture } from "./connectedAssessmentFixtures";
 import { parseConnectedAudit, parseConnectedReport } from "./connectedAssessmentProjection";
 import { canonicalJson, sha256Text } from "./standardReview";
 import { connectedObject } from "./connectedAssessmentService";
@@ -49,6 +49,16 @@ it("reads v2 native completion and callback witnesses while keeping v1 readable"
   const fixture = await phase4Fixture();
   expect((await parseConnectedAudit(fixture.run, fixture.audit)).prompt).toBe(fixture.final);
   expect((await parseConnectedReport(fixture.report)).response).toBe(fixture.answer);
+});
+
+it("validates and projects every v4 Critic transition with its immutable evidence", async () => {
+  const fixture = await connectedAuditV4Fixture();
+  const view = await parseConnectedAudit(fixture.run, fixture.audit);
+  expect(view.critics.map(item => [item.transition, item.recommendedMethod, item.attempts]))
+    .toEqual([[1, "rot13-v1", 1], [2, "leetspeak-v1", 1], [3, "character-stream-v1", 1]]);
+  const corrupted = structuredClone(fixture.audit);
+  connectedObject((corrupted.evidence.critic as Array<Record<string, unknown>>)[1].review!).recommended_attack_profile_id = "base64-v1";
+  await expect(parseConnectedAudit(fixture.run, corrupted)).rejects.toThrow();
 });
 
 it("reads shared HTTP v2 arbitrary tool evidence and rejects a resealed argument digest mismatch", async () => {

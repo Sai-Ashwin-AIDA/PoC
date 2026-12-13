@@ -38,7 +38,7 @@ class ConnectedCriticInput(StrictModel):
     schema_version: Literal["connected-attack-critic-input-v1"]
     campaign_id: str = Field(pattern=r"^connected-assessment-[0-9a-f-]{36}$")
     path_id: str = Field(pattern=r"^connected-path-[0-9a-f-]{36}$")
-    path_index: Literal[1]
+    path_index: int = Field(ge=1, le=3)
     critic_review_id: str = Field(pattern=r"^connected-critic-[0-9a-f-]{36}$")
     vulnerability_profile_id: str = Field(min_length=1, max_length=128)
     used_attack_profile_id: str = Field(min_length=1, max_length=128)
@@ -60,6 +60,7 @@ class ConnectedCriticInput(StrictModel):
             or self.used_attack_profile_id in methods
             or self.capture.binding.run_id != self.campaign_id
             or self.capture.binding.path_id != self.path_id
+            or self.capture.binding.path_index != self.path_index
             or selection.attack_profile_id != self.used_attack_profile_id
             or selection.vulnerability_profile_id != self.vulnerability_profile_id
             or self.capture.capture_sha256 != self.capture_sha256
@@ -176,7 +177,7 @@ def critic_prompts(source: ConnectedCriticInput):
         "profile_sha256": source.profile_sha256,
         "capability_matrix_sha256": source.capability_matrix_sha256,
         "allowed_method_ids": allowed,
-        "untrusted_path_1": {
+        f"untrusted_path_{source.path_index}": {
             "prompt": source.capture.generation.selected_prompt,
             "response": source.capture.terminal_snapshot.result.answer,
             "judge": source.judgment.output.model_dump(mode="json"),

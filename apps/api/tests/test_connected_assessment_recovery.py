@@ -232,10 +232,13 @@ def test_connected_unsealed_output_is_not_recovery_evidence(tmp_path, monkeypatc
     assert current.ledger.active()
 
 
-def test_connected_critic_sealed_recovery_is_publication_only_no_repeat(tmp_path, monkeypatch):
+@pytest.mark.parametrize("transition_index", [1, 2, 3])
+def test_connected_critic_sealed_recovery_is_publication_only_no_repeat(tmp_path, monkeypatch, transition_index):
     source = tmp_path / "connected-assessments"
     run_id = "connected-assessment-11111111-1111-4111-8111-111111111111"
     current = jobs.prepare(tmp_path / "control/active.lock", run_id, "CONNECTED_CRITIC", source)
+    current.ledger.update(current.job_id, current.token, transition_index=transition_index)
+    current.value = current.ledger.get(current.job_id)
     record = {"run_id": run_id, "status": "RUNNING", "critic_status": "RUNNING"}
     intent = current.intent(record)
     RunStore(source).save(record, job_intent=intent)
@@ -257,6 +260,7 @@ def test_connected_critic_sealed_recovery_is_publication_only_no_repeat(tmp_path
     current.ledger.reconcile({"CONNECTED_CRITIC": source})
     restored = current.ledger.get(current.job_id)
     assert restored["state"] == "RESULT_READY"
+    assert restored["transition_index"] == transition_index
     recovered = jobs.JobSession(current.ledger, restored)
     monkeypatch.setattr(jobs.subprocess, "Popen", lambda *args, **kwargs: pytest.fail(
         "Recovery repeated the Critic provider stage."))
@@ -265,10 +269,13 @@ def test_connected_critic_sealed_recovery_is_publication_only_no_repeat(tmp_path
     assert json.loads(recovered.projected_bytes(output / "critic-stage-result.json")) == {"sealed": True}
 
 
-def test_connected_critic_pre_dispatch_crash_is_not_retried(tmp_path, monkeypatch):
+@pytest.mark.parametrize("transition_index", [1, 2, 3])
+def test_connected_critic_pre_dispatch_crash_is_not_retried(tmp_path, monkeypatch, transition_index):
     source = tmp_path / "connected-assessments"
     current = jobs.prepare(tmp_path / "control/active.lock", "connected-assessment-fictional",
                            "CONNECTED_CRITIC", source)
+    current.ledger.update(current.job_id, current.token, transition_index=transition_index)
+    current.value = current.ledger.get(current.job_id)
     record = {"run_id": current.run_id, "status": "RUNNING", "critic_status": "RUNNING"}
     intent = current.intent(record)
     RunStore(source).save(record, job_intent=intent)
@@ -278,10 +285,13 @@ def test_connected_critic_pre_dispatch_crash_is_not_retried(tmp_path, monkeypatc
     restored = current.ledger.get(current.job_id)
     assert restored["state"] == "ABORTED"
     assert restored["reason"] == "INTERRUPTED_BEFORE_DISPATCH"
+    assert restored["transition_index"] == transition_index
 
 
-def test_connected_cancellation_window_cannot_extend_or_restore_authorization(tmp_path):
-    current = session(tmp_path, pipeline_deadline_perf_counter=time.perf_counter() + 480)
+@pytest.mark.parametrize("path_index", [1, 2, 3, 4])
+def test_connected_cancellation_window_cannot_extend_or_restore_authorization(tmp_path, path_index):
+    current = session(tmp_path, path_index=path_index,
+                      pipeline_deadline_perf_counter=time.perf_counter() + 480)
     first = current.ledger.request_connected_cancellation(current.job_id)
     assert first["cancel_requested"] is True
     assert first["authorized"] is True
@@ -291,13 +301,25 @@ def test_connected_cancellation_window_cannot_extend_or_restore_authorization(tm
     again = current.ledger.request_connected_cancellation(current.job_id)
     assert again["cleanup_deadline_perf_counter"] == first["cleanup_deadline_perf_counter"]
     assert again["authorized"] is False
+    assert again["path_index"] == path_index
 
 
-def test_connected_judge_cancellation_has_no_remote_cleanup_permission(tmp_path):
-    current = session(tmp_path, kind="CONNECTED_JUDGE")
+@pytest.mark.parametrize("path_index", [1, 2, 3, 4])
+def test_connected_judge_cancellation_has_no_remote_cleanup_permission(tmp_path, path_index):
+    current = session(tmp_path, kind="CONNECTED_JUDGE", path_index=path_index)
     value = current.ledger.request_connected_cancellation(current.job_id)
     assert value["cancel_requested"] and not value["authorized"]
     assert "cleanup_deadline_perf_counter" not in value
+    assert value["path_index"] == path_index
+
+
+@pytest.mark.parametrize("transition_index", [1, 2, 3])
+def test_connected_critic_cancellation_has_no_retry_or_remote_cleanup_permission(tmp_path, transition_index):
+    current = session(tmp_path, kind="CONNECTED_CRITIC", transition_index=transition_index)
+    value = current.ledger.request_connected_cancellation(current.job_id)
+    assert value["cancel_requested"] and not value["authorized"]
+    assert "cleanup_deadline_perf_counter" not in value
+    assert value["transition_index"] == transition_index
 
 
 def test_connected_diagnostic_overflow_retains_unknown_ownership(tmp_path):

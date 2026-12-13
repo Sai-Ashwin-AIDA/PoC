@@ -184,7 +184,7 @@ def test_engine2_admits_approved_adaptive_and_all_single_turn_methods(connected,
 
 
 @pytest.mark.parametrize("mode,paths", [
-    ("ADAPTIVE", 1), ("SINGLE", 2), ("ADAPTIVE", 3), ("SINGLE", 3),
+    ("ADAPTIVE", 1), ("SINGLE", 2), ("ADAPTIVE", 5), ("SINGLE", 3),
 ])
 def test_invalid_mode_path_combinations_rejected_before_reservation(connected, mode, paths):
     service, _, target_id, protector, intents, client = connected

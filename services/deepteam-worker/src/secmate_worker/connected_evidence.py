@@ -23,7 +23,7 @@ class TargetBinding(StrictModel):
     submission_id: UUIDText
     request_sha256: Digest
     adapter_run_id: UUIDText | None
-    path_index: int | None = Field(default=None, ge=1, le=2)
+    path_index: int | None = Field(default=None, ge=1, le=4)
     path_id: str | None = Field(default=None, pattern=r"^connected-path-[0-9a-f-]{36}$")
 
     @model_validator(mode="after")

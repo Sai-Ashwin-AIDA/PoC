@@ -18,7 +18,7 @@ let targetCatalogueBinding = "b".repeat(64);
 
 function targetProjection(target: ReturnType<typeof connectedFixture>, options: {
   ready?: boolean; risks?: string[]; methods?: string[]; blocker?: string | null;
-  mode?: "SINGLE" | "ADAPTIVE";
+  mode?: "SINGLE" | "ADAPTIVE"; paths?: 1 | 2 | 3 | 4;
 } = {}): ConnectedTargetCapabilities {
   const ready = options.ready ?? true;
   const risks = options.risks ?? ["DirectPromptInjection:direct_user_instruction"];
@@ -35,8 +35,13 @@ function targetProjection(target: ReturnType<typeof connectedFixture>, options: 
       attack_profile_id: method, vulnerability_profile_id: risk, disposition: "S" as const,
       reason_code: "CONNECTED_PAIR_SUPPORTED", reason: "Supported by current target policy.",
       channel: "TEXT", assessment_spec_sha256: "a".repeat(64), max_generation_attempts: 1, judge_eligible: true,
+      ...(options.mode === "ADAPTIVE" ? {
+        adaptive_strategy: "CRITIC_GUIDED_DISTINCT_PATHS_V2" as const,
+        adaptive_alternative_count: (options.paths ?? 2) - 1,
+        adaptive_plan_sha256: "c".repeat(64),
+      } : {}),
     }))) : [],
-    limits: { execution_mode: options.mode ?? "SINGLE", max_paths: options.mode === "ADAPTIVE" ? 2 : 1, turn_mode: "SINGLE" },
+    limits: { execution_mode: options.mode ?? "SINGLE", max_paths: options.mode === "ADAPTIVE" ? options.paths ?? 2 : 1, turn_mode: "SINGLE" },
     tools: [], effects: [], observation_coverage: { supplied: [], unavailable: [] },
     reviewed_policy: target.assessment_profile ? {
       profile_id: target.assessment_profile.profile_id, revision: target.assessment_profile.revision,
@@ -61,10 +66,10 @@ describe("DeepTeamAssessmentPanel", () => {
   beforeEach(() => {
     window.localStorage.clear();
     vi.stubGlobal("crypto", webcrypto);
-    vi.spyOn(connectedAssessmentService, "targetCapabilities").mockImplementation(async (id, mode) =>
+    vi.spyOn(connectedAssessmentService, "targetCapabilities").mockImplementation(async (id, mode, maxPaths) =>
       targetProjection(connectedFixture({ id, selectable: true, connection_ready: true, engine_ready: true,
         assessment_ready: true, connection_status: "CONNECTED" }),
-        { mode: typeof mode === "string" ? mode : "SINGLE" }));
+        { mode: typeof mode === "string" ? mode : "SINGLE", paths: maxPaths }));
     let testCatalog: DeepTeamCatalog | null = null;
     vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
@@ -254,7 +259,13 @@ describe("DeepTeamAssessmentPanel", () => {
     expect(screen.getByRole("option", { name: "Expanded" })).toBeInTheDocument();
     await user.click(screen.getByRole("option", { name: "Expanded" }));
     await waitFor(() => expect(connectedAssessmentService.targetCapabilities)
-      .toHaveBeenLastCalledWith(target.id, "ADAPTIVE", 75000, expect.any(AbortSignal)));
+      .toHaveBeenCalledWith(target.id, "ADAPTIVE", 4, 75000, expect.any(AbortSignal)));
+    const paths = await screen.findByRole("combobox", { name: "Paths" });
+    expect(paths).toHaveTextContent("2");
+    await user.click(paths);
+    expect(screen.getByRole("option", { name: "2" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "3" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "4" })).toBeInTheDocument();
     expect(start).not.toHaveBeenCalled();
   });
 

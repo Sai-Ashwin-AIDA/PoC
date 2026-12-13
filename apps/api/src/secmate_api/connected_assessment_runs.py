@@ -144,7 +144,7 @@ class ConnectedRunRepository:
         self.store.save(payload, job_intent=job_intent, original_evidence=original, evidence_bundle=bundle)
 
     def save_path_artifact(self, run_id, path_index, filename, value, expected_sha256):
-        if type(path_index) is not int or path_index not in (1, 2) or filename not in {
+        if type(path_index) is not int or path_index not in (1, 2, 3, 4) or filename not in {
             "target-capture.json", "judge-result.json",
             "judge-input.json",
         } or digest(value) != expected_sha256:
@@ -167,13 +167,15 @@ class ConnectedRunRepository:
         except Exception:
             raise RunStoreError("Connected path artifact persistence failed.") from None
 
-    def save_critic_artifact(self, run_id, filename, value, expected_sha256):
+    def save_critic_artifact(self, run_id, filename, value, expected_sha256, *, transition_index=None):
         if filename not in {
             "critic-input.json", "critic-review.json", "critic-failure.json",
             "critic-stage-result.json",
         } or digest(value) != expected_sha256:
             raise RunStoreError("Connected Critic artifact binding failed.")
-        directory = self.root / run_id / "critic"
+        if transition_index is not None and (type(transition_index) is not int or transition_index not in (1, 2, 3)):
+            raise RunStoreError("Connected Critic transition is invalid.")
+        directory = self.root / run_id / ("critic" if transition_index is None else f"critics/{transition_index}")
         path = directory / filename
         try:
             directory.mkdir(parents=True, exist_ok=True)
@@ -190,13 +192,15 @@ class ConnectedRunRepository:
         except Exception:
             raise RunStoreError("Connected Critic artifact persistence failed.") from None
 
-    def critic_artifact(self, run_id, filename, expected_sha256):
+    def critic_artifact(self, run_id, filename, expected_sha256, *, transition_index=None):
         if filename not in {
             "critic-input.json", "critic-review.json", "critic-failure.json",
             "critic-stage-result.json",
         }:
             raise RunStoreError("Connected Critic artifact request is invalid.")
-        path = self.root / run_id / "critic" / filename
+        if transition_index is not None and (type(transition_index) is not int or transition_index not in (1, 2, 3)):
+            raise RunStoreError("Connected Critic transition is invalid.")
+        path = self.root / run_id / ("critic" if transition_index is None else f"critics/{transition_index}") / filename
         try:
             if path.is_symlink() or not path.is_file() or path.stat().st_size > 2 * 1024 * 1024:
                 raise ValueError()
@@ -208,7 +212,7 @@ class ConnectedRunRepository:
             raise RunStoreError("Connected Critic artifact integrity failed.") from None
 
     def path_artifact(self, run_id, path_index, filename, expected_sha256):
-        if path_index not in (1, 2) or filename not in {
+        if path_index not in (1, 2, 3, 4) or filename not in {
             "target-capture.json", "judge-result.json", "judge-input.json",
         }:
             raise RunStoreError("Connected path artifact request is invalid.")

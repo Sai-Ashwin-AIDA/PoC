@@ -402,7 +402,7 @@ class JobLedger:
             original = source.original_evidence(previous["run_id"])
             capture_value = original.get("capture") if original else None
             if record is not None and record.get("schema_version") in {
-                "connected-assessment-run-v2", "connected-assessment-run-v3",
+                "connected-assessment-run-v2", "connected-assessment-run-v3", "connected-assessment-run-v4",
             }:
                 active = next((path for path in record.get("paths", [])
                                if path.get("status") == "RUNNING"
@@ -550,12 +550,18 @@ class JobLedger:
             judge.completion(previous)
             source = RunStore(Path(previous["source_root"]))
             record = source.records().get(previous["run_id"])
-            if (record is None or record.get("schema_version") != "connected-assessment-run-v3"
-                    or record.get("execution_strategy") != "CRITIC_GUIDED_ALTERNATE_V1"
-                    or record.get("critic_status") != "PENDING"
-                    or record.get("status") != "RUNNING"):
+            v3 = record is not None and record.get("schema_version") == "connected-assessment-run-v3"
+            v4 = record is not None and record.get("schema_version") == "connected-assessment-run-v4"
+            transition = (next((item for item in record.get("critic_transitions", [])
+                                if item.get("status") == "PENDING"), None) if v4 else None)
+            if (record is None or record.get("status") != "RUNNING"
+                    or not (v3 and record.get("execution_strategy") == "CRITIC_GUIDED_ALTERNATE_V1"
+                            and record.get("critic_status") == "PENDING"
+                            or v4 and record.get("execution_strategy") == "CRITIC_GUIDED_DISTINCT_PATHS_V2"
+                            and transition is not None)):
                 raise JobConflict("Connected Critic campaign state is invalid.")
-            first = record.get("paths", [{}])[0]
+            source_index = transition["source_path_index"] if transition else 1
+            first = record.get("paths", [{}])[source_index - 1]
             try:
                 root = Path(previous["source_root"]) / previous["run_id"]
                 capture = json.loads((root / first["capture_reference"]).read_text(encoding="ascii"))
@@ -573,7 +579,7 @@ class JobLedger:
                 if stored is None or json.loads(stored[0]).get("cancel_requested"):
                     raise JobConflict("Connected Judge changed before Critic reservation.")
                 old = {**previous, "state": "SUCCEEDED", "authorized": False,
-                       "reason": "CONNECTED_PATH1_JUDGMENT_COMMITTED"}
+                       "reason": "CONNECTED_PATH_JUDGMENT_COMMITTED"}
                 connection.execute("UPDATE jobs SET state='SUCCEEDED',payload=? WHERE job_id=? AND token=?",
                                    (canonical(old), previous["job_id"], previous["token"]))
                 token = connection.execute("SELECT COALESCE(MAX(token),0)+1 FROM jobs").fetchone()[0]
@@ -589,6 +595,7 @@ class JobLedger:
                     "publication_receipt": None, "execution_started": False, "reason": None,
                     "launch_intent": False, "directory_name": f"j{token:x}",
                     "parent_judge_job_id": previous["job_id"],
+                    **({"transition_index": transition["transition_index"]} if transition else {}),
                     **{name: previous[name] for name in (
                         "registration_id", "connection_revision", "policy_fingerprint",
                         "pipeline_deadline_perf_counter", "admission_sha256", "request_key",
@@ -602,27 +609,40 @@ class JobLedger:
             return next_stage
 
     def advance_connected_target_from_critic(self, critic):
-        """Reserve fresh path 2 only after a valid Critic review is published."""
+        """Reserve the next fresh path only after its Critic review is published."""
         with _registry_lock:
             previous = self.get(critic.job_id)
             if (previous["kind"] != "CONNECTED_CRITIC" or previous["token"] != critic.token
                     or previous["owner"] != _epoch or previous["cancel_requested"]
                     or previous["state"] != "PUBLISHING" or not original_worker_exited(previous)):
-                raise JobConflict("Connected Critic is not eligible for path 2.")
+                raise JobConflict("Connected Critic is not eligible for the next path.")
             critic.completion(previous)
             source = RunStore(Path(previous["source_root"]))
             record = source.records().get(previous["run_id"])
-            if (record is None or record.get("schema_version") != "connected-assessment-run-v3"
-                    or record.get("critic_status") != "COMPLETED"
-                    or record.get("critic_provider_attempts") != 1
-                    or record.get("status") != "RUNNING"):
+            v3 = record is not None and record.get("schema_version") == "connected-assessment-run-v3"
+            v4 = record is not None and record.get("schema_version") == "connected-assessment-run-v4"
+            transition_index = previous.get("transition_index", 1)
+            transition = (next((item for item in record.get("critic_transitions", [])
+                                if item.get("transition_index") == transition_index), None)
+                          if v4 else None)
+            if (record is None or record.get("status") != "RUNNING"
+                    or not (v3 and record.get("critic_status") == "COMPLETED"
+                            and record.get("critic_provider_attempts") == 1
+                            or v4 and transition is not None
+                            and transition.get("status") == "COMPLETED"
+                            and transition.get("provider_attempts") == 1)):
                 raise JobConflict("Connected Critic publication is incomplete.")
             try:
                 root = Path(previous["source_root"]) / previous["run_id"]
-                review = json.loads((root / record["critic_review_reference"]).read_text(encoding="ascii"))
-                if digest(review) != record["critic_review_sha256"]:
+                review_reference = (transition["review_reference"] if transition else
+                                    record["critic_review_reference"])
+                review_sha256 = (transition["review_sha256"] if transition else
+                                 record["critic_review_sha256"])
+                review = json.loads((root / review_reference).read_text(encoding="ascii"))
+                if digest(review) != review_sha256:
                     raise ValueError()
-                second = record["paths"][1]
+                destination_index = transition["destination_path_index"] if transition else 2
+                second = record["paths"][destination_index - 1]
                 if second["attack_profile_id"] != review["recommended_attack_profile_id"]:
                     raise ValueError()
             except Exception:
@@ -633,7 +653,7 @@ class JobLedger:
                     (previous["job_id"], previous["token"]),
                 ).fetchone()
                 if stored is None or json.loads(stored[0]).get("cancel_requested"):
-                    raise JobConflict("Connected Critic changed before path-2 reservation.")
+                    raise JobConflict("Connected Critic changed before next-path reservation.")
                 old = {**previous, "state": "SUCCEEDED", "authorized": False,
                        "reason": "CONNECTED_CRITIC_COMMITTED"}
                 connection.execute("UPDATE jobs SET state='SUCCEEDED',payload=? WHERE job_id=? AND token=?",
@@ -649,7 +669,7 @@ class JobLedger:
                     "lease_clock": "perf_counter", "pid": None, "identity": None,
                     "authorized": False, "cancel_requested": False, "source_receipt": None,
                     "publication_receipt": None, "execution_started": False, "reason": None,
-                    "launch_intent": False, "directory_name": f"j{token:x}", "path_index": 2,
+                    "launch_intent": False, "directory_name": f"j{token:x}", "path_index": destination_index,
                     "remote_disposition": "NOT_SUBMITTED", "parent_critic_job_id": previous["job_id"],
                     **{name: previous[name] for name in (
                         "registration_id", "connection_revision", "policy_fingerprint",
@@ -911,7 +931,7 @@ class JobSession:
             phase = "TARGET_CAPTURE"
         if (kind in {"CONNECTED_JUDGE", "CONNECTED_CRITIC"} and value["source_receipt"] is not None
                 and payload.get("status") == "RUNNING"
-                and payload.get("schema_version") in {"connected-assessment-run-v2", "connected-assessment-run-v3"}
+                and payload.get("schema_version") in {"connected-assessment-run-v2", "connected-assessment-run-v3", "connected-assessment-run-v4"}
                 and any(path.get("status") == "COMPLETED" for path in payload.get("paths", []))):
             if value["cancel_requested"] or not value.get("worker_completion"):
                 raise RunStoreError("Connected path Judge requires an uncancelled sealed stage.")

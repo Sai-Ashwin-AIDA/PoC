@@ -389,10 +389,10 @@ def resolve_pair(method_id, risk_id, execution_mode="SINGLE", max_paths=1, turn_
     code, disposition, attempts, spec_hash = "CONNECTED_PAIR_SUPPORTED", "S", 0, None
     valid_mode = (type(max_paths) is int and
                   ((execution_mode, max_paths) == ("SINGLE", 1)
-                  or (execution_mode, max_paths) == ("ADAPTIVE", 2))
+                  or (execution_mode == "ADAPTIVE" and 2 <= max_paths <= 4))
                  )
     if not valid_mode or turn_mode != "SINGLE" or method_id in MULTI_METHODS:
-        code, disposition, reason = "CONNECTED_MODE_UNSUPPORTED", "U", "Requires SINGLE/1 or exactly two independent fresh ADAPTIVE paths; multi-turn execution is excluded."
+        code, disposition, reason = "CONNECTED_MODE_UNSUPPORTED", "U", "Requires SINGLE/1 or two to four independent fresh ADAPTIVE paths; multi-turn execution is excluded."
     elif method_id not in SUPPORTED_METHODS:
         code, disposition, reason = "CONNECTED_METHOD_BUDGET_UNSUPPORTED", "U", "Native successful baseline plus enhancement requires at least four provider attempts; cap is two."
     elif risk_status == "U":

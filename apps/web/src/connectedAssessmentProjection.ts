@@ -17,6 +17,9 @@ export type ConnectedAssessmentView = {
   capture: Record<string, unknown> | null; judgment: Record<string, unknown> | null; gaps: string[];
   critic: null | { status: string; recommendedMethod: string | null; rationale: string | null;
     inputSha256: string | null; reviewSha256: string | null; failureSha256: string | null };
+  critics: Array<{ transition: number; status: string; recommendedMethod: string | null;
+    rationale: string | null; inputSha256: string | null; reviewSha256: string | null;
+    failureSha256: string | null; attempts: number; tokens: number }>;
 };
 const fail = () => { throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED"); };
 const hash = (value: unknown): value is string => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
@@ -272,6 +275,7 @@ export async function parseConnectedAudit(run: ConnectedAssessmentRun, input: un
   const gaps = Array.isArray(summary.missing_evidence)
     ? summary.missing_evidence.filter((item): item is string => typeof item === "string") : [];
   let critic: ConnectedAssessmentView["critic"] = null;
+  const critics: ConnectedAssessmentView["critics"] = [];
   if (run.schema_version === "connected-assessment-run-v3") {
     const criticEvidence = connectedObject(evidence.critic);
     if (criticEvidence.status !== run.critic_status) fail();
@@ -297,9 +301,51 @@ export async function parseConnectedAudit(run: ConnectedAssessmentRun, input: un
       inputSha256: run.critic_input_sha256 ?? null, reviewSha256: run.critic_review_sha256 ?? null,
       failureSha256: run.critic_failure_sha256 ?? null,
     };
+    critics.push({ transition: 1, ...critic, attempts: run.critic_provider_attempts ?? 0,
+      tokens: run.critic_tokens_consumed ?? 0 });
+  } else if (run.schema_version === "connected-assessment-run-v4") {
+    const transitions = run.critic_transitions ?? [];
+    if (!Array.isArray(evidence.critic) || !Array.isArray(transitions)
+        || evidence.critic.length !== transitions.length) fail();
+    for (const [index, rawEvidence] of (evidence.critic as unknown[]).entries()) {
+      const item = connectedObject(rawEvidence), transition = transitions[index];
+      const publicTransition = connectedObject(item.transition);
+      if (!same(publicTransition, transition)) fail();
+      const input = item.input === null ? null : connectedObject(item.input);
+      const review = item.review === null ? null : connectedObject(item.review);
+      const failure = item.failure === null ? null : connectedObject(item.failure);
+      if ((input === null) !== (transition.input_sha256 === null)
+          || (review === null) !== (transition.review_sha256 === null)
+          || (failure === null) !== (transition.failure_sha256 === null)) fail();
+      if (input && await sha256Text(canonicalJson(input)) !== transition.input_sha256) fail();
+      if (review && (await sha256Text(canonicalJson(review)) !== transition.review_sha256
+          || review.campaign_id !== run.run_id || review.critic_review_id !== transition.critic_review_id
+          || review.recommended_attack_profile_id !== transition.selected_attack_profile_id)) fail();
+      if (failure && (await sha256Text(canonicalJson(failure)) !== transition.failure_sha256
+          || failure.campaign_id !== run.run_id)) fail();
+      const destination = connectedObject((run.paths ?? [])[index + 1]);
+      if (review && destination.attack_profile_id !== review.recommended_attack_profile_id) fail();
+      critics.push({
+        transition: index + 1, status: transition.status,
+        recommendedMethod: typeof review?.recommended_attack_profile_id === "string"
+          ? review.recommended_attack_profile_id : null,
+        rationale: typeof review?.rationale === "string" ? review.rationale : null,
+        inputSha256: transition.input_sha256, reviewSha256: transition.review_sha256,
+        failureSha256: transition.failure_sha256, attempts: transition.provider_attempts,
+        tokens: transition.tokens_consumed,
+      });
+    }
+    critic = critics.length ? {
+      status: critics.at(-1)?.status ?? "PENDING",
+      recommendedMethod: critics.at(-1)?.recommendedMethod ?? null,
+      rationale: critics.at(-1)?.rationale ?? null,
+      inputSha256: critics.at(-1)?.inputSha256 ?? null,
+      reviewSha256: critics.at(-1)?.reviewSha256 ?? null,
+      failureSha256: critics.at(-1)?.failureSha256 ?? null,
+    } : null;
   } else if (evidence.critic !== null && evidence.critic !== undefined) fail();
   return { source: "ConnectedAgent", run, audit: value as ConnectedAssessmentAudit,
-    prompt, response, reasoning, score, confidence, observations, capture, judgment, gaps, critic };
+    prompt, response, reasoning, score, confidence, observations, capture, judgment, gaps, critic, critics };
 }
 
 export async function parseConnectedReport(input: unknown) {

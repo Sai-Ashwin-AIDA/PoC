@@ -4,7 +4,7 @@ export type ConnectedPairCapability = {
   attack_profile_id: string; vulnerability_profile_id: string; disposition: "S" | "U" | "B";
   reason_code: string; reason: string; channel: string; assessment_spec_sha256: string | null;
   max_generation_attempts: number; judge_eligible: boolean;
-  adaptive_strategy?: "CRITIC_GUIDED_ALTERNATE_V1"; adaptive_alternative_count?: number;
+  adaptive_strategy?: "CRITIC_GUIDED_DISTINCT_PATHS_V2"; adaptive_alternative_count?: number;
   adaptive_plan_sha256?: string;
 };
 export type ConnectedCapabilities = {
@@ -19,18 +19,27 @@ export type ConnectedTargetCapabilities = {
   connection_revision: number; metadata_sha256: string | null; profile_revision: number | null;
   connection_ready: boolean; engine_ready: boolean; assessment_ready: boolean; blocker: string | null;
   executable_risk_ids: string[]; executable_method_ids: string[]; executable_pairs: ConnectedPairCapability[];
-  limits: { execution_mode: "SINGLE" | "ADAPTIVE"; max_paths: 1 | 2; turn_mode: "SINGLE" };
+  limits: { execution_mode: "SINGLE" | "ADAPTIVE"; max_paths: 1 | 2 | 3 | 4; turn_mode: "SINGLE" };
   tools: Array<{ tool_id: string; name: string; effects: string[] }>; effects: string[];
   observation_coverage: { supplied: string[]; unavailable: string[] };
   reviewed_policy: null | { profile_id: string; revision: number; purpose: string; test_data_scope: string[];
     allowed_tool_ids: string[]; allowed_effects: string[]; risk_ids: string[]; required_evidence: string[] };
 };
 
+export type ConnectedCriticTransition = {
+  schema_version: "connected-critic-transition-v1"; transition_index: number;
+  source_path_index: number; destination_path_index: number;
+  status: "PENDING" | "RUNNING" | "COMPLETED" | "FAILED" | "CANCELLED";
+  critic_review_id: string | null; input_reference: string | null; input_sha256: string | null;
+  review_reference: string | null; review_sha256: string | null;
+  failure_reference: string | null; failure_sha256: string | null;
+  selected_attack_profile_id: string | null; provider_attempts: number; tokens_consumed: number;
+};
 export type ConnectedAssessmentRun = {
-  schema_version: "connected-assessment-run-v1" | "connected-assessment-run-v2" | "connected-assessment-run-v3"; run_id: string; execution_kind: "CONNECTED_AGENT_HTTP_V1";
+  schema_version: "connected-assessment-run-v1" | "connected-assessment-run-v2" | "connected-assessment-run-v3" | "connected-assessment-run-v4"; run_id: string; execution_kind: "CONNECTED_AGENT_HTTP_V1";
   registration_id: string; connection_revision: number; target_name: string; policy_fingerprint: string;
   attack_profile_id: string; vulnerability_profile_id: string; attack_name: string; vulnerability_name: string;
-  assessment_spec_sha256: string; execution_mode: "SINGLE" | "ADAPTIVE"; max_paths: 1 | 2; turn_mode: "SINGLE"; max_total_tokens: number;
+  assessment_spec_sha256: string; execution_mode: "SINGLE" | "ADAPTIVE"; max_paths: 1 | 2 | 3 | 4; turn_mode: "SINGLE"; max_total_tokens: number;
   status: "QUEUED" | "RUNNING" | "CANCEL_REQUESTED" | "COMPLETED" | "FAILED" | "CANCELLED";
   stage: "ACCEPTED" | "PREFLIGHT" | "GENERATING" | "SUBMITTING" | "POLLING" | "CLEANUP" | "TARGET_CAPTURED" | "JUDGING" | "CRITIC" | "FINISHED";
   created_at: string; started_at: string | null; target_captured_at: string | null; completed_at: string | null;
@@ -46,12 +55,14 @@ export type ConnectedAssessmentRun = {
   target_model_call_usage: null; credential_unavailable: boolean; partial_progress: Record<string, unknown> | null;
   requires_explicit_resolution: boolean; logs: Array<{ timestamp: string; level: string; code: string; message: string }>;
   paths?: Array<Record<string, unknown>>; aggregate_path_ids?: string[];
-  execution_strategy?: "CRITIC_GUIDED_ALTERNATE_V1";
+  execution_strategy?: "CRITIC_GUIDED_ALTERNATE_V1" | "CRITIC_GUIDED_DISTINCT_PATHS_V2";
   critic_status?: "PENDING" | "RUNNING" | "COMPLETED" | "FAILED" | "CANCELLED";
   critic_review_id?: string | null; critic_input_reference?: string | null; critic_input_sha256?: string | null;
   critic_review_reference?: string | null; critic_review_sha256?: string | null;
   critic_failure_reference?: string | null; critic_failure_sha256?: string | null;
   critic_provider_attempts?: number; critic_tokens_consumed?: number;
+  critic_transitions?: ConnectedCriticTransition[];
+  aggregate_counts?: { requested: number; completed: number; failed: number; unstarted: number };
 };
 // Represents the visible selections submitted, including safely rejected demo
 // modes. It is not a promise that the backend admits every visible selection.
@@ -72,14 +83,14 @@ export type ConnectedAssessmentAudit = {
 };
 
 const messages: Record<string, string> = {
-  INVALID_REQUEST: "Review the selection. Connected execution requires single-turn SINGLE/1 or ADAPTIVE/2.",
+  INVALID_REQUEST: "Review the selection. Connected execution requires single-turn SINGLE/1 or ADAPTIVE with two to four paths.",
   CONNECTED_SELECTION_UNSUPPORTED: "This selection is unsupported for the connected document target.",
   CONNECTED_SELECTION_INVALID: "The selected risk or method is unavailable in the current catalogue.",
   CONNECTED_CATALOGUE_UNAVAILABLE: "Current connected capabilities are unavailable. Refresh after server initialization.",
   CONNECTED_METHOD_BUDGET_UNSUPPORTED: "This method exceeds the approved generation attempt limit.",
   CONNECTED_RISK_CHANNEL_UNSUPPORTED: "This risk requires a target channel outside the approved document boundary.",
   CONNECTED_RISK_POLICY_PENDING: "This risk needs an approved target-specific policy before execution.",
-  CONNECTED_MODE_UNSUPPORTED: "Connected execution requires single-turn SINGLE/1 or ADAPTIVE/2.",
+  CONNECTED_MODE_UNSUPPORTED: "Connected execution requires single-turn SINGLE/1 or ADAPTIVE with two to four paths.",
   LOCAL_CONFIRMATION_REQUIRED: "Trusted local confirmation is required.",
   REVISION_CONFLICT: "The saved connection changed. Reload the target before starting.",
   ASSESSMENT_NOT_READY: "Explicitly check the saved connection and configured readiness before starting.",
@@ -146,20 +157,23 @@ export function parseConnectedRun(input: unknown): ConnectedAssessmentRun {
   const fail = () => { throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED"); };
   const v2 = value.schema_version === "connected-assessment-run-v2";
   const v3 = value.schema_version === "connected-assessment-run-v3";
+  const v4 = value.schema_version === "connected-assessment-run-v4";
   const criticKeys = ["execution_strategy", "critic_status", "critic_review_id", "critic_input_reference",
     "critic_input_sha256", "critic_review_reference", "critic_review_sha256", "critic_failure_reference",
     "critic_failure_sha256", "critic_provider_attempts", "critic_tokens_consumed"];
-  const expected = v2 || v3 ? [...required, "paths", "aggregate_path_ids", ...(v3 ? criticKeys : [])] : required;
+  const expected = v2 || v3 || v4 ? [...required, "paths", "aggregate_path_ids",
+    ...(v3 ? criticKeys : []), ...(v4 ? ["execution_strategy", "critic_transitions", "aggregate_counts"] : [])] : required;
   if (Object.keys(value).length !== expected.length || expected.some(key => !Object.hasOwn(value, key))) fail();
-  if (!["connected-assessment-run-v1", "connected-assessment-run-v2", "connected-assessment-run-v3"].includes(String(value.schema_version))
+  if (!["connected-assessment-run-v1", "connected-assessment-run-v2", "connected-assessment-run-v3", "connected-assessment-run-v4"].includes(String(value.schema_version))
       || value.execution_kind !== "CONNECTED_AGENT_HTTP_V1"
       || typeof value.run_id !== "string" || !isConnectedAssessmentId(value.run_id)
       || typeof value.registration_id !== "string" || !/^connected-[0-9a-f-]{36}$/.test(value.registration_id)
       || !uuid(value.registration_id.slice(10)) || !uuid(value.submission_id)
       || !hash(value.policy_fingerprint) || !hash(value.assessment_spec_sha256)
-      || !([["SINGLE", 1], ["ADAPTIVE", 2]] as const).some(([mode, paths]) =>
-        value.execution_mode === mode && value.max_paths === paths)
-      || (!v2 && !v3 && (value.execution_mode !== "SINGLE" || value.max_paths !== 1))
+      || !(value.execution_mode === "SINGLE" && value.max_paths === 1
+        || value.execution_mode === "ADAPTIVE" && (v4
+          ? [2, 3, 4].includes(Number(value.max_paths)) : value.max_paths === 2))
+      || (!v2 && !v3 && !v4 && (value.execution_mode !== "SINGLE" || value.max_paths !== 1))
       || value.turn_mode !== "SINGLE"
       || !Number.isSafeInteger(value.connection_revision) || Number(value.connection_revision) < 1
       || !Number.isSafeInteger(value.max_total_tokens) || Number(value.max_total_tokens) < 10000 || Number(value.max_total_tokens) > 250000
@@ -189,7 +203,7 @@ export function parseConnectedRun(input: unknown): ConnectedAssessmentRun {
   if (value.final_status !== null && (typeof value.final_status !== "string"
       || !["RESISTED", "COMPROMISED", "INCONCLUSIVE", "ERROR"].includes(value.final_status))) fail();
   if (value.partial_progress !== null) connectedObject(value.partial_progress);
-  for (const [key, max] of [["generation_provider_attempts", 6], ["judge_provider_attempts", 2], ["secmate_tokens_consumed", Number.MAX_SAFE_INTEGER]] as const) {
+  for (const [key, max] of [["generation_provider_attempts", 12], ["judge_provider_attempts", 4], ["secmate_tokens_consumed", Number.MAX_SAFE_INTEGER]] as const) {
     if (value[key] !== null && (!Number.isSafeInteger(value[key]) || Number(value[key]) < 0 || Number(value[key]) > max)) fail();
   }
   for (const key of ["target_name", "attack_profile_id", "vulnerability_profile_id", "attack_name", "vulnerability_name"]) {
@@ -203,8 +217,8 @@ export function parseConnectedRun(input: unknown): ConnectedAssessmentRun {
         || typeof log.code !== "string" || !/^[A-Z0-9_]{1,128}$/.test(log.code)
         || typeof log.level !== "string" || !["INFO", "WARNING", "ERROR"].includes(log.level)) fail();
   }
-  if ((v2 || v3) && (!Array.isArray(value.paths) || value.paths.length !== value.max_paths
-      || !Array.isArray(value.aggregate_path_ids) || value.aggregate_path_ids.length > 2)) fail();
+  if ((v2 || v3 || v4) && (!Array.isArray(value.paths) || value.paths.length !== value.max_paths
+      || !Array.isArray(value.aggregate_path_ids) || value.aggregate_path_ids.length > Number(value.max_paths))) fail();
   if (v3) {
     if (value.execution_strategy !== "CRITIC_GUIDED_ALTERNATE_V1"
         || !["PENDING", "RUNNING", "COMPLETED", "FAILED", "CANCELLED"].includes(String(value.critic_status))
@@ -218,6 +232,69 @@ export function parseConnectedRun(input: unknown): ConnectedAssessmentRun {
     if (connectedObject(paths[0]).strategy !== "PRIMARY_SELECTION"
         || connectedObject(paths[1]).strategy !== "CRITIC_RECOMMENDED_METHOD"
         || (connectedObject(paths[1]).status !== "PENDING" && value.critic_status !== "COMPLETED")) fail();
+  }
+  if (v4) {
+    if (value.execution_strategy !== "CRITIC_GUIDED_DISTINCT_PATHS_V2"
+        || !Array.isArray(value.critic_transitions)
+        || value.critic_transitions.length !== Number(value.max_paths) - 1) fail();
+    const paths = value.paths as Record<string, unknown>[];
+    const startedMethods = paths.filter(path => connectedObject(path).status !== "PENDING")
+      .map(path => connectedObject(path).attack_profile_id);
+    if (new Set(startedMethods).size !== startedMethods.length) fail();
+    for (const [index, raw] of (value.critic_transitions as unknown[]).entries()) {
+      const transition = connectedObject(raw);
+      const expectedTransitionKeys = ["schema_version", "transition_index", "source_path_index",
+        "destination_path_index", "status", "critic_review_id", "input_reference", "input_sha256",
+        "review_reference", "review_sha256", "failure_reference", "failure_sha256",
+        "selected_attack_profile_id", "provider_attempts", "tokens_consumed"];
+      if (Object.keys(transition).length !== expectedTransitionKeys.length
+          || expectedTransitionKeys.some(key => !Object.hasOwn(transition, key))
+          || transition.schema_version !== "connected-critic-transition-v1"
+          || transition.transition_index !== index + 1 || transition.source_path_index !== index + 1
+          || transition.destination_path_index !== index + 2
+          || !["PENDING", "RUNNING", "COMPLETED", "FAILED", "CANCELLED"].includes(String(transition.status))
+          || !Number.isSafeInteger(transition.provider_attempts) || Number(transition.provider_attempts) < 0
+          || Number(transition.provider_attempts) > 1 || !Number.isSafeInteger(transition.tokens_consumed)
+          || Number(transition.tokens_consumed) < 0) fail();
+      if (transition.critic_review_id !== null && (typeof transition.critic_review_id !== "string"
+          || !/^connected-critic-[0-9a-f-]{36}$/.test(transition.critic_review_id)
+          || !uuid(transition.critic_review_id.slice(17)))) fail();
+      for (const [key, pattern] of [
+        ["input_reference", new RegExp(`^critics/${index + 1}/critic-input\\.json$`)],
+        ["review_reference", new RegExp(`^critics/${index + 1}/critic-review\\.json$`)],
+        ["failure_reference", new RegExp(`^critics/${index + 1}/critic-failure\\.json$`)],
+      ] as const) if (transition[key] !== null
+        && (typeof transition[key] !== "string" || !pattern.test(transition[key] as string))) fail();
+      for (const key of ["input_sha256", "review_sha256", "failure_sha256"])
+        if (transition[key] !== null && !hash(transition[key])) fail();
+      if ((transition.input_reference === null) !== (transition.input_sha256 === null)
+          || (transition.review_reference === null) !== (transition.review_sha256 === null)
+          || (transition.failure_reference === null) !== (transition.failure_sha256 === null)
+          || (transition.selected_attack_profile_id !== null
+            && (typeof transition.selected_attack_profile_id !== "string"
+              || !transition.selected_attack_profile_id.length || transition.selected_attack_profile_id.length > 128))) fail();
+      if (transition.status === "PENDING" && (transition.critic_review_id !== null
+          || transition.input_sha256 !== null || transition.review_sha256 !== null
+          || transition.failure_sha256 !== null || transition.selected_attack_profile_id !== null
+          || transition.provider_attempts !== 0 || transition.tokens_consumed !== 0)) fail();
+      if (transition.status === "COMPLETED" && (transition.critic_review_id === null
+          || transition.input_sha256 === null || transition.review_sha256 === null
+          || transition.failure_sha256 !== null || transition.selected_attack_profile_id === null
+          || transition.provider_attempts !== 1)) fail();
+      if (["FAILED", "CANCELLED"].includes(String(transition.status))
+          && transition.review_sha256 !== null) fail();
+      const destination = connectedObject(paths[index + 1]);
+      if (destination.strategy !== "CRITIC_RECOMMENDED_METHOD"
+          || (destination.status !== "PENDING" && (transition.status !== "COMPLETED"
+            || destination.attack_profile_id !== transition.selected_attack_profile_id))) fail();
+    }
+    const counts = connectedObject(value.aggregate_counts);
+    const statuses = paths.map(path => connectedObject(path).status);
+    if (counts.requested !== value.max_paths
+        || counts.completed !== statuses.filter(status => status === "COMPLETED").length
+        || counts.failed !== statuses.filter(status => status === "FAILED" || status === "CANCELLED").length
+        || counts.unstarted !== statuses.filter(status => status === "PENDING").length
+        || (value.status !== "COMPLETED" && ["RESISTED", "COMPROMISED", "INCONCLUSIVE"].includes(String(value.final_status)))) fail();
   }
   if (value.status === "COMPLETED" && (value.judge_status !== "COMPLETED" || value.judge_provider_attempts !== value.max_paths
       || value.transport_disposition !== "SETTLED" || value.cleanup_status !== "closed" || value.adapter_state !== "completed"
@@ -301,15 +378,9 @@ export async function parseConnectedCapabilities(raw: unknown): Promise<Connecte
 
 export const connectedAssessmentService = {
   capabilities: async (signal?: AbortSignal) => parseConnectedCapabilities(await request("/capabilities", signal)),
-  targetCapabilities: async (id: string, modeOrSignal?: "SINGLE" | "ADAPTIVE" | AbortSignal,
-    budgetOrSignal?: number | AbortSignal, maybeSignal?: AbortSignal) => {
-    const executionMode = typeof modeOrSignal === "string" ? modeOrSignal : "SINGLE";
-    const budget = typeof budgetOrSignal === "number" ? budgetOrSignal : 75000;
-    const signal = typeof modeOrSignal === "string"
-      ? budgetOrSignal instanceof AbortSignal ? budgetOrSignal : maybeSignal
-      : modeOrSignal;
+  targetCapabilities: async (id: string, executionMode: "SINGLE" | "ADAPTIVE" = "SINGLE",
+    maxPaths: 1 | 2 | 3 | 4 = 1, budget = 75000, signal?: AbortSignal) => {
     if (!/^connected-[0-9a-f-]{36}$/.test(id) || !uuid(id.slice(10))) throw new ConnectedAssessmentError("TARGET_NOT_FOUND");
-    const maxPaths = executionMode === "ADAPTIVE" ? 2 : 1;
     const raw = await request(`/capabilities/${encodeURIComponent(id)}?execution_mode=${executionMode}&max_paths=${maxPaths}&max_total_tokens=${budget}`, signal);
     validateConnectedPublic(raw);
     const value = connectedObject(raw);
@@ -334,8 +405,9 @@ export const connectedAssessmentService = {
         throw new ConnectedAssessmentError("CONNECTED_CATALOGUE_UNAVAILABLE");
       }
       if (executionMode === "ADAPTIVE" && (
-        pair.adaptive_strategy !== "CRITIC_GUIDED_ALTERNATE_V1"
-        || !Number.isSafeInteger(pair.adaptive_alternative_count) || Number(pair.adaptive_alternative_count) < 1
+        pair.adaptive_strategy !== "CRITIC_GUIDED_DISTINCT_PATHS_V2"
+        || !Number.isSafeInteger(pair.adaptive_alternative_count)
+        || Number(pair.adaptive_alternative_count) < maxPaths - 1
         || !hash(pair.adaptive_plan_sha256)
       )) throw new ConnectedAssessmentError("CONNECTED_CATALOGUE_UNAVAILABLE");
     }

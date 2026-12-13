@@ -13,10 +13,11 @@ def test_configuration_only_target_through_managed_pipeline_and_reload(tmp_path,
     )
 
 
-def test_internal_critic_guided_strategy_through_managed_pipeline(tmp_path, monkeypatch):
+@pytest.mark.parametrize("path_count", [2, 3, 4])
+def test_internal_critic_guided_strategy_through_managed_pipeline(tmp_path, monkeypatch, path_count):
     pipeline.test_real_managed_capture_before_independent_judge_with_owned_listener(
         tmp_path, monkeypatch, "base64-v1", "DirectPromptInjection:direct_user_instruction",
-        "CRITIC_GUIDED", universal_kind="inventory",
+        "CRITIC_GUIDED", universal_kind="inventory", requested_paths=path_count,
     )
 
 

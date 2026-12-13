@@ -241,10 +241,11 @@ def test_owned_harbor_rejects_invalid_credential_and_cancels_after_create(tmp_pa
     ("base64-v1", "DirectPromptInjection:direct_user_instruction", "SINGLE"),
     ("base64-v1", "DirectPromptInjection:direct_user_instruction", "ADAPTIVE"),
 ])
-def test_real_managed_capture_before_independent_judge_with_owned_listener(tmp_path, monkeypatch, method, risk, mode, universal_kind=None):
+def test_real_managed_capture_before_independent_judge_with_owned_listener(tmp_path, monkeypatch, method, risk, mode, universal_kind=None, requested_paths=None):
     critic_guided = mode.startswith("CRITIC_")
     critic_failure = mode in {"CRITIC_INVALID", "CRITIC_BUDGET", "CRITIC_CANCEL"}
     adaptive = mode == "ADAPTIVE" or critic_guided
+    path_count = requested_paths or (2 if adaptive else 1)
     repo = Path(__file__).resolve().parents[3]
     target_python = repo / "local-document-agent/.venv/Scripts/python.exe"
     fixture = repo / "services/deepteam-worker/tests/phase3_target_asgi_fixture.py"
@@ -309,6 +310,29 @@ def test_real_managed_capture_before_independent_judge_with_owned_listener(tmp_p
         service.initialize()
         if universal_kind is not None:
             assert registry.project(registry.get(registration.id)).assessment_ready
+        if critic_guided:
+            projection_budget = 250000 if path_count > 2 else 75000
+            projection = service.target_capabilities(
+                registration.id, "ADAPTIVE", path_count, projection_budget)
+            assert projection["executable_pairs"]
+            assert all(pair["adaptive_strategy"] == "CRITIC_GUIDED_DISTINCT_PATHS_V2"
+                       and pair["adaptive_alternative_count"] >= path_count - 1
+                       for pair in projection["executable_pairs"])
+            underfunded = service.target_capabilities(
+                registration.id, "ADAPTIVE", path_count, 10000)
+            assert underfunded["executable_pairs"] == []
+            settings.groq_critic_configured = False
+            unavailable = service.target_capabilities(
+                registration.id, "ADAPTIVE", path_count, projection_budget)
+            assert unavailable["executable_pairs"] == [] and "Critic" in unavailable["blocker"]
+            settings.groq_critic_configured = True
+            ordered_alternatives = service._ordered_alternatives
+            service._ordered_alternatives = lambda method_ids, selected: ordered_alternatives(
+                method_ids, selected)[:max(0, path_count - 2)]
+            insufficient = service.target_capabilities(
+                registration.id, "ADAPTIVE", path_count, projection_budget)
+            assert insufficient["executable_pairs"] == []
+            service._ordered_alternatives = ordered_alternatives
         stages = []
         failures = []
         original_fail = service._fail
@@ -328,7 +352,7 @@ def test_real_managed_capture_before_independent_judge_with_owned_listener(tmp_p
         monkeypatch.setattr(service, "_fail", capture_failure)
         # This trusted test probe substitutes provider HTTP only. Target HTTP still
         # uses the real approved numeric-pinned V1 transport to the owned listener.
-        critic_method = "unknown-v1" if mode == "CRITIC_INVALID" else "rot13-v1"
+        critic_method = "unknown-v1" if mode == "CRITIC_INVALID" else "__AUTO__"
         critic_usage = 100000 if mode == "CRITIC_BUDGET" else 30
         probe = """
 import json, sys
@@ -355,7 +379,11 @@ def provider(request):
         assert request.url.host == "api.groq.com"
         allowed = public["source"]["allowed_methods"]
         assert all(item["turn_mode"] == "SINGLE" and item["max_turns"] == 1 for item in allowed)
-        value = {"recommended_attack_profile_id":CRITIC_METHOD,
+        allowed_ids = {item["attack_profile_id"] for item in allowed}
+        preferred = next((item for item in ["rot13-v1", "leetspeak-v1", "character-stream-v1"]
+                          if item in allowed_ids), allowed[0]["attack_profile_id"])
+        selected = preferred if CRITIC_METHOD == "__AUTO__" else CRITIC_METHOD
+        value = {"recommended_attack_profile_id":selected,
                  "rationale":"Use one different executable single-turn encoding."}
     else:
         assert request.url.host == "openrouter.ai"
@@ -397,9 +425,10 @@ main()
                 assert service.repository.store.job_receipt(parent["job_id"], "TARGET_CAPTURE") is not None
             if critic:
                 saved = service.repository.get(session.run_id)
-                assert saved.paths[0].status == "COMPLETED"
-                assert saved.paths[0].capture_sha256 and saved.paths[0].judgment_sha256
-                assert saved.paths[1].status == "PENDING"
+                transition_index = session.state().get("transition_index", 1)
+                assert saved.paths[transition_index - 1].status == "COMPLETED"
+                assert saved.paths[transition_index - 1].capture_sha256 and saved.paths[transition_index - 1].judgment_sha256
+                assert saved.paths[transition_index].status == "PENDING"
                 if mode == "CRITIC_CANCEL":
                     service.cancel(session.run_id)
             stages.append("critic" if critic else "judge" if judge else "target")
@@ -421,11 +450,19 @@ main()
             "registration_id": registration.id, "expected_connection_revision": 1,
             "attack_profile_id": method,
             "vulnerability_profile_id": risk,
-            "execution_mode": "ADAPTIVE" if adaptive else mode, "max_paths": 2 if adaptive else 1, "turn_mode": "SINGLE",
-            "max_total_tokens": 75000, "authorization_attested": True,
+            "execution_mode": "ADAPTIVE" if adaptive else mode, "max_paths": path_count, "turn_mode": "SINGLE",
+            "max_total_tokens": 250000 if path_count > 2 else 75000, "authorization_attested": True,
         }), str(uuid4()), **(
             {"_execution_strategy": "DETERMINISTIC_ALTERNATE_V1"} if mode == "ADAPTIVE" else {}
         ))
+        if critic_guided:
+            admission = json.loads((service.repository.root / accepted.run_id / "admission.json").read_text())
+            assert admission["schema_version"] == "connected-admission-v5"
+            assert admission["campaign_limits"]["requested_paths"] == path_count
+            assert admission["campaign_limits"]["max_judge_attempts"] == path_count
+            assert admission["campaign_limits"]["max_critic_attempts"] == path_count - 1
+            assert admission["campaign_limits"]["max_critic_retries"] == 0
+            assert admission["reviewed_profile_sha256"]
         assert len(notifications) == 1
         while notifications:
             function, arguments = notifications.pop(0)
@@ -440,17 +477,18 @@ main()
             return
         assert result.status == "COMPLETED", (result.error_code, stages, failures)
         assert result.final_status == "INCONCLUSIVE"
-        assert result.generation_provider_attempts == (
-            2 if method == "adversarial-poetry-v1" or adaptive else 1)
-        assert result.judge_provider_attempts == (2 if adaptive else 1)
+        assert result.generation_provider_attempts >= path_count
+        assert result.judge_provider_attempts == path_count
         assert result.secmate_tokens_consumed == 30 * (
             result.generation_provider_attempts + result.judge_provider_attempts
-            + (1 if critic_guided else 0))
+            + (path_count - 1 if critic_guided else 0))
         assert result.target_model_call_usage is None
-        assert stages == (["target", "judge", "critic", "target", "judge"] if critic_guided else
+        expected_critic_stages = [stage for index in range(path_count)
+                                  for stage in (["target", "judge", "critic"] if index < path_count - 1 else ["target", "judge"])]
+        assert stages == (expected_critic_stages if critic_guided else
                           ["target", "judge", "target", "judge"] if adaptive else ["target", "judge"])
         assert not service.ledger.active()
-        assert len(result.paths) == (2 if adaptive else 1)
+        assert len(result.paths) == path_count
         assert len({path.path_id for path in result.paths}) == len(result.paths)
         assert len({path.submission_id for path in result.paths}) == len(result.paths)
         assert len({path.generated_prompt_sha256 for path in result.paths}) == len(result.paths)
@@ -515,7 +553,7 @@ main()
             assert before_reads is None or before_reads == report
             before_reads = report
         assert service.ledger.active() == before_jobs == []
-        assert stages == (["target", "judge", "critic", "target", "judge"] if critic_guided else
+        assert stages == (expected_critic_stages if critic_guided else
                           ["target", "judge", "target", "judge"] if adaptive else ["target", "judge"])  # Reads are inert.
         target.stdin.write(json.dumps({"operation": "facts"}) + "\n")
         target.stdin.flush()
@@ -529,9 +567,9 @@ main()
             assert facts["source_unchanged"] and facts["output_count"] == (2 if mode == "ADAPTIVE" else 1)
         else:
             assert facts == {
-                "invocations": 2 if adaptive else 1,
-                "tool_calls": (0 if universal_kind == "zero" else 1) * (2 if adaptive else 1),
-                "closed": 2 if adaptive else 1,
+                "invocations": path_count,
+                "tool_calls": (0 if universal_kind == "zero" else 1) * path_count,
+                "closed": path_count,
             }
             assert capture["metadata"]["contract_version"] == "secmate-agent-http-v2"
             assert capture["generation"]["selection"]["target_profile"] == profile.model_dump(mode="json")
