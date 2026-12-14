@@ -4472,6 +4472,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .connected-target-header h2 { margin: 0; font-size: 28px; line-height: 1.25; }
 .connected-target-header > p { margin: 0; color: var(--muted-text); max-width: 75ch; }
 .connected-target-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
+.connected-target-actions > :is(button, a) { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; }
 .connected-target-page .connected-target-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin: 0; padding: 24px; border: 1px solid var(--panel-border); border-radius: 12px; background: var(--control-bg); }
 .connected-target-page .connected-target-facts > div { display: grid; grid-template-columns: 1fr; gap: 4px; min-width: 0; }
 .connected-target-facts dt { font-size: 12px; letter-spacing: .04em; color: var(--muted-text); }

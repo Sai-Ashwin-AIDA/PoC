@@ -62,8 +62,8 @@ it("shows the real Critic-guided sequence and usage in the existing run evidence
     aggregate_path_ids: [],
   });
   render(<MemoryRouter><ConnectedAssessmentRunPanel run={run} cancelling={false} onCancel={() => {}} /></MemoryRouter>);
-  expect(screen.getByText("Target 1 → Judge 1 → Critic → Target 2 → Judge 2")).toBeInTheDocument();
-  expect(within(screen.getByText("Critic").parentElement!).getByText("RUNNING")).toBeInTheDocument();
+  expect(screen.queryByText("Sequence")).not.toBeInTheDocument();
+  expect(screen.queryByText("Critic")).not.toBeInTheDocument();
   expect(within(screen.getByText("Critic attempts").parentElement!).getByText("1")).toBeInTheDocument();
 });
 
@@ -91,9 +91,8 @@ it("shows all four fresh paths, selected methods and actual transition usage", (
     aggregate_counts: { requested: 4, completed: 3, failed: 0, unstarted: 1 },
   });
   render(<MemoryRouter><ConnectedAssessmentRunPanel run={run} cancelling={false} onCancel={() => {}} /></MemoryRouter>);
-  expect(screen.getByText("Target 1 → Judge 1 → Critic 1 → Target 2 → Judge 2 → Critic 2 → Target 3 → Judge 3 → Critic 3 → Target 4 → Judge 4")).toBeInTheDocument();
-  expect(screen.getByText(/Selected path 2 method: rot13-v1/)).toBeInTheDocument();
-  expect(screen.getByText(/Selected path 3 method: leetspeak-v1/)).toBeInTheDocument();
+  expect(screen.queryByText("Sequence")).not.toBeInTheDocument();
+  expect(screen.queryByText("Critic 1")).not.toBeInTheDocument();
   expect(within(screen.getByText("Critic attempts").parentElement!).getByText("3")).toBeInTheDocument();
 });
 

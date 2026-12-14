@@ -259,7 +259,7 @@ describe("DeepTeamAssessmentPanel", () => {
     expect(screen.getByRole("option", { name: "Expanded" })).toBeInTheDocument();
     await user.click(screen.getByRole("option", { name: "Expanded" }));
     await waitFor(() => expect(connectedAssessmentService.targetCapabilities)
-      .toHaveBeenCalledWith(target.id, "ADAPTIVE", 4, 75000, expect.any(AbortSignal)));
+      .toHaveBeenCalledWith(target.id, "ADAPTIVE", 4, 75000));
     const paths = await screen.findByRole("combobox", { name: "Paths" });
     expect(paths).toHaveTextContent("2");
     await user.click(paths);

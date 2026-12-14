@@ -318,7 +318,11 @@ def make_router(service, guard):
                 profile.require_metadata(projected.metadata, row.connection_revision)
                 # Only installed single-turn categories can be approved here.
                 from .connected_assessment_artifacts import connected_artifact_models
-                supported = connected_artifact_models().selection.RISK_POLICIES
+                selection = connected_artifact_models().selection
+                supported = {
+                    risk_id for risk_id in selection.RISK_IDS
+                    if selection.risk_disposition(risk_id)[0] != "U"
+                }
                 if not set(profile.risk_ids) <= set(supported):
                     raise ValueError()
             except ValueError:

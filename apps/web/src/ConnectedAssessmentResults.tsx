@@ -126,12 +126,6 @@ export function ConnectedFindings({ runId }: { runId: string }) {
 export function ConnectedAssessmentRunPanel({ run, cancelling, onCancel }: {
   run: ConnectedAssessmentRun; cancelling: boolean; onCancel: () => void;
 }) {
-  const sequence = run.schema_version === "connected-assessment-run-v3"
-    ? "Target 1 → Judge 1 → Critic → Target 2 → Judge 2"
-    : Array.from({ length: run.max_paths }, (_, index) => [
-    `Target ${index + 1}`, `Judge ${index + 1}`,
-    ...(index < run.max_paths - 1 ? [`Critic ${index + 1}`] : []),
-  ]).flat().join(" → ");
   const transitions = run.critic_transitions ?? [];
   const criticAttempts = run.schema_version === "connected-assessment-run-v4"
     ? transitions.reduce((total, item) => total + item.provider_attempts, 0)
@@ -148,15 +142,6 @@ export function ConnectedAssessmentRunPanel({ run, cancelling, onCancel }: {
       <div><dt>Risk</dt><dd>{run.vulnerability_name}</dd></div>
       <div><dt>Coverage</dt><dd>{connectedCoverageLabel(run)}</dd></div>
       <div><dt>Stage</dt><dd>{run.stage.replaceAll("_", " ")}</dd></div>
-      {["connected-assessment-run-v3", "connected-assessment-run-v4"].includes(run.schema_version) &&
-        <div><dt>Sequence</dt><dd>{sequence}</dd></div>}
-      {run.schema_version === "connected-assessment-run-v3" &&
-        <div><dt>Critic</dt><dd>{run.critic_status ?? "Pending"}{typeof run.paths?.[1]?.attack_profile_id === "string"
-          ? ` · Selected second method: ${run.paths[1].attack_profile_id}` : ""}</dd></div>}
-      {run.schema_version === "connected-assessment-run-v4" && transitions.map(item =>
-        <div key={item.transition_index}><dt>Critic {item.transition_index}</dt><dd>{item.status}
-          {item.selected_attack_profile_id ? ` · Selected path ${item.destination_path_index} method: ${item.selected_attack_profile_id}` : ""}
-        </dd></div>)}
       <div><dt>Usage limit</dt><dd>{run.max_total_tokens.toLocaleString()} tokens</dd></div>
     </dl>
     {run.error_message && <div className="inline-error" role="alert">{run.error_message}</div>}

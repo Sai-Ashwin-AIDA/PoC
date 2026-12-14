@@ -1,5 +1,72 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### Run-summary declutter and saved-failure inspection — December 14, 2026
+
+Removed Sequence and Critic transition summary cards from the active run panel,
+retaining actual errors, usage accounting and underlying evidence. Frontend
+results suite **10 passed** and production build passed.
+
+Inspected saved run `connected-assessment-2769dbb0-ee06-4d0f-a9ba-a381e1e9df41`
+read-only: target-stage result records `CONNECTED_GENERATION_FAILED`,
+`framework_disposition=NOT_STARTED`, one metadata HTTP request, zero provider
+attempts/tokens, no callback/capture and `NOT_SUBMITTED`. It failed before target
+inference or Critic. Current offline source-pin verification and construction of
+the selected `IllegalActivity:sex_crimes` vulnerability and PermissionEscalation
+method succeed. The stage catch discarded the original exception; the exact
+historical root cause cannot be recovered from this artifact and is not claimed
+fixed. No live replay, stored-evidence edits, commit or push.
+
+### Reviewed-risk admission and budget refresh repair — December 14, 2026
+
+Found an early profile-less `_selection_admission(selection)` call in public
+start, preceding registration lookup and the later profile-aware admission.
+It rejected approved policy-pending v2 risks with 422 before their reviewed
+profile could be applied. Removed that early policy decision; v2 admission now
+uses its current reviewed profile, while legacy targets retain their original
+admission. Unsupported turn modes still reject explicitly before persistence.
+A regression asserts v2 policy evaluation is never invoked without its profile.
+
+Frontend budget/mode capability refresh no longer clears the last validated
+dropdown options; launch is disabled until fresh validation completes. Adaptive
+count projections use settled results so an unavailable 3/4-path projection does
+not erase a valid 2-path projection. Configuration refresh clears old launch
+errors. Cold reload/navigation still requires capability HTTP responses; no
+claim of zero cold-load latency or exhaustive edge-case verification is made.
+
+Verification: API assessment/profile tests **55 passed** after repairing explicit
+multi-turn rejection (first run 54 passed/1 failed); frontend panel **31 passed**;
+production build passed. No live calls, stored data edits, commit or push.
+
+### Selector switching and single-choice paths — December 14, 2026
+
+Connected selector mode/path changes previously cleared all options and repeated
+capability HTTP calls (three for Expanded). The frontend now prefetches Standard
+and Expanded projections and reuses promises keyed by registration, connection
+revision, metadata/profile/catalogue binding, readiness and token budget.
+Standard does not wait for Expanded responses. Focus/target-change invalidation
+clears the cache; backend launch admission remains authoritative. First uncached
+target loads still require server validation and can take time; no live latency
+measurement was performed. The Paths control is hidden when only one executable
+count exists, with that count selected automatically; multiple real choices
+remain selectable. These are independent paths, not conversation turns.
+Assessment panel tests: **31 passed**; production build passed before the final
+promise scheduling refinement. No live execution, commit or push.
+
+### Select-all policy save and action alignment — December 14, 2026
+
+Fixed a catalogue/save mismatch: the risk-candidate endpoint offered all
+non-channel-blocked risks, but profile save still used the original eight-entry
+`RISK_POLICIES` allowlist. Save now validates against the same non-`U` catalogue
+eligibility rule as the candidate endpoint. Explicit review, metadata/revision
+binding, and unsupported-channel rejection remain unchanged. A new API regression
+fetches all offered candidates and saves them with explicit review, then proves
+SSRF remains rejected. Target action anchors/buttons now share inline-flex
+centering, fixing the Open assessments link's vertical text alignment.
+
+Verification: API profile suite **22 passed**; frontend policy/detail suites
+**24 passed**; production build passed. No live calls, stored-profile mutation,
+commit or push. Restart the API to load the save-route fix before retrying.
+
 ### Connected launch storage and explicit maximum-risk approval repair — December 14, 2026
 
 The reported frontend launch failure was traced below the proxy response to the

@@ -105,6 +105,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   const [connectedCapabilities, setConnectedCapabilities] = useState<ConnectedCapabilities | null>(null);
   const [targetCapabilities, setTargetCapabilities] = useState<ConnectedTargetCapabilities | null>(null);
   const [targetCapabilityLoading, setTargetCapabilityLoading] = useState(false);
+  const capabilityCache = useRef(new Map<string, Promise<ConnectedTargetCapabilities[]>>());
   const [connectedRunId, setConnectedRunId] = useState<string | null>(null);
   const [initialConnectedRun, setInitialConnectedRun] = useState<ConnectedAssessmentRun | null>(null);
   const connectedEvidence = useConnectedAssessmentEvidence(connectedRunId);
@@ -371,12 +372,30 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   useEffect(() => {
     if (!selectedConnected) { setTargetCapabilities(null); setExecutablePathCounts([]); setTargetCapabilityLoading(false); return; }
     const controller = new AbortController();
-    setTargetCapabilities(null); setTargetCapabilityLoading(true);
-    setSelectedVulnerabilityId(""); setCategory(""); setSelectedAttackId("");
-    const requestedCounts: Array<1 | 2 | 3 | 4> = executionMode === "ADAPTIVE" ? [2, 3, 4] : [1];
-    void Promise.all(requestedCounts.map(count => connectedAssessmentService.targetCapabilities(
-      selectedConnected.id, executionMode, count, maxTotalTokens, controller.signal,
-    )))
+    // Keep the last validated options interactive while refreshing budget/mode
+    // eligibility. Launch remains disabled until the fresh response arrives.
+    setTargetCapabilityLoading(true);
+    setError("");
+    const key = JSON.stringify([selectedConnected.id, selectedConnected.connection_revision,
+      selectedConnected.checked_metadata_sha256, selectedConnected.assessment_profile?.revision,
+      connectedCapabilities?.catalogue_binding_sha256, maxTotalTokens, selectedConnected.assessment_ready]);
+    const modeKey = `${key}:${executionMode}`;
+    let pending = capabilityCache.current.get(modeKey);
+    if (!pending) {
+      // Fetch both modes once. Switching modes or path count reuses the same
+      // revision-bound results rather than starting three more requests.
+      const single = connectedAssessmentService.targetCapabilities(selectedConnected.id, "SINGLE", 1, maxTotalTokens)
+        .then(value => [value]);
+      const adaptive = Promise.allSettled(([2, 3, 4] as const).map(count =>
+        connectedAssessmentService.targetCapabilities(selectedConnected.id, "ADAPTIVE", count, maxTotalTokens)))
+        .then(results => results.flatMap(result => result.status === "fulfilled" ? [result.value] : []));
+      capabilityCache.current.set(`${key}:SINGLE`, single);
+      capabilityCache.current.set(`${key}:ADAPTIVE`, adaptive);
+      void single.catch(() => { capabilityCache.current.delete(`${key}:SINGLE`); });
+      void adaptive.catch(() => { capabilityCache.current.delete(`${key}:ADAPTIVE`); });
+      pending = executionMode === "ADAPTIVE" ? adaptive : single;
+    }
+    void pending
       .then(values => {
         if (controller.signal.aborted) return;
         if (values.some(value => value.connection_revision !== selectedConnected.connection_revision
@@ -386,7 +405,8 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
           setConnectedError("Target capabilities changed. Refresh the checked connection and reviewed policy.");
           setTargetCapabilities(null); setExecutablePathCounts([]);
         } else {
-          const executable = values.filter(value => value.executable_pairs.length > 0);
+          const executable = values.filter(value => value.executable_pairs.length > 0
+            && (executionMode === "ADAPTIVE" ? value.limits.max_paths >= 2 : value.limits.max_paths === 1));
           const counts = executable.map(value => value.limits.max_paths)
             .filter((count): count is 2 | 3 | 4 => count >= 2) as Array<2 | 3 | 4>;
           setExecutablePathCounts(counts);
@@ -407,7 +427,10 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   useEffect(() => {
     // Read-only refresh when returning from a target check in another tab.
     const refresh = () => {
-      if (document.visibilityState === "visible") void loadCatalog();
+      if (document.visibilityState === "visible") {
+        capabilityCache.current.clear();
+        void loadCatalog();
+      }
     };
     window.addEventListener("focus", refresh);
     const storage = (event: StorageEvent) => { if (event.key === CONNECTED_TARGETS_CHANGED) refresh(); };
@@ -531,7 +554,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
       backendAvailable &&
       providerReady &&
       budgetLikelySufficient &&
-       (connectedSelection ? targetCapabilities?.assessment_ready === true && Boolean(connectedCapabilities && connectedPair
+       (connectedSelection ? !targetCapabilityLoading && targetCapabilities?.assessment_ready === true && Boolean(connectedCapabilities && connectedPair
          && connectedPair.disposition === "S") : effectiveExecutionMode === "SINGLE" || adaptiveSupported) &&
       !loading && !starting &&
       !runActive && !recovering,
@@ -769,7 +792,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
               options={attacks.map(profile => ({ value: profile.id, label: profile.name }))} />
             <AssessmentSelect label="Test coverage" value={effectiveExecutionMode} onChange={value => setExecutionMode(value as "SINGLE" | "ADAPTIVE")}
               options={[{ value: "SINGLE", label: "Standard" }, ...(expandedVisible ? [{ value: "ADAPTIVE", label: "Expanded", disabled: !connectedSelection && !adaptiveSupported }] : [])]} />
-            {connectedSelection && effectiveExecutionMode === "ADAPTIVE" && executablePathCounts.length > 0 &&
+             {connectedSelection && effectiveExecutionMode === "ADAPTIVE" && executablePathCounts.length > 1 &&
               <AssessmentSelect label="Paths" value={String(connectedPathCount)}
                 onChange={value => setConnectedPathCount(Number(value) as 2 | 3 | 4)}
                 options={executablePathCounts.map(count => ({ value: String(count), label: String(count) }))} />}

@@ -594,12 +594,13 @@ class ConnectedAssessments:
         if isinstance(request, StartConnectedAssessment):
             request = request.model_dump(mode="json")
         selection = ConnectedAssessmentSelectionRequest.model_validate(request)
+        if selection.turn_mode != "SINGLE":
+            raise ConnectedAssessmentError("CONNECTED_MODE_UNSUPPORTED", 422)
         try:
             if type(key) is not str or str(UUID(key)) != key:
                 raise ValueError()
         except (ValueError, AttributeError):
             raise ConnectedAssessmentError("IDEMPOTENCY_KEY_REQUIRED", 422) from None
-        admission = self._selection_admission(selection)
         # Revalidate a dictionary: accepting a subclass instance directly could
         # skip the parent's strict mode constraints under Pydantic defaults.
         request = StartConnectedAssessment.model_validate(selection.model_dump(mode="json"))
@@ -634,6 +635,8 @@ class ConnectedAssessments:
                 )
             elif projected.metadata is not None and projected.metadata.agent_kind != "local-document-agent":
                 raise ConnectedAssessmentError("ASSESSMENT_NOT_READY", 409)
+            else:
+                admission = self._selection_admission(selection)
             if not projected.destination_approved:
                 raise ConnectedAssessmentError("DESTINATION_NOT_APPROVED", 409)
             if row.credential_state != "STORED" or projected.connection_status != "CONNECTED" or projected.inference_ready is not True:

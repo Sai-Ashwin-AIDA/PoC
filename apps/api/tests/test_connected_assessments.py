@@ -89,6 +89,24 @@ def request(target_id, **changes):
     }
 
 
+def test_v2_admission_never_checks_risk_without_reviewed_profile(connected, monkeypatch):
+    service, registry, target_id, protector, intents, client = connected
+    reviewed = object()
+    projected = SimpleNamespace(contract_version="secmate-agent-http-v2",
+                                profile_ready=True, assessment_profile=reviewed)
+    monkeypatch.setattr(registry, "project", lambda row: projected)
+    seen = []
+    def admission(selection, **kwargs):
+        seen.append(kwargs.get("target_profile"))
+        from secmate_api.connected_assessment_contracts import ConnectedAssessmentError
+        raise ConnectedAssessmentError("CONNECTED_RISK_POLICY_PENDING", 422)
+    monkeypatch.setattr(service, "_selection_admission", admission)
+    response = client.post("/api/v1/connected-assessments", json=request(target_id),
+                           headers=headers())
+    assert response.status_code == 422
+    assert seen == [reviewed]
+
+
 def headers(key=None):
     return {"X-SecMate-Local-Run": "confirmed", "Idempotency-Key": key or str(uuid4())}
 

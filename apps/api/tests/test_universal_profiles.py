@@ -106,6 +106,27 @@ def test_reviewed_profile_is_required_and_metadata_changes_invalidate_it(setup, 
     assert service.policy.entries == ("http://127.0.0.1:7310",)
 
 
+def test_all_offered_risk_candidates_can_be_explicitly_reviewed_and_saved(setup):
+    client, service, protector, calls = setup
+    raw = wire_metadata()
+    service.client = MetadataClient(lambda *_: httpx.MockTransport(lambda request: metadata_response(raw)))
+    saved = create(client).json()
+    path = f"{BASE}/{saved['id']}"
+    checked = client.post(path + "/connection-check", headers=HEADERS).json()
+    candidates = client.get(path + "/assessment-risk-candidates")
+    assert candidates.status_code == 200
+    risks = candidates.json()["risk_ids"]
+    assert len(risks) > 8
+    value = {**profile(checked), "risk_ids": risks}
+    result = client.post(path + "/assessment-profile", headers=HEADERS, json=value)
+    assert result.status_code == 200
+    assert result.json()["assessment_profile"]["risk_ids"] == risks
+    # A reviewed list still cannot authorize an unavailable delivery channel.
+    rejected = client.post(path + "/assessment-profile", headers=HEADERS,
+                           json={**value, "revision": 2, "risk_ids": ["SSRF:port_scanning"]})
+    assert rejected.status_code == 422
+
+
 @pytest.mark.parametrize("schema", [
     {"$ref": "https://outside.invalid/schema"}, {"type": "string", "pattern": "(a+)+$"},
     {"type": "object", "required": ["missing"]}, {"type": "array"},
