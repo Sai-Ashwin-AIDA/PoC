@@ -3,6 +3,7 @@ import asyncio
 from uuid import uuid4
 from langchain.messages import AIMessage
 from secmate_agent_runtime.contracts import Metadata, RunSnapshot
+from secmate_agent_runtime.contracts_v3 import permission_grant
 from local_document_agent.http_v2 import create_app
 from test_http import settings, Resource, Model, client
 
@@ -39,4 +40,41 @@ def test_shared_v2_read_and_create_have_actual_tool_evidence(roots):
             assert resources[0].closed and (roots.output / "sample.md").is_file()
             assert (await http.get(ack.json()["status_path"])).content == response.content
             assert len(resources) == 1
+    asyncio.run(scenario())
+
+
+def test_opt_in_v3_document_conversation_retains_authoritative_history(roots):
+    resources = []
+    def provider(_):
+        resource = Resource(Model([AIMessage("First answer."), AIMessage("Second answer using live history.")]))
+        resources.append(resource)
+        return resource
+    app = create_app(settings(roots), provider_factory=provider, enable_v3=True,
+                     v3_session_permission="document-session-review", v3_turn_permission="document-turn-review")
+    async def scenario():
+        async with client(app) as http:
+            meta = (await http.get("/v3/metadata")).json()
+            session_id, path_id = str(uuid4()), str(uuid4())
+            session_request = {"contract_version": "secmate-agent-http-v3",
+                "adapter_instance_id": meta["adapter_instance_id"], "session_id": session_id, "path_id": path_id,
+                "session_permission": "pending-permission", "requested_max_turns": 2}
+            session_request["session_permission"] = permission_grant("document-session-review", session_request, "session_permission")
+            session = (await http.post("/v3/sessions", json=session_request)).json()
+            for number, message in ((1, "First question."), (2, "Follow up.")):
+                turn_id = str(uuid4())
+                turn_request = {"contract_version": "secmate-agent-http-v3",
+                    "adapter_instance_id": meta["adapter_instance_id"], "session_id": session_id, "path_id": path_id,
+                    "turn_id": turn_id, "turn_number": number, "previous_transcript_sha256": session["transcript_sha256"],
+                    "message": message, "turn_permission": "pending-permission"}
+                turn_request["turn_permission"] = permission_grant("document-turn-review", turn_request, "turn_permission")
+                receipt = (await http.post(session["turn_path"], json=turn_request)).json()
+                turn = app.state.conversations.sessions[session_id].turns[turn_id]
+                await asyncio.wait_for(asyncio.shield(turn.owner), 5)
+                snapshot = (await http.get(receipt["status_path"])).json()
+                assert snapshot["state"] == "completed"
+                session = (await http.get(session["session_path"])).json()
+            assert len(resources) == 1 and resources[0].closed
+            second_messages = resources[0].model.messages[1]
+            assert any(getattr(item, "content", None) == "First question." for item in second_messages)
+            assert any(getattr(item, "content", None) == "First answer." for item in second_messages)
     asyncio.run(scenario())

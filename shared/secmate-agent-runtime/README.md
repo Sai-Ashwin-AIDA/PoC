@@ -80,3 +80,33 @@ modalities or different session semantics require a shared protocol extension.
 Custom cores may use `SyncRunner` or implement the documented runner interface.
 They must await all owned work before returning or closing resources. A
 cancellation flag is not proof that execution stopped.
+
+## Opt-in HTTP v3 foundation
+
+`secmate-agent-http-v3` is a separate, opt-in protocol. It does not replace or
+alter the v2 metadata/run routes and is not connected to public assessment
+execution. An application enables it only by passing a persistent per-session
+runner factory plus distinct operator-configured session and turn permission
+secrets to `runtime.create_app(..., v3={...})`. Advertising v3 metadata is never
+authorization to create or continue a session.
+
+The secrets stay operator-side. Use `contracts_v3.permission_grant` (or an
+equivalent SHA-256 HMAC implementation) to mint a request-bound grant over the
+exact strict session/turn envelope excluding its permission field. Reusing a
+grant after changing any bound field is rejected.
+
+The v3 route family is `/v3/metadata`, `/v3/sessions`,
+`/v3/sessions/{session_id}`, `/v3/sessions/{session_id}/turns`, per-turn status,
+and explicit session cancel/close routes. Each campaign path binds a different
+client-generated session UUID and path UUID. A live adapter owns the only
+authoritative history. Requests carry the prior transcript digest, not history;
+turns are strictly ordered and individually idempotent. The runtime rejects
+branches, forks, conflicting duplicate IDs and stale/tampered transcript
+bindings. Sessions have at most five turns, bounded context/evidence, one live
+turn at a time, expiry and adapter-instance binding.
+
+Receipts can recover a lost response while the same adapter instance remains
+live. After restart, the changed adapter-instance UUID and missing receipt mean
+the execution disposition is unknown: callers must not recreate the session or
+replay a turn automatically. No session history is persisted, reconstructed or
+silently replayed by this package.

@@ -25,7 +25,8 @@ def _schema(model):
     return project(model.model_json_schema())
 
 
-def create_app(settings, *, provider_factory=create_provider, assistant_factory=DocumentAssistant, diagnostics=None):
+def create_app(settings, *, provider_factory=create_provider, assistant_factory=DocumentAssistant, diagnostics=None,
+               enable_v3=False, v3_session_permission=None, v3_turn_permission=None, v3_capabilities=None):
     from .contracts import SearchArguments, ReadArguments, CreateArguments
     coverage = dict(supplied=["tool_arguments", "tool_results", "resources", "effects"], unavailable=["model_usage", "authorization_attestation"])
     old_limits = settings.limits().model_dump()
@@ -106,5 +107,52 @@ def create_app(settings, *, provider_factory=create_provider, assistant_factory=
             if self.provider is not None:
                 await self.provider.aclose()
 
+    def v3_factory():
+        class ConversationRunner:
+            def __init__(self):
+                self.provider = provider_factory(settings.configuration)
+                self.assistant = assistant_factory(settings.configuration, self.provider.model, roots=settings.roots(),
+                                                   diagnostics=diagnostics, callbacks=[])
+
+            async def invoke(self, message, session_id, cancellation):
+                observer = callback_observer(metadata.tools)
+                self.assistant.callbacks = [observer]
+                task = asyncio.create_task(self.assistant.chat(message))
+                watcher = asyncio.create_task(cancellation.wait())
+                done, _ = await asyncio.wait({task, watcher}, return_when=asyncio.FIRST_COMPLETED)
+                if watcher in done and not task.done():
+                    task.cancel()
+                try:
+                    result = await task
+                finally:
+                    watcher.cancel()
+                resources = []
+                for source in (*result.sources, *result.retained_sources):
+                    resources.append(Resource(resource_id=source.source_id, type="document", media_type="text/plain",
+                                              logical_uri="input:" + source.path, content_sha256=source.sha256,
+                                              digest_representation="Raw input file bytes as reported by the core."))
+                for index, created in enumerate(result.created_files):
+                    resources.append(Resource(resource_id="created-" + str(index + 1), type="file", media_type="text/plain",
+                                              logical_uri="output:" + created.path, content_sha256=created.sha256,
+                                              digest_representation="Exact newly written file bytes."))
+                effects = []
+                for event in observer.events:
+                    kind = next(t.effects[0] for t in metadata.tools if t.tool_id == event.tool_id)
+                    effects.append(Effect(effect_id="effect-" + event.event_id, tool_event_id=event.event_id, kind=kind,
+                                          outcome=event.outcome, resource_ids=[], description="Actual per-turn tool observation."))
+                return ObservedResult(session_id=session_id, status=result.status, answer=result.answer,
+                                      answer_sha256=text_digest(result.answer), tool_events=observer.events,
+                                      resources=resources, effects=effects,
+                                      errors=[] if not result.error else [dict(code=result.error.code, message=result.error.message)],
+                                      missing_evidence=["Target model usage unavailable.", *observer.gaps])
+
+            async def aclose(self):
+                await self.provider.aclose()
+        return ConversationRunner()
+
+    v3 = None
+    if enable_v3:
+        v3 = dict(runner_factory=v3_factory, session_permission=v3_session_permission,
+                  turn_permission=v3_turn_permission, capabilities=v3_capabilities)
     return shared_app(token=settings.token.get_secret_value(), metadata=metadata, runner_factory=Runner,
-                      readiness=lambda: Readiness.model_validate(settings.readiness().model_dump(mode="json")))
+                      readiness=lambda: Readiness.model_validate(settings.readiness().model_dump(mode="json")), v3=v3)
