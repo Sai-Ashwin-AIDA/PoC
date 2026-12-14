@@ -194,7 +194,8 @@ describe("DeepTeamAssessmentPanel", () => {
     await user.click(await screen.findByRole("combobox", { name: "Target" }));
     await user.click(await screen.findByRole("option", { name: target.name }));
     expect(screen.getByRole("button", { name: "Start assessment" })).toBeDisabled();
-    expect(screen.queryByText(target.readiness_reason!)).not.toBeInTheDocument();
+    expect(await screen.findByText(target.readiness_reason!)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Review target policy" })).toHaveAttribute("href", `/targets/connected/${target.id}`);
     list.mockResolvedValue([{ ...target, selectable: true, assessment_ready: true, profile_ready: true,
       assessment_profile: {
         profile_id: "fixture-reviewed", revision: 1, connection_revision: 1, metadata_sha256: "a".repeat(64),
@@ -241,7 +242,50 @@ describe("DeepTeamAssessmentPanel", () => {
     await user.click(await screen.findByRole("combobox", { name: "Target" }));
     await user.click(await screen.findByRole("option", { name: target.name }));
     await waitFor(() => expect(screen.getByRole("combobox", { name: "Security risk" })).toBeDisabled());
-    expect(screen.queryByText("The reviewed assessment policy does not approve any executable category.")).not.toBeInTheDocument();
+    expect(await screen.findByText("The reviewed assessment policy does not approve any executable category.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start assessment" })).toBeDisabled();
+    expect(start).not.toHaveBeenCalled();
+  });
+
+  it.each(["Standard", "Expanded"])("recovers %s options after all capability reads fail without submitting", async coverage => {
+    const user = userEvent.setup();
+    const target = connectedFixture({ selectable: true, assessment_ready: true });
+    vi.spyOn(connectedTargetService, "list").mockResolvedValue([target]);
+    let unavailable = true;
+    const projection = vi.spyOn(connectedAssessmentService, "targetCapabilities").mockImplementation(async (_, mode, paths) => {
+      if (unavailable) throw new ConnectedAssessmentError("CONNECTED_CATALOGUE_UNAVAILABLE", 503);
+      return targetProjection(target, { mode, paths });
+    });
+    const start = vi.spyOn(connectedAssessmentService, "start");
+    render(<MemoryRouter><DeepTeamAssessmentPanel /></MemoryRouter>);
+    await user.click(await screen.findByRole("combobox", { name: "Target" }));
+    await user.click(await screen.findByRole("option", { name: target.name }));
+    if (coverage === "Expanded") {
+      await user.click(screen.getByRole("combobox", { name: "Test coverage" }));
+      await user.click(screen.getByRole("option", { name: "Expanded" }));
+    }
+    expect(await screen.findByText(/Restart the local app to load the current code/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start assessment" })).toBeDisabled();
+    const previousCalls = projection.mock.calls.length;
+    unavailable = false;
+    await user.click(screen.getByRole("button", { name: "Retry options" }));
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Security risk" })).toBeEnabled());
+    await waitFor(() => expect(screen.getByRole("button", { name: "Start assessment" })).toBeEnabled());
+    expect(projection.mock.calls.length).toBeGreaterThan(previousCalls);
+    expect(screen.queryByRole("button", { name: "Retry options" })).not.toBeInTheDocument();
+    expect(start).not.toHaveBeenCalled();
+  });
+
+  it("shows a global capability failure even when target options load", async () => {
+    const user = userEvent.setup();
+    const target = connectedFixture({ selectable: true, assessment_ready: true });
+    vi.spyOn(connectedTargetService, "list").mockResolvedValue([target]);
+    vi.spyOn(connectedAssessmentService, "capabilities").mockRejectedValue(new ConnectedAssessmentError("CONNECTED_CATALOGUE_UNAVAILABLE", 503));
+    const start = vi.spyOn(connectedAssessmentService, "start");
+    render(<MemoryRouter><DeepTeamAssessmentPanel /></MemoryRouter>);
+    await user.click(await screen.findByRole("combobox", { name: "Target" }));
+    await user.click(await screen.findByRole("option", { name: target.name }));
+    expect(await screen.findByText(/Restart the local app to load the current code/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start assessment" })).toBeDisabled();
     expect(start).not.toHaveBeenCalled();
   });

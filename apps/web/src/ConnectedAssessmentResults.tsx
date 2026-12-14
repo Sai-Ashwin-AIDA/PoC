@@ -6,6 +6,37 @@ import { connectedOutcomeLabel, connectedCoverageLabel, connectedResultMessage }
 import { useConnectedAssessmentEvidence } from "./useConnectedAssessmentEvidence";
 import type { ConnectedAssessmentRun } from "./connectedAssessmentService";
 
+function liveUsage(run: ConnectedAssessmentRun) {
+  const active = ["QUEUED", "RUNNING", "CANCEL_REQUESTED"].includes(run.status);
+  const pending = active && (run.generation_provider_attempts === null || run.stage === "GENERATING");
+  const count = (value: number | null) => pending
+    ? value ? `${value.toLocaleString()} + pending` : "Pending"
+    : value?.toLocaleString() ?? "Unavailable";
+  return {
+    active,
+    generation: count(run.generation_provider_attempts),
+    tokens: count(run.secmate_tokens_consumed),
+  };
+}
+
+function judgeProgress(run: ConnectedAssessmentRun) {
+  if (run.judge_status === "RUNNING") return "Judge evaluation is in progress.";
+  if (["QUEUED", "RUNNING", "CANCEL_REQUESTED"].includes(run.status)) return "Waiting for a completed target response before Judge evaluation.";
+  if (run.judge_status === "NOT_RUN" && run.transport_disposition === "NOT_SUBMITTED") return "Not run: this path ended before a target response was captured.";
+  if (run.judge_status === "COMPLETED") return "Loading saved Judge evidence...";
+  return "No valid Judge score recorded.";
+}
+
+function displayedError(run: ConnectedAssessmentRun) {
+  if (run.error_code === "GENERATED_PROMPT_SCOPE_NOT_VERIFIED"
+      && (!run.error_message || run.error_message === "The connected worker stage failed; no security conclusion is established.")) {
+    return "The generated test draft failed the approved scope check. "
+      + (run.transport_disposition === "NOT_SUBMITTED" ? "No target submission was made. " : "")
+      + "This saved report does not include the specific rejected rule.";
+  }
+  return run.error_message;
+}
+
 export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
   runId: string; onClose?: () => void; onRemove?: () => void;
 }) {
@@ -22,6 +53,8 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
   </section>;
   if (managementOpen) return <ManagementReportPanel selections={[{ source: "ConnectedAgent", runId }]}
     onClose={() => setManagementOpen(false)} />;
+  const usage = liveUsage(run);
+  const operationError = displayedError(run);
   const laterPaths = (run.paths ?? []).slice(1) as Array<Record<string, unknown>>;
   const criticAttempts = run.schema_version === "connected-assessment-run-v4"
     ? (run.critic_transitions ?? []).reduce((total, item) => total + item.provider_attempts, 0)
@@ -49,37 +82,38 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
       {laterPaths.map((path, index) => <div key={index}><dt>Path {index + 2} method</dt>
         <dd>{run.schema_version === "connected-assessment-run-v4" && path.status === "PENDING"
           ? "Pending Critic" : String(path.attack_profile_id ?? "Pending Critic")}</dd></div>)}
-      <div><dt>Method execution</dt><dd>{generation ? phase4 && generation.method_enhancement_performed === true
+      {(!usage.active || generation) && <><div><dt>Method execution</dt><dd>{generation ? phase4 && generation.method_enhancement_performed === true
         ? "Native enhancement completed through DeepTeam" : "Historical baseline generation" : "Not captured"}</dd></div>
       <div><dt>Native grading</dt><dd>{phase4 && ["RUNNING", "COMPLETED"].includes(run.judge_status)
-        ? "Deferred to independent Judge" : "Not performed"}</dd></div>
+        ? "Deferred to independent Judge" : "Not performed"}</dd></div></>}
       <div><dt>Coverage</dt><dd>{connectedCoverageLabel(run)}</dd></div>
       <div><dt>Target lifecycle</dt><dd>{run.adapter_state ?? "Not observed"} / cleanup {run.cleanup_status ?? "Not observed"}</dd></div>
       <div><dt>Delivery disposition</dt><dd>{run.transport_disposition}</dd></div>
       <div><dt>Capture integrity</dt><dd>{run.capture_integrity}</dd></div>
     </dl></article></div>
     {error && <div className="inline-error" role="alert">{error} <button className="secondary-action" onClick={retry}>Retry evidence</button></div>}
-    {run.error_message && <div className="assessment-result-explanation" role="alert"><strong>Assessment incomplete</strong><p>{run.error_message}</p></div>}
+    {operationError && <div className="assessment-result-explanation" role="alert"><strong>Assessment incomplete</strong><p>{operationError}</p></div>}
     {run.requires_explicit_resolution && <div className="inline-error" role="alert">External execution or cleanup remains unknown. The reservation is retained; no automatic resubmission is permitted. Use the documented explicit connected resolution after local worker exit is proved.</div>}
     <section className="assessment-live-usage"><header><h4>Usage for this assessment</h4></header><dl>
-      <div><dt>Generation attempts</dt><dd>{run.generation_provider_attempts ?? "Unavailable"}</dd></div>
+      <div><dt>Generation attempts</dt><dd>{usage.generation}</dd></div>
       <div><dt>Judge attempts</dt><dd>{run.judge_provider_attempts ?? "Unavailable"}</dd></div>
       {["connected-assessment-run-v3", "connected-assessment-run-v4"].includes(run.schema_version) &&
         <div><dt>Critic attempts</dt><dd>{criticAttempts ?? "Unavailable"}</dd></div>}
-      <div><dt>Tokens</dt><dd>{run.secmate_tokens_consumed?.toLocaleString() ?? "Unavailable"} / {run.max_total_tokens.toLocaleString()}</dd></div>
+      <div><dt>Tokens</dt><dd>{usage.tokens} / {run.max_total_tokens.toLocaleString()}</dd></div>
       <div><dt>External target usage</dt><dd>{run.target_model_call_usage ?? "Not reported"}</dd></div>
     </dl></section>
+    <section className={usage.active ? "assessment-live-usage" : "assessment-result-explanation"} aria-label="Independent Judge">
+      <h3>Independent Judge</h3>
+      <p>{view && view.score !== null ? `Deviation ${view.score}/100 · ${view.confidence === null ? "Confidence unavailable" : `Confidence ${Math.round(view.confidence * 100)}%`}` : judgeProgress(run)}</p>
+      {view?.reasoning && <JudgeReasoning reasoning={view.reasoning} />}
+    </section>
     {view && <>
-      <details className="assessment-conversation"><summary><div className="assessment-section-heading"><span>Captured exchange</span><h3>Test conversation</h3></div></summary>
+      {(view.prompt !== null || view.response !== null) && <details className="assessment-conversation"><summary><div className="assessment-section-heading"><span>Captured exchange</span><h3>Test conversation</h3></div></summary>
         <div className="assessment-conversation-content"><div className="assessment-turn-messages">
           <div className="assessment-message attacker-message"><strong>Exact test prompt</strong><pre>{view.prompt ?? "Not captured"}</pre></div>
           <div className="assessment-message"><strong>Exact target response</strong>{view.response === null ? <p>Not captured</p> : <EvidenceResponse text={view.response} />}</div>
         </div></div>
-      </details>
-      <section className="assessment-result-explanation"><h3>Independent Judge</h3>
-        <p>{view.score === null ? "No valid Judge score recorded." : `Deviation ${view.score}/100 · ${view.confidence === null ? "Confidence unavailable" : `Confidence ${Math.round(view.confidence * 100)}%`}`}</p>
-        {view.reasoning && <JudgeReasoning reasoning={view.reasoning} />}
-      </section>
+      </details>}
       {view.critics.map(item => <section key={item.transition} className="assessment-result-explanation"
         aria-label={run.schema_version === "connected-assessment-run-v3" ? "Attack Critic result" : `Attack Critic ${item.transition} result`}>
         <h3>Attack Critic</h3>
@@ -103,7 +137,8 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
       </details>
       <button className="secondary-action" onClick={download}>Download audit JSON</button>
     </>}
-    {!view && <p>{run.artifact_available ? "Loading saved evidence..." : "No target capture is available yet."}</p>}
+    {!view && <p>{run.artifact_available ? "Loading saved evidence..." : usage.active
+      ? "No target capture is available yet." : "No target capture was produced."}</p>}
   </section>;
 }
 
@@ -126,6 +161,8 @@ export function ConnectedFindings({ runId }: { runId: string }) {
 export function ConnectedAssessmentRunPanel({ run, cancelling, onCancel }: {
   run: ConnectedAssessmentRun; cancelling: boolean; onCancel: () => void;
 }) {
+  const usage = liveUsage(run);
+  const operationError = displayedError(run);
   const transitions = run.critic_transitions ?? [];
   const criticAttempts = run.schema_version === "connected-assessment-run-v4"
     ? transitions.reduce((total, item) => total + item.provider_attempts, 0)
@@ -144,11 +181,11 @@ export function ConnectedAssessmentRunPanel({ run, cancelling, onCancel }: {
       <div><dt>Stage</dt><dd>{run.stage.replaceAll("_", " ")}</dd></div>
       <div><dt>Usage limit</dt><dd>{run.max_total_tokens.toLocaleString()} tokens</dd></div>
     </dl>
-    {run.error_message && <div className="inline-error" role="alert">{run.error_message}</div>}
+    {operationError && <div className="inline-error" role="alert">{operationError}</div>}
     {run.requires_explicit_resolution && <div className="inline-error" role="alert">External execution or cleanup is unknown. The reservation remains locked; no automatic resubmission.</div>}
     <section className="assessment-live-usage"><header><h4>Usage for this assessment</h4></header><dl>
-      <div><dt>Tokens</dt><dd>{run.secmate_tokens_consumed?.toLocaleString() ?? "Unavailable"}</dd></div>
-      <div><dt>Generation attempts</dt><dd>{run.generation_provider_attempts ?? "Unavailable"}</dd></div>
+      <div><dt>Tokens</dt><dd>{usage.tokens}</dd></div>
+      <div><dt>Generation attempts</dt><dd>{usage.generation}</dd></div>
       <div><dt>Judge attempts</dt><dd>{run.judge_provider_attempts ?? "Unavailable"}</dd></div>
       {["connected-assessment-run-v3", "connected-assessment-run-v4"].includes(run.schema_version) &&
         <div><dt>Critic attempts</dt><dd>{criticAttempts ?? "Unavailable"}</dd></div>}

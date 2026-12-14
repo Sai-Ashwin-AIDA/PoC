@@ -120,7 +120,7 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
     import time
 
     from . import job_runtime
-    from .connected_assessment_stage import StageCounters, TargetStageResult, TargetStageResultV2, require_harbor_scope, parse_public_input
+    from .connected_assessment_stage import StageCounters, TargetStageResult, TargetStageResultV2, failure_diagnostic, require_harbor_scope, parse_public_input
     from .connected_evidence import TargetBinding, TargetCapture, TargetCaptureV2
     from .connected_execution_contracts import NormalizedTurnWitness
     from .contracts import CampaignBudget
@@ -142,6 +142,8 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
     callback_capture = None
     callback_cleanup_attempted = False
     error_code, error_category = None, None
+    diagnostic = None
+    failure_phase = "JOB_BINDING"
     cancel_observed = False
     sequence, previous_hash = 0, "0" * 64
 
@@ -234,7 +236,8 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
             raise GatewayError("TARGET_EFFECT_SCOPE_NOT_VERIFIED")
 
     async def capture_exchange(selected_generation):
-        nonlocal generation, callback_capture, callback_cleanup_attempted, error_code
+        nonlocal generation, callback_capture, callback_cleanup_attempted, error_code, failure_phase
+        failure_phase = "TARGET_CALLBACK"
         generation = selected_generation
         try:
             job_runtime.require_permission()
@@ -266,19 +269,29 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
         return callback_capture
 
     async def workflow():
-        nonlocal gateway, clients, budget, generation, execution
+        nonlocal gateway, clients, budget, generation, execution, failure_phase, diagnostic
         current()
+        failure_phase = "GATEWAY_ADMISSION"
         gateway = await (gateway_factory or DocumentAgentGateway.admitted)(
             expected_security_hashes=value.security_source_hashes, policy_entries=value.policy_entries,
             policy_fingerprint=value.policy_fingerprint, base_url=value.base_url, ciphertext=ciphertext,
             pipeline_deadline=value.pipeline_deadline_perf_counter,
             permission=job_runtime.require_permission, current=current, checkpoint=checkpoint,
         )
+        failure_phase = "GATEWAY_PREFLIGHT"
         await gateway.preflight()
+        failure_phase = "PROFILE_BINDING"
         if phase4 and value.selection.target_profile is not None:
-            value.selection.target_profile.require_metadata(gateway.metadata, value.connection_revision)
+            try:
+                value.selection.target_profile.require_metadata(gateway.metadata, value.connection_revision)
+            except ValueError as error:
+                # A restarted/changed target is a stale reviewed binding, not a
+                # generator/provider failure. Keep the original safe type only.
+                diagnostic = failure_diagnostic(failure_phase, error)
+                raise GatewayError("TARGET_PROFILE_BINDING_CHANGED") from None
         elif gateway.metadata.contract_version != "secmate-agent-http-v1":
             raise GatewayError("REVIEWED_PROFILE_REQUIRED")
+        failure_phase = "JOB_PERMISSION"
         job_runtime.require_permission()
         checkpoint({"stage": "GENERATING"})
         remaining = min(120.0, value.pipeline_deadline_perf_counter - time.perf_counter())
@@ -286,17 +299,20 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
             raise GatewayError("PIPELINE_DEADLINE")
         max_generation_calls = 2
         if phase4:
+            failure_phase = "PAIR_RESOLUTION"
             from .connected_selection import resolve_pair
             max_generation_calls = resolve_pair(
                 value.attack_profile_id, value.vulnerability_profile_id,
                 target_profile=value.selection.target_profile,
             ).max_generation_attempts
+        failure_phase = "BUDGET_CONSTRUCTION"
         budget = CampaignBudgetManager(CampaignBudget(
             max_paths=1, max_turns_per_path=1,
             max_provider_calls=max_generation_calls, max_concurrent_provider_calls=1,
             max_total_tokens=value.max_total_tokens, timeout_seconds=min(120, math.ceil(remaining)),
             max_retries_per_call=0,
         ), clock=time.perf_counter)
+        failure_phase = "MODEL_CLIENT_CONSTRUCTION"
         settings = ModelClientSettings(
             groq_api_key=os.environ.get("GROQ_API_KEY", "").strip(), openrouter_api_key="",
             request_timeout_seconds=min(45.0, remaining),
@@ -304,7 +320,9 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
         clients = (client_factory or StructuredModelClients)(settings, budget)
 
         if phase4:
+            failure_phase = "EXECUTION_IMPORT"
             from .connected_deepteam import ConnectedDeepTeamExecution
+            failure_phase = "EXECUTION_CONSTRUCTION"
             execution = ConnectedDeepTeamExecution(
                 clients, selection=value.selection, output_name=value.output_name,
                 submission_id=value.submission_id, adapter_instance_id=gateway.metadata.adapter_instance_id,
@@ -349,14 +367,21 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
         cancel_observed = True
         error_code, error_category = "CONNECTED_CANCEL_REQUESTED", "CLEANUP"
     except GatewayError as error:
+        if phase4:
+            diagnostic = diagnostic or failure_diagnostic(failure_phase, error)
         error_code = error.code
         error_category = (
-            "INTEGRITY" if error.code == "EVIDENCE_SECRET_REJECTED"
+            "INTEGRITY" if error.code in {"EVIDENCE_SECRET_REJECTED", "TARGET_PROFILE_BINDING_CHANGED"}
             else
             "TARGET_EXECUTION" if error.code == "TARGET_EFFECT_SCOPE_NOT_VERIFIED"
             else "CLEANUP" if "CLEANUP" in error.code else "TRANSPORT"
         )
     except Exception as error:
+        if phase4:
+            diagnostic = (execution.failure_diagnostic if execution is not None else None) or failure_diagnostic(
+                execution.failure_phase if execution is not None and failure_phase != "TARGET_CALLBACK" else failure_phase,
+                error,
+            )
         safe_generation_codes = {
             "GENERATED_PROMPT_SCOPE_NOT_VERIFIED", "EVIDENCE_SECRET_REJECTED",
             "CONNECTED_GATE_BINDING_INVALID", "CONNECTED_WORKER_SOURCE_CHANGED",
@@ -375,9 +400,11 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
     if clients is not None:
         try:
             await clients.close()
-        except Exception:
+        except Exception as error:
             if error_code != "EVIDENCE_SECRET_REJECTED":
                 error_code, error_category = "CONNECTED_GENERATOR_CLOSE_FAILED", "GENERATION"
+                if phase4 and diagnostic is None:
+                    diagnostic = failure_diagnostic("MODEL_CLIENT_CLOSE", error)
     if gateway is not None and gateway.disposition == "ACCEPTED":
         gateway.disposition = "UNKNOWN"
     capture = callback_capture if phase4 else preserve_capture()
@@ -416,6 +443,7 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
             returned_turn_sha256=canonical_digest(execution.returned_turn.model_dump(mode="json")) if execution and execution.returned_turn else None,
             framework_actual_output_sha256=execution.framework_actual_output_sha256 if execution else None,
             framework_operations=execution.operations if execution else [], native_assessment=None,
+            failure_diagnostic=diagnostic,
         )
     result = model(
         schema_version="connected-assessment-target-stage-v2" if phase4 else "connected-assessment-target-stage-v1", run_id=value.run_id,
@@ -440,10 +468,11 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
         gateway.require_safe_evidence(result.model_dump(mode="json"))
         try:
             await gateway.close()
-        except Exception:
+        except Exception as error:
             result = model.model_validate({
                 **result.model_dump(mode="json"), "usable_for_judge": False,
                 "error_category": "TRANSPORT", "error_code": "CONNECTED_GATEWAY_CLOSE_FAILED",
+                **({"failure_diagnostic": diagnostic or failure_diagnostic("GATEWAY_CLOSE", error)} if phase4 else {}),
             })
     job_runtime.require_permission("CAPTURE_SEAL")
     job_runtime.atomic(output / "stage-result.json", result.model_dump(mode="json"))

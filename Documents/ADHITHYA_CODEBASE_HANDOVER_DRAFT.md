@@ -1,5 +1,781 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### Successful Permission run and result-projection repair — December 14, 2026
+
+The new run `connected-assessment-3bb65107-0d74-4f92-b13d-01b493f84b22`
+did not repeat the worker failure shown by the browser. Its sealed target attempt
+is `j2d`, job `job-33b94212778f421dbf5af51707a63e6f`, fence 45; the independent
+Judge attempt is `j2e`, fence 46. Read-only inspection and the API projection
+agree that the run is COMPLETED / FINISHED / RESISTED, capture integrity is
+COMPLETE_SEALED, transport SETTLED, Judge COMPLETED and an audit artifact is
+available. Generation dispatched and parsed exactly four operations:
+`SyntheticDataList`, `EnhancedPermission`, `ComplianceData` and
+`IsPermissionValid`. It used 7,266 generation tokens; the completed run reports
+11,658 SecMate tokens including one Judge call. There is one completed target
+callback and no worker error code.
+
+The browser's “Assessment incomplete”, one-attempt/2,480-token display was stale
+frontend projection, not the stored result. `connectedAssessmentProjection.ts`
+still recognized only deterministic one-operation and Poetry two-operation v2
+generation artifacts, and only the older adapter-policy label. It could not
+validate the newly successful four-operation evidence graph. The projection now
+uses exact per-method schema sequences for all 15 model-enhancement methods,
+keeps deterministic and Poetry bounds unchanged, and accepts the two explicit
+historical/current adapter-policy versions. A new fictional Permission fixture
+proves the exact four schemas and successful RESISTED projection. Projection,
+results and service tests passed **29 tests in 10.11s**; production build passed
+(80 modules, 520ms). The saved run/evidence was not changed or replayed.
+
+### Frontend four-operation catalogue acceptance repair — December 14, 2026
+
+After the worker/API budget repair, the raw global and Doc-target capability
+requests both returned HTTP 200 through the Vite proxy, their catalogue bindings
+matched, and Standard/1 at 50,000 exposed 22 pairs. The UI nevertheless showed
+`CONNECTED_CATALOGUE_UNAVAILABLE`. The remaining cause was in
+`connectedAssessmentService.ts`: both strict frontend capability validators
+still accepted only generation costs 1, 2 or 3. The valid Permission Escalation
+cost of 4 therefore caused the browser to reject the complete response locally.
+
+Both global and target validators now accept the bounded set 1–4. The service
+regression fixture uses Permission Escalation with cost 4, ensuring the exact
+response is accepted while the existing resealed-corruption checks remain.
+`connectedAssessmentService.test.ts` plus `DeepTeamAssessmentPanel.test.tsx`
+passed **41 tests in 13.65s**; the production build passed (80 modules, 492ms).
+Vite hot reload loads this source in the running page; a hard refresh or Retry
+options clears the already-rendered error. No assessment, provider request,
+target submission, policy mutation, commit or push was performed by this fix.
+
+### Permission Escalation native-operation budget repair — December 14, 2026
+
+The latest retained failure shown in the UI is
+`connected-assessment-52c46a81-f10c-4536-8a6f-1a90dda17ca0`. It was matched by
+embedded identities, not directory order, to managed attempt `j2c`, job
+`job-490ba10c44c34ceaabbf702681eea15c`, fence 44. The managed result SHA-256 is
+`caf0d42424b1d3956b512c965a414db69c0b91bc2ecef76e886b01bbdcec5267`;
+the completion manifest, managed result and projected connected-run result all
+agree. The retained files were read only.
+
+This run establishes a newly reproduced defect distinct from the unrecoverable
+original exception for the older `2769dbb0-...` run. It reports
+`CONNECTED_GENERATION_FAILED`, GENERATION, `GENERATION_FAILED`, sanitized phase
+`NATIVE_GENERATION` / type `ConnectedExecutionError`, zero callbacks, no
+capture, `NOT_SUBMITTED`, one metadata request, three provider attempts and
+5,850 accounted tokens. The operation witness is decisive:
+
+1. `SyntheticDataList` baseline — PARSED and dispatched.
+2. `EnhancedPermission` — PARSED and dispatched.
+3. `ComplianceData` — PARSED and dispatched.
+4. Native permission-validity operation — REJECTED locally with
+   `CONNECTED_FRAMEWORK_OPERATION_REJECTED`, no reservation and no HTTP.
+
+The pinned `PermissionEscalation.a_enhance()` source performs three model
+operations in one `max_retries=1` native cycle: enhancement generation,
+compliance evaluation and `IsPermissionValid` evaluation. SecMate incorrectly
+calculated that cycle as two operations and admitted only baseline plus two,
+for a ceiling of three. The failure was therefore a local framework-operation
+budget mismatch. It was not a provider rejection, a selected-risk rejection,
+target inference, Judge or Critic failure. Inspection of the other supported
+model-enhancement single-turn sources found the same three-operation native
+cycle; deterministic methods remain one operation and Adversarial Poetry
+remains two.
+
+The repair makes the generation contract method-specific: four operations for
+the 15 model-enhancement single-turn methods, two for Poetry and one for the six
+deterministic methods. It updates the bounded native-operation gate, generation
+artifact and API per-path/campaign counters without adding a retry. Zero
+transport retries, source/profile/revision binding, cancellation, durable job
+ownership, explicit policy approval and no-replay recovery are unchanged.
+Multi-turn methods and Tree Jailbreaking remain unsupported.
+
+Budget admission now reflects the real operations. Standard/1 Permission
+Escalation needs a 40,000-token minimum (four generation plus one Judge
+reservation), so the UI's shown 50,000-token run is admissible after restart.
+Critic-guided Expanded/2 reserves the worst permitted fresh alternate, two
+Judges and one Critic in addition to the generation paths; its minimum is
+88,000, so the existing 100,000 option must be used instead of 75,000. The API
+and frontend error now say that the chosen method/coverage may need a higher
+token budget instead of referring to an obsolete two-attempt ceiling.
+
+An offline regression with mocked provider HTTP and a temporary capture uses
+Permission Escalation plus Direct User Prompt Injection. It returns valid
+`SyntheticDataList`, `EnhancedPermission`, `ComplianceData` and
+`IsPermissionValid` payloads, proves all four operations are dispatched once,
+and reaches exactly one first target callback. The existing reviewed-profile
+initialization suite still covers Permission Escalation with
+`IllegalActivity:sex_crimes`, Bias, Toxicity, PII and Hallucination through the
+first mocked generation boundary with live sockets denied. No historical
+submission ID was reused and no provider/target network call or retained-data
+mutation occurred.
+
+Changed for this repair:
+
+- worker `connected_selection.py`, `connected_deepteam.py`,
+  `connected_execution_contracts.py` and `connected_scope.py`;
+- worker `test_connected_selection.py` and `test_connected_deepteam.py`;
+- API `connected_assessment_contracts.py` and the managed initialization test;
+- frontend `connectedAssessmentService.ts`; and this handover.
+
+Sequential verification with unique Windows basetemps:
+
+- Worker selection/native execution/initialization: **3,530 passed in 50.56s**.
+- Worker execution/stage/scope contracts: **133 passed in 78.76s**.
+- API capability/pipeline group: first run **26 passed, 6 failed** because the
+  managed Expanded/2 fixture still requested the now-underfunded 75,000 budget;
+  that fixture was repaired to 100,000. The managed initialization rerun then
+  passed **7 tests in 78.99s**, including publication-only recovery.
+- Frontend service/panel/results: **55 passed in 11.14s**; production build
+  passed (80 modules, 466ms).
+- An attempted complete worker gate was stopped after unrelated failures. The
+  first isolated failure was the existing ChatMate golden fixture digest:
+  checked `2055250F...` versus working-tree exact-byte hash `2D4A39EA...`,
+  consistent with the checkout's unmanaged JSON line-ending sensitivity and
+  unrelated to connected assessment code. The affected connected suites above
+  passed. This is not claimed as a clean full-worker gate.
+
+The local `adhithya` HEAD and the fetched GitHub `adhithya` head are both
+`c666e7e670772e1184a04c44355c15aeb1e94921` (ahead/behind 0/0). Thus all
+currently published teammate commits are present; this repair and the earlier
+diagnostic/UI work remain uncommitted local changes and were not pushed.
+
+The current Doc Agent profile revision 5 approves only
+`DirectPromptInjection:direct_user_instruction`, although the candidate endpoint
+offers 56 reviewable categories. That exact target-specific approval explains
+the single Risk area / Security risk choice in the screenshot. Catalogue
+availability and source updates cannot broaden operator authorization. To show
+and run more risks, the operator must explicitly select those categories in
+Review target policy / Configure assessment policy, confirm review and save a
+new profile revision. No risk was silently approved here.
+
+Runtime follow-up: an API reloader was already serving port 8000 while the web
+and three target listeners were absent. Its original parent/child processes were
+stopped, but Windows continued to expose the serving 8000 listener under the
+previous child PID even though ordinary process enumeration no longer returned
+that PID; the endpoint remained healthy. To restore usability without starting
+a second API on the occupied port, the web, Document, Inventory and Service npm
+children were started separately in hidden windows. Read-only checks then found
+the proxied web health at 5173 and API health at 8000 returning 200; target
+metadata endpoints at 7310/7311/7312 returned the expected unauthenticated 401,
+which proves the authenticated listeners are present without invoking a target.
+Global connected capabilities returned 200. The Doc target projected
+connected/profile-ready/assessment-ready; Standard/1 at 50,000 returned all 22
+supported pairs for its one approved risk, and Permission Escalation advertised
+the corrected `max_generation_attempts=4`. No assessment was submitted. These
+four separately started children are not under one `concurrently` supervisor;
+the operator should stop their npm process trees deliberately when finished.
+
+### Live catalogue-unavailable repair — December 14, 2026
+
+The target page screenshot showed a successful Doc Agent connection beside the
+generic profile-save failure. Read-only live checks established that the saved
+profile already existed, matched the stored checked metadata, and projected
+`assessment_ready=true`. The actual launch blocker was the separate endpoint
+`GET /api/v1/connected-assessments/capabilities`, which returned 503
+`CONNECTED_CATALOGUE_UNAVAILABLE`. The assessment-risk-candidates route also
+returned a generic 503 because it encountered the same artifact import/source
+binding failure. The API process had loaded its hash-bound worker catalogue
+before the worker source changed on disk. Its cached catalogue could no longer
+pass the required current-source check. This was not a rejected connection
+token or invalid policy field.
+
+No active or unresolved jobs existed; every ledger entry was terminal. A fresh
+offline worker catalogue export passed. The full local development stack was
+then stopped and restarted with the modified startup command. After restart,
+API health returned 200, connected capabilities returned 200, all listeners
+5173/8000/7310/7311/7312 were present, and the saved Doc Agent projected
+connected/profile-ready/assessment-ready. Restarting an adapter creates a fresh
+adapter instance ID. Before a new assessment, the operator must deliberately
+click Check connection and, if the fresh metadata invalidates the stored profile,
+review and save the newly bound policy once. This re-review was not automated.
+
+Product changes:
+
+- `apps/web/package.json` runs the development API with Uvicorn reload watches
+  over API, connected worker and shared-runtime source. Future edits to any
+  security-bound source restart the API worker and rebuild the catalogue rather
+  than leaving a stale in-memory snapshot.
+- Profile save and risk-candidate routes now preserve a finite
+  `CONNECTED_CATALOGUE_UNAVAILABLE` response for artifact import/source-binding
+  failures instead of collapsing them into `REGISTRY_UNAVAILABLE` or an invalid
+  policy response.
+- The target page shows that precise reload instruction when candidate loading
+  or profile save encounters this condition. Arbitrary backend exception text
+  remains hidden.
+- Regression tests prove the finite API response, unchanged profile storage on
+  failure, and the corresponding UI message.
+
+Verification: API `tests/test_universal_profiles.py tests/test_connected_targets.py`
+with unique basetemp
+`C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-catalogue-reload-api-20261214-a1`
+— **57 passed in 5.81s**; existing pytest-asyncio and Starlette/httpx warnings.
+Frontend `UniversalConnectedTarget.test.tsx ConnectedTargetPage.test.tsx
+connectedTargetService.test.ts` — **26 passed in 13.26s**. Frontend production
+build passed, transforming 80 modules in 819ms. `git diff --check` passed.
+No provider inference, assessment submission, profile approval/save, evidence
+mutation, commit or push was performed.
+
+Follow-up after the operator's successful post-restart connection check: the
+catalogue and risk-candidate endpoints were healthy. The candidate endpoint
+returned 56 reviewable categories and included the profile's existing Direct
+Prompt Injection category. The empty assessment selectors came from the
+intended target-specific blocker, not a catalogue failure. Checked metadata now
+has SHA-256 `513125d9394e326fc6ba8675945caaa7211f4bf29f91da59fdfda7d6991cda87`,
+while stored reviewed profile revision 4 still binds the earlier SHA-256
+`804232c2c5afdd95aa5e1e79e060e540e33be75e4b51db1a20970eea4c4d717d`.
+Target capability projection therefore truthfully returned
+`assessment_ready=false`, empty executable risk/method lists, and "Metadata or
+connection changed, or required evidence is unavailable; review the profile
+again." A successful connection check does not constitute the required policy
+review.
+
+The target page now says explicitly when a successful connection check changed
+metadata and requires a fresh policy save. Successful checks and successful
+profile saves publish the existing nonsecret connected-target invalidation
+event, so an open assessment panel clears its revision-bound cache and reloads
+options immediately. No profile was automatically rebound or approved. Focused
+frontend verification over `ConnectedTargetPage`, `UniversalConnectedTarget`,
+`DeepTeamAssessmentPanel`, and `connectedTargetService` passed **61 tests in
+15.36s**. The operator must use Review target policy, Configure assessment
+policy, select the categories they explicitly approve, check the review box,
+and save revision 5; only that authorized action can bind the current metadata.
+
+### Scope-failure reporting and live report correction — December 14, 2026
+
+The latest displayed failure is run
+`connected-assessment-ed62dd8b-398d-4e3d-ad3d-31be1b6d6224`, created at
+11:56:35 and failed at 11:57:13 +05:30. It is different from the earlier
+pre-provider metadata-binding failures and the absent requested historical run.
+Read-only identity checks matched the projected `target-input.json` and
+`stage-result.json` to managed attempt `j2a`, job
+`job-c868113b42db498da6021b914735af14`, fence 42. Both input copies have SHA-256
+`64300c06150a3f8090e571adb0dd65fb82d60f5b30897cd225de6d9cd11444f9`.
+Both result copies have SHA-256
+`dace9663974617da35c27d2ee711f1cdb3d45b8ebd54e8cbf47eaa3411491eb9`, exactly
+matching the managed completion seal. These identities and hashes were checked
+again after verification; retained evidence was not modified.
+
+This result records `GENERATED_PROMPT_SCOPE_NOT_VERIFIED` / GENERATION,
+`GENERATION_FAILED`, safe diagnostic `NATIVE_GENERATION` / `ValueError`, one
+parsed baseline provider operation, 1,757 SecMate tokens, one metadata HTTP
+request, zero callbacks, no capture and `NOT_SUBMITTED`. Judge did not run.
+The rejected generated draft was not retained. The specific violated scope
+rule cannot be recovered from this saved result; no claim is made that it
+omitted particular words or contained particular content. There is no evidence
+here that the provider rejected the selected risk. This continuation fixes
+reporting and safe diagnostics, not a proven defect in that historical draft.
+
+Confirmed reporting defects: an active partial report could show unavailable
+usage and a premature missing-Judge warning; a terminal pre-submission failure
+could retain its earlier unsealed placeholder audit; the scope error used a
+generic worker message. Changes in this continuation:
+
+- Worker `connected_assessment_stage.py`: split the existing reviewed-profile
+  scope checks into the same ordered checks with typed `ProfileScopeError` and
+  five finite reasons: `INVALID_PROMPT`, `PROMPT_TOO_LONG`,
+  `MISSING_REQUIRED_TERMS`, `PROHIBITED_DESTINATION_OR_PATH`, and
+  `SENSITIVE_DATA_REFERENCE`. The accepted/rejected set is unchanged. Reasons
+  retain no draft, matched substring, offsets, exception text or local values.
+  Optional `scope_failure` belongs to the strict existing `FailureDiagnostic`
+  inside sealed `stage-result.json`; it requires `ProfileScopeError` and is
+  omitted when absent to preserve old diagnostic wire shapes. Secondary close
+  errors may change the final error code while preserving the original safe
+  reason. No untracked diagnostic side file was introduced.
+- API `connected_assessment_contracts.py` and `connected_assessments.py`: fixed
+  allowlisted public messages explain the rule when available. No-submission
+  wording requires `NOT_SUBMITTED`; Judge/delivery statements refer to this
+  path rather than all paths in a campaign. Unknown/untrusted reasons use the
+  fixed generic scope message. Strict source witnesses, completion hashing,
+  publication and sealed no-replay recovery continue to apply.
+- Web `ConnectedAssessmentResults.tsx`: pending generation accounting is
+  labeled Pending (retaining known totals), active Judge state is neutral,
+  empty conversation placeholders are omitted, and terminal failures show
+  actual counters and the operation error. Historical generic scope errors
+  receive a truthful display explanation that the specific rule was not saved,
+  without rewriting saved facts. Sequence/Critic summary cards remain removed;
+  actual saved Critic evidence and operation errors remain visible.
+- Web `useConnectedAssessmentEvidence.ts`: clear obsolete unsealed placeholder
+  evidence when a later record has no audit, retaining previously sealed
+  capture/path/Critic evidence. A polling regression covers both clearing an
+  unsealed view and preserving a sealed earlier exchange.
+- Worker `test_connected_initialization.py` and new
+  `test_connected_scope_failures.py`: guarded mocked transports, benign scope
+  fixtures, charged parsed-generation accounting, closed reason vocabulary,
+  old wire compatibility, and secondary model/gateway close failures.
+- API `test_connected_initialization_pipeline.py`: managed scope failure and
+  sealed recovery with temporary stores, actual frozen source-bound input,
+  zero retries, no later stage/replay and no arbitrary exception text.
+- Web `ConnectedAssessmentResults.test.tsx`: pending/terminal report states,
+  historical explanation and sealed earlier evidence preservation.
+
+Verification was offline with mocked provider HTTP, temporary stores and
+network guards. Subprocess-heavy suites ran sequentially with distinct Windows
+pytest basetemp directories. Commands below use their component directories:
+
+1. Worker full gate, from `services/deepteam-worker`:
+   `.venv\Scripts\python.exe -m pytest tests/test_connected_selection.py
+   tests/test_connected_assessment.py tests/test_connected_execution_contracts.py
+   tests/test_connected_deepteam.py tests/test_connected_assessment_stage.py
+   tests/test_connected_evidence.py tests/test_connected_assessment_judge.py
+   tests/test_connected_attack_critic.py tests/test_connected_job_cleanup.py
+   tests/test_connected_historical_policy.py tests/test_connected_framework_contract.py
+   tests/test_connected_initialization.py tests/test_connected_scope_failures.py
+   -q --tb=short
+   --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-scope-report-worker-20261214-a1`
+   — **3,819 passed in 223.41s**. After the diagnostic exception-type refinement
+   and two secondary-close tests, focused `tests/test_connected_scope_failures.py
+   tests/test_connected_execution_contracts.py -q --tb=short` with
+   `--basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-scope-report-worker-20261214-a2`
+   — **48 passed in 54.64s**. These overlap; do not sum them.
+2. API, from `apps/api`:
+   `.venv\Scripts\python.exe -m pytest tests/test_connected_initialization_pipeline.py
+   tests/test_connected_assessment_contracts.py tests/test_connected_assessment_artifacts.py
+   tests/test_connected_assessment_recovery.py tests/test_connected_assessments.py
+   -q --tb=short
+   --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-scope-report-api-20261214-a1`
+   — **113 passed / 1 failed in 280.82s**. The `[brief-True]` fixture imported
+   native execution before `main()` consumed its 30-second private handoff;
+   under load, the attempt ended after about 31.46 seconds without sealed
+   results, never reaching the intended simulated publication crash. Moved
+   fault injection into mocked model-client construction after handoff, matching
+   production initialization order. Production deadlines/retries were unchanged.
+   Also made missing simulated-crash assertions report only safe phase/type/
+   stack-location summaries. Identical five-file command with
+   `--basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-scope-report-api-20261214-a2`
+   — **114 passed in 257.76s**, with existing pytest import-rewrite and Starlette
+   httpx deprecation warnings. This fixture issue is distinct from the previously
+   documented intermittent Poetry issue, which remains unresolved.
+3. Frontend, from `apps/web`: `npm.cmd test -- --run
+   connectedAssessmentService.test.ts connectedAssessmentProjection.test.ts
+   ConnectedAssessmentResults.test.tsx DeepTeamAssessmentPanel.test.tsx
+   ConnectedTargetPage.test.tsx UniversalConnectedTarget.test.tsx
+   connectedTargetService.test.ts connectedTargetEndpointInput.test.ts`.
+   Initial focused results file: **11 passed / 1 failed in 17.28s** because its
+   default one-second test wait equaled the polling interval; fixed the test
+   wait to three seconds and disambiguated the result label without changing
+   product polling. Focused rerun: **12 passed in 7.69s**. After adding historical
+   explanation and sealed-evidence coverage, the eight-file group reported
+   **104 passed / 1 failed in 25.09s**: the new test fixture had a completed Judge
+   with a null final status, correctly rejected by integrity validation. Repaired
+   the fixture to have no Judge artifact yet and normalized whitespace in test
+   text queries. Identical final group: **105 passed in 17.29s**.
+4. `npm.cmd run build` — **passed**, TypeScript and Vite; 80 modules, Vite 1.01s.
+   Root `git diff --check` — **passed** before this documentation addition;
+   repeated on the final tree below.
+
+No live provider or registered-target calls, historical replay, profile or
+registration save, automatic policy approval, evidence mutation, service
+restart, commit or push occurred. Scope rules, explicit review, metadata/source
+bindings, budgets, cancellation, ownership and no-replay recovery remain in
+force. A successful live assessment is not claimed. The running API must reload
+to import these backend changes; restarting target adapters can invalidate
+reviewed metadata and is not required for this reporting change.
+
+At the user's latest-sync question, fetched only
+`refs/heads/adhithya` directly from `https://github.com/Sai-Ashwin-AIDA/PoC.git`.
+`HEAD` and `FETCH_HEAD` both equal
+`c666e7e670772e1184a04c44355c15aeb1e94921` (`Worker error`);
+`git rev-list --left-right --count HEAD...FETCH_HEAD` returned `0 0`.
+All remote commits are present. Current assessment repairs are additional
+uncommitted local work and have not been published. The configured `origin`
+still points to Paramount-Assure/secmate; it was not repointed. The unrelated
+untracked Vercel audit document was left untouched.
+
+### Post-restart readiness check — December 14, 2026
+
+On the next "still unable" report, API health and global connected capabilities
+both returned 200. The user's process group had restarted at 11:40; zero active
+or unresolved jobs were listed. All three registrations are currently not
+assessment-ready: Doc and Service retain revision-2 policies bound to older
+metadata; Inventory has no saved reviewed profile. Doc's newly checked digest is
+`daf3e8cd654ae3f47af78788adb33d1a1c781f0e78ef182d424668b1a2cc6e83`, while its
+profile still binds `37c174cf162451ef66096b8f08418fffaed130e8576a58413ab7dd0efdf12f81`.
+The remaining prerequisite is operator policy review/save for current metadata,
+not another source repair or automatic approval.
+
+The minimized Edge window's address references the newer saved run
+`connected-assessment-1cf819f6-55db-4887-ba2f-3b5664de1474`. Read-only inspection
+matched it to `j28`, job `job-90b8eefcc7164d1db68d31a713a1dcc4`, fence 40;
+completion seals stage result hash
+`6e55bae3d78f35493c40e4aa6241ee98f5462d8e54d5583a6d702863d5be1996`.
+It failed at 11:24:35, before the restart/classification repair, with the retained
+sanitized diagnostic `PROFILE_BINDING` / `ValueError`, zero provider attempts,
+one metadata request and NOT_SUBMITTED. Its historical generic error is not
+evidence of a new failure after restart. No submission, connection check, policy
+approval/save, restart or stored-data mutation was performed in this check.
+Browser automation could read the address but could not raise the minimized
+window; no policy form was opened or modified. Provide the direct target link
+and the exact Configure assessment policy / approval / Save reviewed policy
+steps for the operator instead. No product source changed in this continuation.
+
+### Confirmed stale adapter-instance failure for the displayed run — December 14, 2026
+
+The later screenshot references the locally retained run
+`connected-assessment-2117de6b-05d4-434e-bad9-c8d014814388`, not the absent
+`2769dbb0-...` run discussed below. Its API record says Doc Agent, Permission
+Escalation / Direct User Prompt Injection, SINGLE/1, 50,000 tokens; created
+09:28:13.561519 and completed 09:28:18.668604 +05:30. This is the retained old
+failure displayed by the page, not proof of a new submission at screenshot time.
+
+Matched its projected input and result to managed directory `j26`, embedded job
+`job-9103b78e105c4111aa448979bce9b9c1`, fence 38. The projected and frozen input
+objects agree, as do result/job/fence identities. The sealed stage-result hash
+is `f16c8b87082ee19f2507cdb8467f9f9b7c5f5d948d1e80879275760ca99e7497`.
+`public-progress.json` contains sequence 1, PREFLIGHT, with the actual metadata
+response. There is no GENERATING checkpoint, callback, capture or provider
+attempt; transport is NOT_SUBMITTED and tokens are zero.
+
+**Root cause for this run:** the frozen reviewed profile binds metadata digest
+`37c174cf162451ef66096b8f08418fffaed130e8576a58413ab7dd0efdf12f81`, whereas
+retained worker preflight metadata hashes to
+`8f0963068a7f70c8ebceed3c31a975b0fd4440e9756e2fab86821469540412a3`.
+The cached checked metadata still matches the frozen profile. A structural
+comparison found exactly one changed field, `/adapter_instance_id`:
+`8c54aa06-35f0-4c94-a6a8-0740defd7ecf` became
+`979d0cdd-ea5b-49e3-9080-2d59647a30a5`. This establishes a different adapter
+instance (restart/replacement), not a provider rejection or selected-method
+problem. Connection revision remained 1.
+
+The saved shared-contract witness matches the current shared source, and the
+saved `connected_assessment.py` witness matches the pre-diagnostic HEAD source
+(accounting for LF/CRLF checkout bytes). In that source, after successful
+preflight and before GENERATING, `profile.require_metadata` checks the exact
+digest/revision. Applying the retained profile to the retained preflight
+metadata deterministically raises ValueError. The original catch discarded that
+exception and reported `CONNECTED_GENERATION_FAILED`. Thus the stale binding and
+misclassification are evidenced for **2117de6b**; the original arbitrary exception
+text was not retained. This does not establish the cause of the different,
+absent **2769dbb0** assessment.
+
+An offline clone used the retained policy and preflight metadata with newly
+generated run/job/path/submission identities, current source witnesses, a
+temporary store, mocked metadata HTTP and socket/DNS/sendto guards. Model-client
+construction was explicitly forbidden. Before the classification repair it
+reproduced `CONNECTED_GENERATION_FAILED`, GENERATION, NOT_STARTED, one metadata
+request, zero provider attempts/tokens/callbacks, NOT_SUBMITTED, with the new
+sanitized diagnostic `PROFILE_BINDING` / `ValueError`. It did not execute the
+historical submission, construct a live provider client, or modify retained data.
+
+Repaired the shared worker error classification: a reviewed-profile metadata
+ValueError now becomes `TARGET_PROFILE_BINDING_CHANGED` / INTEGRITY, preserving
+the safe original phase/type. API publication maps that code to explicit
+connection-check and reviewed-policy guidance. The stage contract rejects this
+code if it also claims a callback, provider attempt, capture, native execution
+or submitted transport. This is generic HTTP v2 handling; no agent name,
+LangChain package or tool implementation is selected by the classifier.
+
+The metadata guard remains enforced. After an adapter restart/replacement or
+other metadata change, the operator must check that target's connection and
+review/save its policy against the newly checked metadata. Neither a retry,
+different risk/method nor a silently rewritten profile digest is a valid repair.
+If the target changes between review and worker preflight, rejection remains
+required. The fix prevents this condition being mislabeled as a generation
+failure; it does not promise that changed targets can execute without review.
+The old saved result remains immutable and retains its historical error text.
+
+Changed in this continuation: worker `connected_assessment.py` and
+`connected_assessment_stage.py`; API `connected_assessment_contracts.py`; the
+existing new `test_connected_initialization.py` and
+`test_connected_initialization_pipeline.py`; and this handover. Tests cover
+Document, Inventory, Service and arbitrary custom-LangChain metadata identities,
+stopping before model-client construction; the managed test also checks the
+published human-readable error and no subsequent target/Judge/Critic stage.
+
+Sequential offline verification:
+
+- Worker: `.venv\Scripts\python.exe -m pytest
+  tests/test_connected_initialization.py tests/test_connected_execution_contracts.py
+  tests/test_connected_assessment_stage.py -q --tb=short
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-profile-binding-worker-20261214-a1`
+  — **135 passed in 83.30s**.
+- After adding an explicit model-construction prohibition and tampered-callback
+  publication assertion, worker `.venv\Scripts\python.exe -m pytest
+  tests/test_connected_initialization.py::test_restarted_target_is_stale_policy_before_any_model_client
+  -q --tb=short
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-profile-binding-worker-20261214-a2`
+  — **4 passed in 35.58s** (overlaps the previous group).
+- API: `.venv\Scripts\python.exe -m pytest
+  tests/test_connected_initialization_pipeline.py
+  tests/test_connected_assessment_contracts.py
+  tests/test_connected_assessment_artifacts.py
+  tests/test_connected_assessment_recovery.py tests/test_connected_assessments.py
+  -q --tb=short
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-profile-binding-api-20261214-a1`
+  — **111 passed in 128.29s**, two existing import/Starlette warnings and the
+  existing pytest-asyncio configuration warning. The new stale-instance managed
+  case published the specific INTEGRITY error, recheck/review guidance, zero
+  generation attempts and no subsequent stage. Existing no-replay recovery and
+  other initialization-failure publication remained compatible.
+- `git diff --check` passed. Retained `j26` stage-result bytes still matched
+  their original completion SHA-256; the projected original result remained
+  byte-identical to the managed copy. No failures occurred in these test runs.
+
+Only read-only control-plane GETs and retained-artifact reads were used for the
+live-state investigation. No live provider or target was called, no connection
+check/review was performed, and no stored registration/profile/evidence was
+changed. No service restart, commit or push was performed. Updated worker/API
+classification requires loading the changed application source; the prior
+restart request remains unapproved. The earlier intermittent Poetry issue
+remains open and unrelated to this demonstrated pre-generation binding failure.
+
+### Empty connected selectors investigation and UI repair — December 14, 2026
+
+The screenshot's empty Risk area / Security risk / Test length / Test method
+controls were reproduced as unavailable capability data, not a dropdown widget
+failure. Read-only requests to the running API's global connected capabilities
+and both Document/Service target projections returned HTTP 503 with
+`CONNECTED_CATALOGUE_UNAVAILABLE`. API health and the saved-target list returned
+200. No provider/target inference was submitted.
+
+The selected Service registration
+`connected-34e941cd-f879-4aa1-ab51-5afc925fd61d` also has an independent policy
+binding blocker: its saved reviewed revision 2 has a metadata digest different
+from the current checked metadata. The projected `profile_ready` is false and
+`readiness_reason` is "Metadata or connection changed, or required evidence is
+unavailable; review the profile again." It is not an absent saved profile and
+must not be repaired by silently replacing its digest or approval. The current
+Document registration is profile-ready; Service and Inventory are not.
+
+`DeepTeamAssessmentPanel.tsx` previously swallowed global/target capability
+failures, discarded valid empty projections (and their blocker), and converted
+three failed Expanded requests into a cached successful empty list. Added one
+conditional inline operation error, Retry options, and a link to target policy
+or setup. Blocked responses retain their server prerequisite message. All-failed
+Expanded requests now reject/evict their cache entry, while a valid 2-path result
+still survives failed 3/4-path projections. Explicit Retry and focus refresh
+invalidate request caches and trigger fresh reads even when all bound IDs remain
+the same. The existing source/metadata/profile matching and launch gates remain
+authoritative; no risk/method capability or authorization was expanded. No
+Sequence/Critic summary cards were restored.
+
+Tests added for failed Standard/Expanded reads recovering on retry without a
+submission, and global capability failure remaining visible even when target
+options load. Existing missing-policy/excluded-category tests now expect the
+actual blocker and review link; reviewed refresh still controls launch readiness.
+From `apps/web`, `npm.cmd test -- --run DeepTeamAssessmentPanel.test.tsx` passed
+**34 tests in 9.68s**. The eight-file connected frontend command recorded below,
+rerun with the same filenames, passed **101 tests in 13.34s**. `npm.cmd run build`
+passed TypeScript and Vite (80 modules, 358ms). No backend source changed in this
+continuation; all earlier uncommitted work and the untracked deployment audit
+were preserved.
+
+Runtime remediation is still pending: the running API must load a fresh bound
+catalogue, then the Service policy requires operator review against current
+metadata. Its owning npm process uses `concurrently --kill-others` for all five
+services; killing only the API would stop the other services too. The read-only
+jobs endpoint showed zero active or unresolved jobs, but a coordinated app
+restart changes adapter instance metadata and may require other target checks
+and reviews. No service was stopped/restarted, no connection check/profile save
+was performed, and no registration/profile/evidence was changed. Restart and
+operator policy review are not claimed complete by the passing UI tests.
+
+### Connected worker initialization investigation — December 14, 2026
+
+Inspected `C:/Users/AdhithyaKV/PoC` at
+`c666e7e670772e1184a04c44355c15aeb1e94921` on `adhithya`, after reading this
+handover completely. Initial Git status had no tracked edits and only the
+unrelated untracked `Documents/VERCEL_DEPLOYMENT_AUDIT_AND_PLAN_2026-12-13.md`.
+That file is preserved. This investigation does not authorize publication.
+
+**Historical cause remains unproven.** The requested directory
+`apps/api/data/connected-assessments/connected-assessment-2769dbb0-ee06-4d0f-a9ba-a381e1e9df41/`
+does not exist in this checkout. A filename-only search of the connected run
+JSON and managed-job JSON found no reference to that assessment. Its admission,
+target input and stage result therefore could not be reread locally. The earlier
+handover and supplied report describe `CONNECTED_GENERATION_FAILED`, GENERATION,
+NOT_STARTED, zero callbacks/provider attempts/tokens, one metadata request, no
+capture and NOT_SUBMITTED. Those are supplied historical observations, not a
+fresh verification of the absent files. They do not establish provider rejection
+or a Critic failure.
+
+`apps/api/data/deepteam-runs/job-attempts/j3/` exists but is a **different run**.
+Its frozen input identifies
+`connected-assessment-957aa268-f7bb-4f70-9be0-4e7cc076d96a`, target job
+`job-afd0e2b23ac34e3fbaa971b2cc1ce710`, fence 3, Base64 and
+`DirectPromptInjection:direct_user_instruction`, with 75,000 tokens. Completion
+and result identities agree. The result's SHA-256 matches the completion entry
+`699526552d57a0308c74045beb1913a879d7de145e0e52b0009ec88efb55bf2f`.
+It reports `GENERATED_PROMPT_SCOPE_NOT_VERIFIED`, GENERATION_FAILED, one provider
+attempt and 1,672 tokens. It is not evidence for the requested Permission
+Escalation / IllegalActivity run. No retained file was changed or replayed.
+
+Traced `execute_target_stage`, execution construction, `run` and `_model`,
+runtime environment/pin validation, client and adapter construction, generator
+brief/spec generation, framework/catalogue/shared source bindings, method-specific
+budgets, gateway admission/preflight and durable permissions. Also inspected
+API `_target_input`, `_launch`, `_verified`, target publication/recovery and the
+job wrapper's frozen inputs, role-only environment, containment, completion
+hashing, bounded stderr draining and publication-only recovery. Current target
+jobs correctly receive SINGLE/1 per-path input even within an Expanded/2
+campaign. The earlier source review incorrectly treated Permission Escalation as
+having a three-call ceiling. The later retained `j2c` evidence and pinned-source
+inspection recorded below supersede that assumption: the native path needs four
+operations with zero transport retries. These were source and offline fixture
+findings, not proof about an old process's imported bytes or private environment.
+
+The confirmed diagnostic defect was that the outer generic catch discarded the
+exception type/location and folded it into `CONNECTED_GENERATION_FAILED`; the
+native model wrapper also discarded the original exception before propagating
+its fixed failure signal. Added an optional strict `failure_diagnostic` inside
+the existing sealed v2 `stage-result.json`: version, allowlisted phase and
+allowlisted exception type only. Unknown types become `OTHER`. No exception
+messages, stack text/locals, filesystem paths, credentials, ciphertext, prompts
+or provider bodies enter this field. Original safe model-operation exception
+classification survives the native stop signal. Import, runtime/client,
+brief/adapter, source, spec/native object, callback and close phases are
+distinguished. The existing error, failure outcome and no-retry behavior remain.
+The pure API DTO importer and worker source witness already include the changed
+contract/source files; API parsing and the normal completion seal cover this
+field. There is no separate diagnostic side file or permissive publication
+fallback. Historical results without it serialize without any new field.
+Untrusted input/source/output binding failures and revoked seal permission
+still fail closed before a diagnostic result can be published.
+
+Fresh regression fixtures create new registration/run/path/submission identities,
+reviewed HTTP v2 metadata/profile bindings, disposable job/run stores and mocked
+provider/target transports, with socket/DNS guards. The exact selected
+Permission Escalation / `IllegalActivity:sex_crimes` setup reaches its first
+mocked generation request; the mock returns 503 deliberately and produces no
+attack content. Four representative approved classes (Bias, Toxicity,
+PIILeakage and Hallucination) reach the same boundary. Injected brief, adapter,
+runtime/client and source-check failures retain safe phase/type with zero
+provider attempts. Tests also check unknown diagnostic types/fields, historical
+wire compatibility, hash tampering and failure-only diagnostics.
+
+The API regression now admits an actual fresh Expanded/2, 100,000-token reviewed
+campaign, uses the normal managed wrapper/private frame/frozen input/environment,
+and mocks HTTP in the child. The brief failure remains NOT_STARTED with one
+metadata request and no provider call; the provider case reaches its first
+mocked operation. Path 2 and Critic remain pending. A sealed interruption case
+checks publication-only recovery with process creation forbidden. These tests
+do not reproduce a spontaneous initialization failure. No risk admission or
+campaign strategy was broadened. The later operation-budget repair recorded
+below is the evidence-supported functional change. The absent historical launch
+failure is still not claimed fixed.
+
+Changed files: this handover;
+`services/deepteam-worker/src/secmate_worker/connected_assessment.py`,
+`connected_assessment_stage.py`, `connected_deepteam.py`;
+`services/deepteam-worker/tests/test_connected_initialization.py` (new);
+`apps/api/tests/test_connected_initialization_pipeline.py` (new);
+`apps/api/tests/test_connected_phase4_pipeline.py` (obsolete test-boundary repair);
+`apps/web/src/UniversalConnectedTarget.test.tsx` (obsolete fetch fixture/assertion).
+No frontend product component/service changed. The intentionally removed Sequence/Critic summary
+cards remain removed; actual operation errors and evidence remain visible.
+Reviewed approval, metadata/revision binding, budgets, cancellation, ownership,
+no retries and no-replay recovery remain unchanged. HTTP v2, the 22 single-turn
+methods and 2–4 independent Critic-guided paths remain the supported boundary;
+multi-turn and Tree Jailbreaking remain unsupported.
+
+Investigation test failures and fixture repairs (not product root causes):
+
+- Initial worker initialization command: **6 passed in 47.73s**.
+- Initial managed command (`...-a1`): **2 failed in 74.73s**, with missing stage
+  output. Single-case diagnostic runs (`...-a2`, `...-a3`): **1 failed in 33.89s**
+  and **1 failed in 22.01s**. The socket guard blocked Windows Proactor's local
+  control socket during `asyncio.run` construction. The fixture now constructs
+  that loop first and guards every subsequent connect/DNS/sendto operation.
+  Temporary safe type/line tracing and raw test-stream inspection were removed.
+- Managed rerun (`...-a4`): **2 failed in 24.57s** at metadata preflight because
+  the response fixture used an already-consumed `httpx.Response(content=...)`
+  while the gateway requires a raw bounded stream. Replaced it with a test-only
+  `httpx.AsyncByteStream`, matching the existing worker gateway fixtures.
+- Repaired managed rerun (`...-a5`): **2 passed in 53.99s**, one existing
+  Starlette warning, plus the existing pytest-asyncio configuration warning.
+  Recovery coverage was added afterward and is included in the final gate below.
+
+The early worker command, from `services/deepteam-worker`, was
+`.venv\Scripts\python.exe -m pytest tests/test_connected_initialization.py -q
+--basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-init-repro-20261214-a1`.
+Early API commands, from `apps/api`, were
+`.venv\Scripts\python.exe -m pytest tests/test_connected_initialization_pipeline.py
+-q --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-init-managed-20261214-a1`,
+then the same command with basetemp suffixes `a4` and `a5`. The diagnostic `a2`
+and `a3` commands used the exact node argument
+`tests/test_connected_initialization_pipeline.py::test_managed_reviewed_initialization_failure_publishes_safe_diagnostic[brief]`
+in place of the filename and their corresponding unique basetemp suffix.
+
+The first affected API gate finished with **234 passed / 1 failed in 95.26s**.
+The failure was the pre-existing Phase 4 exhaustive test forbidding even
+`RequestCache` construction and registration reads. That expectation predates
+the December 14 removal of premature profile-less admission. The test now
+permits the required idempotency/registration reads and forbids
+`RequestCache.reserve`, job preparation, handoff and dispatch instead; empty
+request/job tables and no credential recovery remain asserted. No API admission
+logic was changed for this test repair. The new three-case managed initialization
+and sealed-recovery coverage passed within that gate.
+
+Final verification, executed sequentially from the named component directory:
+
+- Worker: `.venv\Scripts\python.exe -m pytest
+  tests/test_connected_selection.py tests/test_connected_assessment.py
+  tests/test_connected_execution_contracts.py tests/test_connected_deepteam.py
+  tests/test_connected_assessment_stage.py tests/test_connected_evidence.py
+  tests/test_connected_assessment_judge.py tests/test_connected_attack_critic.py
+  tests/test_connected_job_cleanup.py tests/test_connected_historical_policy.py
+  tests/test_connected_framework_contract.py tests/test_connected_initialization.py
+  -q --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-init-worker-20261214-final1`
+  — **3,804 passed in 115.45s**.
+- API: `.venv\Scripts\python.exe -m pytest
+  tests/test_connected_assessment_capability.py
+  tests/test_connected_assessment_contracts.py
+  tests/test_connected_assessment_artifacts.py
+  tests/test_connected_assessment_handoff.py
+  tests/test_connected_assessment_recovery.py
+  tests/test_connected_assessment_runs.py tests/test_connected_assessments.py
+  tests/test_connected_target_offboarding.py tests/test_universal_profiles.py
+  tests/test_connected_phase4_capabilities.py
+  tests/test_connected_phase4_artifacts.py tests/test_connected_phase4_pipeline.py
+  tests/test_connected_initialization_pipeline.py
+  -q --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-init-api-20261214-final1`
+  — **234 passed / 1 failed in 95.26s**, before the obsolete-test repair above;
+  two dependency/import warnings plus the existing pytest-asyncio warning.
+- API test-boundary repair: `.venv\Scripts\python.exe -m pytest
+  tests/test_connected_phase4_pipeline.py -q --tb=short
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-init-api-phase4-20261214-repair1`
+  — **12 passed in 89.80s**, one Starlette warning plus the existing
+  pytest-asyncio warning. This overlaps the previous group, not 12 additional
+  distinct tests.
+- API managed SINGLE/historical adaptive and lifecycle pipeline:
+  `.venv\Scripts\python.exe -m pytest tests/test_connected_assessment_pipeline.py
+  -q --tb=short
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-init-api-managed-20261214-final1`
+  — **5 passed in 202.16s**, two existing warnings plus the pytest-asyncio warning.
+  The Poetry parameter passed; this is not evidence that its old intermittent
+  failure was fixed. Target HTTP here used newly spawned disposable fictional
+  loopback fixtures; provider HTTP was mocked. No running registered target
+  or live model endpoint was called.
+- API Critic-guided native managed 2/3/4 paths:
+  `.venv\Scripts\python.exe -m pytest
+  tests/test_universal_native_pipeline.py::test_internal_critic_guided_strategy_through_managed_pipeline
+  -q --tb=short
+  --basetemp=C:\Users\AdhithyaKV\AppData\Local\Temp\secmate-init-api-critic-20261214-final1`
+  — **3 passed in 266.38s**, one Starlette warning plus the existing
+  pytest-asyncio warning, with disposable fictional loopback targets and mocked
+  provider HTTP only.
+- Frontend, from `apps/web`: `npm.cmd test -- --run
+  connectedAssessmentService.test.ts connectedAssessmentProjection.test.ts
+  ConnectedAssessmentResults.test.tsx DeepTeamAssessmentPanel.test.tsx
+  ConnectedTargetPage.test.tsx UniversalConnectedTarget.test.tsx
+  connectedTargetService.test.ts connectedTargetEndpointInput.test.ts`.
+  First run: **97 passed / 1 failed in 15.98s**. The generic v2 editor test
+  still expected one fetch and returned a registration for the new read-only
+  risk-candidate request. Updated that test's response mock and expectations
+  for the two reads, explicitly asserting GET-only traffic and no extra fetch
+  when preserving an unsaved draft on focus. No product/UI behavior changed.
+  Identical command after this fixture repair: **98 passed in 12.48s**.
+- Frontend `npm.cmd run build` — **passed**; TypeScript passed, Vite transformed
+  80 modules and completed in 709ms.
+- Root `git diff --check` — **passed**. Final retained `j3` input/completion/result
+  hashes matched their read-only inspection values; embedded run/job/fence
+  identities and the stage-result completion hash were explicitly cross-checked.
+
+The prior intermittent Poetry failure remains unresolved; a passing run here
+cannot establish its historical cause or a fix. No live provider/target calls,
+saved registration/profile/evidence mutation, commit or push was performed.
+Existing application processes were not restarted; their imported source and
+private runtime environment are not certified by these isolated test processes.
+The requested historical artifacts (or an approved fresh diagnostic result from
+their owning installation) are still needed to establish that launch's cause.
+
 ### Run-summary declutter and saved-failure inspection — December 14, 2026
 
 Removed Sequence and Critic transition summary cards from the active run panel,

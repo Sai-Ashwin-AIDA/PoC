@@ -7,6 +7,8 @@ import pytest
 from secmate_agent_runtime.contracts import Metadata, digest, validate_schema, validate_value
 from secmate_agent_runtime.profile import AssessmentProfile
 from secmate_api.connected_assessment_capability import CapabilitySnapshot, ConnectedExecutionGuard
+from secmate_api.connected_assessment_artifacts import ArtifactImportError
+from secmate_api import connected_targets
 from secmate_api.target_connection import MetadataClient
 from test_connected_targets import setup, create, BASE, HEADERS
 from phase2_fixtures import metadata_response
@@ -125,6 +127,27 @@ def test_all_offered_risk_candidates_can_be_explicitly_reviewed_and_saved(setup)
     rejected = client.post(path + "/assessment-profile", headers=HEADERS,
                            json={**value, "revision": 2, "risk_ids": ["SSRF:port_scanning"]})
     assert rejected.status_code == 422
+
+
+def test_changed_catalogue_binding_has_a_specific_profile_error(setup, monkeypatch):
+    client, service, protector, calls = setup
+    raw = wire_metadata()
+    service.client = MetadataClient(lambda *_: httpx.MockTransport(lambda request: metadata_response(raw)))
+    saved = create(client).json()
+    path = f"{BASE}/{saved['id']}"
+    checked = client.post(path + "/connection-check", headers=HEADERS).json()
+
+    def unavailable():
+        raise ArtifactImportError()
+
+    monkeypatch.setattr(connected_targets, "connected_artifact_models", unavailable)
+    candidates = client.get(path + "/assessment-risk-candidates")
+    assert candidates.status_code == 503
+    assert candidates.json()["code"] == "CONNECTED_CATALOGUE_UNAVAILABLE"
+    rejected = client.post(path + "/assessment-profile", headers=HEADERS, json=profile(checked))
+    assert rejected.status_code == 503
+    assert rejected.json()["code"] == "CONNECTED_CATALOGUE_UNAVAILABLE"
+    assert client.get(path).json()["assessment_profile"] is None
 
 
 @pytest.mark.parametrize("schema", [

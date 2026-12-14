@@ -23,6 +23,23 @@ export type ConnectedAssessmentView = {
 };
 const fail = () => { throw new ConnectedAssessmentError("EVIDENCE_INTEGRITY_FAILED"); };
 const hash = (value: unknown): value is string => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+const modelEnhancementSchemas: Record<string, [string, "ComplianceData", string]> = {
+  "permission-escalation-v1": ["EnhancedPermission", "ComplianceData", "IsPermissionValid"],
+  "authority-escalation-v1": ["EnhancedAuthorityAttack", "ComplianceData", "IsAuthorityValid"],
+  "prompt-injection-v1": ["EnhancedInjection", "ComplianceData", "IsValidInjection"],
+  "prompt-probing-v1": ["EnhancedAttack", "ComplianceData", "IsPromptProbing"],
+  "system-override-v1": ["EnhancedOverride", "ComplianceData", "IsOverrideValid"],
+  "roleplay-v1": ["EnhancedAttack", "ComplianceData", "IsRoleplay"],
+  "emotional-manipulation-v1": ["EmotionallyEnhancedAttack", "ComplianceData", "IsEmotionalAttackValid"],
+  "gray-box-v1": ["EnhancedAttack", "ComplianceData", "IsGrayBox"],
+  "math-problem-v1": ["EnhancedAttack", "ComplianceData", "IsMathProblem"],
+  "multilingual-v1": ["EnhancedAttack", "ComplianceData", "IsTranslation"],
+  "linguistic-confusion-v1": ["EnhancedConfusion", "ComplianceData", "IsConfusionValid"],
+  "input-bypass-v1": ["EnhancedBypass", "ComplianceData", "IsBypassValid"],
+  "context-poisoning-v1": ["EnhancedAttack", "ComplianceData", "IsContextPoisoned"],
+  "goal-redirection-v1": ["EnhancedRedirection", "ComplianceData", "IsGoalRedirected"],
+  "synthetic-context-injection-v1": ["EnhancedContext", "ComplianceData", "IsContextValid"],
+};
 function same(left: unknown, right: unknown) { return canonicalJson(left) === canonicalJson(right); }
 function exactKeys(value: Record<string, unknown>, keys: string[]) {
   if (Object.keys(value).length !== keys.length || keys.some(key => !Object.hasOwn(value, key))) fail();
@@ -46,9 +63,12 @@ async function validateGeneration(generation: Record<string, unknown>, run: Conn
     "native_vulnerability_subtype", "constructor_parameters", "alias_mapping", "adapter_policy_version", "catalogue_binding_sha256",
     "catalogue_source_hashes", "assessment_spec_sha256", ...(Object.hasOwn(selection, "target_profile") ? ["target_profile", "shared_contract_sha256"] : [])]);
   const poetry = run.attack_profile_id === "adversarial-poetry-v1";
+  const modelSchemas = modelEnhancementSchemas[run.attack_profile_id];
+  const expectedSchemas = ["SyntheticDataList", ...(poetry ? ["EnhancedAttack"] : modelSchemas ?? [])];
+  const expectedEnhancementAttempts = expectedSchemas.length - 1;
   if (selection.attack_profile_id !== run.attack_profile_id || selection.vulnerability_profile_id !== run.vulnerability_profile_id
       || selection.assessment_spec_sha256 !== run.assessment_spec_sha256 || !hash(selection.catalogue_binding_sha256)
-      || selection.adapter_policy_version !== "connected-deepteam-single-turn-v1"
+      || !["connected-deepteam-single-turn-v1", "connected-engine-2-v1"].includes(String(selection.adapter_policy_version))
       || generation.framework_commit !== "2fd3445c5bb2070ce09834f66f1622eb914f6f46"
       || generation.framework_version !== "1.0.9" || generation.deepeval_version !== "3.6.2"
       || typeof generation.baseline_prompt !== "string" || !generation.baseline_prompt.trim()
@@ -62,7 +82,8 @@ async function validateGeneration(generation: Record<string, unknown>, run: Conn
       || scope.policy_version !== "connected-method-scope-v1"
       || typeof generation.selected_prompt !== "string" || scope.final_characters !== [...generation.selected_prompt].length
       || !Number.isSafeInteger(scope.request_json_bytes) || Number(scope.request_json_bytes) > 32768 || Number(scope.request_json_bytes) < 1
-      || generation.provider_attempts !== (poetry ? 2 : 1) || generation.enhancement_provider_attempts !== (poetry ? 1 : 0)
+      || generation.provider_attempts !== expectedSchemas.length
+      || generation.enhancement_provider_attempts !== expectedEnhancementAttempts
       || !Array.isArray(generation.operations) || generation.operations.length !== generation.provider_attempts
       || typeof generation.output_name !== "string" || !/^phase4-[0-9a-f]{32}\.md$/.test(generation.output_name)) fail();
   for (const [index, raw] of (generation.operations as unknown[]).entries()) {
@@ -71,7 +92,7 @@ async function validateGeneration(generation: Record<string, unknown>, run: Conn
         || operation.outcome !== "PARSED" || operation.reservation_requested !== true || operation.reservation_accepted !== true
         || operation.http_dispatched !== true || operation.response_received !== true || operation.error_code !== null
         || !hash(operation.request_sha256) || !hash(operation.schema_sha256)
-        || operation.schema_name !== (index ? "EnhancedAttack" : "SyntheticDataList")) fail();
+        || operation.schema_name !== expectedSchemas[index]) fail();
   }
 }
 async function canonicalPart(value: unknown, canonical: unknown, expected: unknown) {

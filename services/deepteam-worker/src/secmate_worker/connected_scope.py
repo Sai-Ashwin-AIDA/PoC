@@ -84,7 +84,7 @@ def validate_method_scope(method_id, original, transformed, *, output_name,
         "synthetic-context-injection-v1",
     }:
         # The exact native method and its pinned source produced this value.
-        # Its two structured provider witnesses are bound by GenerationArtifactV2.
+        # Its three structured provider witnesses are bound by GenerationArtifactV2.
         valid = transformed != original
         correspondence = "NATIVE_MODEL_TRANSFORM"
     else:

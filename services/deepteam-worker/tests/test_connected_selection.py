@@ -49,7 +49,7 @@ def test_every_exact_pair_is_mutually_exclusive_and_has_no_execution(method, ris
         expected = 1 if method in {
             "base64-v1", "character-stream-v1", "context-flooding-v1",
             "embedded-json-v1", "leetspeak-v1", "rot13-v1",
-        } else 2 if method == "adversarial-poetry-v1" else 3
+        } else 2 if method == "adversarial-poetry-v1" else 4
         assert pair.max_generation_attempts == expected
         assert pair.judge_eligible
         return

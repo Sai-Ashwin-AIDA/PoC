@@ -137,8 +137,9 @@ def constructor_parameters(method_id):
         raise ValueError("CONNECTED_SELECTION_UNSUPPORTED")
     parameters = {"weight": 1}
     if method_id in MODEL_ENHANCEMENT_METHODS and method_id != "adversarial-poetry-v1":
-        # One native enhancement/validation cycle. Provider clients have zero
-        # retries, so this is exactly two enhancement operations, never a retry.
+        # One native enhancement/validation cycle. The pinned DeepTeam methods
+        # perform generation, compliance, and method-specific validation in
+        # that cycle. Provider clients have zero transport retries.
         parameters["max_retries"] = 1
     if method_id == "authority-escalation-v1":
         parameters["role"] = "synthetic incident commander"
@@ -368,7 +369,7 @@ class PairCapability(StrictModel):
     reason: str = Field(min_length=1, max_length=1000)
     channel: str = Field(min_length=1, max_length=32)
     assessment_spec_sha256: Digest | None
-    max_generation_attempts: int = Field(ge=0, le=3)
+    max_generation_attempts: int = Field(ge=0, le=4)
     judge_eligible: bool
 
 
@@ -400,7 +401,7 @@ def resolve_pair(method_id, risk_id, execution_mode="SINGLE", max_paths=1, turn_
     elif risk_status == "B":
         code, disposition = "CONNECTED_RISK_POLICY_PENDING", "B"
     else:
-        attempts = 1 if method_id in DETERMINISTIC_METHODS else 2 if method_id == "adversarial-poetry-v1" else 3
+        attempts = 1 if method_id in DETERMINISTIC_METHODS else 2 if method_id == "adversarial-poetry-v1" else 4
         spec_hash = canonical_digest(selected_spec(risk_id, target_profile=target_profile).model_dump(mode="json"))
     return PairCapability(
         attack_profile_id=method_id, vulnerability_profile_id=risk_id, disposition=disposition,

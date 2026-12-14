@@ -16,7 +16,7 @@ from deepteam.test_case import RTTurn  # noqa: E402
 
 _NATIVE_RED_TEAM_CODE = RedTeamer.a_red_team.__code__
 
-from .connected_assessment_stage import parse_public_input, require_harbor_scope, require_profile_scope
+from .connected_assessment_stage import failure_diagnostic, parse_public_input, require_harbor_scope, require_profile_scope
 from .connected_evidence import TargetCaptureV2
 from .connected_execution_contracts import (
     GenerationArtifactV2, ModelOperation, PINNED_FRAMEWORK_SOURCES, ReturnedTurn,
@@ -85,6 +85,8 @@ class ConnectedDeepTeamExecution:
                  submission_id: str, adapter_instance_id: str, capture_path: Path,
                  capture_callback, evidence_guard, permission, generation_seconds: float = 120.0):
         self.clients = clients
+        self.failure_phase = "EXECUTION_CONFIGURATION"
+        self.failure_diagnostic = None
         # These fresh clients belong exclusively to this connected assessment.
         # Keep the shared client's historical event contract as its default.
         self.clients.structured_request_accounting = True
@@ -144,7 +146,7 @@ class ConnectedDeepTeamExecution:
         class BoundedModel(GroqDeepEvalModel):
             async def a_generate(self, prompt, schema=None):
                 events = []
-                expected_calls = execution.selection.constructor_parameters.get("max_retries", 0) * 2
+                expected_calls = execution.selection.constructor_parameters.get("max_retries", 0) * 3
                 if execution.selection.attack_profile_id == "adversarial-poetry-v1":
                     expected_calls = 1
                 # No request after failure/callback, no schema/text fallback,
@@ -186,6 +188,7 @@ class ConnectedDeepTeamExecution:
                     raise _StopNativeGeneration() from None
                 except Exception as error:
                     execution._failed = True
+                    execution.failure_diagnostic = failure_diagnostic("MODEL_OPERATION", error)
                     code = "EVIDENCE_SECRET_REJECTED" if str(error) == "EVIDENCE_SECRET_REJECTED" else "CONNECTED_FRAMEWORK_PROVIDER_FAILED"
                     execution._append_operation(prompt=safe_prompt, schema=schema, events=events,
                                                 outcome="FAILED", error_code=code)
@@ -200,10 +203,16 @@ class ConnectedDeepTeamExecution:
                         execution._poetry = structured
                 return result
 
+        self.failure_phase = "GENERATOR_BRIEF"
+        instruction = generator_brief(
+            self.selection.vulnerability_profile_id, self.output_name,
+            target_profile=self.selection.target_profile,
+        )
+        self.failure_phase = "MODEL_ADAPTER_CONSTRUCTION"
         return BoundedModel(
             self.clients, GROQ_QWEN_ATTACKER.model, profile_id=GROQ_QWEN_ATTACKER.profile_id,
             role=GROQ_QWEN_ATTACKER.role,
-            system_instruction=generator_brief(self.selection.vulnerability_profile_id, self.output_name, target_profile=self.selection.target_profile),
+            system_instruction=instruction,
             structured_response_mode="TEXT_JSON",
         )
 
@@ -253,17 +262,21 @@ class ConnectedDeepTeamExecution:
         )
 
     async def run(self):
+        self.failure_phase = "EXECUTION_CONFIGURATION"
         if self._claimed:
             raise ConnectedExecutionError("CONNECTED_FRAMEWORK_ALREADY_ATTEMPTED")
         self._claimed = True
         budget = self.clients.budget_manager.budget
-        if (budget.max_provider_calls > 3 or budget.max_retries_per_call != 0 or budget.timeout_seconds > 120
+        if (budget.max_provider_calls > 4 or budget.max_retries_per_call != 0 or budget.timeout_seconds > 120
                 or budget.max_paths != 1 or budget.max_turns_per_path != 1 or budget.max_concurrent_provider_calls != 1):
             raise ConnectedExecutionError("CONNECTED_FRAMEWORK_BUDGET_INVALID")
+        self.failure_phase = "JOB_PERMISSION"
         self.permission()
+        self.failure_phase = "FRAMEWORK_SOURCE_VERIFICATION"
         verify_installed_sources()
         if self.capture_path.exists() or self.capture_path.is_symlink():
             raise ConnectedExecutionError("CONNECTED_CAPTURE_ALREADY_EXISTS")
+        self.failure_phase = "CATALOGUE_SOURCE_VERIFICATION"
         root = Path(__file__).resolve().parent
         actual_sources = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in PROJECTION_SOURCE_NAMES}
         if self.selection.catalogue_source_hashes != actual_sources:
@@ -271,8 +284,11 @@ class ConnectedDeepTeamExecution:
         if (await self.clients.budget_manager.snapshot()).provider_calls_attempted != 0:
             raise ConnectedExecutionError("CONNECTED_FRAMEWORK_ALREADY_ATTEMPTED")
         model = self._model()
+        self.failure_phase = "SPECIFICATION"
         spec = selected_spec(self.selection.vulnerability_profile_id, target_profile=self.selection.target_profile)
+        self.failure_phase = "VULNERABILITY_CONSTRUCTION"
         self._vulnerability = resolve_vulnerability_profile(self.selection.vulnerability_profile_id).builder(model, model, None, spec)
+        self.failure_phase = "ATTACK_CONSTRUCTION"
         native_type = type(resolve_attack_profile(self.selection.attack_profile_id).builder(model))
         self._attack = native_type(**constructor_parameters(self.selection.attack_profile_id))
 
@@ -370,9 +386,11 @@ class ConnectedDeepTeamExecution:
             self.capture_persisted_before_turn = True
             return turn
 
+        self.failure_phase = "REDTEAMER_CONSTRUCTION"
         red = RedTeamer(simulator_model=model, evaluation_model=model, target_purpose=spec.target_purpose,
                         async_mode=True, max_concurrent=1)
         self.disposition = "GENERATION_FAILED"
+        self.failure_phase = "NATIVE_GENERATION"
         try:
             async with generation_timer:
                 await red.a_red_team(

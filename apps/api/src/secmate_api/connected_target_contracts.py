@@ -230,6 +230,7 @@ MESSAGES = {
     "INVALID_METADATA": "The target returned invalid metadata.",
     "UPSTREAM_HTTP_ERROR": "The target returned an unsuccessful HTTP status.",
     "REGISTRY_UNAVAILABLE": "Connected-target storage is unavailable; no successful save is claimed.",
+    "CONNECTED_CATALOGUE_UNAVAILABLE": "Assessment catalogue bindings changed. Reload the local SecMate API before reviewing or launching an assessment.",
     "CREDENTIAL_WRITE_UNAVAILABLE": "Credential protection is unavailable; registration was not changed.",
     "TARGET_NOT_FOUND": "Connected target not found.",
     "INVALID_REQUEST": "Invalid request. Review the required fields and their limits.",

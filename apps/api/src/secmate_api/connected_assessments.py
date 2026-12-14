@@ -18,7 +18,7 @@ from . import jobs
 from .connected_assessment_artifacts import connected_artifact_models
 from .connected_assessment_capability import CapabilitySnapshot, ConnectedExecutionGuard
 from .connected_assessment_contracts import (
-    ASSESSMENT_MESSAGES, ConnectedAssessmentError, ConnectedAssessmentPath, ConnectedAssessmentRun,
+    ASSESSMENT_MESSAGES, SCOPE_FAILURE_MESSAGES, ConnectedAssessmentError, ConnectedAssessmentPath, ConnectedAssessmentRun,
     ConnectedCriticTransition,
     ConnectedAssessmentSelectionRequest, ResolveConnectedAssessment, StartConnectedAssessment,
 )
@@ -34,6 +34,16 @@ ACTION = "/api/v1/connected-assessments"
 
 def now():
     return datetime.now(timezone.utc).isoformat()
+
+
+def target_stage_message(result):
+    diagnostic = getattr(result, "failure_diagnostic", None)
+    reason = getattr(diagnostic, "scope_failure", None)
+    if result.error_code == "GENERATED_PROMPT_SCOPE_NOT_VERIFIED":
+        message = SCOPE_FAILURE_MESSAGES.get(reason, "The generated test draft failed the approved scope check.")
+        delivery = " No target submission was made for this path." if result.transport_disposition == "NOT_SUBMITTED" else ""
+        return message + delivery + " The Judge did not run for this path."
+    return ASSESSMENT_MESSAGES.get(result.error_code, ASSESSMENT_MESSAGES["CONNECTED_STAGE_FAILED"])
 
 
 def valid_run_id(value):
@@ -1251,7 +1261,7 @@ class ConnectedAssessments:
                     "error_message": None if eligible or cancelled and not unknown else
                                      ASSESSMENT_MESSAGES["INTERRUPTED_BEFORE_JUDGE"] if recovery and result.usable_for_judge else
                                      ASSESSMENT_MESSAGES["CONNECTED_REMOTE_UNKNOWN"] if unknown else
-                                     ASSESSMENT_MESSAGES.get(result.error_code, ASSESSMENT_MESSAGES["CONNECTED_STAGE_FAILED"]),
+                                     target_stage_message(result),
                 })
                 session.ledger.update(session.job_id, session.token, remote_disposition=result.transport_disposition)
                 self._commit(record, session, capture=(

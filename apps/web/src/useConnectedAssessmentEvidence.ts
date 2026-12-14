@@ -19,7 +19,15 @@ export function useConnectedAssessmentEvidence(id: string | null) {
       try {
         let run = await connectedAssessmentService.get(id, controller.signal);
         if (controller.signal.aborted) return;
-        setState(previous => ({ ...previous, run }));
+        // A terminal pre-submission failure has no audit. Discard its earlier
+        // unsealed placeholder, but preserve sealed evidence from earlier paths.
+        setState(previous => {
+          const view = previous.view;
+          const sealedEarlierEvidence = view?.run.capture_integrity === "COMPLETE_SEALED"
+            || view?.critics.some(item => item.inputSha256 || item.reviewSha256 || item.failureSha256)
+            || view?.run.paths?.some(path => path.capture_sha256 || path.judgment_sha256);
+          return { ...previous, run, view: run.artifact_available || sealedEarlierEvidence ? view : null };
+        });
         if (run.artifact_available) {
           const view = await parseConnectedAudit(run, await connectedAssessmentService.audit(id, controller.signal));
           if (controller.signal.aborted) return;

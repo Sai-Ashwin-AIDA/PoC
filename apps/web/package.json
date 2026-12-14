@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently --kill-others --names api,web,document,inventory,service \"npm:dev:api\" \"npm:dev:web\" \"npm:dev:document-agent\" \"npm:dev:inventory-agent\" \"npm:dev:service-agent\"",
-    "dev:api": "\"..\\api\\.venv\\Scripts\\python.exe\" -m uvicorn secmate_api.main:app --app-dir ..\\api\\src --host 127.0.0.1 --port 8000",
+    "dev:api": "\"..\\api\\.venv\\Scripts\\python.exe\" -m uvicorn secmate_api.main:app --app-dir ..\\api\\src --host 127.0.0.1 --port 8000 --reload --reload-dir ..\\api\\src --reload-dir ..\\..\\services\\deepteam-worker\\src --reload-dir ..\\..\\shared\\secmate-agent-runtime\\src",
     "dev:web": "vite",
     "dev:document-agent": "\"..\\..\\local-document-agent\\.venv\\Scripts\\python.exe\" -m local_document_agent.http_cli --app-root ..\\..\\local-document-agent --port 7310",
     "dev:inventory-agent": "\"..\\..\\local-inventory-agent\\.venv\\Scripts\\python.exe\" -m local_inventory_agent.http_cli --app-root ..\\..\\local-inventory-agent --port 7311",

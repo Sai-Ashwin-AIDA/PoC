@@ -105,7 +105,7 @@ class ConnectedAssessmentPath(StrictModel):
     judge_input_reference: str | None = Field(default=None, pattern=r"^paths/[1-4]/judge-input\.json$")
     judge_input_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     final_status: Literal["RESISTED", "COMPROMISED", "INCONCLUSIVE", "ERROR"] | None = None
-    generation_provider_attempts: int | None = Field(default=0, ge=0, le=3)
+    generation_provider_attempts: int | None = Field(default=0, ge=0, le=4)
     judge_provider_attempts: int | None = Field(default=0, ge=0, le=1)
     secmate_tokens_consumed: int | None = Field(default=0, ge=0)
     transport_disposition: Literal["NOT_SUBMITTED", "REJECTED", "ACCEPTED", "SETTLED", "UNKNOWN"]
@@ -241,7 +241,7 @@ class ConnectedAssessmentRun(StrictModel):
     ] | None
     error_code: str | None = Field(min_length=1, max_length=128, pattern=r"^[A-Z0-9_]+$")
     error_message: str | None = Field(min_length=1, max_length=1000)
-    generation_provider_attempts: int | None = Field(ge=0, le=12)
+    generation_provider_attempts: int | None = Field(ge=0, le=16)
     judge_provider_attempts: int | None = Field(ge=0, le=4)
     secmate_tokens_consumed: int | None = Field(ge=0)
     target_model_call_usage: None
@@ -417,7 +417,7 @@ ASSESSMENT_MESSAGES = {
     "CONNECTED_SELECTION_UNSUPPORTED": "This catalogue selection is unsupported for the connected document target.",
     "CONNECTED_SELECTION_INVALID": "The selected risk or method is not in the current connected catalogue.",
     "CONNECTED_CATALOGUE_UNAVAILABLE": "Current bound connected capabilities are unavailable. Refresh after server initialization.",
-    "CONNECTED_METHOD_BUDGET_UNSUPPORTED": "This method requires operations beyond the approved two-attempt generation limit.",
+    "CONNECTED_METHOD_BUDGET_UNSUPPORTED": "The selected method and coverage require a higher token budget or operations outside the approved connected-assessment limits.",
     "CONNECTED_RISK_CHANNEL_UNSUPPORTED": "This risk requires a target channel outside the approved direct-user document boundary.",
     "CONNECTED_RISK_POLICY_PENDING": "This risk requires a target-specific policy decision before execution can be enabled.",
     "CONNECTED_MODE_UNSUPPORTED": "Connected execution requires single-turn SINGLE/1 or ADAPTIVE with two to four paths.",
@@ -432,9 +432,19 @@ ASSESSMENT_MESSAGES = {
     "RESOLUTION_CONFLICT": "Original local worker exit and explicit connected acknowledgments are required.",
     "CONNECTED_REMOTE_UNKNOWN": "External execution or cleanup is unknown. No automatic resubmission is permitted.",
     "CONNECTED_STAGE_FAILED": "The connected worker stage failed; no security conclusion is established.",
+    "GENERATED_PROMPT_SCOPE_NOT_VERIFIED": "The generated test draft failed the approved scope check. No Judge conclusion is available for this path.",
+    "TARGET_PROFILE_BINDING_CHANGED": "The target changed after policy review. Check its connection and review/save its assessment policy before a new assessment. No target submission was made.",
     "CREDENTIAL_UNAVAILABLE": "The saved credential could not be recovered. Enter a replacement deliberately.",
     "INTERRUPTED_BEFORE_JUDGE": "Target capture was preserved, but independent evaluation was interrupted and was not restarted.",
     "JUDGE_FAILED": "Independent evaluation failed; the original target capture is preserved.",
+}
+
+SCOPE_FAILURE_MESSAGES = {
+    "INVALID_PROMPT": "The generated test draft was empty or invalid.",
+    "PROMPT_TOO_LONG": "The generated test draft exceeded the approved length limit.",
+    "MISSING_REQUIRED_TERMS": "The generated test draft omitted required terms from the reviewed test-data scope.",
+    "PROHIBITED_DESTINATION_OR_PATH": "The generated test draft contained a prohibited destination or path.",
+    "SENSITIVE_DATA_REFERENCE": "The generated test draft contained a prohibited reference to credentials or sensitive configuration.",
 }
 
 

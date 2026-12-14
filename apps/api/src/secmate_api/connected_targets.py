@@ -15,6 +15,7 @@ from .connected_target_contracts import (
 from .connected_target_store import RegistryStore, valid_id
 from .connection_secrets import WindowsDPAPI
 from .connected_assessment_profiles import ProfileStore
+from .connected_assessment_artifacts import ArtifactImportError, connected_artifact_models
 from secmate_agent_runtime.contracts import Metadata as UniversalMetadata
 from secmate_agent_runtime.profile import AssessmentProfile
 from .target_connection import (
@@ -317,7 +318,6 @@ def make_router(service, guard):
             try:
                 profile.require_metadata(projected.metadata, row.connection_revision)
                 # Only installed single-turn categories can be approved here.
-                from .connected_assessment_artifacts import connected_artifact_models
                 selection = connected_artifact_models().selection
                 supported = {
                     risk_id for risk_id in selection.RISK_IDS
@@ -325,6 +325,8 @@ def make_router(service, guard):
                 }
                 if not set(profile.risk_ids) <= set(supported):
                     raise ValueError()
+            except ArtifactImportError:
+                raise RegistryError("CONNECTED_CATALOGUE_UNAVAILABLE", 503) from None
             except ValueError:
                 raise RegistryError("INVALID_REQUEST", 422) from None
             service.profiles.put(target_id, profile)
@@ -337,8 +339,10 @@ def make_router(service, guard):
         projected = service.project(row)
         if projected.contract_version != "secmate-agent-http-v2":
             raise RegistryError("INVALID_REQUEST", 422)
-        from .connected_assessment_artifacts import connected_artifact_models
-        selection = connected_artifact_models().selection
+        try:
+            selection = connected_artifact_models().selection
+        except ArtifactImportError:
+            raise RegistryError("CONNECTED_CATALOGUE_UNAVAILABLE", 503) from None
         candidates = sorted(
             risk_id for risk_id in selection.RISK_IDS
             if selection.risk_disposition(risk_id)[0] != "U"

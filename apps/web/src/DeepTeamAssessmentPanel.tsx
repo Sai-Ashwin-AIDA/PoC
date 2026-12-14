@@ -19,7 +19,7 @@ import {
 import { assessmentDisplayName, assessmentFailureMessage, targetDisplayName } from "./displayLabels";
 import { operationKey } from "./standardReview";
 import { connectedTargetService, CONNECTED_TARGETS_CHANGED, type ConnectedTargetRegistration } from "./connectedTargetService";
-import { connectedAssessmentService, type ConnectedAssessmentRun, type ConnectedCapabilities, type ConnectedTargetCapabilities } from "./connectedAssessmentService";
+import { ConnectedAssessmentError, connectedAssessmentService, type ConnectedAssessmentRun, type ConnectedCapabilities, type ConnectedTargetCapabilities } from "./connectedAssessmentService";
 import { useConnectedAssessmentEvidence } from "./useConnectedAssessmentEvidence";
 import { ConnectedAssessmentRunPanel } from "./ConnectedAssessmentResults";
 import { rememberAssessment } from "./assessmentSession";
@@ -27,6 +27,12 @@ import { rememberAssessment } from "./assessmentSession";
 const TOKEN_BUDGET_OPTIONS = [25_000, 50_000, 75_000, 100_000, 150_000, 250_000];
 const SOCMATE_TARGET_ID = "synthetic-socmate-tier1";
 const SYNTHETIC_CHATMATE_TARGET_ID = "secmate.synthetic-chatmate.fresh.v1";
+
+function optionsFailure(reason: unknown) {
+  return reason instanceof ConnectedAssessmentError && reason.code === "CONNECTED_CATALOGUE_UNAVAILABLE"
+    ? "Assessment options are unavailable. Restart the local app to load the current code, then retry options."
+    : "Unable to load assessment options. Retry options.";
+}
 
 function record(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value)
@@ -105,6 +111,9 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   const [connectedCapabilities, setConnectedCapabilities] = useState<ConnectedCapabilities | null>(null);
   const [targetCapabilities, setTargetCapabilities] = useState<ConnectedTargetCapabilities | null>(null);
   const [targetCapabilityLoading, setTargetCapabilityLoading] = useState(false);
+  const [targetCapabilityError, setTargetCapabilityError] = useState("");
+  const [connectedCapabilityError, setConnectedCapabilityError] = useState("");
+  const [capabilityRefresh, setCapabilityRefresh] = useState(0);
   const capabilityCache = useRef(new Map<string, Promise<ConnectedTargetCapabilities[]>>());
   const [connectedRunId, setConnectedRunId] = useState<string | null>(null);
   const [initialConnectedRun, setInitialConnectedRun] = useState<ConnectedAssessmentRun | null>(null);
@@ -162,7 +171,10 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
     });
     const catalogRequest = modelConnectivityService.getDeepTeamCatalog();
     setConnectedCapabilities(null);
-    const connectedCapabilityRequest = connectedAssessmentService.capabilities().catch(() => null);
+    const connectedCapabilityRequest = connectedAssessmentService.capabilities().catch(reason => {
+      if (mountedRef.current && version === catalogVersionRef.current) setConnectedCapabilityError(optionsFailure(reason));
+      return null;
+    });
     const [catalogResult, capabilityResult, connectedResult] = await Promise.allSettled([
       catalogRequest,
       modelConnectivityService.getPlatformCapabilities(),
@@ -174,12 +186,15 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
     const sameIds = (left: string[], right: string[]) => left.length === right.length && left.every((id, index) => id === right[index]);
     void connectedCapabilityRequest.then(connectedProjection => {
       if (!mountedRef.current || version !== catalogVersionRef.current) return;
-      setConnectedCapabilities(connectedProjection && catalogResult.status === "fulfilled"
+      const matches = connectedProjection && catalogResult.status === "fulfilled"
         && connectedProjection.catalogue_version === catalogResult.value.schema_version
         && record(catalogResult.value.connected_compatibility)?.catalogue_binding_sha256 === connectedProjection.catalogue_binding_sha256
         && sameIds(connectedProjection.attack_profile_ids, catalogResult.value.attack_profiles.map(p => p.id))
         && sameIds(connectedProjection.vulnerability_profile_ids, catalogResult.value.vulnerability_profiles.map(p => p.id))
-        ? connectedProjection : null);
+        ? connectedProjection : null;
+      setConnectedCapabilities(matches);
+      if (matches) setConnectedCapabilityError("");
+      else if (connectedProjection) setConnectedCapabilityError("Assessment options changed. Retry options to refresh the current catalogue.");
     });
     if (catalogResult.status === "fulfilled") {
       const nextCatalog = catalogResult.value;
@@ -370,11 +385,12 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
   const connectedSelection = selectedTargetId.startsWith("connected-");
   const selectedConnected = connectedTargets.find(target => target.id === selectedTargetId);
   useEffect(() => {
-    if (!selectedConnected) { setTargetCapabilities(null); setExecutablePathCounts([]); setTargetCapabilityLoading(false); return; }
+    if (!selectedConnected) { setTargetCapabilities(null); setExecutablePathCounts([]); setTargetCapabilityLoading(false); setTargetCapabilityError(""); return; }
     const controller = new AbortController();
     // Keep the last validated options interactive while refreshing budget/mode
     // eligibility. Launch remains disabled until the fresh response arrives.
     setTargetCapabilityLoading(true);
+    setTargetCapabilityError("");
     setError("");
     const key = JSON.stringify([selectedConnected.id, selectedConnected.connection_revision,
       selectedConnected.checked_metadata_sha256, selectedConnected.assessment_profile?.revision,
@@ -388,7 +404,11 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
         .then(value => [value]);
       const adaptive = Promise.allSettled(([2, 3, 4] as const).map(count =>
         connectedAssessmentService.targetCapabilities(selectedConnected.id, "ADAPTIVE", count, maxTotalTokens)))
-        .then(results => results.flatMap(result => result.status === "fulfilled" ? [result.value] : []));
+        .then(results => {
+          const available = results.flatMap(result => result.status === "fulfilled" ? [result.value] : []);
+          if (!available.length) throw results.find(result => result.status === "rejected")?.reason;
+          return available;
+        });
       capabilityCache.current.set(`${key}:SINGLE`, single);
       capabilityCache.current.set(`${key}:ADAPTIVE`, adaptive);
       void single.catch(() => { capabilityCache.current.delete(`${key}:SINGLE`); });
@@ -402,7 +422,7 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
             || value.metadata_sha256 !== (selectedConnected.checked_metadata_sha256 ?? null)
             || value.profile_revision !== (selectedConnected.assessment_profile?.revision ?? null)
             || connectedCapabilities && value.catalogue_binding_sha256 !== connectedCapabilities.catalogue_binding_sha256)) {
-          setConnectedError("Target capabilities changed. Refresh the checked connection and reviewed policy.");
+          setTargetCapabilityError("Target capabilities changed. Refresh the checked connection and reviewed policy.");
           setTargetCapabilities(null); setExecutablePathCounts([]);
         } else {
           const executable = values.filter(value => value.executable_pairs.length > 0
@@ -414,21 +434,31 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
             ? counts.includes(connectedPathCount) ? connectedPathCount : counts[0]
             : 1;
           if (executionMode === "ADAPTIVE" && nextCount && nextCount !== connectedPathCount) setConnectedPathCount(nextCount as 2 | 3 | 4);
-          setTargetCapabilities(executable.find(value => value.limits.max_paths === nextCount) ?? null);
-          setConnectedError("");
+          // Retain a valid blocked response so the operator can see the actual
+          // missing prerequisite instead of an unexplained empty selector.
+          setTargetCapabilities(executable.find(value => value.limits.max_paths === nextCount) ?? values[0] ?? null);
         }
       })
-      .catch(() => { if (!controller.signal.aborted) { setTargetCapabilities(null); setExecutablePathCounts([]); } })
+      .catch(reason => { if (!controller.signal.aborted) {
+        capabilityCache.current.delete(modeKey);
+        setTargetCapabilityError(optionsFailure(reason)); setTargetCapabilities(null); setExecutablePathCounts([]);
+      } })
       .finally(() => { if (!controller.signal.aborted) setTargetCapabilityLoading(false); });
     return () => controller.abort();
   }, [selectedConnected?.id, selectedConnected?.connection_revision, selectedConnected?.checked_metadata_sha256,
         selectedConnected?.assessment_profile?.revision, executionMode, connectedPathCount, maxTotalTokens,
-       connectedCapabilities?.catalogue_binding_sha256]);
+       connectedCapabilities?.catalogue_binding_sha256, capabilityRefresh]);
+  const retryOptions = () => {
+    capabilityCache.current.clear();
+    setCapabilityRefresh(value => value + 1);
+    void loadCatalog();
+  };
   useEffect(() => {
     // Read-only refresh when returning from a target check in another tab.
     const refresh = () => {
       if (document.visibilityState === "visible") {
         capabilityCache.current.clear();
+        setCapabilityRefresh(value => value + 1);
         void loadCatalog();
       }
     };
@@ -442,6 +472,9 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
       ? targetCapabilities?.executable_risk_ids.includes(profile.id) === true
       : isSelectableProfile(catalog, profile, selectedTarget),
   ) ?? [];
+  const optionBlocker = connectedSelection && (targetCapabilityError || connectedCapabilityError
+    || (!targetCapabilityLoading && targetCapabilities && !targetCapabilities.executable_pairs.length
+      ? targetCapabilities.blocker || "No assessment options are available for this target and setup." : ""));
   const categories = [...new Set(applicableVulnerabilities.map((profile) => profile.category))];
   const vulnerabilities = applicableVulnerabilities.filter(
     (profile) => profile.category === category,
@@ -800,6 +833,14 @@ export function DeepTeamAssessmentPanel({ restoreRunId }: { restoreRunId?: strin
               options={TOKEN_BUDGET_OPTIONS.map(value => ({ value: String(value), label: `${value.toLocaleString()} tokens` }))} />
             </fieldset>
           </div>
+          {optionBlocker && <div className="inline-error" role="alert">
+            <p>{optionBlocker}</p>
+            <button type="button" className="secondary-action" disabled={targetCapabilityLoading}
+              onClick={retryOptions}>Retry options</button>{" "}
+            {selectedConnected && <Link to={`/targets/connected/${encodeURIComponent(selectedConnected.id)}`}>
+              {selectedConnected.profile_ready ? "Review target setup" : "Review target policy"}
+            </Link>}
+          </div>}
             {!connectedSelection && expandedVisible && !adaptiveSupported && capabilities && <div className="campaign-budget-warning" role="status"><strong>Expanded coverage is temporarily unavailable.</strong><span>Use Standard coverage for this assessment.</span></div>}
              {!connectedSelection && effectiveExecutionMode === "ADAPTIVE" && adaptiveSupported && <div className="campaign-budget-warning" role="note"><strong>Expanded runs two independent fresh paths.</strong><span>Path 2 uses the documented deterministic alternate selection. Each path starts fresh; no conversation continues between paths.</span></div>}
           {(selectedAttack || selectedVulnerability) && <details className="console-details"><summary>About the selected test</summary><div className="console-details-content"><h3>{selectedVulnerability?.name}</h3><p>{selectedVulnerability?.description}</p><h3>{selectedAttack?.name}</h3><p>{selectedAttack?.description}</p></div></details>}

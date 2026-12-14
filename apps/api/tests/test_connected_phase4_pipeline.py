@@ -18,9 +18,13 @@ def test_entire_matrix_rejects_before_any_reservation_or_handoff(connected, monk
     monkeypatch.setattr(service, "capabilities", lambda: projection)
     def forbidden(*args, **kwargs):
         pytest.fail("Rejected pair crossed the admission side-effect boundary")
-    monkeypatch.setattr(jobs, "RequestCache", forbidden)
+    # Admission now reads idempotency and the registration before applying its
+    # reviewed-profile-aware policy. Reads are permitted; reservation/dispatch
+    # must still be unreachable for every rejected legacy matrix pair.
+    monkeypatch.setattr(jobs.RequestCache, "reserve", forbidden)
     monkeypatch.setattr(jobs, "prepare", forbidden)
-    monkeypatch.setattr(registry, "get", forbidden)
+    projected = registry.project(registry.get(target_id))
+    monkeypatch.setattr(registry, "project", lambda row: projected)
     monkeypatch.setattr(service, "_handoff", forbidden)
     monkeypatch.setattr(service, "_launch", forbidden)
     monkeypatch.setattr(service, "_execute_judge", forbidden)

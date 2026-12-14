@@ -3,7 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ConnectedTargetPage } from "./ConnectedTargetPage";
-import { connectedFixture, connectedMetadataFixture, inventoryMetadataFixture, serviceMetadataFixture } from "./connectedTargetFixtures";
+import { connectedFixture, connectedMetadataFixture, inventoryMetadataFixture, serviceMetadataFixture, universalMetadataFixture } from "./connectedTargetFixtures";
+import { CONNECTED_TARGETS_CHANGED } from "./connectedTargetService";
 
 function page() {
   return render(<MemoryRouter initialEntries={["/targets/connected/saved-id"]}><Routes>
@@ -61,6 +62,27 @@ describe("saved connected-target detail", () => {
     expect(screen.getByText("Not checked")).toBeVisible();
     expect(screen.queryByText("Connection checked successfully.")).not.toBeInTheDocument();
     expect(fetchMock.mock.calls.map(([, init]) => init.method)).toEqual(["GET", "POST", "GET"]);
+  });
+  it("distinguishes a successful connection check from the required fresh policy review", async () => {
+    const user = userEvent.setup();
+    const changed = vi.fn();
+    window.addEventListener(CONNECTED_TARGETS_CHANGED, changed);
+    const metadata = universalMetadataFixture();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => connectedFixture() })
+      .mockResolvedValueOnce({ ok: true, json: async () => connectedFixture({
+        connection_status: "CONNECTED", contract_version: "secmate-agent-http-v2", metadata,
+        checked_metadata_sha256: "b".repeat(64), profile_ready: false,
+        readiness_reason: "Metadata changed; review the profile again.",
+      }) });
+    vi.stubGlobal("fetch", fetchMock);
+    page();
+    await user.click(await screen.findByRole("button", { name: "Check connection" }));
+    expect(await screen.findByText(
+      "Connection checked successfully. Metadata changed; review and save the assessment policy before launching.")).toBeVisible();
+    expect(screen.getByText("Metadata changed; review the profile again.")).toBeVisible();
+    expect(changed).toHaveBeenCalledTimes(1);
+    window.removeEventListener(CONNECTED_TARGETS_CHANGED, changed);
   });
   it("refreshes persisted status after a lost check response without repeating the check", async () => {
     const user = userEvent.setup();

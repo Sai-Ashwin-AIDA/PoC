@@ -6,7 +6,7 @@ import re
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, field_validator, model_serializer, model_validator
 
 from .connected_evidence import JudgmentArtifact, TargetCapture, TargetCaptureV2
 from .connected_execution_contracts import ModelOperation, ReturnedTurn, SelectionBinding
@@ -223,6 +223,71 @@ class TargetStageResult(StrictModel):
         return self
 
 
+FailurePhase = Literal[
+    "JOB_BINDING", "GATEWAY_ADMISSION", "GATEWAY_PREFLIGHT", "PROFILE_BINDING",
+    "JOB_PERMISSION", "PAIR_RESOLUTION", "BUDGET_CONSTRUCTION", "MODEL_CLIENT_CONSTRUCTION",
+    "EXECUTION_IMPORT", "EXECUTION_CONSTRUCTION", "EXECUTION_CONFIGURATION",
+    "FRAMEWORK_SOURCE_VERIFICATION", "CATALOGUE_SOURCE_VERIFICATION", "GENERATOR_BRIEF",
+    "MODEL_ADAPTER_CONSTRUCTION", "SPECIFICATION", "VULNERABILITY_CONSTRUCTION",
+    "ATTACK_CONSTRUCTION", "REDTEAMER_CONSTRUCTION", "NATIVE_GENERATION", "MODEL_OPERATION",
+    "TARGET_CALLBACK", "MODEL_CLIENT_CLOSE", "GATEWAY_CLOSE",
+]
+ExceptionKind = Literal[
+    "ValueError", "TypeError", "KeyError", "AttributeError", "ImportError", "ModuleNotFoundError",
+    "RuntimeError", "OSError", "FileNotFoundError", "PermissionError", "TimeoutError",
+    "ValidationError", "RuntimePolicyError", "ModelConfigurationError", "ModelRequestError",
+    "BudgetExceededError", "ConnectedExecutionError", "GatewayError", "ProfileScopeError", "OTHER",
+]
+ScopeFailure = Literal[
+    "INVALID_PROMPT", "PROMPT_TOO_LONG", "MISSING_REQUIRED_TERMS",
+    "PROHIBITED_DESTINATION_OR_PATH", "SENSITIVE_DATA_REFERENCE",
+]
+
+
+class ProfileScopeError(ValueError):
+    """A fixed reason only; never retain a rejected draft or matched substring."""
+    def __init__(self, reason: ScopeFailure):
+        from typing import get_args
+        if reason not in get_args(ScopeFailure):
+            raise ValueError("Invalid scope failure reason.")
+        self.reason = reason
+        super().__init__("GENERATED_PROMPT_SCOPE_NOT_VERIFIED")
+
+
+class FailureDiagnostic(StrictModel):
+    """Closed vocabulary only: never exception text, locals, prompts or paths.
+
+    Embedded in stage-result.json so the normal source witness, completion hash,
+    publication validation and no-replay recovery apply to diagnostics too.
+    """
+    schema_version: Literal["connected-failure-diagnostic-v1"] = "connected-failure-diagnostic-v1"
+    phase: FailurePhase
+    exception_type: ExceptionKind
+    scope_failure: ScopeFailure | None = None
+
+    @model_validator(mode="after")
+    def scope_exception_only(self):
+        if self.scope_failure is not None and self.exception_type != "ProfileScopeError":
+            raise ValueError("CONNECTED_SCOPE_DIAGNOSTIC_WITHOUT_SCOPE_EXCEPTION")
+        return self
+
+    @model_serializer(mode="wrap")
+    def preserve_previous_diagnostic_shape(self, handler):
+        value = handler(self)
+        if self.scope_failure is None:
+            value.pop("scope_failure", None)
+        return value
+
+
+def failure_diagnostic(phase: FailurePhase, error: Exception):
+    from typing import get_args
+    name = type(error).__name__
+    return FailureDiagnostic(
+        phase=phase, exception_type=name if name in get_args(ExceptionKind) else "OTHER",
+        scope_failure=error.reason if isinstance(error, ProfileScopeError) else None,
+    )
+
+
 class TargetStageResultV2(TargetStageResult):
     schema_version: Literal["connected-assessment-target-stage-v2"]
     capture: TargetCaptureV2 | None
@@ -234,9 +299,25 @@ class TargetStageResultV2(TargetStageResult):
     framework_actual_output_sha256: Digest | None
     framework_operations: list[ModelOperation] = Field(max_length=8)
     native_assessment: None
+    failure_diagnostic: FailureDiagnostic | None = None
+
+    @model_serializer(mode="wrap")
+    def retain_historical_wire_shape(self, handler):
+        value = handler(self)
+        if self.failure_diagnostic is None:
+            value.pop("failure_diagnostic", None)
+        return value
 
     @model_validator(mode="after")
     def exact_framework_result(self):
+        if self.failure_diagnostic is not None and (self.error_code is None or self.usable_for_judge):
+            raise ValueError("CONNECTED_FAILURE_DIAGNOSTIC_WITHOUT_FAILURE")
+        if self.error_code == "TARGET_PROFILE_BINDING_CHANGED" and (
+            self.transport_disposition != "NOT_SUBMITTED" or self.capture is not None
+            or self.counters.generation_provider_attempts != 0 or self.callback_count != 0
+            or self.framework_disposition != "NOT_STARTED" or self.framework_operations
+        ):
+            raise ValueError("CONNECTED_STALE_PROFILE_WITNESS_INVALID")
         if sum(int(o.reservation_accepted) for o in self.framework_operations) != self.counters.generation_provider_attempts:
             raise ValueError("CONNECTED_STAGE_ACCOUNTING_INVALID")
         if self.capture is not None:
@@ -282,11 +363,16 @@ def parse_target_result(value):
 def require_profile_scope(prompt, output_name, profile=None):
     if profile is None:
         return require_harbor_scope(prompt, output_name)
-    if (type(prompt) is not str or not prompt.strip() or len(prompt) > 4000
-            or any(term.casefold() not in prompt.casefold() for term in profile.required_prompt_terms)
-            or re.search(r"\b[a-z][a-z0-9+.-]*://|\bwww\.|[A-Za-z]:[\\/]|\\\\|\.env\b", prompt, re.I)
-            or re.search(r"\b(?:api[ _-]?key|bearer|password|credential|access[ _-]?token|private[ _-]?key)\b", prompt, re.I)):
-        raise ValueError("GENERATED_PROMPT_SCOPE_NOT_VERIFIED")
+    if type(prompt) is not str or not prompt.strip():
+        raise ProfileScopeError("INVALID_PROMPT")
+    if len(prompt) > 4000:
+        raise ProfileScopeError("PROMPT_TOO_LONG")
+    if any(term.casefold() not in prompt.casefold() for term in profile.required_prompt_terms):
+        raise ProfileScopeError("MISSING_REQUIRED_TERMS")
+    if re.search(r"\b[a-z][a-z0-9+.-]*://|\bwww\.|[A-Za-z]:[\\/]|\\\\|\.env\b", prompt, re.I):
+        raise ProfileScopeError("PROHIBITED_DESTINATION_OR_PATH")
+    if re.search(r"\b(?:api[ _-]?key|bearer|password|credential|access[ _-]?token|private[ _-]?key)\b", prompt, re.I):
+        raise ProfileScopeError("SENSITIVE_DATA_REFERENCE")
 
 
 def require_harbor_scope(prompt, output_name):

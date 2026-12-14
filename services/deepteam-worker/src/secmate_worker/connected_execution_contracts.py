@@ -223,7 +223,7 @@ class GenerationArtifactV2(StrictModel):
     enhancement_native_completed: Literal[True]
     enhancement_input_sha256: Digest
     enhancement_output_sha256: Digest
-    enhancement_provider_attempts: int = Field(ge=0, le=2)
+    enhancement_provider_attempts: int = Field(ge=0, le=3)
     enhancement_structured_output_sha256: Digest | None
     selected_prompt: str = Field(min_length=1, max_length=4000)
     selected_prompt_sha256: Digest
@@ -234,10 +234,10 @@ class GenerationArtifactV2(StrictModel):
     native_scoring_performed: Literal[False]
     native_score: None
     model_profile_id: Literal["groq-qwen-attacker"]
-    provider_attempts: int = Field(ge=1, le=3)
+    provider_attempts: int = Field(ge=1, le=4)
     secmate_tokens_consumed: int = Field(ge=0)
-    calls_with_missing_usage: int = Field(ge=0, le=3)
-    operations: list[ModelOperation] = Field(min_length=1, max_length=3)
+    calls_with_missing_usage: int = Field(ge=0, le=4)
+    operations: list[ModelOperation] = Field(min_length=1, max_length=4)
 
     @model_validator(mode="before")
     @classmethod
@@ -308,7 +308,7 @@ class GenerationArtifactV2(StrictModel):
                 or self.scope.transformed_sha256 != self.selected_prompt_sha256
                 or self.scope.correspondence != expected_methods[self.selection.attack_profile_id]
                 or self.scope.final_characters != len(self.selected_prompt)
-                 or self.provider_attempts != (1 + (1 if poetry else 2)
+                 or self.provider_attempts != (1 + (1 if poetry else 3)
                                                if self.selection.attack_profile_id not in {
                                                    "base64-v1", "character-stream-v1", "context-flooding-v1",
                                                    "embedded-json-v1", "leetspeak-v1", "rot13-v1",

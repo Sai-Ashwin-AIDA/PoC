@@ -84,6 +84,7 @@ const messages: Record<string, string> = {
   LOCAL_CONFIRMATION_REQUIRED: "Trusted local confirmation is required.",
   TARGET_NOT_FOUND: "Connected target not found.",
   REGISTRY_UNAVAILABLE: "Connected-target storage is unavailable. No successful save is claimed.",
+  CONNECTED_CATALOGUE_UNAVAILABLE: "Assessment catalogue bindings changed. Reload the local SecMate API before reviewing or launching an assessment.",
   REGISTRY_CAPACITY: "The connected-target registry has reached its capacity.",
   CREDENTIAL_WRITE_UNAVAILABLE: "Credential protection is unavailable. The registration was not changed.",
   OFFBOARDING_INCOMPLETE: "Offboarding cleanup is incomplete. This target cannot be used. Retry offboarding or restart the API to resume cleanup.",

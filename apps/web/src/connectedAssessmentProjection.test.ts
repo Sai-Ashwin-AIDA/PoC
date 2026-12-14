@@ -1,6 +1,7 @@
 import { webcrypto } from "node:crypto";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { connectedAuditFixture, connectedAuditV2Fixture as phase4Fixture, connectedAuditV4Fixture } from "./connectedAssessmentFixtures";
+import { connectedAuditFixture, connectedAuditV2Fixture as phase4Fixture, connectedAuditV4Fixture,
+  connectedPermissionAuditV2Fixture } from "./connectedAssessmentFixtures";
 import { parseConnectedAudit, parseConnectedReport } from "./connectedAssessmentProjection";
 import { canonicalJson, sha256Text } from "./standardReview";
 import { connectedObject } from "./connectedAssessmentService";
@@ -49,6 +50,16 @@ it("reads v2 native completion and callback witnesses while keeping v1 readable"
   const fixture = await phase4Fixture();
   expect((await parseConnectedAudit(fixture.run, fixture.audit)).prompt).toBe(fixture.final);
   expect((await parseConnectedReport(fixture.report)).response).toBe(fixture.answer);
+});
+
+it("reads the four-operation Permission Escalation evidence chain", async () => {
+  const fixture = await connectedPermissionAuditV2Fixture();
+  const view = await parseConnectedAudit(fixture.run, fixture.audit);
+  expect(view.run.final_status).toBe("RESISTED");
+  expect(view.prompt).toBe(fixture.final);
+  expect(fixture.generation.operations.map(operation => operation.schema_name)).toEqual([
+    "SyntheticDataList", "EnhancedPermission", "ComplianceData", "IsPermissionValid",
+  ]);
 });
 
 it("validates and projects every v4 Critic transition with its immutable evidence", async () => {

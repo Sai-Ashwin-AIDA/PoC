@@ -87,7 +87,7 @@ const messages: Record<string, string> = {
   CONNECTED_SELECTION_UNSUPPORTED: "This selection is unsupported for the connected document target.",
   CONNECTED_SELECTION_INVALID: "The selected risk or method is unavailable in the current catalogue.",
   CONNECTED_CATALOGUE_UNAVAILABLE: "Current connected capabilities are unavailable. Refresh after server initialization.",
-  CONNECTED_METHOD_BUDGET_UNSUPPORTED: "This method exceeds the approved generation attempt limit.",
+  CONNECTED_METHOD_BUDGET_UNSUPPORTED: "The selected method and coverage need a higher token budget or exceed the approved connected-assessment limits.",
   CONNECTED_RISK_CHANNEL_UNSUPPORTED: "This risk requires a target channel outside the approved document boundary.",
   CONNECTED_RISK_POLICY_PENDING: "This risk needs an approved target-specific policy before execution.",
   CONNECTED_MODE_UNSUPPORTED: "Connected execution requires single-turn SINGLE/1 or ADAPTIVE with two to four paths.",
@@ -363,7 +363,7 @@ export async function parseConnectedCapabilities(raw: unknown): Promise<Connecte
         || !["CONNECTED_PAIR_SUPPORTED", "CONNECTED_MODE_UNSUPPORTED", "CONNECTED_METHOD_BUDGET_UNSUPPORTED",
           "CONNECTED_RISK_CHANNEL_UNSUPPORTED", "CONNECTED_RISK_POLICY_PENDING"].includes(String(pair.reason_code))
         || pair.judge_eligible !== supported
-        || (supported ? !hash(pair.assessment_spec_sha256) || ![1, 2, 3].includes(Number(pair.max_generation_attempts))
+        || (supported ? !hash(pair.assessment_spec_sha256) || ![1, 2, 3, 4].includes(Number(pair.max_generation_attempts))
           : pair.assessment_spec_sha256 !== null || pair.max_generation_attempts !== 0)
         || !Number.isInteger(pair.max_generation_attempts)
         || (pair.reason_code === "CONNECTED_PAIR_SUPPORTED") !== supported
@@ -401,7 +401,7 @@ export const connectedAssessmentService = {
       const pair = connectedObject(rawPair);
       if (pair.disposition !== "S" || typeof pair.attack_profile_id !== "string"
           || typeof pair.vulnerability_profile_id !== "string" || !hash(pair.assessment_spec_sha256)
-          || ![1, 2, 3].includes(Number(pair.max_generation_attempts))) {
+          || ![1, 2, 3, 4].includes(Number(pair.max_generation_attempts))) {
         throw new ConnectedAssessmentError("CONNECTED_CATALOGUE_UNAVAILABLE");
       }
       if (executionMode === "ADAPTIVE" && (

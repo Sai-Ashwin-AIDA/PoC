@@ -99,8 +99,11 @@ export function ConnectedTargetPage() {
         if (draft) setProfileText(JSON.stringify(draft));
       }
       if (!replace) setNotice(saved.connection_status === "CONNECTED"
-        ? "Connection checked successfully."
+        ? saved.contract_version === "secmate-agent-http-v2" && saved.profile_ready === false
+          ? "Connection checked successfully. Metadata changed; review and save the assessment policy before launching."
+          : "Connection checked successfully."
         : "Connection check completed. Review the connection status below.");
+      notifyConnectedTargetsChanged();
       if (token.current) token.current.value = "";
       if (replace) setEditing(false);
     } catch (reason) {
@@ -231,7 +234,10 @@ export function ConnectedTargetPage() {
           void connectedTargetService.riskCandidates(target.id).then(candidates => {
             if (candidates.registration_id === target.id
                 && candidates.connection_revision === target.connection_revision) setRiskCandidates(candidates.risk_ids);
-          }).catch(() => setRiskCandidates([]));
+          }).catch(reason => {
+            setRiskCandidates([]);
+            setError(reason instanceof ConnectedTargetError ? reason.message : "Assessment categories are unavailable. Reload the local SecMate API.");
+          });
            if (profileText) return;
            setProfileText(JSON.stringify(localPolicyDraft(target) ?? (current ? { ...current, revision: current.revision + 1,
             connection_revision: target.connection_revision, metadata_sha256: target.checked_metadata_sha256, reviewed: false } : {
@@ -252,8 +258,12 @@ export function ConnectedTargetPage() {
               input[key] = input[key].map(value => value.trim()).filter(Boolean);
             }
             const saved = await connectedTargetService.saveProfile(target.id, { ...input, reviewed: true }, controller.signal);
-            if (!controller.signal.aborted) { setTarget(saved); setProfileText(""); setNotice("Reviewed assessment policy saved."); }
-          } catch { if (!controller.signal.aborted) setError("Profile was not saved. Check its fields, revision, metadata binding and approved categories."); }
+            if (!controller.signal.aborted) {
+              setTarget(saved); setProfileText(""); setNotice("Reviewed assessment policy saved.");
+              notifyConnectedTargetsChanged();
+            }
+          } catch (reason) { if (!controller.signal.aborted) setError(reason instanceof ConnectedTargetError
+            ? reason.message : "Profile was not saved. Check its fields, revision, metadata binding and approved categories."); }
           finally { if (owner.current === controller) { owner.current = null; setPending(false); } }
         }}>
           <p>Review the allowed actions, test-data scope and prerequisites before approving.</p>
