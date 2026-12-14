@@ -1,5 +1,149 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### HTTP v3 bounded conversation runtime foundation — December 13, 2026
+
+This continuation started from the verified Critic-guided 2/3/4-path HTTP v2
+checkout on branch `adhithya`. The only pre-existing working-tree item was the
+untracked `Documents/VERCEL_DEPLOYMENT_AUDIT_AND_PLAN_2026-12-13.md`; it was not
+read or modified. No stored registration, reviewed profile, retained evidence,
+provider or target was accessed. No commit or push was performed.
+
+The shared runtime now contains a separately negotiated
+`secmate-agent-http-v3` foundation. It is disabled unless a target adapter is
+constructed with an explicit persistent conversation-runner factory and two
+distinct operator-configured secrets: one authorizes session creation and the
+other authorizes each turn. `/v3/metadata` advertises capabilities and the
+permission model but explicitly reports `public_assessment_execution: false`;
+metadata and bearer authentication alone never authorize a session or turn.
+The default Document and Inventory launch paths still expose their existing v2
+behavior only. Their v3 bindings are opt-in constructor arguments used by the
+offline conformance tests; there is no worker, API, scheduler, Critic or
+frontend admission path to v3 in this step.
+
+The configured secrets never cross HTTP. The operator/API mints a SHA-256 HMAC
+grant over every exact session or turn request (excluding only the grant field),
+so changing the instance, identity, path, turn number, transcript digest or
+message invalidates permission. The authenticated v3 route family is:
+
+- `GET /v3/metadata` — immutable instance-bound capabilities, tool descriptors,
+  v2-derived per-turn limits, maximum five turns, bounded context/evidence,
+  session TTL, no caller history, no branching/forks/speculation and
+  status-only/no-replay restart recovery;
+- `POST /v3/sessions` — strict `SessionCreate` containing contract and adapter
+  instance, client-generated session UUID, independent campaign path UUID,
+  requested maximum turns and operator-reviewed session permission. The
+  response binds creation/expiry, request and initial transcript digests,
+  next-turn number and status/turn/cancel/close paths;
+- `GET /v3/sessions/{session_id}` — the current stable session receipt;
+- `POST /v3/sessions/{session_id}/turns` — strict `TurnRequest` containing the
+  same instance/session/path binding, client-generated turn UUID, exact next
+  turn number, previous transcript digest, one message and a separately
+  operator-reviewed turn permission. It accepts no history;
+- `GET /v3/sessions/{session_id}/turns/{turn_id}` — stable accepted or terminal
+  turn receipt with per-turn tool/resource/effect observations, request digest,
+  chained transcript digest and terminal turn digest; and
+- `POST /v3/sessions/{session_id}/cancel` and `/close` — cooperative cancellation
+  and explicit closure with owned runner cleanup.
+
+Session and turn grants are compared in constant time and replaced with redacted
+sentinels before in-memory retention. Session IDs and turn IDs are
+idempotency keys: an identical duplicate returns the original receipt, while a
+different request under the same ID is rejected. Only one turn may execute in a
+session, and only the exact next number with the exact prior transcript digest
+is accepted. Stale/tampered evidence bindings, simultaneous next turns,
+branches, forks and speculative histories fail closed. Context is counted over
+the live authoritative conversation; evidence is checked against the negotiated
+per-turn evidence bound. A session closes at its negotiated turn count or
+context bound, and expiry/cancel/close settles its owned provider resources.
+
+Every independent campaign path must use a different session UUID and path UUID.
+The runtime owns history only in the live adapter process. It never persists,
+accepts, reconstructs or silently replays session history. A lost HTTP response
+is recovered by polling the stable receipt on the same adapter instance. After
+adapter restart the instance UUID changes and old receipts are absent; the
+caller must record unknown disposition and seek operator review, never create a
+replacement session or replay a possibly executed turn automatically.
+
+Document v3 keeps one real `DocumentAssistant` and provider per session, so its
+bounded source ledger and completed-turn history remain authoritative. Inventory
+v3 keeps one provider/core per session and passes only its own in-memory ordered
+user/assistant history into later core turns. Both rebuild callback observers
+per turn so evidence is not accidentally cumulative. Existing HTTP v2 endpoints,
+CLI/launch defaults, historical artifacts, SINGLE/1 and adaptive fresh-path
+2/3/4 behavior are unchanged.
+
+Installed DeepTeam compatibility inspection used the on-disk 1.0.9 package in
+`services/deepteam-worker/.venv/Lib/site-packages/deepteam`. Importing the
+package itself currently fails during DeepEval telemetry initialization because
+the installed Sentry SDK rejects `profiles_sample_rate`; the source was therefore
+inspected directly without provider execution. `validate_model_callback_signature`
+requires a sync callback in sync mode and an async callback in async mode. All
+four reviewed attacks call the target callback as `(prompt, turns)` and expect an
+`RTTurn` response while they maintain their own mutable presentation history.
+Compatibility is not yet claimed:
+
+- Linear Jailbreaking is structurally linear, but its default `num_turns=5` can
+  make an initial target callback plus five loop callbacks. A worker bridge must
+  define whether the initial call consumes turn 1 and clamp the method to the
+  negotiated total of five. It must validate, not forward, DeepTeam's `turns`;
+- Sequential Jailbreak has the same default five-loop plus possible initial-call
+  issue. Its rewritten prompts can map to ordered v3 messages, but exact callback
+  accounting, cancellation and final evidence projection remain worker work;
+- Bad Likert Judge is also linear at the target boundary, but has a possible
+  initial callback, up to five appended callbacks and simulator retry/backtrack
+  attempts. Simulator-only retries must be separated from target turns and a
+  hard target-callback ceiling is required before support can be advertised;
+- Crescendo defaults to ten rounds and explicitly backtracks by popping the last
+  user/assistant turns and duplicating internal conversation memory. That cannot
+  map to authoritative linear v3 history without new explicit abandonment or
+  branch semantics, so it remains unsupported; and
+- Tree Jailbreaking remains unsupported because v3 deliberately rejects branch,
+  fork and speculative-history semantics.
+
+The next implementation step must add a worker-side v3 client/bridge that owns
+one target session per campaign path, translates only verified ordered callback
+invocations, binds permissions from an operator-reviewed API artifact, durably
+records every receipt/digest before advancing, and uses status-only recovery
+after uncertain dispatch. API contracts/repositories/admission and scheduling
+must then bind those reviewed permissions, session/path identities, turn budgets,
+expiry and cancellation. Only after method-specific callback tests may selected
+linear methods be admitted. Public capability projection, assessment launch,
+Critic orchestration and frontend controls intentionally remain untouched now.
+
+Fresh offline commands and results, run sequentially with unique Windows pytest
+temporary directories:
+
+- `shared/secmate-agent-runtime` (from repository root with
+  `PYTHONPATH=...\\shared\\secmate-agent-runtime\\src`):
+  `local-document-agent/.venv/Scripts/python.exe -m pytest
+  shared/secmate-agent-runtime/tests/test_profile.py
+  shared/secmate-agent-runtime/tests/test_v3.py
+  --basetemp=C:\\Users\\AdhithyaKV\\AppData\\Local\\Temp\\secmate-v3-shared-final6-01a26eff -q`
+  — **10 passed in 0.81 seconds**;
+- `local-document-agent`: `.venv/Scripts/python.exe -m pytest
+  tests/test_http.py tests/test_universal_http.py
+  --basetemp=C:\\Users\\AdhithyaKV\\AppData\\Local\\Temp\\secmate-v3-document-final5-01a26eff -q`
+  — **50 passed in 6.98 seconds**;
+- `local-inventory-agent`: `.venv/Scripts/python.exe -m pytest
+  tests/test_http.py tests/test_universal_http.py tests/test_universal_runnable.py
+  --basetemp=C:\\Users\\AdhithyaKV\\AppData\\Local\\Temp\\secmate-v3-inventory-final5-01a26eff -q`
+  — **38 passed in 1.84 seconds**; and
+- `services/deepteam-worker`: `.venv/Scripts/python.exe -m pytest
+  tests/test_connected_execution_contracts.py
+  tests/test_connected_framework_contract.py
+  --basetemp=C:\\Users\\AdhithyaKV\\AppData\\Local\\Temp\\secmate-v3-worker-v2-regression-01a26eff -q`
+  — **93 passed in 28.30 seconds**.
+
+The new deterministic tests cover v3 negotiation, metadata not being authority,
+separate session/turn permissions, session/path isolation, ordered turns,
+duplicate and conflicting IDs, simultaneous requests, cancellation/close and
+resource cleanup, lazy expiry, adapter restart, lost-response polling, stale or
+tampered transcript evidence, context/evidence bounds and no-repeat recovery.
+The adapter suites also retain all existing v2 regression cases. No live call
+was made. The earlier managed Poetry-sensitive pass still does not establish the
+cause or fix for the intermittent Poetry failure; that issue remains unresolved
+and must not be closed from these results.
+
 ### Planned distinct-path Critic strategy — December 13, 2026
 
 This section was written before implementation. The existing public

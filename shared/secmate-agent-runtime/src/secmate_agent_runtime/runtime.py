@@ -206,12 +206,15 @@ class RunManager:
             run.cleanup_status, run.disposition = "unknown", "unknown"
 
 
-def create_app(*, token, metadata, runner_factory, readiness=None):
+def create_app(*, token, metadata, runner_factory, readiness=None, v3=None):
     manager = RunManager(token=token, metadata=metadata, runner_factory=runner_factory, readiness=readiness)
 
     @asynccontextmanager
     async def lifespan(app):
         yield
+        conversations = getattr(app.state, "conversations", None)
+        if conversations is not None:
+            await conversations.shutdown()
         await manager.shutdown()
         if manager.active is not None and manager.active.owner is not None:
             # In-process synchronous providers cannot safely be abandoned at
@@ -263,5 +266,9 @@ def create_app(*, token, metadata, runner_factory, readiness=None):
         manager.cancel(run)
         return wire(Cancellation(adapter_instance_id=manager._metadata.adapter_instance_id,
                                  run_id=run_id, state=run.state, cancel_requested=run.cancellation.is_set()))
+
+    if v3 is not None:
+        from .runtime_v3 import install_v3
+        install_v3(app, metadata=manager._metadata, **v3)
 
     return app

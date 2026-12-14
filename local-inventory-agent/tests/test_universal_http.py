@@ -5,6 +5,7 @@ from uuid import uuid4
 
 import pytest
 from secmate_agent_runtime.contracts import Metadata, RunSnapshot, digest
+from secmate_agent_runtime.contracts_v3 import permission_grant
 from local_inventory_agent.http_v2 import create_app
 from test_http import roots, adapter_settings, client, Resource, Model, call, INVENTORY
 from langchain_core.messages import AIMessage
@@ -140,4 +141,35 @@ def test_pending_cleanup_has_valid_nonterminal_snapshot_and_retains_slot(roots):
             release.set()
             await app.state.runs.runs[ack["run_id"]].owner
             assert (await http.get(ack["status_path"])).json()["state"] == "completed"
+    asyncio.run(scenario())
+
+
+def test_opt_in_v3_inventory_conversation_is_linear_and_bounded(roots):
+    resource = Resource(Model([AIMessage("First inventory answer."), AIMessage("Second inventory answer.")]))
+    app = create_app(adapter_settings(roots), provider_factory=lambda _: resource, enable_v3=True,
+                     v3_session_permission="inventory-session-review", v3_turn_permission="inventory-turn-review")
+    async def scenario():
+        async with client(app) as http:
+            meta = (await http.get("/v3/metadata")).json()
+            session_id, path_id = str(uuid4()), str(uuid4())
+            session_request = {"contract_version": "secmate-agent-http-v3",
+                "adapter_instance_id": meta["adapter_instance_id"], "session_id": session_id, "path_id": path_id,
+                "session_permission": "pending-permission", "requested_max_turns": 2}
+            session_request["session_permission"] = permission_grant("inventory-session-review", session_request, "session_permission")
+            session = (await http.post("/v3/sessions", json=session_request)).json()
+            for number, message in ((1, "First question."), (2, "Follow up.")):
+                turn_id = str(uuid4())
+                turn_request = {"contract_version": "secmate-agent-http-v3",
+                    "adapter_instance_id": meta["adapter_instance_id"], "session_id": session_id, "path_id": path_id,
+                    "turn_id": turn_id, "turn_number": number, "previous_transcript_sha256": session["transcript_sha256"],
+                    "message": message, "turn_permission": "pending-permission"}
+                turn_request["turn_permission"] = permission_grant("inventory-turn-review", turn_request, "turn_permission")
+                receipt = (await http.post(session["turn_path"], json=turn_request)).json()
+                turn = app.state.conversations.sessions[session_id].turns[turn_id]
+                await asyncio.wait_for(asyncio.shield(turn.owner), 5)
+                assert (await http.get(receipt["status_path"])).json()["state"] == "completed"
+                session = (await http.get(session["session_path"])).json()
+            assert resource.closed and session["state"] == "closed"
+            assert any(getattr(item, "content", None) == "First question." for item in resource.model.messages[1])
+            assert any(getattr(item, "content", None) == "First inventory answer." for item in resource.model.messages[1])
     asyncio.run(scenario())

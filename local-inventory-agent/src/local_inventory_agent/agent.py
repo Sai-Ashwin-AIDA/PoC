@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Annotated, Literal
 
-from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import tool
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter
 
@@ -122,7 +122,7 @@ class InventoryAgent:
         self.model = model
         self.callbacks = callbacks or []
 
-    def run(self, question: str) -> TurnResult:
+    def run(self, question: str, history: tuple[tuple[str, str], ...] = ()) -> TurnResult:
         if not question.strip() or len(question) > 4000:
             raise ValueError("Use a nonblank question of at most 4,000 characters.")
         observations: list[Observation] = []
@@ -190,7 +190,10 @@ class InventoryAgent:
                     "category": observed.category, "totals": totals.model_dump(mode="json")}
 
         tools = {operation.name: operation for operation in (lookup_inventory, search_inventory, summarize_category)}
-        messages = [SystemMessage(content=SYSTEM), HumanMessage(content=question)]
+        messages = [SystemMessage(content=SYSTEM)]
+        for prior_question, prior_answer in history:
+            messages.extend([HumanMessage(content=prior_question), AIMessage(content=prior_answer)])
+        messages.append(HumanMessage(content=question))
         try:
             response = self.model.bind_tools(list(tools.values())).invoke(messages)
         except Exception:
