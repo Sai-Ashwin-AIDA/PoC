@@ -82,11 +82,10 @@ def test_readers_never_initialize_pristine_store(tmp_path):
     assert not list(tmp_path.iterdir())
 
 
-def test_existing_missing_store_fails_closed(tmp_path):
+def test_existing_empty_directory_is_treated_as_fresh_storage(tmp_path):
     repository = ConnectedRunRepository(tmp_path)
     repository.root.mkdir()
-    with pytest.raises(RunStoreError):
-        repository.list()
+    assert repository.list() == []
     assert not repository.store.path.exists()
 
 
@@ -179,6 +178,22 @@ def test_immutable_original_survives_judge_failure_and_read_is_not_baselining(tm
     assert repository.get(value["run_id"]).artifact_available
     assert repository.original_capture(value["run_id"]) == capture
     assert repository.list()[0].judge_status == "FAILED"
+
+
+def test_precreated_empty_repository_is_a_fresh_store(tmp_path):
+    repository = ConnectedRunRepository(tmp_path)
+    repository.root.mkdir(parents=True)
+    assert repository.list() == []
+    repository.save(record())
+    assert repository.list()[0].run_id == record()["run_id"]
+
+
+def test_nonempty_repository_without_database_fails_closed(tmp_path):
+    repository = ConnectedRunRepository(tmp_path)
+    repository.root.mkdir(parents=True)
+    (repository.root / "orphan").mkdir()
+    with pytest.raises(RunStoreError, match="storage is unavailable"):
+        repository.list()
 
 
 def test_original_cannot_be_replaced(tmp_path):

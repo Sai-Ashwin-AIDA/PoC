@@ -28,3 +28,27 @@ it("edits readable fields without exposing or changing connection bindings", () 
   expect(value.risk_ids).toEqual([]);
   expect(screen.queryByLabelText("Assessment profile JSON")).toBeNull();
 });
+
+it("requires a draft edit and later operator review when selecting all catalogue candidates", () => {
+  let latest = "";
+  function Editor() {
+    const [text, setText] = useState(JSON.stringify({
+      profile_id: "retained", revision: 2, connection_revision: 3, metadata_sha256: "retained-digest",
+      purpose: "Review", policies: [{ policy_id: "p1", statement: "Use test data." }],
+      allowed_tool_ids: [], allowed_effects: [], test_data_scope: ["fictional"],
+      required_prompt_terms: ["fictional"], allowed_resource_prefixes: [], prerequisites: [],
+      risk_ids: ["Risk:one"], required_evidence: [], reviewed: true,
+    }));
+    latest = text;
+    return <AssessmentPolicyFields text={text} onChange={setText}
+      riskCandidates={["Risk:one", "Risk:two"]} />;
+  }
+  render(<Editor />);
+  expect(screen.getByLabelText("Risk:one")).toBeChecked();
+  expect(screen.getByLabelText("Risk:two")).not.toBeChecked();
+  fireEvent.click(screen.getByRole("button", {
+    name: "Select all executable catalogue candidates for review",
+  }));
+  expect(JSON.parse(latest).risk_ids).toEqual(["Risk:one", "Risk:two"]);
+  expect(JSON.parse(latest).reviewed).toBe(false);
+});

@@ -26,6 +26,10 @@ export type AssessmentProfile = {
   required_prompt_terms: string[]; allowed_resource_prefixes: string[]; prerequisites: string[];
   risk_ids: string[]; required_evidence: string[]; reviewed: boolean;
 };
+export type AssessmentRiskCandidates = {
+  schema_version: "connected-assessment-risk-candidates-v1";
+  registration_id: string; connection_revision: number; risk_ids: string[];
+};
 export type ConnectedTargetRegistration = {
   schema_version: "connected-target-registration-v1";
   id: string;
@@ -121,6 +125,7 @@ async function request<T>(path: string, signal?: AbortSignal, input?: CreateConn
 export const connectedTargetService = {
   offboard: (id: string, input: OffboardTargetInput, signal?: AbortSignal) => request<void>(`/${encodeURIComponent(id)}`, signal, input, "DELETE"),
   saveProfile: (id: string, input: AssessmentProfile, signal?: AbortSignal) => request<ConnectedTargetRegistration>(`/${encodeURIComponent(id)}/assessment-profile`, signal, input, true),
+  riskCandidates: (id: string, signal?: AbortSignal) => request<AssessmentRiskCandidates>(`/${encodeURIComponent(id)}/assessment-risk-candidates`, signal),
   list: (signal?: AbortSignal) => request<ConnectedTargetRegistration[]>("", signal),
   get: (id: string, signal?: AbortSignal) => request<ConnectedTargetRegistration>(`/${encodeURIComponent(id)}`, signal),
   create: (input: CreateConnectedTargetInput, signal?: AbortSignal) => request<ConnectedTargetRegistration>("", signal, input, true),

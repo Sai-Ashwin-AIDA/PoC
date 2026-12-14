@@ -326,4 +326,24 @@ def make_router(service, guard):
             service.profiles.put(target_id, profile)
             return service.project(row)
 
+    @router.get("/{target_id}/assessment-risk-candidates")
+    async def assessment_risk_candidates(target_id: str):
+        """Catalogue candidates only; returning these never grants approval."""
+        row = service.get(target_id)
+        projected = service.project(row)
+        if projected.contract_version != "secmate-agent-http-v2":
+            raise RegistryError("INVALID_REQUEST", 422)
+        from .connected_assessment_artifacts import connected_artifact_models
+        selection = connected_artifact_models().selection
+        candidates = sorted(
+            risk_id for risk_id in selection.RISK_IDS
+            if selection.risk_disposition(risk_id)[0] != "U"
+        )
+        return {
+            "schema_version": "connected-assessment-risk-candidates-v1",
+            "registration_id": row.id,
+            "connection_revision": row.connection_revision,
+            "risk_ids": candidates,
+        }
+
     return router

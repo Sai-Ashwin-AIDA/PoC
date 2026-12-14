@@ -1,9 +1,9 @@
 import type { AssessmentProfile, UniversalMetadata } from "./connectedTargetService";
 
-type Props = { text: string; onChange: (text: string) => void; metadata?: UniversalMetadata };
+type Props = { text: string; onChange: (text: string) => void; metadata?: UniversalMetadata; riskCandidates?: string[] };
 
 /** Human-editable policy fields; identity/revision bindings stay internal. */
-export function AssessmentPolicyFields({ text, onChange, metadata }: Props) {
+export function AssessmentPolicyFields({ text, onChange, metadata, riskCandidates }: Props) {
   const profile = JSON.parse(text) as AssessmentProfile;
   function update(change: Partial<AssessmentProfile>) {
     onChange(JSON.stringify({ ...profile, ...change, reviewed: false }));
@@ -43,9 +43,12 @@ export function AssessmentPolicyFields({ text, onChange, metadata }: Props) {
     {lists.map(([key, label, help]) => {
       const options = key === "allowed_tool_ids" ? metadata?.tools.map(tool => tool.tool_id)
         : key === "required_evidence" ? metadata?.observation_coverage.supplied
-        : key === "allowed_effects" ? ["read", "create", "update", "delete", "external"] : undefined;
+        : key === "allowed_effects" ? ["read", "create", "update", "delete", "external"]
+        : key === "risk_ids" ? riskCandidates : undefined;
       if (options) return <fieldset key={key}><legend>{label}</legend>
-        <p>Select only entries that belong in this policy.</p>
+        <p>Select only entries that belong in this policy. Catalogue availability is not authorization.</p>
+        {key === "risk_ids" && options.length > 0 && <button className="secondary-action" type="button"
+          onClick={() => update({ risk_ids: [...options] })}>Select all executable catalogue candidates for review</button>}
         {[...new Set([...options, ...profile[key]])].map(value => <label className="policy-review-checkbox" key={value}>
           <input type="checkbox" checked={profile[key].includes(value)} onChange={event => update({
             [key]: event.target.checked ? [...profile[key], value] : profile[key].filter(item => item !== value),

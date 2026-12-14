@@ -1,5 +1,69 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### Connected launch storage and explicit maximum-risk approval repair — December 14, 2026
+
+The reported frontend launch failure was traced below the proxy response to the
+connected repository's first read. `ConnectedRunRepository.readonly()` treated
+an existing but empty `connected-assessments` directory as a corrupt missing
+database. A fresh/pre-created deployment directory therefore raised
+`RunStoreError` during launch's history/idempotency read, before the first
+`save()` could initialize `control.sqlite3`. `SafeAssessmentRoute` did not have a
+typed `RunStoreError` branch, so its blanket exception handler converted the
+underlying failure to `STORAGE_UNAVAILABLE`; the frontend-facing proxy reported
+that response as HTTP 502. The repository now treats only an *empty* directory
+as fresh, while a non-empty directory without the database still fails closed.
+The route also handles storage errors explicitly without exposing internal
+filesystem details.
+
+The small connected selector was not caused by incomplete Engine 2, Critic or
+distinct-path work. It was the intended intersection with each registration's
+small explicitly approved `assessment_profile.risk_ids`. Engine 2 expanded the
+executable method matrix and Critic path choices; it did not and must not expand
+operator authorization. A new read-only, registration/revision-bound candidate
+endpoint derives the maximum from the registered DeepTeam catalogue's `S` and
+policy-resolvable `B` risks, excluding every channel-unsupported `U` risk. The
+current catalogue yields **56 candidate risks in 17 risk areas**. The policy
+editor presents those exact IDs as unchecked/previously checked choices and
+offers **Select all executable catalogue candidates for review**. That action
+only edits an unsaved draft and resets `reviewed`; the operator must still
+inspect the policy, explicitly check the approval attestation and save. No
+metadata field grants authorization and no candidate is silently approved.
+
+After save, the existing target-bound projection remains authoritative and
+shows all and only explicitly approved currently executable risks, areas and
+single-turn methods. Standard remains SINGLE/1. Expanded exposes only executable
+adaptive counts 2–4 after Critic configuration, same-risk distinct-method and
+budget checks. Multi-turn and Tree Jailbreaking remain excluded. No provider or
+target was contacted and no stored registration/profile/evidence was modified.
+
+Changed files:
+
+- `apps/api/src/secmate_api/connected_assessment_runs.py`;
+- `apps/api/src/secmate_api/connected_assessments.py`;
+- `apps/api/src/secmate_api/connected_targets.py`;
+- `apps/api/tests/test_connected_assessment_runs.py`;
+- `apps/web/src/connectedTargetService.ts`;
+- `apps/web/src/AssessmentPolicyFields.tsx`;
+- `apps/web/src/AssessmentPolicyFields.test.tsx`;
+- `apps/web/src/ConnectedTargetPage.tsx`;
+- this handover.
+
+Fresh offline verification:
+
+- API connected run/admission/capability/offboarding group: **88 passed** in
+  54.39 seconds, with the two existing dependency warnings;
+- frontend policy/target/service/projection/selector group: **68 passed** in
+  15.31 seconds;
+- frontend production build: **passed**, 80 modules transformed;
+- worker exact connected selection matrix: **3,428 passed** in 26.01 seconds;
+- Document adapter HTTP v1/v2: **49 passed** in 7.05 seconds;
+- Inventory adapter HTTP v1/v2/runnable: **37 passed** in 1.47 seconds;
+- `git diff --check`: passed with only existing LF-to-CRLF notices.
+
+There is no separate Service adapter test package in this checkout; Service uses
+the same registered HTTP v2 contract and the approval/projection workflow has no
+agent-kind branch. No commit or push was performed.
+
 ### Planned distinct-path Critic strategy — December 13, 2026
 
 This section was written before implementation. The existing public

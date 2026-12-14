@@ -23,7 +23,11 @@ class ConnectedRunRepository:
         connection = None
         try:
             if not self.store.path.exists():
-                if self.root.exists():
+                # A deployment or an earlier read may legitimately pre-create the
+                # repository directory.  Only contents are evidence of an
+                # incomplete/corrupt store; an empty directory is still a fresh
+                # repository and the first write must be allowed to initialize it.
+                if self.root.exists() and any(self.root.iterdir()):
                     raise RunStoreError("Connected assessment storage is unavailable.")
                 yield None
                 return

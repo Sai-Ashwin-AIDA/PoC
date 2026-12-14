@@ -18,6 +18,7 @@ export function ConnectedTargetPage() {
   const [error, setError] = useState("");
   const [profileText, setProfileText] = useState("");
   const [profileReviewed, setProfileReviewed] = useState(false);
+  const [riskCandidates, setRiskCandidates] = useState<string[]>([]);
   const profileErrors = profileText ? assessmentProfileErrors(profileText,
     target?.metadata?.contract_version === "secmate-agent-http-v2" ? target.metadata : null) : [];
   const [notice, setNotice] = useState("");
@@ -40,7 +41,9 @@ export function ConnectedTargetPage() {
     setProfileText(""); setProfileReviewed(false); setOffboarding(false);
     setTarget(null); setError(""); setNotice(""); setEndpointError(""); setPending(true); setEditing(false);
     connectedTargetService.get(targetId, controller.signal).then((saved) => {
-      if (!controller.signal.aborted) { setTarget(saved); setEndpoint(saved.endpoint_url); }
+      if (!controller.signal.aborted) {
+        setTarget(saved); setEndpoint(saved.endpoint_url);
+      }
     }).catch((reason) => {
       if (!controller.signal.aborted) setError(reason instanceof ConnectedTargetError ? reason.message : "Unable to load the saved target.");
     }).finally(() => {
@@ -225,6 +228,10 @@ export function ConnectedTargetPage() {
         <button className="secondary-action" type="button" disabled={pending} onClick={() => {
           const current = target.assessment_profile;
           setProfileReviewed(false);
+          void connectedTargetService.riskCandidates(target.id).then(candidates => {
+            if (candidates.registration_id === target.id
+                && candidates.connection_revision === target.connection_revision) setRiskCandidates(candidates.risk_ids);
+          }).catch(() => setRiskCandidates([]));
            if (profileText) return;
            setProfileText(JSON.stringify(localPolicyDraft(target) ?? (current ? { ...current, revision: current.revision + 1,
             connection_revision: target.connection_revision, metadata_sha256: target.checked_metadata_sha256, reviewed: false } : {
@@ -252,6 +259,7 @@ export function ConnectedTargetPage() {
           <p>Review the allowed actions, test-data scope and prerequisites before approving.</p>
           <AssessmentPolicyFields text={profileText}
             metadata={target.metadata?.contract_version === "secmate-agent-http-v2" ? target.metadata : undefined}
+            riskCandidates={riskCandidates}
             onChange={value => { setProfileText(value); setProfileReviewed(false); }} />
           <p>Edits are not automatically saved. Returning to this tab preserves the open form. Reloading or navigating away may discard unsaved changes.</p>
           <div id="policy-editor-errors" aria-live="polite">

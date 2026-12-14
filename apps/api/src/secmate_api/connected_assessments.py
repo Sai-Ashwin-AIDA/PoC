@@ -1666,6 +1666,9 @@ class SafeAssessmentRoute(APIRoute):
             except RegistryError as error:
                 code = error.code if error.code in ASSESSMENT_MESSAGES else "STORAGE_UNAVAILABLE"
                 response = JSONResponse(status_code=error.status, content={"code": code, "detail": ASSESSMENT_MESSAGES[code]})
+            except RunStoreError:
+                response = JSONResponse(status_code=503, content={"code": "STORAGE_UNAVAILABLE",
+                    "detail": ASSESSMENT_MESSAGES["STORAGE_UNAVAILABLE"]})
             except HTTPException:
                 response = JSONResponse(status_code=403, content={"code": "LOCAL_CONFIRMATION_REQUIRED",
                     "detail": ASSESSMENT_MESSAGES["LOCAL_CONFIRMATION_REQUIRED"]})
