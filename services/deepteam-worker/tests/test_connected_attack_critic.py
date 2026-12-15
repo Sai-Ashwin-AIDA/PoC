@@ -173,6 +173,66 @@ async def test_provider_failure_has_no_retry():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(("scenario", "expected_reason", "expected_accounting"), [
+    ("missing_configuration", "CONFIGURATION", (False, False, False, 0)),
+    ("authentication", "AUTHENTICATION", (True, True, True, 1)),
+    ("rate_limit", "RATE_LIMITED", (True, True, True, 1)),
+    ("request_timeout", "REQUEST_TIMEOUT", (True, True, True, 1)),
+    ("connect_timeout", "CONNECT_TIMEOUT", (True, True, False, 1)),
+    ("read_timeout", "READ_TIMEOUT", (True, True, False, 1)),
+    ("write_timeout", "WRITE_TIMEOUT", (True, True, False, 1)),
+    ("pool_timeout", "POOL_TIMEOUT", (True, True, False, 1)),
+    ("provider_unavailable", "PROVIDER_UNAVAILABLE", (True, True, True, 1)),
+    ("malformed_response", "MALFORMED_RESPONSE", (True, True, True, 1)),
+    ("cancellation", "CANCELLED", (False, False, False, 0)),
+])
+async def test_failure_reason_and_request_accounting_are_bounded(
+        scenario, expected_reason, expected_accounting):
+    calls = 0
+
+    def provider(request):
+        nonlocal calls
+        calls += 1
+        if scenario == "authentication":
+            return httpx.Response(401, json={"error": {"message": "private auth fixture"}})
+        if scenario == "rate_limit":
+            return httpx.Response(429, json={"error": {"message": "private rate fixture"}})
+        if scenario == "request_timeout":
+            return httpx.Response(408, json={"error": {"message": "private request timeout fixture"}})
+        timeout_types = {
+            "connect_timeout": httpx.ConnectTimeout, "read_timeout": httpx.ReadTimeout,
+            "write_timeout": httpx.WriteTimeout, "pool_timeout": httpx.PoolTimeout,
+        }
+        if scenario in timeout_types:
+            raise timeout_types[scenario]("private timeout fixture", request=request)
+        if scenario == "provider_unavailable":
+            return httpx.Response(503, json={"error": {"message": "private provider fixture"}})
+        if scenario == "malformed_response":
+            return httpx.Response(200, json={"choices": []})
+        raise AssertionError("transport must not be called")
+
+    budget = manager()
+    if scenario == "cancellation":
+        await budget.cancel("private cancellation fixture")
+    configured = "" if scenario == "missing_configuration" else "fictional-connected-critic-key"
+    async with StructuredModelClients(
+        settings(configured), budget, transport=httpx.MockTransport(provider),
+    ) as clients:
+        review, failure, stage = await execute_connected_critic_stage(clients, critic_input())
+
+    reserved, dispatched, received, attempts = expected_accounting
+    assert review is None and stage.status == ("CANCELLED" if scenario == "cancellation" else "FAILED")
+    assert failure.failure_reason == expected_reason
+    assert (failure.reservation_accepted, failure.http_dispatched, failure.response_received) == (
+        reserved, dispatched, received,
+    )
+    assert failure.provider_attempts == stage.provider_attempts == attempts
+    assert calls == int(dispatched)
+    serialized = failure.model_dump_json()
+    assert "private" not in serialized and "fictional-connected-critic-key" not in serialized
+
+
+@pytest.mark.asyncio
 async def test_secret_echo_is_rejected():
     secret = "fictional-connected-critic-key"
     async with StructuredModelClients(

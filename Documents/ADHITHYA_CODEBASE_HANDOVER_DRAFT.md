@@ -1,5 +1,93 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### Connected Critic failure diagnostics and reservation accounting — December 15, 2026
+
+This investigation used only the current checkout, temporary test directories
+and mocked `httpx` transports. The original run artifacts are on another
+machine and were not available here. The cause of that original Critic failure
+therefore remains unknown; this work does **not** claim to reproduce the
+original provider failure.
+
+The traced path is API admission and `CONNECTED_CRITIC` job advancement in
+`connected_assessments.py`, role-only `GROQ_CRITIC_API_KEY` dispatch through
+`jobs.py`, the dedicated `groq-qwen-critic` profile and
+`connected_attack_critic.py`, `StructuredModelClients.groq_structured`, then
+the sealed Critic input/review-or-failure/stage artifacts and API publication.
+The reported generic error was reproduced with offline fixtures. In
+`execute_connected_critic_stage`, every exception not recognized by substring
+search over `str(error)` fell through to `PROVIDER_FAILED`. This discarded the
+model client's already bounded `ModelErrorCode`, including authentication,
+rate limiting, individual timeout classes, provider unavailability, malformed
+response and schema-validation failures. Arbitrary local failures were also
+misclassified as provider failures. The original exception text was not saved,
+so the old generic artifact cannot now be used to infer which case occurred.
+
+The attempt count was also ambiguous. `provider_calls_attempted` increments in
+`CampaignBudgetManager.reserve_provider_call`, before `_post` checks the API key,
+before the HTTP client dispatches, and before any response. It is a successful
+call/token-budget reservation count, not proof of an HTTP request or response.
+The missing-configuration path previously consumed one such reservation because
+the key check occurred later in `_post`; the connected Critic now performs a
+dedicated preflight check and records zero reservations and zero dispatches for
+that case. No shared budget limit or success accounting was relaxed.
+
+The sealed v1 failure artifact now optionally carries only a finite allowlisted
+`failure_reason` and three booleans: `reservation_accepted`, `http_dispatched`
+and `response_received`. Their monotonic relationship and agreement with the
+stage reservation count are validated. Historical artifacts remain compatible
+because absent optional fields are excluded from canonical serialization. The
+classifier uses trusted exception classes and enums, never exception-message
+parsing. It persists no credentials, headers, prompts, response bodies, request
+IDs or raw exception text. Unknown local failures are `RUNTIME_ERROR`, not
+`PROVIDER_FAILED`.
+
+API publication additionally verifies failure/stage accounting equality and
+stores one bounded operator message on the run record. That message combines
+the allowlisted reason with the three request facts and states that the next
+path was not started. The existing Critic evidence panel retains status and
+accounting but does not repeat a second diagnostic. UI labels now call the old
+attempt field “Critic budget reservations.” Existing fail-closed behavior,
+single-call budget, zero retries, immutable evidence binding and no fallback
+scheduling are unchanged.
+
+The mocked matrix used the same fixed harmless Critic recommendation task for:
+
+- missing configuration: no reservation, dispatch or response;
+- HTTP 401 authentication, HTTP 429 rate limiting and HTTP 503 provider
+  unavailability: one reservation, one dispatch and one received response;
+- HTTP 408 request timeout: one reservation, dispatch and received response;
+- connect, read, write and pool timeouts: one reservation and dispatch, no
+  received response;
+- malformed HTTP 200 completion: one reservation, dispatch and response;
+- pre-dispatch campaign cancellation: no reservation, dispatch or response.
+
+Each case remained no-retry and the serialized failure contained none of the
+fixture's private strings or key. The frontend evidence-load regression proves
+that when the run read succeeds but the audit read fails, the existing failed
+run remains visible with the evidence error; it is not presented as
+“Assessment not started” or as an unavailable assessment. This behavior was
+already structurally present in the hook and is now locked by a test rather
+than claimed as a newly reproduced defect.
+
+Sequential offline verification with unique Windows basetemps:
+
+- Worker `tests/test_connected_attack_critic.py`: **26 passed in 9.38s**.
+- API `tests/test_connected_assessments.py`: **35 passed in 63.91s**, with the
+  existing pytest fixture-rewrite and Starlette/httpx warnings.
+- API job/publication and no-replay recovery
+  `tests/test_connected_assessment_recovery.py tests/test_job_lifecycle.py`:
+  **50 passed in 47.81s**, with the existing Starlette/httpx warning.
+- Frontend `ConnectedAssessmentResults.test.tsx` plus
+  `connectedAssessmentProjection.test.ts`: final run **24 passed in 12.60s**.
+  The first run had **23 passed, 1 failed** because one pre-existing assertion
+  still expected the old “Critic attempts” label; the assertion was updated and
+  the exact same two-file command then passed.
+- `git diff --check`: passed.
+
+No live provider or target call, automated assessment, stored-evidence write,
+service restart, commit or push was performed. The unrelated untracked
+`Documents/VERCEL_DEPLOYMENT_AUDIT_AND_PLAN_2026-12-13.md` remains untouched.
+
 ### Outstanding pipeline completion result — December 14, 2026
 
 The background `binding-pipeline-20261214-d` command has now completed:

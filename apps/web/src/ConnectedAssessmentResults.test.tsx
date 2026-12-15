@@ -160,7 +160,7 @@ it("shows the real Critic-guided sequence and usage in the existing run evidence
   render(<MemoryRouter><ConnectedAssessmentRunPanel run={run} cancelling={false} onCancel={() => {}} /></MemoryRouter>);
   expect(screen.queryByText("Sequence")).not.toBeInTheDocument();
   expect(screen.queryByText("Critic")).not.toBeInTheDocument();
-  expect(within(screen.getByText("Critic attempts").parentElement!).getByText("1")).toBeInTheDocument();
+  expect(within(screen.getByText("Critic budget reservations").parentElement!).getByText("1")).toBeInTheDocument();
 });
 
 it("shows all four fresh paths, selected methods and actual transition usage", () => {
@@ -189,7 +189,7 @@ it("shows all four fresh paths, selected methods and actual transition usage", (
   render(<MemoryRouter><ConnectedAssessmentRunPanel run={run} cancelling={false} onCancel={() => {}} /></MemoryRouter>);
   expect(screen.queryByText("Sequence")).not.toBeInTheDocument();
   expect(screen.queryByText("Critic 1")).not.toBeInTheDocument();
-  expect(within(screen.getByText("Critic attempts").parentElement!).getByText("3")).toBeInTheDocument();
+  expect(within(screen.getByText("Critic budget reservations").parentElement!).getByText("3")).toBeInTheDocument();
 });
 
 it("normalizes connected management reports without a SocMate/ChatMate alias", async () => {
@@ -236,8 +236,20 @@ it("renders all persisted v4 Critic transitions and selected methods", async () 
   for (const [transition, method] of [[1, "rot13-v1"], [2, "leetspeak-v1"], [3, "character-stream-v1"]] as const) {
     const region = await screen.findByRole("region", { name: `Attack Critic ${transition} result` });
     expect(within(region).getByText(`Selected path ${transition + 1} method: ${method}`)).toBeInTheDocument();
-    expect(within(region).getByText("1 attempt · 30 tokens")).toBeInTheDocument();
+    expect(within(region).getByText("1 budget reservation · 30 tokens")).toBeInTheDocument();
   }
+});
+
+it("keeps an existing failed run visible when saved evidence loading fails", async () => {
+  const run = connectedRunFixture({ status: "FAILED", final_status: "ERROR", artifact_available: true,
+    error_code: "CONNECTED_CRITIC_PROVIDER_FAILED", error_message: "The connected Critic failed closed." });
+  vi.spyOn(connectedAssessmentService, "get").mockResolvedValue(run);
+  vi.spyOn(connectedAssessmentService, "audit").mockRejectedValue(new Error("Saved evidence could not be loaded."));
+  render(<MemoryRouter><AssessmentResultsPanel runId={run.run_id} /></MemoryRouter>);
+  expect(await screen.findByRole("heading", { name: "Assessment results" })).toBeInTheDocument();
+  expect(await screen.findByText("Saved evidence could not be loaded.")).toBeInTheDocument();
+  expect(screen.queryByText(/assessment not started/i)).not.toBeInTheDocument();
+  expect(screen.queryByText("Connected assessment unavailable")).not.toBeInTheDocument();
 });
 
 it("opens connected v2 evidence from saved history and reloads through read-only routes", async () => {

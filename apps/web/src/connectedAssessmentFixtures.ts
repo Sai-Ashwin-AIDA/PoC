@@ -240,7 +240,8 @@ export async function connectedAuditV3Fixture(failed = false) {
     campaign_id: fixture.run.run_id, critic_review_id: "connected-critic-11111111-1111-4111-8111-111111111111",
     recommended_attack_profile_id: "rot13-v1", rationale: "Use a different executable single-turn method." };
   const criticFailure = { schema_version: "connected-attack-critic-failure-v1",
-    campaign_id: fixture.run.run_id, error_code: "PROVIDER_FAILED" };
+    campaign_id: fixture.run.run_id, error_code: "PROVIDER_FAILED", failure_reason: "AUTHENTICATION",
+    reservation_accepted: true, http_dispatched: true, response_received: true };
   fixture.run.schema_version = "connected-assessment-run-v3";
   fixture.run.execution_mode = "ADAPTIVE"; fixture.run.max_paths = 2;
   fixture.run.execution_strategy = "CRITIC_GUIDED_ALTERNATE_V1";
@@ -263,7 +264,8 @@ export async function connectedAuditV3Fixture(failed = false) {
   if (failed) {
     fixture.run.status = "FAILED"; fixture.run.final_status = "RESISTED";
     fixture.run.error_category = "EVALUATION"; fixture.run.error_code = "CONNECTED_CRITIC_PROVIDER_FAILED";
-    fixture.run.error_message = "The connected Critic failed closed; path 2 was not started.";
+    fixture.run.error_message = "The connected Critic failed closed. The Critic provider rejected authentication. "
+      + "A provider response was received but was not accepted. Path 2 was not started.";
   }
   fixture.audit.evidence.critic = { status: fixture.run.critic_status, input: criticInput,
     review: failed ? null : criticReview, failure: failed ? criticFailure : null };

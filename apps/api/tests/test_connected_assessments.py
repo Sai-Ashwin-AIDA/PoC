@@ -8,7 +8,9 @@ from fastapi.testclient import TestClient
 from starlette.requests import Request
 import pytest
 
-from secmate_api.connected_assessments import ConnectedAssessments, aggregate_path_statuses, make_router
+from secmate_api.connected_assessments import (
+    ConnectedAssessments, aggregate_path_statuses, critic_failure_message, make_router,
+)
 from secmate_api.connected_assessment_contracts import ConnectedAssessmentRun
 from secmate_api.connected_target_contracts import CreateTarget, Metadata, RegistryError, ReplaceConnection
 from secmate_api.connected_targets import ConnectedTargets
@@ -30,6 +32,18 @@ pytest_plugins = ["phase2_fixtures"]
 ])
 def test_engine2_aggregate_truth_table(statuses, expected):
     assert aggregate_path_statuses(statuses) == expected
+
+
+def test_connected_critic_public_message_uses_only_bounded_reason_and_request_facts():
+    failure = SimpleNamespace(
+        failure_reason="AUTHENTICATION", reservation_accepted=True,
+        http_dispatched=True, response_received=True,
+    )
+    message = critic_failure_message(failure, 2)
+    assert "rejected authentication" in message
+    assert "response was received but was not accepted" in message
+    assert "Path 2 was not started" in message
+    assert "credential" not in message.casefold() and "header" not in message.casefold()
 
 
 class OpaqueProtector:

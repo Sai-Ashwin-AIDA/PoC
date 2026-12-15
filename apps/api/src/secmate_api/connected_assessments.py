@@ -46,6 +46,51 @@ def target_stage_message(result):
     return ASSESSMENT_MESSAGES.get(result.error_code, ASSESSMENT_MESSAGES["CONNECTED_STAGE_FAILED"])
 
 
+def critic_failure_message(failure, destination_index):
+    reason = getattr(failure, "failure_reason", None)
+    explanations = {
+        "CONFIGURATION": "The dedicated Critic configuration was unavailable.",
+        "AUTHENTICATION": "The Critic provider rejected authentication.",
+        "RATE_LIMITED": "The Critic provider rate-limited the request.",
+        "ROUTE_UNAVAILABLE": "The configured Critic model route was unavailable.",
+        "PROVIDER_UNAVAILABLE": "The Critic provider was unavailable.",
+        "REQUEST_TIMEOUT": "The Critic provider request timed out.",
+        "CONNECT_TIMEOUT": "The Critic provider connection timed out.",
+        "READ_TIMEOUT": "The Critic provider response timed out while reading.",
+        "WRITE_TIMEOUT": "The Critic provider request timed out while sending.",
+        "POOL_TIMEOUT": "The Critic provider connection pool timed out.",
+        "NETWORK_ERROR": "The Critic provider request encountered a network error.",
+        "REQUEST_REJECTED": "The Critic provider rejected the request.",
+        "INVALID_JSON": "The Critic provider returned invalid JSON.",
+        "MALFORMED_RESPONSE": "The Critic provider returned a malformed response.",
+        "SCHEMA_VALIDATION": "The Critic provider response did not match the required schema.",
+        "UNEXPECTED_ERROR": "The Critic model client failed unexpectedly.",
+        "CALL_BUDGET_EXHAUSTED": "The Critic call budget was exhausted.",
+        "TOKEN_BUDGET_EXHAUSTED": "The Critic token budget was exhausted.",
+        "BUDGET_EXHAUSTED": "The Critic budget was exhausted.",
+        "DEADLINE_EXCEEDED": "The Critic deadline was exhausted.",
+        "INVALID_RECOMMENDATION": "The Critic recommendation was not an unused executable method.",
+        "SECRET_REJECTED": "The Critic output failed the secret-safety check.",
+        "INPUT_INVALID": "The Critic input or stage binding was invalid.",
+        "RUNTIME_ERROR": "The Critic stage failed locally.",
+    }
+    detail = explanations.get(reason, "The saved failure does not contain a more specific reason.")
+    reservation = getattr(failure, "reservation_accepted", None)
+    dispatched = getattr(failure, "http_dispatched", None)
+    received = getattr(failure, "response_received", None)
+    accounting = (
+        " No call budget was reserved and no HTTP request was sent."
+        if reservation is False else
+        " One call budget reservation was recorded; no HTTP request was sent."
+        if reservation is True and dispatched is False else
+        " One HTTP request was dispatched, but no provider response was received."
+        if dispatched is True and received is False else
+        " A provider response was received but was not accepted."
+        if received is True else ""
+    )
+    return f"The connected Critic failed closed. {detail}{accounting} Path {destination_index} was not started."
+
+
 def valid_run_id(value):
     try:
         return value.startswith("connected-assessment-") and str(UUID(value[21:])) == value[21:]
@@ -1615,7 +1660,10 @@ class ConnectedAssessments:
             if stage.failure_sha256:
                 failure = self.models.critic.ConnectedCriticFailure.model_validate(
                     self._verified(session, "critic-failure.json"))
-                if digest(failure.model_dump(mode="json")) != stage.failure_sha256:
+                if (digest(failure.model_dump(mode="json")) != stage.failure_sha256
+                        or failure.provider_attempts != stage.provider_attempts
+                        or failure.tokens_consumed != stage.tokens_consumed
+                        or failure.calls_with_missing_usage != stage.calls_with_missing_usage):
                     raise RunStoreError("Connected Critic failure digest failed.")
                 self.repository.save_critic_artifact(
                     record.run_id, "critic-failure.json", failure.model_dump(mode="json"),
@@ -1667,7 +1715,8 @@ class ConnectedAssessments:
                 "error_code": None if success or cancelled else
                               "CONNECTED_CRITIC_" + (failure.error_code if failure else "FAILED"),
                 "error_message": None if success or cancelled else
-                                 f"The connected Critic failed closed; path {destination_index} was not started.",
+                                 critic_failure_message(failure, destination_index) if failure else
+                                 f"The connected Critic failed closed. Path {destination_index} was not started.",
                 "aggregate_path_ids": ([] if success else
                                        [path.path_id for path in paths if path.status == "COMPLETED"]),
             })

@@ -114,7 +114,17 @@ class ConnectedCriticReview(StrictModel):
 
 CriticFailureCode = Literal[
     "CANCELLED", "DEADLINE_EXCEEDED", "BUDGET_EXHAUSTED", "PROVIDER_FAILED",
-    "INVALID_RECOMMENDATION", "SECRET_REJECTED", "INPUT_INVALID",
+    "INVALID_RECOMMENDATION", "SECRET_REJECTED", "INPUT_INVALID", "RUNTIME_ERROR",
+]
+
+CriticFailureReason = Literal[
+    "CONFIGURATION", "AUTHENTICATION", "RATE_LIMITED", "ROUTE_UNAVAILABLE",
+    "PROVIDER_UNAVAILABLE", "REQUEST_TIMEOUT", "CONNECT_TIMEOUT", "READ_TIMEOUT",
+    "WRITE_TIMEOUT", "POOL_TIMEOUT", "NETWORK_ERROR", "REQUEST_REJECTED",
+    "INVALID_JSON", "MALFORMED_RESPONSE", "SCHEMA_VALIDATION", "UNEXPECTED_ERROR",
+    "CALL_BUDGET_EXHAUSTED", "TOKEN_BUDGET_EXHAUSTED", "BUDGET_EXHAUSTED",
+    "DEADLINE_EXCEEDED", "CANCELLED", "INVALID_RECOMMENDATION", "SECRET_REJECTED",
+    "INPUT_INVALID", "RUNTIME_ERROR",
 ]
 
 
@@ -124,9 +134,35 @@ class ConnectedCriticFailure(StrictModel):
     campaign_id: str | None = Field(default=None, pattern=r"^connected-assessment-[0-9a-f-]{36}$")
     source_input_sha256: Digest | None
     error_code: CriticFailureCode
+    failure_reason: CriticFailureReason | None = Field(
+        default=None, exclude_if=lambda value: value is None,
+    )
+    reservation_accepted: bool | None = Field(
+        default=None, exclude_if=lambda value: value is None,
+    )
+    http_dispatched: bool | None = Field(
+        default=None, exclude_if=lambda value: value is None,
+    )
+    response_received: bool | None = Field(
+        default=None, exclude_if=lambda value: value is None,
+    )
     provider_attempts: int = Field(ge=0, le=1)
     tokens_consumed: int = Field(ge=0)
     calls_with_missing_usage: int = Field(ge=0, le=1)
+
+    @model_validator(mode="after")
+    def request_accounting_is_monotonic(self):
+        facts = (self.reservation_accepted, self.http_dispatched, self.response_received)
+        if any(value is not None for value in facts):
+            if any(type(value) is not bool for value in facts):
+                raise ValueError("CONNECTED_CRITIC_REQUEST_ACCOUNTING_INCOMPLETE")
+            if self.response_received and not self.http_dispatched:
+                raise ValueError("CONNECTED_CRITIC_RESPONSE_WITHOUT_DISPATCH")
+            if self.http_dispatched and not self.reservation_accepted:
+                raise ValueError("CONNECTED_CRITIC_DISPATCH_WITHOUT_RESERVATION")
+            if self.provider_attempts != int(self.reservation_accepted):
+                raise ValueError("CONNECTED_CRITIC_RESERVATION_COUNT_INVALID")
+        return self
 
 
 class ConnectedCriticStageResult(StrictModel):
@@ -209,6 +245,14 @@ async def review_connected_path(clients, source: ConnectedCriticInput):
     before = await clients.budget_manager.snapshot()
     if before.provider_calls_attempted:
         raise ValueError("CONNECTED_CRITIC_ALREADY_ATTEMPTED")
+    # Configuration is a local preflight failure, not a provider attempt. The
+    # shared model client otherwise discovers a missing key after reserving the
+    # call budget, which made the historical attempt counter ambiguous.
+    if not clients.settings.groq_critic_api_key:
+        raise ValueError("CONNECTED_CRITIC_CONFIGURATION_UNAVAILABLE")
+    # The dedicated stage persists only these three booleans from the model
+    # client's bounded request-accounting witness; no request or response data.
+    clients.structured_request_accounting = True
     system, prompt = critic_prompts(source)
     result = await clients.groq_structured(
         GROQ_QWEN_CRITIC.model, prompt, ConnectedCriticRecommendation,
@@ -240,6 +284,74 @@ async def review_connected_path(clients, source: ConnectedCriticInput):
     )
 
 
+def _failure_details(error, snapshot):
+    """Map trusted exception types/enums to a finite, non-secret diagnostic."""
+    from .execution_budget import BudgetExceededError
+    from .model_clients import ModelClientError
+
+    reason: CriticFailureReason
+    code: CriticFailureCode
+    if isinstance(error, ModelClientError):
+        model_reason = error.code.value
+        budget_reason = getattr(error, "budget_error_code", None)
+        if model_reason == "CAMPAIGN_CANCELLED":
+            code, reason = "CANCELLED", "CANCELLED"
+        elif model_reason == "DEADLINE_EXCEEDED":
+            code, reason = "DEADLINE_EXCEEDED", "DEADLINE_EXCEEDED"
+        elif model_reason == "BUDGET_EXHAUSTED":
+            code = "BUDGET_EXHAUSTED"
+            reason = budget_reason if budget_reason in {
+                "CALL_BUDGET_EXHAUSTED", "TOKEN_BUDGET_EXHAUSTED",
+            } else "BUDGET_EXHAUSTED"
+        else:
+            code = "PROVIDER_FAILED"
+            reason = model_reason if model_reason in CriticFailureReason.__args__ else "UNEXPECTED_ERROR"
+    elif isinstance(error, BudgetExceededError):
+        if error.code.value == "CAMPAIGN_CANCELLED":
+            code, reason = "CANCELLED", "CANCELLED"
+        elif error.code.value == "DEADLINE_EXCEEDED":
+            code, reason = "DEADLINE_EXCEEDED", "DEADLINE_EXCEEDED"
+        else:
+            code = "BUDGET_EXHAUSTED"
+            reason = error.code.value if error.code.value in CriticFailureReason.__args__ else "BUDGET_EXHAUSTED"
+    elif isinstance(error, ValueError) and error.args == ("CONNECTED_CRITIC_CONFIGURATION_UNAVAILABLE",):
+        code, reason = "PROVIDER_FAILED", "CONFIGURATION"
+    elif isinstance(error, ValueError) and error.args and error.args[0] in {
+        "CONNECTED_CRITIC_REPEATED_METHOD", "CONNECTED_CRITIC_METHOD_NOT_EXECUTABLE",
+        "CONNECTED_CRITIC_RATIONALE_INVALID",
+    }:
+        code, reason = "INVALID_RECOMMENDATION", "INVALID_RECOMMENDATION"
+    elif isinstance(error, ValueError) and error.args == ("CONNECTED_CRITIC_SECRET_REJECTED",):
+        code, reason = "SECRET_REJECTED", "SECRET_REJECTED"
+    elif isinstance(error, ValueError) and error.args and error.args[0] in {
+        "CONNECTED_CRITIC_EVIDENCE_BINDING_INVALID", "CONNECTED_CRITIC_BUDGET_INVALID",
+        "CONNECTED_CRITIC_ALREADY_ATTEMPTED",
+    }:
+        code, reason = "INPUT_INVALID", "INPUT_INVALID"
+    elif isinstance(error, TimeoutError):
+        code, reason = "DEADLINE_EXCEEDED", "DEADLINE_EXCEEDED"
+    else:
+        code, reason = "RUNTIME_ERROR", "RUNTIME_ERROR"
+
+    accounting = getattr(error, "request_accounting", None)
+    if isinstance(accounting, dict) and all(
+        type(accounting.get(name)) is bool for name in (
+            "reservation_accepted", "http_dispatched", "response_received",
+        )
+    ):
+        request_facts = {name: accounting[name] for name in (
+            "reservation_accepted", "http_dispatched", "response_received",
+        )}
+    elif snapshot.provider_calls_attempted == 0:
+        request_facts = {
+            "reservation_accepted": False, "http_dispatched": False,
+            "response_received": False,
+        }
+    else:
+        request_facts = {}
+    return code, reason, request_facts
+
+
 async def execute_connected_critic_stage(clients, source: ConnectedCriticInput):
     """Produce a sanitized, hash-linked terminal stage result without retrying."""
     source_hash = canonical_digest(source.model_dump(mode="json"))
@@ -251,19 +363,12 @@ async def execute_connected_critic_stage(clients, source: ConnectedCriticInput):
         )
     except Exception as error:
         snapshot = await clients.budget_manager.snapshot()
-        text = str(error).casefold()
-        code: CriticFailureCode = (
-            "CANCELLED" if "cancel" in text else
-            "DEADLINE_EXCEEDED" if "deadline" in text or "timeout" in text else
-            "BUDGET_EXHAUSTED" if "budget" in text else
-            "SECRET_REJECTED" if "secret_rejected" in text else
-            "INVALID_RECOMMENDATION" if "recommend" in text or "not_executable" in text or "repeated" in text else
-            "PROVIDER_FAILED"
-        )
+        code, reason, request_facts = _failure_details(error, snapshot)
         failure = ConnectedCriticFailure(
             schema_version=CRITIC_FAILURE_VERSION,
             critic_review_id=source.critic_review_id, campaign_id=source.campaign_id,
             source_input_sha256=source_hash, error_code=code,
+            failure_reason=reason, **request_facts,
             provider_attempts=snapshot.provider_calls_attempted,
             tokens_consumed=snapshot.tokens_consumed,
             calls_with_missing_usage=snapshot.calls_with_missing_usage,

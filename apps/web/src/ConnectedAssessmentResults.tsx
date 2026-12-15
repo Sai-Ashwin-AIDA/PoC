@@ -98,7 +98,7 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
       <div><dt>Generation attempts</dt><dd>{usage.generation}</dd></div>
       <div><dt>Judge attempts</dt><dd>{run.judge_provider_attempts ?? "Unavailable"}</dd></div>
       {["connected-assessment-run-v3", "connected-assessment-run-v4"].includes(run.schema_version) &&
-        <div><dt>Critic attempts</dt><dd>{criticAttempts ?? "Unavailable"}</dd></div>}
+        <div><dt>Critic budget reservations</dt><dd>{criticAttempts ?? "Unavailable"}</dd></div>}
       <div><dt>Tokens</dt><dd>{usage.tokens} / {run.max_total_tokens.toLocaleString()}</dd></div>
       <div><dt>External target usage</dt><dd>{run.target_model_call_usage ?? "Not reported"}</dd></div>
     </dl></section>
@@ -122,7 +122,7 @@ export function ConnectedAssessmentResults({ runId, onClose, onRemove }: {
           : <p>Transition {item.transition}: path {item.transition} → path {item.transition + 1} · {item.status}</p>}
         {item.recommendedMethod && <p>{run.schema_version === "connected-assessment-run-v3" ? "Selected second method" : `Selected path ${item.transition + 1} method`}: {item.recommendedMethod}</p>}
         {item.rationale && <p>{item.rationale}</p>}
-        <p>{item.attempts} attempt{item.attempts === 1 ? "" : "s"} · {item.tokens.toLocaleString()} tokens</p>
+        <p>{item.attempts} budget reservation{item.attempts === 1 ? "" : "s"} · {item.tokens.toLocaleString()} tokens</p>
       </section>)}
       <details className="assessment-run-details"><summary>Observed agent activity</summary>
         {view.observations.length ? view.observations.map(item => <article key={item.evidence_id}>
@@ -192,7 +192,7 @@ export function ConnectedAssessmentRunPanel({ run, cancelling, onCancel }: {
       <div><dt>Generation attempts</dt><dd>{usage.generation}</dd></div>
       <div><dt>Judge attempts</dt><dd>{run.judge_provider_attempts ?? "Unavailable"}</dd></div>
       {["connected-assessment-run-v3", "connected-assessment-run-v4"].includes(run.schema_version) &&
-        <div><dt>Critic attempts</dt><dd>{criticAttempts ?? "Unavailable"}</dd></div>}
+        <div><dt>Critic budget reservations</dt><dd>{criticAttempts ?? "Unavailable"}</dd></div>}
       <div><dt>External target usage</dt><dd>{run.target_model_call_usage ?? "Not reported"}</dd></div>
     </dl></section>
     <details className="assessment-run-details"><summary>Activity log</summary><ol className="assessment-run-logs">
