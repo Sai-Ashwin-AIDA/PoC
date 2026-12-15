@@ -2,6 +2,13 @@ import { webcrypto } from "node:crypto";
 import { render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ConnectedAssessmentRunPanel } from "./ConnectedAssessmentResults";
+
+it("links a stale adapter binding failure to the affected target settings", () => {
+  const run = connectedRunFixture({ error_code: "TARGET_PROFILE_BINDING_CHANGED" });
+  render(<MemoryRouter><ConnectedAssessmentRunPanel run={run} cancelling={false} onCancel={() => {}} /></MemoryRouter>);
+  expect(screen.getByRole("link", { name: "Open target connection and policy" }))
+    .toHaveAttribute("href", `/targets/connected/${run.registration_id}`);
+});
 import { connectedRunFixture } from "./connectedAssessmentFixtures";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";

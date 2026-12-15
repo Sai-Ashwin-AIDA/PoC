@@ -253,6 +253,23 @@ export function ConnectedTargetPage() {
           const controller = new AbortController(); owner.current = controller; setPending(true); setError("");
           try {
             const input = JSON.parse(profileText) as AssessmentProfile;
+            const checked = await connectedTargetService.checkConnection(target.id, controller.signal);
+            if (controller.signal.aborted) return;
+            setTarget(checked);
+            if (checked.connection_status !== "CONNECTED") {
+              setProfileReviewed(false);
+              setError("Connection check failed. The policy was not saved.");
+              return;
+            }
+            if (checked.checked_metadata_sha256 !== input.metadata_sha256
+                || checked.connection_revision !== input.connection_revision) {
+              setProfileText(JSON.stringify({ ...input, metadata_sha256: checked.checked_metadata_sha256,
+                connection_revision: checked.connection_revision, reviewed: false }));
+              setProfileReviewed(false);
+              notifyConnectedTargetsChanged();
+              setNotice("The connection changed. Your draft was preserved and rebound to the latest check. Review its tools, scope and permissions again before saving.");
+              return;
+            }
             for (const key of ["allowed_tool_ids", "allowed_effects", "test_data_scope", "required_prompt_terms",
               "allowed_resource_prefixes", "prerequisites", "risk_ids", "required_evidence"] as const) {
               input[key] = input[key].map(value => value.trim()).filter(Boolean);

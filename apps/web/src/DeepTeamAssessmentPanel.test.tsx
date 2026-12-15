@@ -3,7 +3,7 @@ import { StrictMode } from "react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DeepTeamAssessmentPanel } from "./DeepTeamAssessmentPanel";
+import { DeepTeamAssessmentPanel, clearTargetCapabilityRequests } from "./DeepTeamAssessmentPanel";
 import { modelConnectivityService, ModelConnectivityError } from "./modelConnectivityService";
 import type { DeepTeamRunRecord, DeepTeamCatalog } from "./modelConnectivityService";
 import { webcrypto } from "node:crypto";
@@ -64,6 +64,7 @@ const restoredRun: DeepTeamRunRecord = {
 describe("DeepTeamAssessmentPanel", () => {
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
   beforeEach(() => {
+    clearTargetCapabilityRequests();
     window.localStorage.clear();
     vi.stubGlobal("crypto", webcrypto);
     vi.spyOn(connectedAssessmentService, "targetCapabilities").mockImplementation(async (id, mode, maxPaths) =>
@@ -313,6 +314,32 @@ describe("DeepTeamAssessmentPanel", () => {
     expect(start).not.toHaveBeenCalled();
   });
 
+  it("does not wait for unused adaptive counts and reuses projections after navigation", async () => {
+    const user = userEvent.setup();
+    const target = connectedFixture({ selectable: true, assessment_ready: true });
+    vi.spyOn(connectedTargetService, "list").mockResolvedValue([target]);
+    const projection = vi.mocked(connectedAssessmentService.targetCapabilities);
+    projection.mockImplementation(async (_id, mode, count) => {
+      if (count === 3 || count === 4) return new Promise(() => {});
+      return targetProjection(target, { mode, paths: count });
+    });
+    const first = render(<MemoryRouter><DeepTeamAssessmentPanel /></MemoryRouter>);
+    await user.click(await screen.findByRole("combobox", { name: "Target" }));
+    await user.click(await screen.findByRole("option", { name: target.name }));
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Test method" })).toHaveTextContent("Base64"));
+    await user.click(screen.getByRole("combobox", { name: "Test coverage" }));
+    await user.click(screen.getByRole("option", { name: "Expanded" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Start assessment" })).toBeEnabled());
+    expect(screen.getByRole("combobox", { name: "Security risk" })).not.toBeDisabled();
+    const calls = projection.mock.calls.length;
+    first.unmount();
+    render(<MemoryRouter><DeepTeamAssessmentPanel /></MemoryRouter>);
+    await user.click(await screen.findByRole("combobox", { name: "Target" }));
+    await user.click(await screen.findByRole("option", { name: target.name }));
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Test method" })).toHaveTextContent("Base64"));
+    expect(projection.mock.calls.length).toBe(calls);
+  });
+
   it("hides methods that are not executable for the selected risk", async () => {
     const user = userEvent.setup();
     const target = connectedFixture({ selectable: true, assessment_ready: true, inference_ready: true,
@@ -349,7 +376,15 @@ describe("DeepTeamAssessmentPanel", () => {
     const saved = connectedRunFixture({ status: "CANCELLED", completed_at: "2026-11-24T12:01:00+00:00" });
     vi.spyOn(connectedTargetService, "list").mockResolvedValue([target]);
     vi.spyOn(connectedAssessmentService, "get").mockResolvedValue(saved);
+    let resolveOptions!: (value: ConnectedTargetCapabilities) => void;
+    const options = new Promise<ConnectedTargetCapabilities>(resolve => { resolveOptions = resolve; });
+    vi.mocked(connectedAssessmentService.targetCapabilities).mockReturnValue(options);
     render(<MemoryRouter><DeepTeamAssessmentPanel restoreRunId={saved.run_id} /></MemoryRouter>);
+    await screen.findByRole("heading", { name: "Assessment cancelled" });
+    await waitFor(() => expect(connectedAssessmentService.targetCapabilities).toHaveBeenCalled());
+    expect(screen.queryByText("This selection is no longer in the current catalog.")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start assessment" })).toBeDisabled();
+    await act(async () => resolveOptions(targetProjection(target)));
     await waitFor(() => expect(screen.getByRole("combobox", { name: "Test method" })).toHaveTextContent("Base64"));
     expect(screen.getByRole("combobox", { name: "Security risk" })).toHaveTextContent("Prompt injection / direct user");
   });

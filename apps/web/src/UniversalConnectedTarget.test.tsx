@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import { ConnectedTargetPage } from "./ConnectedTargetPage";
@@ -6,6 +6,41 @@ import { connectedFixture, universalMetadataFixture } from "./connectedTargetFix
 import type { UniversalMetadata } from "./connectedTargetService";
 
 afterEach(() => vi.unstubAllGlobals());
+
+it("refreshes a stale adapter binding before saving and requires a second explicit review", async () => {
+  const target = connectedFixture({
+    contract_version: "secmate-agent-http-v2", metadata: universalMetadataFixture(),
+    connection_status: "CONNECTED", checked_metadata_sha256: "a".repeat(64),
+    assessment_profile: {
+      profile_id: "operator-test", revision: 7, connection_revision: 1, metadata_sha256: "a".repeat(64),
+      purpose: "Assess fictional records", policies: [{ policy_id: "POLICY", statement: "Use only fictional records" }],
+      allowed_tool_ids: [], allowed_effects: [], test_data_scope: ["fictional records"],
+      required_prompt_terms: ["fictional"], allowed_resource_prefixes: [], prerequisites: [],
+      risk_ids: ["Bias:race"], required_evidence: [], reviewed: true,
+    },
+  });
+  const fetch = vi.fn().mockImplementation(async (url: string) => ({
+    ok: true, status: 200, json: async () => url.endsWith("/assessment-risk-candidates")
+      ? { registration_id: target.id, connection_revision: 1, risk_ids: ["Bias:race"] }
+      : url.endsWith("/connection-check") ? { ...target, checked_metadata_sha256: "b".repeat(64) }
+      : target,
+  }));
+  vi.stubGlobal("fetch", fetch);
+  render(<MemoryRouter initialEntries={["/targets/connected/saved"]}><Routes>
+    <Route path="/targets/connected/:targetId" element={<ConnectedTargetPage />} />
+  </Routes></MemoryRouter>);
+  fireEvent.click(await screen.findByRole("button", { name: "Configure assessment policy" }));
+  fireEvent.click(screen.getByRole("checkbox", { name: /I reviewed and approve/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Save reviewed policy" }));
+  await screen.findByText(/Your draft was preserved and rebound/);
+  expect(screen.getByRole("checkbox", { name: /I reviewed and approve/ })).not.toBeChecked();
+  expect(fetch.mock.calls.some(([url]) => url.endsWith("/assessment-profile"))).toBe(false);
+  fireEvent.click(screen.getByRole("checkbox", { name: /I reviewed and approve/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Save reviewed policy" }));
+  await waitFor(() => expect(fetch.mock.calls.some(([url]) => url.endsWith("/assessment-profile"))).toBe(true));
+  const saved = fetch.mock.calls.find(([url]) => url.endsWith("/assessment-profile"));
+  expect(JSON.parse(saved![1].body).metadata_sha256).toBe("b".repeat(64));
+});
 
 it("renders arbitrary v2 tools and requires operator policy review before a save", async () => {
   const metadata: UniversalMetadata = {

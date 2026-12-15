@@ -182,6 +182,10 @@ export function ConnectedAssessmentRunPanel({ run, cancelling, onCancel }: {
       <div><dt>Usage limit</dt><dd>{run.max_total_tokens.toLocaleString()} tokens</dd></div>
     </dl>
     {operationError && <div className="inline-error" role="alert">{operationError}</div>}
+    {run.error_code === "TARGET_PROFILE_BINDING_CHANGED" &&
+      <Link to={`/targets/connected/${encodeURIComponent(run.registration_id)}`}>
+        Open target connection and policy
+      </Link>}
     {run.requires_explicit_resolution && <div className="inline-error" role="alert">External execution or cleanup is unknown. The reservation remains locked; no automatic resubmission.</div>}
     <section className="assessment-live-usage"><header><h4>Usage for this assessment</h4></header><dl>
       <div><dt>Tokens</dt><dd>{usage.tokens}</dd></div>

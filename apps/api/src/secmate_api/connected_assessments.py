@@ -80,6 +80,8 @@ class ConnectedAssessments:
         self.progress_mutex = threading.RLock()
         self.initialized = False
         self.catalog_snapshot = None
+        self._pair_cache = {}
+        self._pair_cache_lock = threading.RLock()
         self.dispatch = dispatch or (
             lambda function, args: jobs.dispatch(function, args, self.lock_path, "connected-assessment")
         )
@@ -169,14 +171,25 @@ class ConnectedAssessments:
             blocker = "An active or unresolved assessment currently owns execution."
         pairs = []
         if blocker is None:
-            for method in capabilities.attack_profile_ids:
-                for risk in capabilities.vulnerability_profile_ids:
-                    pair = self.models.selection.resolve_pair(
-                        method, risk, execution_mode, max_paths, "SINGLE",
-                        target_profile=profile,
-                    )
-                    if pair.disposition == "S":
-                        pairs.append(pair.model_dump(mode="json"))
+            # Only cache pure eligibility. Source validation, current registry,
+            # readiness and ownership checks above are repeated on every read.
+            pair_key = (capabilities.catalogue_binding_sha256, execution_mode, max_paths,
+                        digest(profile.model_dump(mode="json")) if profile is not None else None)
+            with self._pair_cache_lock:
+                if pair_key not in self._pair_cache:
+                    resolved = []
+                    for method in capabilities.attack_profile_ids:
+                        for risk in capabilities.vulnerability_profile_ids:
+                            pair = self.models.selection.resolve_pair(
+                                method, risk, execution_mode, max_paths, "SINGLE",
+                                target_profile=profile,
+                            )
+                            if pair.disposition == "S":
+                                resolved.append(pair.model_dump(mode="json"))
+                    if len(self._pair_cache) >= 32:
+                        self._pair_cache.clear()
+                    self._pair_cache[pair_key] = resolved
+                pairs = deepcopy(self._pair_cache[pair_key])
         if execution_mode == "ADAPTIVE" and pairs:
             by_risk = {}
             for pair in pairs:
@@ -1726,10 +1739,10 @@ def make_router(service, guard):
             raise ConnectedAssessmentError("INVALID_REQUEST", 422)
         return service.list(limit)
     @router.get("/capabilities")
-    async def capabilities():
+    def capabilities():
         return service.capabilities().model_dump(mode="json")
     @router.get("/capabilities/{registration_id}")
-    async def target_capabilities(registration_id: str, execution_mode: str = "SINGLE",
+    def target_capabilities(registration_id: str, execution_mode: str = "SINGLE",
                                   max_paths: int = 1, max_total_tokens: int = 75000):
         if not (execution_mode == "SINGLE" and max_paths == 1
                 or execution_mode == "ADAPTIVE" and type(max_paths) is int and 2 <= max_paths <= 4):

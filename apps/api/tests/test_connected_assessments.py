@@ -111,6 +111,29 @@ def headers(key=None):
     return {"X-SecMate-Local-Run": "confirmed", "Idempotency-Key": key or str(uuid4())}
 
 
+def test_capability_pair_cache_reuses_resolution_but_rechecks_current_readiness(connected, monkeypatch):
+    service, registry, target_id, protector, intents, client = connected
+    resolve = service.models.selection.resolve_pair
+    calls = []
+    def counted(*args, **kwargs):
+        calls.append(1)
+        return resolve(*args, **kwargs)
+    monkeypatch.setattr(service.models.selection, "resolve_pair", counted)
+    first = service.target_capabilities(target_id)
+    initial = len(calls)
+    assert initial > 0 and first["executable_pairs"]
+    second = service.target_capabilities(target_id)
+    assert second == first and len(calls) == initial
+    # Cached responses cannot leak mutable data to later callers.
+    first["executable_pairs"].clear()
+    assert service.target_capabilities(target_id)["executable_pairs"]
+    from secmate_api.connected_assessment_capability import CapabilitySnapshot
+    service.guard.set_snapshot(CapabilitySnapshot())
+    blocked = service.target_capabilities(target_id)
+    assert blocked["executable_pairs"] == []
+    assert not blocked["assessment_ready"]
+
+
 def test_target_capability_projection_is_revision_bound_and_clears_after_connection_change(connected):
     service, registry, target_id, protector, intents, client = connected
     first = client.get(f"/api/v1/connected-assessments/capabilities/{target_id}")

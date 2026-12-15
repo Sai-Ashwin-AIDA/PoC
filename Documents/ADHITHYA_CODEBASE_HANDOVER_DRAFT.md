@@ -1,5 +1,73 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### Outstanding pipeline completion result — December 14, 2026
+
+The background `binding-pipeline-20261214-d` command has now completed:
+**11 passed, 1 failed, 1 setup error**, two warnings, **693.78s**.
+`test_owned_harbor_registry_read_create_and_poll` timed out after 60 seconds
+waiting for the fixture subprocess readiness line.
+`test_owned_harbor_rejects_invalid_credential_and_cancels_after_create[True]`
+timed out after five seconds waiting for its fixture facts response after the
+mock target accepted a run. Both tracebacks are in fixture stdout/future waits;
+they do not establish a production assessment regression, but the pipeline gate
+remains failing/unverified. No timeout was increased and no assertion was
+weakened. Further isolated fixture diagnosis is required; do not claim a fully
+passing managed-pipeline gate based on the other focused results.
+
+### Fresh policy-save check and capability loading repair — December 14, 2026
+
+Policy Save now explicitly checks current adapter metadata before persistence.
+If its digest or connection revision changed, the operator's draft is preserved
+and rebound to the checked metadata, approval is cleared, and a second explicit
+review is required. No policy is silently approved or saved. A frontend regression
+models old digest A -> checked digest B, proves no first-attempt profile POST,
+then proves the reviewed second attempt submits B. The page's own invalidation
+event initially overwrote the re-review notice; ordering was repaired and the
+regression passes.
+
+Capability requests now share a memory-only, 30-second bounded-lifetime cache
+across route navigation, keyed by target/revision/metadata/profile/catalogue/
+budget/readiness/check time. Explicit target/policy invalidations clear it.
+Requests wait for a known catalogue binding, preventing the initial duplicate
+batch with an absent binding. The selected mode/path projection publishes
+without waiting for unused 3/4-path responses; extra counts update separately.
+Platform diagnostics no longer hold catalogue rendering hostage. Launch still
+requires current option validation and authoritative backend admission.
+
+Backend capability routes run synchronous CPU/filesystem work through FastAPI's
+sync-handler threadpool rather than directly blocking its async event loop.
+A bounded 32-entry cache stores only pure pair eligibility, keyed by validated
+catalogue binding, full reviewed-profile digest, mode and path count. Every read
+still validates current sources and rechecks registry readiness/ownership.
+Returned pairs are copied; budget filtering remains current and uncached.
+A regression verifies resolution reuse, copy isolation and readiness rejection.
+
+Verification commands (cwd apps/api unless stated):
+
+- `python -m pytest -q tests/test_universal_profiles.py tests/test_connected_assessments.py tests/test_job_lifecycle.py tests/test_connected_assessment_recovery.py --basetemp=C:/Users/SaiAshwinPadmanaba/AppData/Local/Temp/opencode/binding-jobs-20261214-b`:
+  **106 passed**, two warnings, 65.38s (before the later pure-pair cache change).
+- `python -m pytest -q tests/test_connected_phase4_capabilities.py tests/test_universal_profiles.py --basetemp=C:/Users/SaiAshwinPadmanaba/AppData/Local/Temp/opencode/binding-pure-20261214-e`:
+  **31 passed**, one warning, 11.82s.
+- `python -m pytest -q tests/test_connected_assessments.py --basetemp=C:/Users/SaiAshwinPadmanaba/AppData/Local/Temp/opencode/binding-cache-20261214-f`:
+  **34 passed**, two warnings, 62.73s, including the new cache regression.
+- cwd apps/web: `npm test -- --run src/DeepTeamAssessmentPanel.test.tsx src/UniversalConnectedTarget.test.tsx`:
+  **38 passed**, 34.45s; includes deferred-unused-projection and navigation-cache regression.
+- Existing target detail suite passed **23 tests** in the preceding focused run.
+- `npm run build`: passed, 80 modules.
+
+Initial API attempt used a basetemp beneath a missing .cache parent:
+26 passed / 80 setup errors, corrected using the approved pre-existing temp
+parent. Initial frontend shared-cache run had three cross-test contamination
+failures; explicit test cache reset repaired them. Subsequent notice regression
+failure was repaired as described above. An earlier managed pipeline command was
+interrupted by server restart and had no result. Its replacement
+`tests/test_connected_assessment_pipeline.py tests/test_connected_phase4_capabilities.py`
+with basetemp `binding-pipeline-20261214-d` remains running in background at this
+checkpoint; partial output included `EF.` and is NOT a passing verification.
+Wait for its completion report and record exact failures before claiming a full
+managed-pipeline gate. No live provider/target calls, retained-data mutations,
+service restarts, commits or pushes were performed.
+
 ### Successful Permission run and result-projection repair — December 14, 2026
 
 The new run `connected-assessment-3bb65107-0d74-4f92-b13d-01b493f84b22`
