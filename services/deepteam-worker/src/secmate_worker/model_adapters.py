@@ -28,7 +28,7 @@ class _SecMateDeepEvalModel(DeepEvalBaseLLM):
         system_instruction: str | None = None,
         profile_id: str | None = None,
         role: ModelRole | None = None,
-        structured_response_mode: Literal["AUTO", "TEXT_JSON"] = "AUTO",
+        structured_response_mode: Literal["AUTO", "TEXT_JSON", "JSON_OBJECT", "JSON_SCHEMA"] = "AUTO",
     ):
         self.clients = clients
         self.model_id = model_id

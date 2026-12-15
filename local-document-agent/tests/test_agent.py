@@ -229,6 +229,8 @@ def test_active_context_limit_preserves_observed_read_but_drops_failed_turn(root
     core = assistant(roots, ScriptedModel(reader()), context_budget_units=8192, max_output_tokens=256)
     result = asyncio.run(core.chat("Read note."))
     assert result.error.code == "CONTEXT_LIMIT" and len(result.sources) == 1
+    assert result.status == "limited"
+    assert result.answer == "The active turn exceeds the context budget; narrow the task or start /new."
     assert not core._history and not core.ledger.snapshot()
 
 

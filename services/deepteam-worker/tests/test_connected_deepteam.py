@@ -60,7 +60,7 @@ async def test_all_supported_pairs_actual_native_execution_and_faithful_turn(tmp
     def provider(request):
         body = json.loads(request.content)
         requests.append(body)
-        assert body["response_format"] == {"type": "text"}
+        assert body["response_format"] == {"type": "json_object"}
         if len(requests) == 1:
             return response({"data": [{"input": PROMPT}]})
         assert method == "adversarial-poetry-v1" and len(requests) == 2

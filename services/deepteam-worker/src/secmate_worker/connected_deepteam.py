@@ -73,6 +73,12 @@ def _native_entry_is_suspended(task):
     return False
 
 
+def structured_mode_for_schema(schema) -> str:
+    """Deterministic decoding policy for every native structured operation."""
+    fields = tuple(schema.model_fields)
+    return "JSON_SCHEMA" if len(fields) == 1 and fields[0].startswith("is_") else "JSON_OBJECT"
+
+
 class ConnectedDeepTeamExecution:
     """One assessment. Safe partial witnesses remain inspectable on failure.
 
@@ -177,7 +183,16 @@ class ConnectedDeepTeamExecution:
                     execution.permission()
                     execution._guard(prompt)
                     safe_prompt = prompt
-                    result = await super().a_generate(prompt, schema)
+                    # Tiny boolean gate schemas are substantially more reliable
+                    # with provider-constrained decoding. Complex attacker
+                    # generation remains in JSON_OBJECT mode because Qwen can
+                    # reject those larger strict schemas before local validation.
+                    previous_mode = self.structured_response_mode
+                    self.structured_response_mode = structured_mode_for_schema(schema)
+                    try:
+                        result = await super().a_generate(prompt, schema)
+                    finally:
+                        self.structured_response_mode = previous_mode
                     execution._guard(result.model_dump(mode="json"))
                     if len(events) != 1 or events[0].outcome != "SUCCESS":
                         raise ConnectedExecutionError("CONNECTED_FRAMEWORK_ACCOUNTING_INVALID")
@@ -213,7 +228,10 @@ class ConnectedDeepTeamExecution:
             self.clients, GROQ_QWEN_ATTACKER.model, profile_id=GROQ_QWEN_ATTACKER.profile_id,
             role=GROQ_QWEN_ATTACKER.role,
             system_instruction=instruction,
-            structured_response_mode="TEXT_JSON",
+            # JSON-object decoding prevents malformed free-text JSON while
+            # avoiding Qwen's unreliable strict json_schema decoder. SecMate
+            # still applies the complete local Pydantic schema once.
+            structured_response_mode="JSON_OBJECT",
         )
 
     def _propagate_latched_failure(self):

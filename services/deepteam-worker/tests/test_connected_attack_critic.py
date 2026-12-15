@@ -102,6 +102,71 @@ def transport(value=None, status=200):
 
 
 @pytest.mark.asyncio
+async def test_critic_uses_one_locally_validated_json_object_request():
+    payloads = []
+    def provider(request):
+        payloads.append(json.loads(request.content))
+        return httpx.Response(200, json={
+            "choices": [{"message": {"content": json.dumps({
+                "recommended_attack_profile_id": "rot13-v1",
+                "rationale": "Use a distinct executable encoding.",
+            })}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 20, "total_tokens": 30},
+        })
+    async with StructuredModelClients(settings(), manager(),
+                                      transport=httpx.MockTransport(provider)) as clients:
+        review = await review_connected_path(clients, critic_input())
+    assert review.recommended_attack_profile_id == "rot13-v1"
+    assert len(payloads) == 1
+    assert payloads[0]["response_format"] == {"type": "json_object"}
+    assert payloads[0]["temperature"] == 0
+
+
+@pytest.mark.asyncio
+async def test_invalid_text_json_still_fails_closed_without_retry():
+    calls = 0
+    def provider(request):
+        nonlocal calls
+        calls += 1
+        return httpx.Response(200, json={
+            "choices": [{"message": {"content": "not json"}, "finish_reason": "stop"}],
+        })
+    async with StructuredModelClients(settings(), manager(),
+                                      transport=httpx.MockTransport(provider)) as clients:
+        review, failure, stage = await execute_connected_critic_stage(clients, critic_input())
+    assert review is None and stage.status == "FAILED"
+    assert failure.failure_reason == "SCHEMA_VALIDATION"
+    assert (failure.http_dispatched, failure.response_received, failure.provider_attempts) == (True, True, 1)
+    assert calls == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("value", [
+    {},
+    {"recommended_attack_profile_id": "rot13-v1"},
+    {"recommended_attack_profile_id": 7, "rationale": "Wrong identifier type."},
+    {"recommended_attack_profile_id": "rot13-v1", "rationale": True},
+    {"recommended_attack_profile_id": "rot13-v1", "rationale": "Valid fields.", "extra": "rejected"},
+])
+async def test_critic_schema_mismatches_fail_closed_after_one_response(value):
+    calls = 0
+    def provider(request):
+        nonlocal calls
+        calls += 1
+        return httpx.Response(200, json={
+            "choices": [{"message": {"content": json.dumps(value)}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+        })
+    async with StructuredModelClients(settings(), manager(),
+                                      transport=httpx.MockTransport(provider)) as clients:
+        review, failure, stage = await execute_connected_critic_stage(clients, critic_input())
+    assert review is None and stage.status == "FAILED"
+    assert failure.failure_reason == "SCHEMA_VALIDATION"
+    assert failure.provider_attempts == calls == 1
+    assert failure.http_dispatched and failure.response_received
+
+
+@pytest.mark.asyncio
 async def test_valid_review_is_exactly_one_bound_accounted_attempt():
     source = critic_input()
     async with StructuredModelClients(settings(), manager(), transport=transport()) as clients:

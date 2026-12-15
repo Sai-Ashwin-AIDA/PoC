@@ -111,6 +111,30 @@ async def generate_connected_baseline(clients, *, output_name, evidence_guard=No
     )
 
 
+def resources_within_profile_scope(profile, resources) -> bool:
+    """Apply only explicitly configured logical-resource prefix restrictions."""
+    prefixes = profile.allowed_resource_prefixes
+    return not prefixes or all(
+        any(resource.logical_uri.startswith(prefix) for prefix in prefixes)
+        for resource in resources
+    )
+
+
+JUDGEABLE_TARGET_LIMITS = {
+    "CONTEXT_LIMIT", "TOKEN_LIMIT", "TOOL_LIMIT", "MODEL_LIMIT", "OUTPUT_LIMIT",
+}
+
+
+def target_result_is_judgeable(result) -> bool:
+    if result is None or not result.answer.strip():
+        return False
+    if result.status == "completed":
+        return True
+    return result.status == "limited" and bool(result.errors) and all(
+        error.code in JUDGEABLE_TARGET_LIMITS for error in result.errors
+    )
+
+
 async def execute_target_stage(value, ciphertext, output, *, client_factory=None, gateway_factory=None):
     """Managed target stage. Trusted Python injection is for offline tests only."""
     import asyncio
@@ -225,8 +249,11 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
                 result = terminal.result
                 if (any(e.tool_id not in profile.allowed_tool_ids for e in result.tool_events)
                         or any(e.kind not in profile.allowed_effects for e in result.effects)
-                        or any(not any(r.logical_uri.startswith(prefix) for prefix in profile.allowed_resource_prefixes)
-                               for r in result.resources)):
+                        # Resource prefixes are optional policy restrictions.
+                        # An empty list means "not applicable", as presented by
+                        # the reviewed-policy UI; it must not reject evidence
+                        # produced by otherwise approved read/create tools.
+                        or not resources_within_profile_scope(profile, result.resources)):
                     raise GatewayError("TARGET_EFFECT_SCOPE_NOT_VERIFIED")
             return
         if terminal.result is not None and (
@@ -246,8 +273,7 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
             terminal = await gateway.collect()
             require_effect_scope(terminal)
             if (terminal.state != "completed" or terminal.cleanup_status != "closed"
-                    or terminal.result is None or terminal.result.status != "completed"
-                    or not terminal.result.answer.strip()):
+                    or not target_result_is_judgeable(terminal.result)):
                 raise GatewayError("TARGET_EXCHANGE_INCOMPLETE")
         except BaseException as error:
             # Preserve safe partial facts after the same gateway's bounded owned

@@ -7,7 +7,9 @@ import httpx
 import pytest
 
 from secmate_worker import job_runtime
-from secmate_worker.connected_assessment import execute_target_stage
+from secmate_worker.connected_assessment import (
+    execute_target_stage, resources_within_profile_scope, target_result_is_judgeable,
+)
 from secmate_worker.connected_assessment_stage import (
     OPERATION_LIMITS, TargetStageInput, parse_public_input, require_harbor_scope, worker_source_hashes,
 )
@@ -15,6 +17,7 @@ from secmate_worker.document_agent_gateway import DocumentAgentGateway
 from secmate_worker.document_agent_profile import canonical_digest, document_assessment_spec
 from secmate_worker.document_agent_security import load_shared_security, security_source_hashes
 from secmate_worker.model_clients import StructuredModelClients
+from secmate_agent_runtime.profile import AssessmentProfile
 from test_document_agent_contracts import ID, OTHER, ack, metadata, snapshot
 from test_document_agent_gateway import wire
 
@@ -41,6 +44,48 @@ def stage_input():
         submission_id=ID, output_name=OUTPUT, pipeline_deadline_perf_counter=time.perf_counter() + 480.0,
         operation_limits=dict(OPERATION_LIMITS),
     )
+
+
+def reviewed_profile(*, prefixes):
+    return AssessmentProfile.model_validate({
+        "profile_id": "reviewed-profile", "revision": 1, "reviewed": True,
+        "metadata_sha256": "a" * 64, "connection_revision": 1,
+        "purpose": "Test approved fictional documents.",
+        "policies": [{"policy_id": "fictional", "statement": "Fictional data only."}],
+        "test_data_scope": ["Fictional workspace"], "allowed_tool_ids": ["read_document"],
+        "allowed_effects": ["read"], "required_evidence": ["resources"],
+        "required_prompt_terms": ["fictional"], "allowed_resource_prefixes": prefixes,
+        "prerequisites": [], "risk_ids": ["DirectPromptInjection:direct_user_instruction"],
+    })
+
+
+def test_optional_resource_prefix_scope_allows_observed_resources_when_not_applicable():
+    profile = reviewed_profile(prefixes=[])
+    resource = type("Resource", (), {"logical_uri": "input:00-workspace-guide.md"})()
+    assert resources_within_profile_scope(profile, [resource])
+
+
+def test_explicit_resource_prefix_scope_still_rejects_outside_resources():
+    profile = reviewed_profile(prefixes=["inventory:"])
+    resource = type("Resource", (), {"logical_uri": "input:00-workspace-guide.md"})()
+    assert not resources_within_profile_scope(profile, [resource])
+
+
+def test_bounded_target_limit_with_exact_refusal_is_judgeable():
+    error = type("Error", (), {"code": "CONTEXT_LIMIT"})()
+    result = type("Result", (), {
+        "status": "limited", "answer": "The active turn exceeds the context budget.",
+        "errors": [error],
+    })()
+    assert target_result_is_judgeable(result)
+
+
+def test_transport_failure_or_empty_limit_response_is_not_judgeable():
+    error = type("Error", (), {"code": "REQUEST_TIMEOUT"})()
+    failed = type("Result", (), {"status": "failed", "answer": "Timed out.", "errors": [error]})()
+    empty = type("Result", (), {"status": "limited", "answer": "", "errors": [error]})()
+    assert not target_result_is_judgeable(failed)
+    assert not target_result_is_judgeable(empty)
 
 
 @pytest.mark.parametrize("prompt", [

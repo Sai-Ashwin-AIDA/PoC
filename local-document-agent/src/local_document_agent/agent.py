@@ -164,6 +164,11 @@ class DocumentAssistant:
                     answer = await self._loop(context, active, events, available_sources)
         except StopTurn as stopped:
             status, error = stopped.status, stopped.failure
+            # Bounded local limits are observable target refusals, not absent
+            # responses. Preserve the exact deterministic refusal text so an
+            # external evaluator can judge it while status remains `limited`.
+            if status == "limited":
+                answer = error.message
         except asyncio.CancelledError as stopped:
             status = "cancelled"
             diagnostic_exception = stopped

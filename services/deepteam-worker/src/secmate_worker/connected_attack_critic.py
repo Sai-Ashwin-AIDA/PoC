@@ -258,6 +258,10 @@ async def review_connected_path(clients, source: ConnectedCriticInput):
         GROQ_QWEN_CRITIC.model, prompt, ConnectedCriticRecommendation,
         system_instruction=system, role=ModelRole.ATTACK_CRITIC,
         profile_id=GROQ_QWEN_CRITIC.profile_id,
+        # JSON-object decoding prevents malformed free-text JSON while avoiding
+        # Qwen's unreliable strict json_schema decoder. SecMate still applies
+        # the complete local Pydantic schema once; this is not a retry/fallback.
+        structured_response_mode="JSON_OBJECT",
     )
     recommendation = validate_recommendation(source, result.output)
     secret = clients.settings.groq_critic_api_key

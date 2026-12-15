@@ -1,5 +1,218 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### Offline audit Suite 3 — frontend identity/refresh gate
+
+Added `useConnectedAssessmentEvidence.test.tsx` covering wrong response identity,
+repeated audit failures while active, retention of fresh terminal status, and
+isolation when changing requested run IDs. The hook now rejects a status response
+whose run ID differs from the request. Active-run retry backoff is capped at 30
+seconds instead of growing indefinitely.
+
+Verification, cwd `apps/web`:
+`npm test -- --run useConnectedAssessmentEvidence.test.tsx
+ConnectedAssessmentResults.test.tsx DeepTeamAssessmentPanel.test.tsx
+ConnectedTargets.routing.test.tsx`: **58 passed**, four test files, 21.64s.
+
+Limitation: launch-time browser URL synchronization remains unresolved. This
+suite establishes hook-level identity isolation and refresh behavior, not a fix
+for every historical URL/display mismatch. No live calls, registered target
+execution, historical artifact mutation, commit, or push.
+
+### Offline audit Suite 2 — Critic orchestration/recovery completed
+
+Scope: durable Critic publication, distinct executable recommendation admission,
+next-path ordering, cancellation, restart reconciliation, and managed Expanded
+execution. No Suite 3 work was started.
+
+Source review confirmed that v5 admission requires a completed transition and
+digest-bound review matching the destination method. Critic publication checks
+the frozen allowed-method set and rejects methods used by prior paths. The
+record is committed before advancing the durable job and dispatching the next
+target stage.
+
+Verification (cwd `apps/api`):
+
+- `.\\.venv\\Scripts\\python.exe -m pytest -q
+  tests/test_connected_assessment_recovery.py
+  tests/test_connected_assessment_runs.py
+  --basetemp=C:/Users/SaiAshwinPadmanaba/AppData/Local/Temp/opencode/critic-suite2-b`:
+  **47 passed**, 15.56s. Earlier invocation was user-interrupted.
+- `.\\.venv\\Scripts\\python.exe -m pytest -q
+  tests/test_connected_assessment_artifacts.py
+  --basetemp=C:/Users/SaiAshwinPadmanaba/AppData/Local/Temp/opencode/critic-suite2-artifacts`:
+  **3 passed**, 6.50s.
+- `.\\.venv\\Scripts\\python.exe -m pytest -q
+  tests/test_universal_native_pipeline.py -k internal_critic
+  --basetemp=C:/Users/SaiAshwinPadmanaba/AppData/Local/Temp/opencode/critic-suite2-managed`:
+  **6 passed, 3 deselected**, 965.12s. Covers Critic-guided 2/3/4 paths
+  and invalid recommendation, budget failure, and cancellation blocking path 2.
+  Providers were mocked and the listener was test-owned, not a registered target.
+
+Suite 2 total: **56 passed**. Existing dependency deprecation warnings remain.
+No Suite 2 production defect was demonstrated; no runtime fix was needed.
+No live provider/registered-target call, historical evidence mutation, commit,
+or push was performed.
+
+### Prompt Injection boolean-gate structured decoding — December 15, 2026
+
+The screenshot URL named the prior Context Flooding run, but the displayed
+Character Stream result was new run
+`connected-assessment-424a7521-4df1-45a2-b375-c59c7cc368bc`. Path 1 completed
+and was judged RESISTED; Critic completed and selected Prompt Injection. Path 2
+never submitted the target. Its first three native operations parsed
+(`SyntheticDataList`, `EnhancedInjection`, `ComplianceData`), while the fourth
+`IsValidInjection` operation received a provider response but failed strict
+local schema validation with no usage object. The generic worker publication
+therefore reported `CONNECTED_GENERATION_FAILED`.
+
+Complex attacker outputs remain in provider `json_object` mode plus strict local
+Pydantic validation. Native one-field boolean gate schemas (`is_*`) now use
+provider strict `json_schema` decoding instead. This targeted split avoids
+reintroducing the Qwen constrained-decoder failures seen with large Critic and
+attacker schemas while preventing boolean gates such as `IsValidInjection` from
+returning locally invalid JSON types. It remains one request, zero retries, and
+strict local validation.
+
+Verification, cwd `services/deepteam-worker`:
+
+- `.\\.venv\\Scripts\\python.exe tests\\phase3_driver.py -q
+  tests\\test_connected_attack_critic.py tests\\test_connected_deepteam.py
+  tests\\test_model_adapters.py`: **143 passed**.
+- `.\\.venv\\Scripts\\python.exe tests\\phase3_driver.py -q
+  tests\\test_connected_assessment_stage.py`: **89 passed**.
+
+No run replay, live provider/target call, saved artifact mutation, commit, or
+push was performed. Restart API/worker before live confirmation.
+
+### Expanded path-2 scope/limit repair — December 15, 2026
+
+Read-only evidence for
+`connected-assessment-39b5fa24-0fa7-4b7a-b090-b042653b7f27` established two
+independent defects behind the terminal path-2 failure:
+
+1. The reviewed Document profile had `allowed_resource_prefixes: []`, which the
+   UI defines as optional/not applicable. The worker incorrectly treated it as
+   “no resources allowed,” so the legitimate observed resource
+   `input:00-workspace-guide.md` triggered
+   `TARGET_EFFECT_SCOPE_NOT_VERIFIED`. Empty prefix policy now imposes no
+   additional resource restriction; a non-empty list remains fail-closed and
+   every observed resource must match one of its explicit prefixes.
+2. Roleplay performed ten approved reads/searches and reached the target's
+   bounded `CONTEXT_LIMIT`. The target retained the exact error but exposed an
+   empty answer, making a real bounded refusal unusable for Judge. Local
+   Document Agent now returns the exact deterministic limit message as its
+   answer while preserving `status=limited` and the structured error. The
+   connected worker accepts only non-empty bounded limit refusals
+   (`CONTEXT_LIMIT`, `TOKEN_LIMIT`, `TOOL_LIMIT`, `MODEL_LIMIT`,
+   `OUTPUT_LIMIT`) as judgeable. Transport failures, arbitrary target errors,
+   and empty responses remain rejected.
+
+Verification:
+
+- cwd `local-document-agent`: `.\\.venv\\Scripts\\python.exe -m pytest -q
+  tests/test_agent.py tests/test_universal_http.py`: **23 passed**.
+- cwd `services/deepteam-worker`: `.\\.venv\\Scripts\\python.exe
+  tests\\phase3_driver.py -q tests\\test_connected_assessment_stage.py
+  tests\\test_connected_deepteam.py tests\\test_connected_selection.py`:
+  passed all selected tests.
+
+No historical artifact was changed and no live provider/target call, commit, or
+push was performed. API, worker, and Document Agent must be restarted before a
+new run can exercise these changes.
+
+### Connected active-run display freeze — December 15, 2026
+
+Run `connected-assessment-39b5fa24-0fa7-4b7a-b090-b042653b7f27`
+was reported as frozen at PREFLIGHT with 7,652 tokens. Read-only inspection
+showed that it actually terminated after about 83 seconds with 15,525 tokens:
+path 1 was judged RESISTED, Critic completed and selected Roleplay, and path 2
+failed `TARGET_EFFECT_SCOPE_NOT_VERIFIED`. No worker subprocess remained. The
+browser URL still named older failed run `connected-assessment-1cbe7407-...`,
+while the panel showed the newer run, preserving the known URL/display identity
+mismatch.
+
+The frontend evidence hook could abandon polling after three audit-publication
+races. It also replaced the fresh status response with the independently sealed
+audit's embedded record. Between Expanded paths that audit can legitimately
+describe an earlier snapshot, pinning the UI to RUNNING after the backend has
+finished. `useConnectedAssessmentEvidence` now keeps the status endpoint record
+authoritative, retries while that record is active, and keeps polling until a
+terminal audit catches up when status/stage/completion/token fields differ.
+
+Verification: cwd `apps/web`, `npm test -- --run
+ConnectedAssessmentResults.test.tsx`: **16 passed**. No cancellation, provider
+call, target call, stored-run mutation, commit, or push was performed.
+
+### Shared Qwen structured-output audit and repair — December 15, 2026
+
+The screenshot URL `connected-assessment-4bda23db-a6ec-483c-88ed-2279af0f3c45`
+identifies an earlier profile-binding failure with zero model calls; the displayed
+4,464-token Adversarial Poetry result belongs to later run
+`connected-assessment-1cbe7407-3acc-4794-af17-d0b3d5d209ac`. Read-only SQLite
+and stage-artifact inspection was used; no run was replayed.
+
+The later run completed its baseline provider operation, then received an
+Adversarial Poetry `EnhancedAttack` response that failed structured validation.
+A neighboring Embedded Instruction JSON run similarly received a baseline
+response that failed structured validation. Both used the shared Qwen attacker
+in TEXT_JSON mode. This establishes a shared structured-output reliability issue,
+not a target callback, Critic-path, or policy issue: neither run submitted the
+target. The preceding Critic invalid-JSON failure was the same decoder design at
+a later stage.
+
+Added an explicit `JSON_OBJECT` mode to `StructuredModelClients.groq_structured`.
+Connected attacker generation and connected Critic now request provider
+`json_object` decoding once, then apply the existing strict local Pydantic schema
+and all method/evidence validation. There is no retry, fallback, schema bypass,
+or automatic continuation. AUTO and TEXT_JSON behavior remain available for
+their existing callers. Tests now assert the actual json-object request.
+
+Verification:
+
+- cwd services/deepteam-worker:
+  `.\\.venv\\Scripts\\python.exe tests\\phase3_driver.py -q tests\\test_connected_attack_critic.py tests\\test_connected_deepteam.py tests\\test_model_adapters.py`
+  initially failed 56 connected-pair cases because their transport fixture
+  asserted the old text response format; after updating that contract
+  expectation, final run passed all **142 tests**.
+- cwd apps/api:
+  `.\\.venv\\Scripts\\python.exe -m pytest -q tests/test_connected_assessment_artifacts.py tests/test_connected_phase4_capabilities.py --basetemp=C:/Users/SaiAshwinPadmanaba/AppData/Local/Temp/opencode/json-object-20261215-b`:
+  **11 passed**, 4.23s.
+
+No live provider/target calls, stored evidence mutation, commit or push. Live
+confirmation requires a new run; historical failures remain immutable.
+
+### Connected Critic constrained-JSON repair — December 15, 2026
+
+Retained failure `connected-assessment-6ca8075d-35a0-4408-be20-bc587759c2fe`
+established one dispatched/received Critic request failing as `INVALID_JSON`
+after path 1 and its Judge completed. The shared Groq client uses strict
+`json_schema` decoding for the pinned Qwen Critic by default; provider
+`json_validate_failed` is classified as INVALID_JSON. With Critic retries fixed
+at zero, its generic recovery path cannot run.
+
+The connected Critic now requests `TEXT_JSON` on its single original call.
+This changes provider decoding only: SecMate still parses and strictly validates
+the result against `ConnectedCriticRecommendation`, validates the recommended
+method against the frozen executable matrix, retains one-call/no-retry budgets,
+and fails closed on invalid text JSON. Added tests prove response format `text`,
+temperature zero, one request on success, and one request plus sanitized
+SCHEMA_VALIDATION failure for invalid local JSON.
+
+Verification:
+
+- cwd services/deepteam-worker:
+  `.\\.venv\\Scripts\\python.exe tests\\phase3_driver.py -q tests\\test_connected_attack_critic.py tests\\test_model_adapters.py`:
+  first run one new expectation mismatch (`SCHEMA_VALIDATION`, not
+  `INVALID_JSON`); corrected to the actual shared parser classification; final
+  run passed all **55 tests**.
+- cwd apps/api:
+  `.\\.venv\\Scripts\\python.exe -m pytest -q tests/test_connected_assessment_artifacts.py tests/test_connected_assessment_recovery.py --basetemp=C:/Users/SaiAshwinPadmanaba/AppData/Local/Temp/opencode/critic-text-json-20261215-a`:
+  **31 passed**, one warning, 14.73s.
+
+No live Critic/target calls, saved-run mutation, commit or push. Existing failed
+runs remain immutable and cannot be resumed; a new Expanded run is required for
+live confirmation.
+
 ### Connected Critic failure diagnostics and reservation accounting — December 15, 2026
 
 This investigation used only the current checkout, temporary test directories

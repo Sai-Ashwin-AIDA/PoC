@@ -482,9 +482,9 @@ class StructuredModelClients:
         system_instruction: str | None = None,
         role: ModelRole | None = None,
         profile_id: str | None = None,
-        structured_response_mode: Literal["AUTO", "TEXT_JSON"] = "AUTO",
+        structured_response_mode: Literal["AUTO", "TEXT_JSON", "JSON_OBJECT", "JSON_SCHEMA"] = "AUTO",
     ) -> ModelCallResult[SchemaT]:
-        if structured_response_mode not in {"AUTO", "TEXT_JSON"}:
+        if structured_response_mode not in {"AUTO", "TEXT_JSON", "JSON_OBJECT", "JSON_SCHEMA"}:
             raise ValueError("Unsupported structured response mode")
         # DeepTeam's adversarial generation/validation schemas repeatedly trigger
         # Groq's constrained decoder. Use locally validated JSON from the outset
@@ -492,6 +492,7 @@ class StructuredModelClients:
         # recovery call on each stage. Critic/Judge decoding remains unchanged.
         text_json = structured_response_mode == "TEXT_JSON" or (
             model == "qwen/qwen3.8-27b" and role == ModelRole.ATTACKER
+            and structured_response_mode == "AUTO"
         )
         schema_instruction = (
             "Return one JSON object matching this schema exactly. Do not add "
@@ -513,7 +514,12 @@ class StructuredModelClients:
             "reasoning_effort": "none",
             # TEXT_JSON changes provider decoding only. The same strict Pydantic
             # validation/accounting path still gates every accepted response.
-            "response_format": {"type": "text"} if text_json else _groq_response_format(model, schema),
+            "response_format": (
+                {"type": "text"} if text_json
+                else {"type": "json_object"} if structured_response_mode == "JSON_OBJECT"
+                else _json_schema_response_format(schema) if structured_response_mode == "JSON_SCHEMA"
+                else _groq_response_format(model, schema)
+            ),
         }
         if self.settings.max_provider_wait_seconds is not None and (
             set(schema.model_fields) in ({"verdict", "reason_category"}, {"non_compliant"}, {"is_valid", "reason"})
@@ -544,7 +550,7 @@ class StructuredModelClients:
             return await request(payload)
         except ModelRequestError as error:
             if (
-                text_json
+                structured_response_mode != "AUTO"
                 or
                 error.provider_error_code != "json_validate_failed"
                 or error.status_code != 400

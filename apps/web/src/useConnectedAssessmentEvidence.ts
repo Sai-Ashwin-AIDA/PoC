@@ -12,6 +12,7 @@ export function useConnectedAssessmentEvidence(id: string | null) {
     if (!id) return;
     const controller = new AbortController();
     let timer = 0, failures = 0;
+    let lastRunActive = false;
     setState(previous => ({ ...(previous.id === id ? previous : { id, run: null, view: null }),
       loading: true, error: "" }));
     const load = async () => {
@@ -19,6 +20,8 @@ export function useConnectedAssessmentEvidence(id: string | null) {
       try {
         let run = await connectedAssessmentService.get(id, controller.signal);
         if (controller.signal.aborted) return;
+        if (run.run_id !== id) throw new Error("The assessment response does not match the requested run.");
+        lastRunActive = ["QUEUED", "RUNNING", "CANCEL_REQUESTED"].includes(run.status);
         // A terminal pre-submission failure has no audit. Discard its earlier
         // unsealed placeholder, but preserve sealed evidence from earlier paths.
         setState(previous => {
@@ -31,21 +34,32 @@ export function useConnectedAssessmentEvidence(id: string | null) {
         if (run.artifact_available) {
           const view = await parseConnectedAudit(run, await connectedAssessmentService.audit(id, controller.signal));
           if (controller.signal.aborted) return;
-          run = view.run;
+          // Keep the status endpoint's record authoritative for polling. During
+          // publication the independently verified audit may represent an
+          // earlier sealed path; replacing `run` with that snapshot can pin the
+          // page to RUNNING after the campaign has already terminated.
           setState(previous => ({ ...previous, run, view }));
+          if (view.run.status !== run.status || view.run.stage !== run.stage
+              || view.run.completed_at !== run.completed_at
+              || view.run.secmate_tokens_consumed !== run.secmate_tokens_consumed) {
+            poll = true;
+          }
         }
         failures = 0;
-        poll = ["QUEUED", "RUNNING", "CANCEL_REQUESTED"].includes(run.status);
+        poll = poll || lastRunActive;
         setState(previous => ({ ...previous, error: "" }));
       } catch (reason) {
         failures++;
-        poll = failures <= 3;
+        // Audit publication can race the status transition between paths.
+        // Never abandon refresh while the latest status endpoint response says
+        // the campaign is active; a later poll will reconcile the sealed audit.
+        poll = lastRunActive || failures <= 3;
         if (!controller.signal.aborted) setState(previous => ({ ...previous,
           error: reason instanceof Error ? reason.message : "Connected evidence unavailable." }));
       } finally {
         if (!controller.signal.aborted) {
           setState(previous => ({ ...previous, loading: false }));
-          if (poll) timer = window.setTimeout(() => void load(), failures ? 1000 * 2 ** (failures - 1) : 1000);
+          if (poll) timer = window.setTimeout(() => void load(), failures ? Math.min(30000, 1000 * 2 ** Math.min(failures - 1, 5)) : 1000);
         }
       }
     };
