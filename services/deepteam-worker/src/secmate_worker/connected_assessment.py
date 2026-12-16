@@ -342,6 +342,12 @@ async def execute_target_stage(value, ciphertext, output, *, client_factory=None
         settings = ModelClientSettings(
             groq_api_key=os.environ.get("GROQ_API_KEY", "").strip(), openrouter_api_key="",
             request_timeout_seconds=min(45.0, remaining),
+            # Connected model-backed methods perform sequential native operations
+            # under one stage. Observe Groq's quota headers and wait for the
+            # advertised reset instead of immediately dispatching the next
+            # operation into a known exhausted token window. This is pacing,
+            # not a provider retry: every native operation still has one call.
+            max_provider_wait_seconds=min(90.0, remaining),
         )
         clients = (client_factory or StructuredModelClients)(settings, budget)
 

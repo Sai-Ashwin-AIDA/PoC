@@ -1,5 +1,55 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### Connected provider pacing repair — December 16, 2026
+
+Run `connected-assessment-a40e3a81-7b6a-4c9f-b63c-71a0abe9fad2`
+was inspected read-only after its saved report showed
+`CONNECTED_GENERATION_FAILED`. Its sealed stage result establishes:
+
+- the Multilingual baseline provider operation completed and reported 1,878
+  tokens;
+- the second native Multilingual enhancement operation reached the provider but
+  failed at the HTTP/model-client boundary with no usage;
+- conservative accounting reserved 6,290 campaign tokens in total;
+- target submission remained `NOT_SUBMITTED`, so the Document Agent and Judge
+  were never invoked.
+
+The connected generation client was not enabling the existing provider quota
+header governor. Sequential model-backed methods could therefore dispatch their
+next distinct native operation into a token window that the preceding Groq
+response had already reported as exhausted. Connected target stages now set a
+bounded `max_provider_wait_seconds` of at most 90 seconds. The governor observes
+Groq's allowlisted remaining-token/request and reset headers and waits until the
+reported reset before dispatching the next native operation. This is pacing,
+not retry: each native operation still has exactly one provider attempt,
+transport retry remains zero, and the existing campaign/stage deadline remains
+authoritative. A reset beyond the bounded wait still fails closed.
+
+Offline verification:
+
+- `services/deepteam-worker: .venv\Scripts\python.exe -m pytest
+  tests/test_candidate_recovery_limits.py
+  tests/test_connected_assessment_stage.py -q` — **92 passed**;
+- expanded connected worker gate including the structured contract matrix and
+  provider quota tests — **3,837 passed**;
+- `apps/api: .venv\Scripts\python.exe -m pytest
+  tests/test_connected_assessment_artifacts.py
+  tests/test_connected_assessment_capability.py
+  tests/test_connected_phase4_artifacts.py -q` — **13 passed**, one existing
+  pytest warning.
+
+New offline coverage proves that a reported short quota reset delays a second
+distinct operation and then permits it exactly once, with two attempts/two
+successes and no retry or failed call. Existing long-reset coverage proves the
+stage refuses to sleep beyond its bounded wait. Connected stage tests assert
+the bounded governor is enabled.
+
+The historical failed run was not rewritten or replayed and remains an accurate
+failed record. Confirming the repair against a real provider would require a
+new explicitly authorized assessment; this pass performed no live provider or
+target execution and did not modify registrations, profiles or retained
+evidence. Nothing was committed or pushed.
+
 ### Offline audit Suite 3 — frontend identity/refresh gate
 
 Added `useConnectedAssessmentEvidence.test.tsx` covering wrong response identity,

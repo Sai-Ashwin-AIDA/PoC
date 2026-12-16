@@ -205,6 +205,7 @@ async def test_target_stage_uses_real_clients_and_gateway_with_offline_http(
 
     class Clients(StructuredModelClients):
         def __init__(self, settings, manager):
+            assert 0 < settings.max_provider_wait_seconds <= 90
             super().__init__(settings, manager, transport=httpx.MockTransport(provider))
 
     def target(request):
