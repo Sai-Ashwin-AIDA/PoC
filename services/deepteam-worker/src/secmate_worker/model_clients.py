@@ -672,8 +672,10 @@ class StructuredModelClients:
             "response_format": {"type": "json_object"},
             "provider": self._openrouter_provider_policy(),
         }
-        if model == "nvidia/nemotron-3.5-super-vl:free":
-            payload["response_format"] = _json_schema_response_format(schema)
+        # OpenRouter routes can reject strict json_schema compilation before
+        # Nemotron inference. JSON-object mode still constrains the wire response,
+        # and _structured_request applies the complete local Pydantic schema
+        # before accepting the Judge result. Keep one call and no repair retry.
         return await self._with_retry(
             lambda: self._structured_request(
                 provider=ProviderName.OPENROUTER,

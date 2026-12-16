@@ -75,8 +75,12 @@ def _native_entry_is_suspended(task):
 
 def structured_mode_for_schema(schema) -> str:
     """Deterministic decoding policy for every native structured operation."""
-    fields = tuple(schema.model_fields)
-    return "JSON_SCHEMA" if len(fields) == 1 and fields[0].startswith("is_") else "JSON_OBJECT"
+    # Groq/Qwen can reject even tiny DeepTeam validation schemas in strict
+    # json_schema mode before producing a completion or usage. Keep every native
+    # attacker operation in provider JSON-object mode, then apply the complete
+    # Pydantic schema locally exactly once. This avoids a provider decoder
+    # incompatibility without accepting unvalidated output or adding a retry.
+    return "JSON_OBJECT"
 
 
 class ConnectedDeepTeamExecution:
@@ -183,10 +187,9 @@ class ConnectedDeepTeamExecution:
                     execution.permission()
                     execution._guard(prompt)
                     safe_prompt = prompt
-                    # Tiny boolean gate schemas are substantially more reliable
-                    # with provider-constrained decoding. Complex attacker
-                    # generation remains in JSON_OBJECT mode because Qwen can
-                    # reject those larger strict schemas before local validation.
+                    # Provider JSON-object decoding avoids Qwen's strict-schema
+                    # rejection; the complete native schema is still enforced
+                    # locally before the operation can be recorded as parsed.
                     previous_mode = self.structured_response_mode
                     self.structured_response_mode = structured_mode_for_schema(schema)
                     try:

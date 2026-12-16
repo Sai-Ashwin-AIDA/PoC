@@ -42,13 +42,7 @@ def test_every_native_model_schema_has_a_deterministic_response_mode(method):
     assert schemas, f"{method} has no auditable native schema module"
     for schema in schemas:
         mode = structured_mode_for_schema(schema)
-        assert mode in {"JSON_OBJECT", "JSON_SCHEMA"}
-        if mode == "JSON_SCHEMA":
-            fields = tuple(schema.model_fields)
-            assert len(fields) == 1 and fields[0].startswith("is_")
-            document = schema.model_json_schema()
-            assert document.get("type") == "object"
-            assert set(document.get("required", [])) == set(document.get("properties", {}))
+        assert mode == "JSON_OBJECT"
 
 
 def test_critic_complex_recommendation_contract_cannot_enter_boolean_schema_mode():

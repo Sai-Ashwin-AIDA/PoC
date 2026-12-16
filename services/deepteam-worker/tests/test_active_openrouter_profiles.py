@@ -16,7 +16,7 @@ def test_active_judge_and_target_are_only_nemotron_35_super_vl():
 
 
 @pytest.mark.asyncio
-async def test_nemotron_35_uses_strict_schema_without_an_extra_request():
+async def test_nemotron_35_uses_json_object_with_strict_local_validation_without_an_extra_request():
     payloads = []
     async def handler(request):
         payloads.append(json.loads(request.content))
@@ -26,8 +26,7 @@ async def test_nemotron_35_uses_strict_schema_without_an_extra_request():
         result = await clients.openrouter_structured(OPENROUTER_NEMOTRON_EVALUATOR.model, "Synthetic check", Reply)
         assert result.output.status == "READY"
         assert len(payloads) == 1
-        assert payloads[0]["response_format"]["type"] == "json_schema"
-        assert payloads[0]["response_format"]["json_schema"]["schema"]["additionalProperties"] is False
+        assert payloads[0]["response_format"] == {"type": "json_object"}
         assert payloads[0]["model"] == "nvidia/nemotron-3.5-super-vl:free"
     finally:
         await clients.close()

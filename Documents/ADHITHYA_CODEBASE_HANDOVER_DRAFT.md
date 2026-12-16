@@ -1,5 +1,33 @@
 # Builder instructions: SecMate installation and codebase handover
 
+### Connected native validation decoder repair — December 16, 2026
+
+Run `connected-assessment-fdfb03f3-bd4f-427a-8c4d-13bc52642a75`
+was inspected read-only. Permission Escalation baseline generation,
+`EnhancedPermission` and `ComplianceData` all completed. The fourth native
+operation, `IsPermissionValid`, reached Groq but failed before a completion or
+usage was returned. The target remained `NOT_SUBMITTED` and the Judge did not
+run.
+
+That final boolean validation operation was the only part of the connected
+native chain using Groq/Qwen strict `json_schema` decoding. Provider-side strict
+schema compilation can reject these DeepTeam schemas before inference. All
+connected native attacker schemas now use provider `json_object` mode followed
+by the same complete local Pydantic validation. This does not relax the accepted
+schema, add a retry or accept free text: each native operation still has one
+provider attempt and must pass its exact local model before publication.
+
+Offline verification:
+
+- structured-mode matrix, actual connected DeepTeam methods and model adapters:
+  **133 passed**;
+- expanded connected worker gate: **3,837 passed**;
+- API artifact/capability compatibility: **13 passed**, one existing pytest
+  warning.
+
+The historical failed run remains unchanged. No target/provider execution,
+registration/profile mutation, evidence rewrite, commit or push occurred.
+
 ### Connected provider pacing repair — December 16, 2026
 
 Run `connected-assessment-a40e3a81-7b6a-4c9f-b63c-71a0abe9fad2`
