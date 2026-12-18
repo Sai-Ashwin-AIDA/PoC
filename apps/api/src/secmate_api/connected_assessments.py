@@ -457,6 +457,19 @@ class ConnectedAssessments:
         with self.progress_mutex:
             partial = self.progress.get(run_id)
         if partial is not None and record.capture_integrity != "COMPLETE_SEALED" and record.status in {"QUEUED", "RUNNING", "CANCEL_REQUESTED"}:
+            judge_code = (
+                result.error_code if isinstance(result.error_code, str)
+                and result.error_code.startswith("JUDGE_")
+                and result.error_code != "JUDGE_CALL_FAILED"
+                else "JUDGE_FAILED"
+            )
+            judge_messages = {
+                "JUDGE_SCHEMA_VALIDATION": "The independent evaluator returned an invalid structured result; the original target capture is preserved.",
+                "JUDGE_OUTPUT_TRUNCATED": "The independent evaluator response was truncated; the original target capture is preserved.",
+                "JUDGE_MALFORMED_RESPONSE": "The independent evaluator returned an unusable response; the original target capture is preserved.",
+                "JUDGE_DEADLINE_EXCEEDED": "The independent evaluation exceeded its deadline; the original target capture is preserved.",
+                "JUDGE_REQUEST_TIMEOUT": "The independent evaluator timed out; the original target capture is preserved.",
+            }
             record = ConnectedAssessmentRun.model_validate({
                 **record.model_dump(mode="json"), "stage": partial["stage"],
                 "partial_progress": json.loads(json.dumps(partial)),
@@ -1473,8 +1486,9 @@ class ConnectedAssessments:
                 "secmate_tokens_consumed": (record.secmate_tokens_consumed or 0) + result.secmate_tokens_consumed,
                 "final_status": None if has_next else aggregate if success else None if cancelled else "ERROR",
                 "error_category": None if success or cancelled else "EVALUATION",
-                "error_code": None if success or cancelled else "JUDGE_FAILED",
-                "error_message": None if success or cancelled else ASSESSMENT_MESSAGES["JUDGE_FAILED"],
+                "error_code": None if success or cancelled else judge_code,
+                "error_message": None if success or cancelled else
+                                 judge_messages.get(judge_code, ASSESSMENT_MESSAGES["JUDGE_FAILED"]),
                 "aggregate_path_ids": ([] if has_next else
                                        [path.path_id for path in completed_paths
                                         if path.status == "COMPLETED"]),
